@@ -11,6 +11,3 @@
 {{< include sections/s9_StationaryPointsSecondDev.qmd >}}
 {{< include sections/s10_CurveAsymptotes.qmd >}}
 {{< include sections/s11_GraphicalDeriv.qmd >}}
-
-
-

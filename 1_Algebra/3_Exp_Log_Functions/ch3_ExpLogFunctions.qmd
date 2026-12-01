@@ -10,5 +10,3 @@
 {{< include sections/s8_ZeroLogLimits.qmd >}}
 {{< include sections/s9_ExponentialSketching.qmd >}}
 {{< include sections/s10_LogarithmicSketching.qmd >}}
-
-
