@@ -273,7 +273,7 @@ Use the Product, Quotient, and Power Condensing Laws to solve each equation belo
 :::
 
 ::: {.block-exercise}
-**Exercise 4: Graphical Interpretation of Shifted Logarithms ($f(x) = \ln(x - 1)$)**
+**Exercise 4: Graphical Interpretation of Shifted Logarithms**
 
 The graph below shows the shifted logarithmic curve $f(x) = \ln(x - 1)$ alongside its vertical asymptote at $x = 1$.
 
@@ -336,7 +336,7 @@ The graph below shows the shifted logarithmic curve $f(x) = \ln(x - 1)$ alongsid
 :::
 
 ::: {.block-exercise}
-**Exercise 5: [Advanced Challenge] Finding Inflection Points of $g(x) = x^2 \ln(x)$**
+**Exercise 5: [Advanced Challenge] Finding Inflection Points**
 
 Consider the product function $g(x) = x^2 \ln(x)$ defined on $\mathcal{D}_g = (0, +\infty)$.
 

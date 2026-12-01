@@ -251,7 +251,7 @@ Use the Product, Quotient, and Power Laws to condense each inequality, solve via
 :::
 
 ::: {.block-exercise}
-**Exercise 4: Graphical Interpretation ($f(x) = \ln(x - 1)$)**
+**Exercise 4: Graphical Interpretation**
 
 The graph below shows $f(x) = \ln(x - 1)$ with its vertical asymptote at $x = 1$ and $x$-intercept at $(2, 0)$.
 
@@ -312,7 +312,7 @@ The graph below shows $f(x) = \ln(x - 1)$ with its vertical asymptote at $x = 1$
 :::
 
 ::: {.block-exercise}
-**Exercise 5: [Advanced Challenge] Monotonicity of $g(x) = \dfrac{\ln(x)}{x}$**
+**Exercise 5: [Advanced Challenge] Monotonicity of a function**
 
 Consider the quotient function $g(x) = \dfrac{\ln(x)}{x}$ defined on $\mathcal{D}_g = (0, +\infty)$, whose first derivative is:
 $$

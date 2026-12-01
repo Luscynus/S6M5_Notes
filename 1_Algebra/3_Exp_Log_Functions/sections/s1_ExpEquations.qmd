@@ -331,7 +331,7 @@ Find all real solutions to each equation below (watch out for impossible branche
 :::
 
 ::: {.block-exercise}
-**Exercise 4: Graphical Root Interpretation ($f(x) = e^{-x} - 1$)**
+**Exercise 4: Graphical Root Interpretation**
 
 The graph below shows the exponential decay curve $f(x) = e^{-x} - 1$ alongside its horizontal asymptote at $y = -1$.
 
@@ -394,7 +394,7 @@ The graph below shows the exponential decay curve $f(x) = e^{-x} - 1$ alongside 
 :::
 
 ::: {.block-exercise}
-**Exercise 5: [Advanced Challenge] Finding Stationary Points of $g(x) = (x^2 - 3)e^x$**
+**Exercise 5: [Advanced Challenge] Finding Stationary Points**
 
 Consider the product function $g(x) = (x^2 - 3)e^x$ defined on $\mathbb{R}$.
 

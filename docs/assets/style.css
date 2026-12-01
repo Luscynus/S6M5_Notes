@@ -585,10 +585,11 @@ strong {
     line-height: 1.4 !important;
 }
 
-.block-preview ul {
-    margin: 8px 0 0 0; 
-    padding-left: 20px; 
-    font-size: 0.85rem; 
+.block-preview ul,
+.block-preview ol {
+    margin: 8px 0 0 0;
+    padding-left: 20px;
+    font-size: 0.85rem !important;
     line-height: 1.5;
 }
 
@@ -666,6 +667,18 @@ strong {
     margin-bottom: 14px !important;
     color: var(--text-muted) !important;
     line-height: 1.4 !important;
+}
+
+.block-exercise ul,
+.block-exercise ol {
+    margin: 8px 0 0 0;
+    padding-left: 20px;
+    font-size: 0.85rem !important;
+    line-height: 1.5;
+}
+
+.block-exercise li {
+    color: var(--text-muted);
 }
 
 /* 🧮 1. GLOBAL WORKBOOK CARD CONTAINER (Works flawlessly anywhere) */
@@ -830,6 +843,18 @@ strong {
     line-height: 1.4 !important;
 }
 
+.block-definition ul,
+.block-definition ol {
+    margin: 8px 0 0 0;
+    padding-left: 20px;
+    font-size: 0.85rem !important;
+    line-height: 1.5;
+}
+
+.block-definition li {
+    color: var(--text-muted);
+}
+
 .block-definition strong {
     color: #10b981;
 }
@@ -852,6 +877,18 @@ strong {
     margin-bottom: 0 !important;
     color: var(--text-muted) !important;
     line-height: 1.4 !important;
+}
+
+.block-theorem ul,
+.block-theorem ol{
+    margin: 8px 0 0 0;
+    padding-left: 20px;
+    font-size: 0.85rem !important;
+    line-height: 1.5;
+}
+
+.block-theorem li {
+    color: var(--text-muted);
 }
 
 .block-theorem strong {
@@ -883,6 +920,18 @@ strong {
     margin-bottom: 0 !important;
     color: var(--text-muted) !important;
     line-height: 1.4 !important;
+}
+
+.block-attention ul,
+.block-attention ol {
+    margin: 8px 0 0 0;
+    padding-left: 20px;
+    font-size: 0.85rem !important;
+    line-height: 1.5;
+}
+
+.block-attention li {
+    color: var(--text-muted);
 }
 
 .block-attention strong {

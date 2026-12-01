@@ -157,7 +157,7 @@ Solve each inequality carefully, watching for fractional bases ($0 < b < 1$) and
 :::
 
 ::: {.block-exercise}
-**Exercise 3: Quadratic Exponential Inequalities ($u = e^x$)**
+**Exercise 3: Quadratic Exponential Inequalities**
 
 Use the substitution $u = e^x$ ($u > 0$) and a sign table to solve each inequality:
 
@@ -183,7 +183,7 @@ Use the substitution $u = e^x$ ($u > 0$) and a sign table to solve each inequali
 :::
 
 ::: {.block-exercise}
-**Exercise 4: Graphical Connection ($f(x) = e^{2x} - 4e^x + 3$)**
+**Exercise 4: Graphical Connection**
 
 The graph below shows $f(x) = e^{2x} - 4e^x + 3$, which crosses the $x$-axis at $(0, 0)$ and $(\ln 3, 0)$ and reaches its minimum at $(\ln 2, -1)$.
 
@@ -242,7 +242,7 @@ The graph below shows $f(x) = e^{2x} - 4e^x + 3$, which crosses the $x$-axis at 
 :::
 
 ::: {.block-exercise}
-**Exercise 5: [Advanced Challenge] Monotonicity & Sign of $g'(x) = (x - 2)e^{2x} + e^x$**
+**Exercise 5: [Advanced Challenge] Monotonicity & Sign**
 
 Consider the derivative expression:
 $$

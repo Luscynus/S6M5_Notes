@@ -2,7 +2,7 @@ import os, glob, time, subprocess
 
 def get_mtimes():
     mtimes = {}
-    for folder in ["1_Algebra", "2_Geometry", "3_Stochastics", "_assets"]:
+    for folder in ["1_Algebra", "2_Geometry", "3_Stochastics", "assets"]:
         for root, _, files in os.walk(folder):
             for f in files:
                 if f.endswith((".qmd", ".css", ".html")) and not f.startswith("ch"):
@@ -22,7 +22,7 @@ try:
             last = curr
             for ch in glob.glob("*_*/*/ch*.qmd"):
                 chap_dir = os.path.dirname(ch)
-                if any(p.startswith(chap_dir) or p.startswith("_assets") for p in changed):
+                if any(p.startswith(chap_dir) or p.startswith("assets") for p in changed):
                     os.utime(ch, None)
 except KeyboardInterrupt:
     proc.terminate()

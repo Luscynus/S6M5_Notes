@@ -1,0 +1,305 @@
+## 8. Limits at Zero and Logarithmic Growth {#sec-analysis-logarithmic-zero-limits}
+
+We conclude our study of limits by examining how functions behave as the variable $x$ approaches zero from the positive side ($x \to 0^+$). When a power of $x$ is multiplied by a logarithm, directly substituting zero produces the indeterminate form $0 \cdot (-\infty)$. Using the logarithmic growth hierarchy at zero—along with careful one-sided domain checks—allows us to resolve these limits cleanly and distinguish removable **point holes** from **vertical asymptotes**.
+
+### The Growth Hierarchy as x Approaches Zero
+
+While our growth hierarchy at infinity compares functions as $x \to +\infty$, it also governs what happens as values shrink toward zero from the right ($x \to 0^+$). Even though $\ln(x)$ plunges toward $-\infty$ as $x \to 0^+$, any positive power $x^p$ ($p > 0$) shrinks to zero far faster—pulling the entire product down to $0$:
+
+::: {.block-theorem}
+**The Logarithmic Limit Rule at Zero**
+
+For every positive real exponent $p > 0$ (including $p = 1$, $p = 2$, and fractional powers like $\sqrt{x} = x^{1/2}$):
+
+$$
+\lim_{x \to 0^+} x^p \cdot \ln(x) = 0 \qquad \text{and} \qquad \lim_{x \to 0^+} \frac{\ln(x)}{x^{-p}} = 0
+$$
+*(Equivalently, $\lim_{x \to 0^+} \dfrac{x^p}{\ln(x)} = 0$, because $x^p \to 0$ while $\ln(x) \to -\infty$ reinforce each other.)*
+:::
+
+::: {.block-preview}
+**🧭 Hole vs. Vertical Asymptote Diagnostic as $x \to c^+$**
+
+When evaluating a one-sided limit $\lim_{x \to c^+} f(x)$ at the boundary of a logarithmic domain:
+
+1. **Finite Limit ($\lim_{x \to c^+} f(x) = L \in \mathbb{R}$):**  
+   The curve approaches the exact coordinates $(c, L)$ without blowing up—creating a **removable point hole** at $(c, L)$.
+2. **Infinite Limit ($\lim_{x \to c^+} f(x) = \pm\infty$):**  
+   The curve dives or climbs unboundedly along the boundary—confirming a **Vertical Asymptote (VA)** at **$x = c$**.
+:::
+
+::: {.block-attention}
+**🚨 The One-Sided Domain Mistake ($x \to 0^+$ Only)**
+
+Because the natural logarithm $\ln(x)$ only accepts strictly positive inputs ($\mathcal{D} = (0, +\infty)$), writing $\lim_{x \to 0} x \ln(x)$ without the plus sign ($0^+$) is a major domain error. The left-hand limit ($x \to 0^-$) **does not exist** because $\ln(x)$ is completely undefined for $x \le 0$.
+:::
+
+```{=html}
+<div class="visual-wrapper">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.92rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+    ONE-SIDED APPROACH AT ZERO: f(x) = xᵖ · ln(x) AS x → 0⁺
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 10px auto; text-align: center; line-height: 1.4;">
+    The left side (<strong style="color: #ef4444;">x ≤ 0</strong>) is completely undefined. Approaching from the right (<strong style="color: var(--neon-amber);">x → 0⁺</strong>) guides the curve smoothly into the open hole at <strong style="color: var(--neon-amber);">(0, 0)</strong>.
+  </div>
+  <svg viewBox="-85 -115 245 170" width="100%" style="max-width: 370px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="s8-zero-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+        <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+      </pattern>
+    </defs>
+    <!-- Scale: sx = 32px per x-unit (-2 to 4.2), sy = 32px per y-unit (-1.3 to 3) -->
+    <rect x="-64" y="-96" width="198" height="138" fill="url(#s8-zero-grid)" />
+
+    <!-- Forbidden Domain Zone x <= 0 -->
+    <rect x="-64" y="-96" width="64" height="138" fill="rgba(239, 68, 68, 0.12)" />
+    <text x="-32" y="-44" fill="#ef4444" font-size="8.5" font-weight="bold" text-anchor="middle">Undefined</text>
+    <text x="-32" y="-32" fill="#ef4444" font-size="8.5" font-weight="bold" text-anchor="middle">(x ≤ 0)</text>
+
+    <!-- Axes -->
+    <line x1="-64" y1="0" x2="134" y2="0" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="0" y1="-96" x2="0" y2="42" stroke="#64748b" stroke-width="1.5"/>
+    <text x="140" y="4" fill="#94a3b8" font-size="10.5" font-weight="bold">x</text>
+    <text x="8" y="-86" fill="#94a3b8" font-size="10.5" font-weight="bold">y</text>
+
+    <!-- Ticks -->
+    <text x="32" y="14" fill="#94a3b8" font-size="9.5" text-anchor="middle">1</text>
+    <text x="64" y="14" fill="#94a3b8" font-size="9.5" text-anchor="middle">2</text>
+    <text x="96" y="14" fill="#94a3b8" font-size="9.5" text-anchor="middle">3</text>
+    <text x="128" y="14" fill="#94a3b8" font-size="9.5" text-anchor="middle">4</text>
+
+    <!-- Smooth Curve f(x) = 0.7 * x * ln(x) approaching (0, 0) -->
+    <path d="M 1.5 3.5 C 5.5 7.5 11.8 8.2 18.0 6.5 C 24.0 4.5 28.0 2.2 32.0 0.0 C 56.0 -18.0 92.0 -52.0 131.2 -92.4"
+          fill="none" stroke="#06b6d4" stroke-width="2.8" stroke-linecap="round"/>
+    <text x="84" y="-76" fill="#06b6d4" font-size="10" font-weight="bold" text-anchor="end">f(x) = xᵖ ln(x)</text>
+
+    <!-- Right-Hand Approach Label -->
+    <text x="14" y="25" fill="#f59e0b" font-size="9.5" font-weight="bold">← x → 0⁺</text>
+
+    <!-- Open Point Hole at (0, 0) -->
+    <circle cx="0" cy="0" r="4.8" fill="#090d16" stroke="#f59e0b" stroke-width="2"/>
+  </svg>
+</div>
+```
+
+### Worked Examples
+
+::: {.block-example}
+**Example 1: Evaluating a Mixed Logarithmic Limit at Zero ($0 \cdot (-\infty)$)**
+
+Evaluate the following one-sided limit as $x$ approaches zero from the right:
+$$
+\lim_{x \to 0^+} \big(3x^2 \cdot \ln(x) - 5x + 4\big)
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Split the limit across the individual terms**  
+Separate the logarithmic product from the remaining polynomial terms:
+$$
+\lim_{x \to 0^+} \big(3x^2 \cdot \ln(x)\big) - \lim_{x \to 0^+} (5x) + \lim_{x \to 0^+} (4)
+$$
+
+**Step 2: Apply the Logarithmic Limit Rule at Zero to $x^2 \cdot \ln(x)$**  
+Because $p = 2 > 0$, the power term $x^2$ shrinks to zero far faster than $\ln(x)$ diverges to $-\infty$:
+$$
+\lim_{x \to 0^+} \big(x^2 \cdot \ln(x)\big) = 0 \implies \lim_{x \to 0^+} \big(3x^2 \cdot \ln(x)\big) = 3 \cdot 0 = 0
+$$
+
+**Step 3: Substitute $x \to 0^+$ into the remaining polynomial terms**  
+$$
+0 - 5(0) + 4 = 4
+$$
+*(Geometrically, the curve $y = 3x^2 \ln(x) - 5x + 4$ approaches a removable **point hole** at $(0, 4)$.)*
+:::
+:::
+
+::: {.block-example}
+**Example 2: Identifying a Vertical Asymptote via One-Sided Limits**
+
+Evaluate the following limit and state the equation of the corresponding **Vertical Asymptote**:
+$$
+\lim_{x \to 0^+} \frac{\ln(x)}{x + 3}
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Analyze the numerator and denominator separately as $x \to 0^+$**  
+
+* **Numerator:** $\lim_{x \to 0^+} \ln(x) = -\infty$
+* **Denominator:** $\lim_{x \to 0^+} (x + 3) = 0 + 3 = 3$
+
+**Step 2: Divide an infinite limit by a finite positive constant**  
+Because dividing $-\infty$ by a positive constant ($3 > 0$) remains infinitely negative (and does **not** reverse the sign):
+$$
+\lim_{x \to 0^+} \frac{\ln(x)}{x + 3} = \frac{-\infty}{3} = -\infty
+$$
+
+**Step 3: State the Vertical Asymptote**  
+Because the function dives to $-\infty$ as $x \to 0^+$, the line **$x = 0$** (the $y$-axis) is a **Vertical Asymptote** of the graph.
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Evaluating Basic Logarithmic Limits at Zero**
+
+Apply the Logarithmic Limit Rule at Zero ($\lim_{x \to 0^+} x^p \cdot \ln(x) = 0$) to compute each one-sided limit:
+
+::: {.grid-2}
+1. $\lim_{x \to 0^+} \big(x \cdot \ln(x) - 2\big)$
+2. $\lim_{x \to 0^+} \big(4\sqrt{x} \cdot \ln(x) + 3x\big)$
+3. $\lim_{x \to 0^+} \dfrac{x^3 \cdot \ln(x) + 5}{x + 1}$
+4. $\lim_{x \to 0^+} \big(x \cdot \ln(x)\big)^2$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $0 - 2 = -2$
+2. $4(0) + 3(0) = 0$
+3. $\dfrac{0 + 5}{0 + 1} = 5$
+4. $0^2 = 0$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Hole vs. Vertical Asymptote Classification**
+
+Evaluate each limit as $x \to 0^+$ and determine whether the graph has a **Point Hole** at $x = 0$ or a **Vertical Asymptote** at $x = 0$:
+
+::: {.grid-2}
+1. $\lim_{x \to 0^+} \dfrac{\ln(x)}{x}$
+2. $\lim_{x \to 0^+} \dfrac{x^2 \cdot \ln(x)}{x - 2}$
+3. $\lim_{x \to 0^+} \dfrac{2\ln(x)}{-3}$
+4. $\lim_{x \to 0^+} \big(\ln(x) - x^2\big)$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $\dfrac{-\infty}{0^+} = -\infty \implies$ Vertical Asymptote ($x = 0$)
+2. $\dfrac{0}{-2} = 0 \implies$ Point Hole at $(0, 0)$
+3. $\dfrac{-\infty}{-3} = +\infty \implies$ Vertical Asymptote ($x = 0$)
+4. $-\infty - 0 = -\infty \implies$ Vertical Asymptote ($x = 0$)
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Shifted Logarithmic Domain & Boundary Limits**
+
+Consider the composite logarithmic function:
+$$
+f(x) = \ln(x^2 - 4x + 3)
+$$
+
+1. Solve the quadratic inequality $x^2 - 4x + 3 > 0$ to find the exact domain $\mathcal{D}_f$.
+2. Evaluate the one-sided limits at the two domain boundaries, $\lim_{x \to 1^-} f(x)$ and $\lim_{x \to 3^+} f(x)$, and write the equations of all **Vertical Asymptotes**.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Factoring $(x - 1)(x - 3) > 0$ gives $\mathcal{D}_f = (-\infty, 1) \cup (3, +\infty)$. <br>
+2. As $x \to 1^-$ or $x \to 3^+$, $x^2 - 4x + 3 \to 0^+$, so both limits equal $-\infty$, giving Vertical Asymptotes at $x = 1$ and $x = 3$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Factoring Out $x$ to Resolve $\frac{0}{0}$**
+
+Evaluate the following limit as $x$ approaches zero from the right:
+
+$$
+\lim_{x \to 0^+} \frac{x^2 \cdot \ln(x) + 3x}{x \cdot \ln(x) - 2}
+$$
+*(Hint: Check first whether the denominator approaches $0$ or a non-zero constant!)*
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+Using $\lim_{x \to 0^+} x^2 \ln(x) = 0$ and $\lim_{x \to 0^+} x \ln(x) = 0$, the numerator approaches $0 + 3(0) = 0$ while the denominator approaches $0 - 2 = -2 \neq 0$, giving $\dfrac{0}{-2} = 0$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: [Advanced Challenge] Point Hole & Global Minimum**
+
+The graph below shows $f(x) = x \cdot \ln(x)$ on $\mathcal{D}_f = (0, +\infty)$, dipping below the $x$-axis before crossing at $(1, 0)$.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px;">
+    EXERCISE 5 GRAPH: f(x) = x · ln(x)
+  </div>
+  <svg viewBox="-55 -95 235 160" width="100%" style="max-width: 350px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="s8-ex5-grid-v2" width="36" height="36" patternUnits="userSpaceOnUse">
+        <path d="M 36 0 L 0 0 0 36" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+      </pattern>
+    </defs>
+    <!-- Scale: sx = 54px per x-unit (-0.3 to 2.8), sy = 72px per y-unit (-0.6 to 1.15) -->
+    <rect x="-18" y="-82" width="174" height="130" fill="url(#s8-ex5-grid-v2)" />
+
+    <!-- Axes -->
+    <line x1="-18" y1="0" x2="156" y2="0" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="0" y1="-82" x2="0" y2="48" stroke="#64748b" stroke-width="1.5"/>
+    <text x="162" y="4" fill="#94a3b8" font-size="10.5" font-weight="bold">x</text>
+    <text x="8" y="-72" fill="#06b6d4" font-size="10.5" font-weight="bold">y = x ln(x)</text>
+
+    <!-- Ticks -->
+    <text x="54" y="14" fill="#94a3b8" font-size="9.5" text-anchor="middle">1</text>
+    <text x="108" y="14" fill="#94a3b8" font-size="9.5" text-anchor="middle">2</text>
+
+    <!-- Smooth Curve f(x) = x * ln(x) on [0.02, 1.85], clipped cleanly inside grid (y = -81.9 at x = 1.85) -->
+    <path d="M 1.2 5.2 C 8.0 21.0 14.0 26.5 19.9 26.5 C 32.0 26.5 44.0 13.0 54.0 0.0 C 72.0 -26.0 88.0 -54.0 99.9 -81.9"
+          fill="none" stroke="#06b6d4" stroke-width="2.8" stroke-linecap="round"/>
+
+    <!-- Open Point Hole (0, 0) -->
+    <circle cx="0" cy="0" r="4.5" fill="#090d16" stroke="#f59e0b" stroke-width="2"/>
+    <text x="-6" y="-8" fill="#f59e0b" font-size="9" font-weight="bold" text-anchor="end">Hole (0, 0)</text>
+
+    <!-- Root (1, 0) -->
+    <circle cx="54" cy="0" r="4" fill="#06b6d4" stroke="#090d16" stroke-width="1.3"/>
+    <text x="54" y="26" fill="#06b6d4" font-size="9.5" font-weight="bold" text-anchor="middle">(1, 0)</text>
+
+    <!-- Global Min (1/e, -1/e) -->
+    <circle cx="19.9" cy="26.5" r="4.5" fill="#10b981" stroke="#090d16" stroke-width="1.4"/>
+    <text x="20.9" y="42" fill="#10b981" font-size="9" font-weight="bold" text-anchor="middle">Min (1/e, −1/e)</text>
+  </svg>
+</div>
+
+```
+
+1. Compute $f'(x)$ and solve $f'(x) = 0$ to confirm the exact coordinates $\left(\dfrac{1}{e}, \, -\dfrac{1}{e}\right)$ of the **Global Minimum**.
+2. Compute $f''(x)$ to explain why $f(x)$ is strictly **Concave Up ($\cup$)** across its entire domain $(0, +\infty)$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $f'(x) = 1 \cdot \ln(x) + x \cdot \dfrac{1}{x} = \ln(x) + 1 = 0 \implies \ln(x) = -1 \implies x = e^{-1} = \dfrac{1}{e}$, with $f\left(\dfrac{1}{e}\right) = \dfrac{1}{e}\ln(e^{-1}) = -\dfrac{1}{e}$. <br>
+2. $f''(x) = \dfrac{1}{x} > 0$ for every $x \in (0, +\infty)$, so $f(x)$ is strictly Concave Up ($\cup$) everywhere on its domain.
+</div>
+</details>
+:::

@@ -1,0 +1,377 @@
+## 10. Complete Analysis and Sketching of Logarithmic Functions {#sec-analysis-logarithmic-sketching}
+
+We conclude our study of exponential and logarithmic functions by unifying **complete graph analysis** and **curve sketching** for logarithmic expressions. Unlike exponential functions—which are typically defined across all real numbers $\mathbb{R}$—logarithmic functions carry strict **domain walls** wherever their inner argument $g(x) \le 0$. By identifying these domain boundaries first, evaluating one-sided limits, summarizing turning points and concavity in a **4-row Variations Chart**, and drawing directly from that table, you can sketch any logarithmic curve accurately without a graphing calculator.
+
+### The Analysis-to-Sketch Blueprint
+
+Every complete study of a logarithmic function follows six connected steps from algebraic setup (Steps 1–4) straight into geometric drawing (Steps 5–6):
+
+::: {.block-preview}
+**🧭 The 6-Step Logarithmic Analysis & Sketching Workflow**
+
+1. **Strict Domain Filtering First ($\mathcal{D}_f$):**  
+   Solve $g(x) > 0$ for every $\ln\big(g(x)\big)$ term (and exclude any denominator zeros) **before** differentiating or plotting anything.
+2. **Intercepts & Boundary Limits (VA / HA):**  
+   Find any $x$-intercepts via $f(x) = 0$ (using $\ln(u) = 0 \iff u = 1$) and check $f(0)$ only if $0 \in \mathcal{D}_f$. Evaluate one-sided limits at open domain endpoints for **Vertical Asymptotes (VA)** (or point holes) and $\lim_{x \to +\infty} f(x)$ using the growth hierarchy ($x^n \gg \ln(x)$) for **Horizontal Asymptotes (HA)**.
+3. **First Derivative & Turning Points ($f'(x)$):**  
+   Compute $f'(x)$ over a single common denominator on $\mathcal{D}_f$, solve $f'(x) = 0$ (remembering $\ln(x) = k \iff x = e^k$), and keep only roots inside $\mathcal{D}_f$.
+4. **Second Derivative & Concavity ($f''(x)$):**  
+   Compute $f''(x)$ to find all **Inflection Points** where concavity switches between $\cap$ and $\cup$.
+5. **Assemble the 4-Row Variations Chart:**  
+   Shade out forbidden regions ($x \notin \mathcal{D}_f$) and align $x$, $\operatorname{sign}\big(f'(x)\big)$, $\operatorname{sign}\big(f''(x)\big)$, and the arrows/heights of $f(x)$ in one table.
+6. **Draw the Curve from the Table:**  
+   Sketch dashed vertical and horizontal asymptotes first, plot your exact intercepts, turning points, and inflection points, and connect them smoothly following your variation arrows and concavity bends.
+:::
+
+::: {.block-attention}
+**🚨 Two Logarithmic Sketching Traps to Avoid**
+
+1. **Never Cross a Domain Boundary ($g(x) \le 0$):**  
+   A logarithmic curve stops strictly at its domain boundary—if $\mathcal{D}_f = (0, +\infty)$, the left half of the coordinate plane ($x \le 0$) must remain completely blank.
+2. **Remember $\ln(x) = 0 \iff x = 1$ (Not $x = 0$):**  
+   When solving $f'(x) = 0$ or $f(x) = 0$, setting $\ln(x) = 0$ gives **$x = e^0 = 1$**, whereas $x = 0$ is the vertical asymptote where $\ln(x)$ is undefined.
+:::
+
+### Worked Examples
+
+::: {.block-example}
+**Example 1: Complete Analysis & Sketch of $f(x) = \dfrac{\ln(x)}{x}$**
+
+Perform a complete graph analysis, build the 4-row Variations Chart, and sketch the curve for:
+$$
+f(x) = \frac{\ln(x)}{x}
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Domain, Intercepts & Asymptotes**  
+
+* **Domain:** $\ln(x)$ requires $x > 0$ (which also prevents division by zero) $\implies \mathcal{D}_f = (0, +\infty)$.
+* **Intercepts:** No $y$-intercept ($0 \notin \mathcal{D}_f$). Setting $\dfrac{\ln(x)}{x} = 0 \implies \ln(x) = 0 \implies \mathbf{(1, 0)}$.
+* **Boundary Limits & Asymptotes:**  
+  * Left boundary ($x \to 0^+$): $\lim_{x \to 0^+} \dfrac{\ln(x)}{x} = \dfrac{-\infty}{0^+} = -\infty$ $\implies$ **Vertical Asymptote at $x = 0$**.
+  * Right end ($x \to +\infty$): By the growth hierarchy $x \gg \ln(x)$, $\lim_{x \to +\infty} \dfrac{\ln(x)}{x} = 0$ $\implies$ **Right-hand Horizontal Asymptote at $y = 0$**.
+
+**Step 2: First Derivative & Turning Points ($f'(x)$)**  
+Apply the Quotient Rule on $(0, +\infty)$:
+
+$$
+f'(x) = \frac{\frac{1}{x} \cdot x - \ln(x) \cdot 1}{x^2} = \frac{1 - \ln(x)}{x^2}
+$$
+Since $x^2 > 0$ everywhere on $(0, +\infty)$, $f'(x) = 0 \iff 1 - \ln(x) = 0 \implies \ln(x) = 1 \implies x = e \approx 2.72$, with peak height $f(e) = \dfrac{\ln(e)}{e} = \dfrac{1}{e} \approx 0.37$.
+
+**Step 3: Second Derivative & Inflection Points ($f''(x)$)**  
+$$
+f''(x) = \frac{\left(-\frac{1}{x}\right)x^2 - (1 - \ln(x))(2x)}{x^4} = \frac{-x - 2x + 2x\ln(x)}{x^4} = \frac{2\ln(x) - 3}{x^3}
+$$
+Since $x^3 > 0$ on $(0, +\infty)$, $f''(x) = 0 \iff 2\ln(x) - 3 = 0 \implies \ln(x) = \dfrac{3}{2} \implies x = e^{3/2} \approx 4.48$, with height $f\big(e^{3/2}\big) = \dfrac{3}{2e^{3/2}} \approx 0.33$.
+
+**Step 4: Complete 4-Row Variations Chart**  
+
+| Interval | $x \le 0$ | $x = 0$ | $(0, 1)$ | $x = 1$ | $(1, e)$ | $x = e$ | $(e, e^{3/2})$ | $x = e^{3/2}$ | $(e^{3/2}, +\infty)$ |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **Sign of $f'(x)$** | $\times$ | $\parallel$ | $+$ | $+1$ | $+$ | $0$ | $-$ | $-$ | $-$ |
+| **Sign of $f''(x)$** | $\times$ | $\parallel$ | $-$ | $-3$ | $-$ | $-e^{-3}$ | $-$ | $0$ | $+$ |
+| **Shape of $f(x)$** | Undefined | **VA** | $-\infty \nearrow$ ($\cap$) | **Root** ($0$) | $\nearrow$ ($\cap$) | **Global Max** <br>($1/e$) | $\searrow$ ($\cap$) | **Inflection** | $\searrow 0$ ($\cup$) |
+
+**Step 5: Final Sketch**  
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0 4px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px;">
+    FINAL SKETCH: f(x) = ln(x) / x
+  </div>
+  <svg viewBox="-55 -95 275 170" width="100%" style="max-width: 390px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="s10-ex1-grid-v2" width="32" height="32" patternUnits="userSpaceOnUse">
+        <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+      </pattern>
+    </defs>
+    <!-- Scale: sx = 32px per x-unit (-0.6 to 6.2), sy = 96px per y-unit (-0.65 to 0.75) -->
+    <rect x="-18" y="-76" width="218" height="140" fill="url(#s10-ex1-grid-v2)" />
+
+    <!-- Vertical Asymptote x = 0 -->
+    <line x1="0" y1="-76" x2="0" y2="64" stroke="#ef4444" stroke-width="2" stroke-dasharray="5,4"/>
+    <text x="-6" y="-64" fill="#ef4444" font-size="9" font-weight="bold" text-anchor="end">VA: x = 0</text>
+
+    <!-- Right Horizontal Asymptote y = 0 -->
+    <line x1="0" y1="0" x2="200" y2="0" stroke="#10b981" stroke-width="1.8" stroke-dasharray="5,4"/>
+    <text x="196" y="25" fill="#10b981" font-size="9" font-weight="bold" text-anchor="end">Right HA: y = 0</text>
+
+    <!-- Horizontal Axis -->
+    <line x1="-18" y1="0" x2="200" y2="0" stroke="#64748b" stroke-width="1.2"/>
+    <text x="206" y="4" fill="#94a3b8" font-size="10.5" font-weight="bold">x</text>
+
+    <!-- Ticks -->
+    <text x="36" y="14" fill="#06b6d4" font-size="9.5" font-weight="bold" text-anchor="middle">1</text>
+    <text x="87" y="14" fill="#f59e0b" font-size="9.5" font-weight="bold" text-anchor="middle">e</text>
+    <text x="143.4" y="14" fill="#a855f7" font-size="9.5" font-weight="bold" text-anchor="middle">e³ᐟ²</text>
+
+    <!-- Smooth Curve f(x) = ln(x)/x on [0.52, 6.1] -->
+    <path d="M 16.6 61.5 C 21.0 34.0 26.0 16.0 32.0 0.0 C 50.0 -26.0 68.0 -35.3 87.0 -35.3 C 108.0 -35.3 126.0 -33.2 143.4 -32.1 C 164.0 -30.5 182.0 -28.8 195.2 -28.4"
+          fill="none" stroke="#06b6d4" stroke-width="2.8" stroke-linecap="round"/>
+
+    <!-- Root (1, 0) -->
+    <circle cx="32" cy="0" r="4" fill="#06b6d4" stroke="#090d16" stroke-width="1.3"/>
+    <text x="45" y="14" fill="#06b6d4" font-size="9" font-weight="bold">(1, 0)</text>
+
+    <!-- Global Max (e, 1/e) -->
+    <circle cx="87.0" cy="-35.3" r="4.5" fill="#f59e0b" stroke="#090d16" stroke-width="1.4"/>
+    <text x="87.0" y="-46" fill="#f59e0b" font-size="9" font-weight="bold" text-anchor="middle">Max (e, 1/e)</text>
+
+    <!-- Inflection Point (e^(3/2), 3/(2e^(3/2))) -->
+    <circle cx="143.4" cy="-32.1" r="4.2" fill="#a855f7" stroke="#090d16" stroke-width="1.3"/>
+    <text x="150" y="-42" fill="#a855f7" font-size="9" font-weight="bold">Inflection</text>
+  </svg>
+</div>
+
+```
+:::
+:::
+
+::: {.block-example}
+**Example 2: Complete Analysis & Sketch of $f(x) = x - 2\ln(x)$**
+
+Perform a complete graph analysis, build the 4-row Variations Chart, and sketch the curve for:
+$$
+f(x) = x - 2\ln(x)
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Domain & Boundary Limits**  
+
+* **Domain:** $\ln(x)$ requires $x > 0 \implies \mathcal{D}_f = (0, +\infty)$.
+* **Left Boundary ($x \to 0^+$):** As $x \to 0^+$, $x \to 0$ and $-2\ln(x) \to +\infty$, so $\lim_{x \to 0^+} \big(x - 2\ln(x)\big) = +\infty$ $\implies$ **Vertical Asymptote at $x = 0$**.
+* **Right End ($x \to +\infty$):** Factor out $x$: $\lim_{x \to +\infty} x\left(1 - 2\dfrac{\ln(x)}{x}\right) = (+\infty)(1 - 0) = +\infty$ *(no horizontal asymptote)*.
+
+**Step 2: First Derivative & Turning Points ($f'(x)$)**  
+$$
+f'(x) = 1 - \frac{2}{x} = \frac{x - 2}{x}
+$$
+Since $x > 0$ on $(0, +\infty)$, $f'(x) = 0 \iff x - 2 = 0 \implies x = 2$, with minimum height:
+
+$$
+f(2) = 2 - 2\ln(2) \approx 0.61 > 0
+$$
+*(Because the Global Minimum $2 - 2\ln(2) \approx 0.61 > 0$, the curve never touches the $x$-axis and has **no $x$-intercepts**.)*
+
+**Step 3: Second Derivative & Concavity ($f''(x)$)**  
+$$
+f''(x) = \frac{2}{x^2} > 0 \quad \text{for all } x \in (0, +\infty)
+$$
+Thus, $f(x)$ is **strictly Concave Up ($\cup$)** across its entire domain and has **no inflection points**.
+
+**Step 4: Complete 4-Row Variations Chart & Final Sketch**  
+
+| Interval | $x \le 0$ | $x = 0$ | $(0, 2)$ | $x = 2$ | $(2, +\infty)$ |
+|:---|:---:|:---:|:---:|:---:|:---:|
+| **Sign of $f'(x)$** | $\times$ | $\parallel$ | $-$ | $0$ | $+$ |
+| **Sign of $f''(x)$** | $\times$ | $\parallel$ | $+$ | $+1/2$ | $+$ |
+| **Shape of $f(x)$** | Undefined | **VA ($x = 0$)** | $+\infty \searrow$ ($\cup$) | **Global Min** <br>($2 - 2\ln 2$) | $\nearrow +\infty$ ($\cup$) |
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0 4px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px;">
+    FINAL SKETCH: f(x) = x − 2ln(x)
+  </div>
+  <svg viewBox="-50 -120 250 155" width="100%" style="max-width: 370px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="s10-ex2-grid-v2" width="32" height="28" patternUnits="userSpaceOnUse">
+        <path d="M 32 0 L 0 0 0 28" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+      </pattern>
+    </defs>
+    <!-- Scale: sx = 32px per x-unit (-0.6 to 5.5), sy = 28px per y-unit (-0.4 to 3.8) -->
+    <rect x="-18" y="-104" width="194" height="122" fill="url(#s10-ex2-grid-v2)" />
+
+    <!-- Vertical Asymptote x = 0 -->
+    <line x1="0" y1="-104" x2="0" y2="18" stroke="#ef4444" stroke-width="2" stroke-dasharray="5,4"/>
+    <text x="-6" y="-92" fill="#ef4444" font-size="9" font-weight="bold" text-anchor="end">VA: x = 0</text>
+
+    <!-- Horizontal Axis -->
+    <line x1="-18" y1="0" x2="176" y2="0" stroke="#64748b" stroke-width="1.3"/>
+    <text x="182" y="4" fill="#94a3b8" font-size="10.5" font-weight="bold">x</text>
+
+    <!-- Ticks -->
+    <text x="32" y="14" fill="#94a3b8" font-size="9.5" text-anchor="middle">1</text>
+    <text x="64" y="14" fill="#f59e0b" font-size="9.5" font-weight="bold" text-anchor="middle">2</text>
+    <text x="96" y="14" fill="#94a3b8" font-size="9.5" text-anchor="middle">3</text>
+    <text x="128" y="14" fill="#94a3b8" font-size="9.5" text-anchor="middle">4</text>
+    <text x="160" y="14" fill="#94a3b8" font-size="9.5" text-anchor="middle">5</text>
+
+    <!-- Smooth Curve f(x) = x - 2ln(x) on [0.18, 5.4] -->
+    <path d="M 5.8 -101.0 C 14.0 -58.0 32.0 -28.0 64.0 -17.2 C 96.0 -22.5 134.0 -42.0 172.8 -56.8"
+          fill="none" stroke="#06b6d4" stroke-width="2.8" stroke-linecap="round"/>
+    <text x="150" y="-66" fill="#06b6d4" font-size="10" font-weight="bold">y = f(x)</text>
+
+    <!-- Global Min (2, 2 - 2ln 2) -->
+    <circle cx="64" cy="-17.2" r="4.5" fill="#f59e0b" stroke="#090d16" stroke-width="1.4"/>
+    <text x="76" y="-44" fill="#f59e0b" font-size="9" font-weight="bold" text-anchor="middle">Min (2, 2 − 2ln 2)</text>
+  </svg>
+</div>
+
+```
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Complete Analysis & Sketching of Core Logarithmic Curves**
+
+For each function below, determine the exact domain $\mathcal{D}_f$, intercepts, asymptotes (or point holes), turning points, and inflection points, build the 4-row Variations Chart, and sketch the curve:
+
+::: {.grid-2}
+1. $f(x) = \dfrac{\ln(x)}{x^2}$
+2. $g(x) = x - \ln(x)$
+3. $h(x) = x^2 \ln(x)$
+4. $k(x) = \ln(x + 2)$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+
+1. $\mathcal{D}_f = (0, +\infty)$, Root $(1, 0)$, VA $x = 0$, HA $y = 0$, Max $(e^{1/2}, \frac{1}{2e})$, Infl $(e^{5/6}, \frac{5}{6e^{5/3}})$
+2. $\mathcal{D}_g = (0, +\infty)$, VA $x = 0$, Global Min $(1, 1)$, strictly Concave Up ($\cup$) on $(0, +\infty)$
+3. $\mathcal{D}_h = (0, +\infty)$, Point Hole $(0, 0)$, Root $(1, 0)$, Min $(e^{-1/2}, -\frac{1}{2e})$, Infl $(e^{-3/2}, -\frac{3}{2e^3})$
+4. $\mathcal{D}_k = (-2, +\infty)$, VA $x = -2$, Root $(-1, 0)$, $y$-int $(0, \ln 2)$, strictly Increasing ($\nearrow$) & Concave Down ($\cap$)
+
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Rational Logarithmic Function**
+
+Perform a complete asymptote and monotonicity analysis for:
+$$
+f(x) = \frac{\ln(x) - 1}{\ln(x) + 1}
+$$
+
+1. State the exact domain $\mathcal{D}_f$ and find the exact equation of the **Vertical Asymptote (VA)**.
+2. Find the exact $x$-intercept and evaluate $\lim_{x \to +\infty} f(x)$ to identify the **Horizontal Asymptote (HA)**.
+3. Compute $f'(x)$ to prove that $f(x)$ has no turning points and state whether each branch is strictly increasing or decreasing.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Requires $x > 0$ and $\ln(x) + 1 \neq 0 \implies x \neq e^{-1} = \dfrac{1}{e}$, so $\mathcal{D}_f = \left(0, \dfrac{1}{e}\right) \cup \left(\dfrac{1}{e}, +\infty\right)$ and VA is $x = \dfrac{1}{e}$. <br>
+2. Root at $\ln(x) = 1 \implies (e, 0)$; Right HA is $y = 1$ ($\lim_{x \to +\infty} f(x) = 1$). <br>
+3. $f'(x) = \dfrac{2}{x\big(\ln(x) + 1\big)^2} > 0$ on $\mathcal{D}_f$, so both branches are strictly increasing ($\nearrow$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Even Composite Logarithm**
+
+Consider the symmetric composite logarithm $f(x) = \ln(x^2 + 4)$.
+
+1. Explain why $\mathcal{D}_f = \mathbb{R}$ and find the exact $y$-intercept and turning point of $f(x)$.
+2. Compute $f''(x)$ to locate the exact coordinates of both **Inflection Points** where concavity switches between $\cap$ and $\cup$.
+3. Sketch the curve $y = \ln(x^2 + 4)$ showing its even symmetry, turning point, and inflection points.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $x^2 + 4 \ge 4 > 0$ for all $x \in \mathbb{R}$, so $\mathcal{D}_f = \mathbb{R}$. $f'(x) = \dfrac{2x}{x^2 + 4} = 0 \implies x = 0$, giving Global Min & $y$-int at $(0, \ln 4)$. <br>
+2. $f''(x) = \dfrac{2(4 - x^2)}{(x^2 + 4)^2} = 0 \implies x = \pm 2$, giving Inflection Points at $(-2, \ln 8)$ and $(2, \ln 8)$ (Concave Up on $(-2, 2)$, Concave Down outside). <br>
+3. Symmetric U-shaped curve bottoming out at $(0, \ln 4) \approx (0, 1.39)$, bending inward past $(\pm 2, \ln 8) \approx (\pm 2, 2.08)$, and climbing slowly toward $+\infty$ on both ends.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Two-Branch Composite Logarithm**
+
+Perform a complete domain, asymptote, and monotonicity analysis for:
+$$
+f(x) = \ln(x^2 - 9)
+$$
+
+1. Solve $x^2 - 9 > 0$ to state the two-branch domain $\mathcal{D}_f$ and write the equations of both **Vertical Asymptotes**.
+2. Compute $f'(x)$ and $f''(x)$ on $\mathcal{D}_f$ to determine the monotonicity and concavity on each branch.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathcal{D}_f = (-\infty, -3) \cup (3, +\infty)$ with Vertical Asymptotes at $x = -3$ and $x = 3$ (and roots at $x = \pm\sqrt{10}$). <br>
+2. $f'(x) = \dfrac{2x}{x^2 - 9}$ is negative on $(-\infty, -3)$ ($\searrow$) and positive on $(3, +\infty)$ ($\nearrow$); $f''(x) = \dfrac{-2(x^2 + 9)}{(x^2 - 9)^2} < 0$ everywhere on $\mathcal{D}_f$, so both branches are strictly Concave Down ($\cap$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: [Advanced Challenge] Graphical Verification**
+
+The graph below shows $f(x) = \big(\ln(x)\big)^2 - 2\ln(x)$ on $\mathcal{D}_f = (0, +\infty)$, crossing the $x$-axis twice and dipping to a valley floor at $x = e$.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px;">
+    EXERCISE 5 GRAPH: f(x) = (ln x)² − 2ln(x)
+  </div>
+  <svg viewBox="-45 -105 265 165" width="100%" style="max-width: 380px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="s10-ex5-grid-v2" width="24" height="28" patternUnits="userSpaceOnUse">
+        <path d="M 24 0 L 0 0 0 28" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+      </pattern>
+    </defs>
+    <!-- Scale: sx = 24px per x-unit (-0.5 to 8.5), sy = 28px per y-unit (-1.5 to 3.0) -->
+    <rect x="-12" y="-88" width="216" height="132" fill="url(#s10-ex5-grid-v2)" />
+
+    <!-- Vertical Asymptote x = 0 -->
+    <line x1="0" y1="-88" x2="0" y2="44" stroke="#ef4444" stroke-width="2" stroke-dasharray="5,4"/>
+    <text x="-6" y="-76" fill="#ef4444" font-size="9" font-weight="bold" text-anchor="end">VA: x = 0</text>
+
+    <!-- Horizontal Axis -->
+    <line x1="-12" y1="0" x2="204" y2="0" stroke="#64748b" stroke-width="1.3"/>
+    <text x="210" y="4" fill="#94a3b8" font-size="10.5" font-weight="bold">x</text>
+
+    <!-- Ticks -->
+    <text x="19" y="14" fill="#06b6d4" font-size="9.5" font-weight="bold" text-anchor="end">1</text>
+    <text x="177.3" y="-7" fill="#06b6d4" font-size="9.5" font-weight="bold" text-anchor="middle">e²</text>
+
+    <!-- Curve f(x) = (ln x)^2 - 2ln(x) on [0.38, 8.4] -->
+    <path d="M 9.1 -80.4 C 14.0 -42.0 19.0 -18.0 24.0 0.0 C 38.0 24.0 52.0 28.0 65.2 28.0 C 102.0 28.0 142.0 14.0 177.3 0.0 C 188.0 -4.0 196.0 -7.5 201.6 -9.8"
+          fill="none" stroke="#06b6d4" stroke-width="2.8" stroke-linecap="round"/>
+
+    <!-- Roots (1, 0) and (e^2, 0) -->
+    <circle cx="24" cy="0" r="4" fill="#06b6d4" stroke="#090d16" stroke-width="1.3"/>
+    <circle cx="177.3" cy="0" r="4" fill="#06b6d4" stroke="#090d16" stroke-width="1.3"/>
+
+    <!-- Global Min (e, -1) -->
+    <circle cx="65.2" cy="28.0" r="4.5" fill="#f59e0b" stroke="#090d16" stroke-width="1.4"/>
+    <text x="65.2" y="42" fill="#f59e0b" font-size="9" font-weight="bold" text-anchor="middle">Global Min (e, −1)</text>
+  </svg>
+</div>
+
+```
+
+1. Solve $f(x) = 0$ algebraically to confirm the two $x$-intercepts $(1, 0)$ and $(e^2, 0)$ shown on the graph.
+2. Compute $f'(x)$ and verify that $(e, -1)$ is the **Global Minimum** of $f(x)$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\ln(x)\big(\ln(x) - 2\big) = 0 \implies \ln(x) = 0$ or $\ln(x) = 2 \implies x = 1$ or $x = e^2$. <br>
+2. $f'(x) = \dfrac{2\ln(x) - 2}{x} = \dfrac{2\big(\ln(x) - 1\big)}{x} = 0 \implies \ln(x) = 1 \implies x = e$, with $f(e) = 1^2 - 2(1) = -1$.
+</div>
+</details>
+:::

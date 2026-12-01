@@ -1,5 +1,0 @@
-# Advance Analysis
-
-{{< include sections/s1_AdvDerivatives.qmd >}}
-
-

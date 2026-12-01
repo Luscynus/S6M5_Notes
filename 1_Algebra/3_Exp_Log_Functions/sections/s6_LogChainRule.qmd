@@ -124,7 +124,7 @@ Since $(x^2 + 1)^2 > 0$ everywhere, $f''(x) = 0 \iff 1 - x^2 = 0 \implies x = -1
 ### Practice
 
 ::: {.block-exercise}
-**Exercise 1: Differentiating Composite Natural Logarithms ($\ln\big(g(x)\big)$)**
+**Exercise 1: Differentiating Composite Natural Logarithms**
 
 Apply the Logarithmic Chain Rule $\Big(\ln\big(g(x)\big)\Big)' = \dfrac{g'(x)}{g(x)}$ to differentiate each function on its natural domain:
 
@@ -150,7 +150,7 @@ Apply the Logarithmic Chain Rule $\Big(\ln\big(g(x)\big)\Big)' = \dfrac{g'(x)}{g
 :::
 
 ::: {.block-exercise}
-**Exercise 2: General Base Logarithms ($\log_b\big(g(x)\big)$)**
+**Exercise 2: General Base Logarithms**
 
 Use the base-conversion formula $\Big(\log_b\big(g(x)\big)\Big)' = \dfrac{g'(x)}{g(x)\ln(b)}$ to differentiate each function below:
 
@@ -202,9 +202,9 @@ Expand each expression using logarithm laws **first**, then differentiate cleanl
 :::
 
 ::: {.block-exercise}
-**Exercise 4: Graphical Connection ($f(x) = \ln(x^2 + 1)$)**
+**Exercise 4: Graphical Connection**
 
-Refer back to the curve $f(x) = \ln(x^2 + 1)$ analyzed in Example 2:
+Refer back to the curve $f(x) = \ln(x^2 + 1)$ analyzed in Example 3:
 
 1. Compute the exact slope of the tangent line to $y = \ln(x^2 + 1)$ at the right-hand inflection point $x = 1$.
 2. Explain why $f'(x) = \dfrac{2x}{x^2 + 1}$ approaches $0$ as $x \to +\infty$ even though $\ln(x^2 + 1) \to +\infty$.
@@ -222,7 +222,7 @@ Refer back to the curve $f(x) = \ln(x^2 + 1)$ analyzed in Example 2:
 :::
 
 ::: {.block-exercise}
-**Exercise 5: [Advanced Challenge] Differentiating $\ln(|x|)$ for $x \neq 0$**
+**Exercise 5: [Advanced Challenge] Derivative**
 
 Consider the function $g(x) = \ln(|x|)$ defined on $\mathbb{R} \setminus \{0\}$:
 $$

@@ -182,12 +182,13 @@ y - f(c) = f'(c)(x - c)
 $$
 :::
 
+::: {.block-preview}
 **3-Step Recipe to Write $y = mx + p$:**
 
 1. **Find the Anchor Height $y_0$:** Plug $x = c$ into the original function to get $y_0 = f(c)$.
 2. **Find the Instantaneous Slope $m$:** Compute the derivative at $x = c$ to get $m = f'(c)$.
 3. **Substitute & Simplify:** Plug $(c, y_0)$ and $m$ into $y - y_0 = m(x - c)$, expand the brackets, and isolate $y$ to get $y = mx + p$.
-
+:::
 
 ```{=html}
 <!-- 📐 INTERACTIVE TANGENT LINE EXPLORER -->

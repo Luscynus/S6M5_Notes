@@ -108,7 +108,7 @@ Because $2^x > 0$ and $\big(\ln(2)\big)^2 > 0$ for all $x \in \mathbb{R}$, we ha
 ### Practice
 
 ::: {.block-exercise}
-**Exercise 1: Differentiating Composite Natural Exponentials ($e^{g(x)}$)**
+**Exercise 1: Differentiating Composite Natural Exponentials**
 
 Apply the Chain Rule $\big(e^{g(x)}\big)' = e^{g(x)} \cdot g'(x)$ to differentiate each function below:
 
@@ -134,7 +134,7 @@ Apply the Chain Rule $\big(e^{g(x)}\big)' = e^{g(x)} \cdot g'(x)$ to differentia
 :::
 
 ::: {.block-exercise}
-**Exercise 2: General Base Exponentials ($b^x$ and $b^{g(x)}$)**
+**Exercise 2: General Base Exponentials**
 
 Convert to base $e$ or apply the general base rule $\big(b^{g(x)}\big)' = b^{g(x)} \cdot \ln(b) \cdot g'(x)$ to differentiate:
 
@@ -180,7 +180,7 @@ A bacterial culture grows according to the base-$2$ exponential model $P(t) = 50
 :::
 
 ::: {.block-exercise}
-**Exercise 4: Graphical Connection ($f(x) = 2^x - x$)**
+**Exercise 4: Graphical Connection**
 
 The graph below shows the curve $f(x) = 2^x - x$ analyzed in Example 2 alongside its oblique asymptote $y = -x$ as $x \to -\infty$.
 
@@ -242,7 +242,7 @@ The graph below shows the curve $f(x) = 2^x - x$ analyzed in Example 2 alongside
 :::
 
 ::: {.block-exercise}
-**Exercise 5: [Advanced Challenge] Finding Extrema of $g(x) = b^x - k x$ ($b > 1, k > 0$)**
+**Exercise 5: [Advanced Challenge] Finding Extrema**
 
 Let $b > 1$ and $k > 0$ be positive constants, and consider the general function:
 $$

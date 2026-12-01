@@ -7,11 +7,8 @@
 {{< include sections/s5_GeneralExponentials.qmd >}}
 {{< include sections/s6_LogChainRule.qmd >}}
 {{< include sections/s7_InfiniteLimits.qmd >}}
-
-
-
-
-
-
+{{< include sections/s8_ZeroLogLimits.qmd >}}
+{{< include sections/s9_ExponentialSketching.qmd >}}
+{{< include sections/s10_LogarithmicSketching.qmd >}}
 
 

@@ -1,0 +1,384 @@
+## 9. Complete Analysis and Sketching of Exponential Functions {#sec-analysis-exponential-sketching}
+
+Graph analysis and curve sketching are two halves of the exact same workflow. Instead of treating limits, turning points, concavity, and plotting as isolated tasks, we follow a single unified pipeline: **analyze the function algebraically**, **summarize every milestone in a 4-row Variations Chart**, and **translate that chart directly onto a coordinate grid**. By the end of this section, you will be able to sketch complex exponential curves accurately from scratch without a graphing calculator.
+
+### The Analysis-to-Sketch Blueprint
+
+Every complete study of an exponential function moves smoothly from algebraic analysis (Steps 1–4) straight into geometric sketching (Steps 5–6):
+
+::: {.block-preview}
+**🧭 The 6-Step Exponential Analysis & Sketching Workflow**
+
+1. **Domain & Intercepts:**  
+   State the domain $\mathcal{D}_f$ (often $\mathbb{R}$, unless a denominator like $e^x - 2 = 0$ creates a restriction). Find the $y$-intercept $\big(0, f(0)\big)$ and solve $f(x) = 0$ for any $x$-intercepts.
+2. **Limits at Infinity & Asymptotes:**  
+   Evaluate $\lim_{x \to +\infty} f(x)$ and $\lim_{x \to -\infty} f(x)$ separately using the growth hierarchy ($e^x \gg x^n$) to detect any **Horizontal Asymptotes (HA)**, plus one-sided limits at any domain breaks for **Vertical Asymptotes (VA)**.
+3. **First Derivative & Turning Points ($f'(x)$):**  
+   Compute $f'(x)$, factor out $e^{g(x)}$, and solve $f'(x) = 0$ to locate all local maxima and local minima.
+4. **Second Derivative & Concavity ($f''(x)$):**  
+   Compute $f''(x)$, factor out $e^{g(x)}$, and solve $f''(x) = 0$ to find all **Inflection Points** where concavity switches between $\cap$ and $\cup$.
+5. **Assemble the 4-Row Variations Chart:**  
+   Combine $x$, $\operatorname{sign}\big(f'(x)\big)$, $\operatorname{sign}\big(f''(x)\big)$, and the arrows/values of $f(x)$ into one aligned table.
+6. **Draw the Curve from the Table:**  
+   Sketch dashed asymptote lines first, plot your exact intercepts, turning points, and inflection points, and connect them smoothly following your variation arrows and concavity bends.
+:::
+
+::: {.block-attention}
+**🚨 Two Exponential Sketching Traps to Avoid**
+
+1. **Always Factor Out $e^x$ ($e^x > 0$ Everywhere):**  
+   When solving $f'(x) = 0$ or $f''(x) = 0$, never divide by $e^x$ carelessly or invent fake roots from $e^x = 0$. Since $e^x > 0$ for all $x \in \mathbb{R}$, the sign of $f'(x)$ and $f''(x)$ depends **solely** on the remaining polynomial factor.
+2. **Check Both Ends ($x \to +\infty$ and $x \to -\infty$) Separately:**  
+   Unlike rational polynomials that often share the same horizontal asymptote on both sides, exponential functions routinely approach $y = 0$ on one side while growing to $+\infty$ (or a different constant) on the other.
+:::
+
+### Worked Examples
+
+::: {.block-example}
+**Example 1: Complete Variation Analysis & Sketch of $f(x) = (x - 2)e^x$**
+
+Perform a complete graph analysis, build the 4-row Variations Chart, and sketch the curve for:
+$$
+f(x) = (x - 2)e^x
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Domain, Intercepts & Asymptotes**  
+
+* **Domain:** Both $(x - 2)$ and $e^x$ are defined everywhere $\implies \mathcal{D}_f = \mathbb{R}$.
+
+* **Intercepts:**  
+  * $y$-intercept: $f(0) = (0 - 2)e^0 = -2 \implies \mathbf{(0, -2)}$.
+  * $x$-intercept: $(x - 2)e^x = 0 \implies x - 2 = 0 \implies \mathbf{(2, 0)}$ *(since $e^x > 0$)*.
+* **Limits at Infinity:**  
+  * Right end: $\lim_{x \to +\infty} (x - 2)e^x = (+\infty)(+\infty) = +\infty$ *(no right asymptote)*.
+  * Left end: Substituting $u = -x \to +\infty$ gives $\lim_{x \to -\infty} (x - 2)e^x = \lim_{u \to +\infty} \dfrac{-u - 2}{e^u} = 0$ $\implies$ **Left-hand Horizontal Asymptote at $y = 0$**.
+
+**Step 2: First Derivative & Turning Points ($f'(x)$)**  
+Apply the Product Rule and factor out $e^x$:
+
+$$
+f'(x) = 1 \cdot e^x + (x - 2)e^x = (x - 1)e^x
+$$
+Setting $f'(x) = 0 \implies x - 1 = 0 \implies x = 1$, with height $f(1) = (1 - 2)e^1 = -e \approx -2.72$.
+
+**Step 3: Second Derivative & Inflection Points ($f''(x)$)**  
+$$
+f''(x) = 1 \cdot e^x + (x - 1)e^x = x e^x
+$$
+Setting $f''(x) = 0 \implies x = 0$, with height $f(0) = -2$.
+
+**Step 4: Complete 4-Row Variations Chart**  
+
+| Interval | $(-\infty, 0)$ | $x = 0$ | $(0, 1)$ | $x = 1$ | $(1, 2)$ | $x = 2$ | $(2, +\infty)$ |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **Sign of $f'(x)$** | $-$ | $-$ | $-$ | $0$ | $+$ | $+$ | $+$ |
+| **Sign of $f''(x)$** | $-$ | $0$ | $+$ | $+e$ | $+$ | $+$ | $+$ |
+| **Shape of $f(x)$** | $\searrow$ ($\cap$) | **Inflection** ($-2$) | $\searrow$ ($\cup$) | **Global Min** ($-e$) | $\nearrow$ ($\cup$) | **Root** ($0$) | $\nearrow$ ($\cup$) |
+
+**Step 5: Final Sketch**  
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0 4px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px;">
+    FINAL SKETCH: f(x) = (x − 2)eˣ
+  </div>
+  <svg viewBox="-125 -95 255 190" width="100%" style="max-width: 370px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="s9-ex1-grid" width="32" height="24" patternUnits="userSpaceOnUse">
+        <path d="M 32 0 L 0 0 0 24" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+      </pattern>
+    </defs>
+    <!-- Scale: sx = 32px per x-unit (-3.2 to 3.2), sy = 24px per y-unit (-3.2 to 3.2) -->
+    <rect x="-102" y="-76" width="204" height="154" fill="url(#s9-ex1-grid)" />
+
+    <!-- Left Horizontal Asymptote y = 0 -->
+    <line x1="-102" y1="0" x2="0" y2="0" stroke="#ef4444" stroke-width="2" stroke-dasharray="5,4"/>
+    <text x="-96" y="-8" fill="#ef4444" font-size="9" font-weight="bold">Left HA: y = 0</text>
+
+    <!-- Axes -->
+    <line x1="-102" y1="0" x2="102" y2="0" stroke="#64748b" stroke-width="1.3"/>
+    <line x1="0" y1="-76" x2="0" y2="78" stroke="#64748b" stroke-width="1.5"/>
+    <text x="108" y="4" fill="#94a3b8" font-size="10.5" font-weight="bold">x</text>
+    <text x="8" y="-66" fill="#06b6d4" font-size="10.5" font-weight="bold">y = f(x)</text>
+
+    <!-- Ticks -->
+    <text x="-64" y="14" fill="#94a3b8" font-size="9.5" text-anchor="middle">−2</text>
+    <text x="32" y="-7" fill="#94a3b8" font-size="9.5" text-anchor="middle">1</text>
+    <text x="56" y="-7" fill="#94a3b8" font-size="9.5" text-anchor="middle">2</text>
+
+    <!-- Curve f(x) = (x - 2)e^x on [-3.1, 2.38] -->
+    <path d="M -99.2 5.5 C -64.0 16.0 -26.0 34.0 0.0 48.0 C 14.0 56.0 23.0 65.2 32.0 65.2 C 44.0 65.2 55.0 34.0 64.0 0.0 C 69.5 -24.0 73.5 -48.0 76.2 -72.0"
+          fill="none" stroke="#06b6d4" stroke-width="2.8" stroke-linecap="round"/>
+
+    <!-- Inflection Point & Y-Intercept (0, -2) -->
+    <circle cx="0" cy="48" r="4.2" fill="#10b981" stroke="#090d16" stroke-width="1.3"/>
+    <text x="-8" y="52" fill="#10b981" font-size="9" font-weight="bold" text-anchor="end">Infl (0, −2)</text>
+
+    <!-- Global Min (1, -e) -->
+    <circle cx="32" cy="65.2" r="4.5" fill="#f59e0b" stroke="#090d16" stroke-width="1.4"/>
+    <text x="40" y="74" fill="#f59e0b" font-size="9" font-weight="bold">Min (1, −e)</text>
+
+    <!-- Root (2, 0) -->
+    <circle cx="64" cy="0" r="4" fill="#06b6d4" stroke="#090d16" stroke-width="1.3"/>
+    <text x="71" y="14" fill="#06b6d4" font-size="9" font-weight="bold">(2, 0)</text>
+  </svg>
+</div>
+```
+:::
+:::
+
+::: {.block-example}
+**Example 2: Complete Analysis & Sketch of a Rational Exponential ($f(x) = \dfrac{2e^x}{e^x - 1}$)**
+
+Perform a complete graph analysis and sketch the curve for:
+$$
+f(x) = \frac{2e^x}{e^x - 1}
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Domain, Intercepts & Asymptotes**  
+
+* **Domain:** The denominator vanishes when $e^x - 1 = 0 \implies e^x = 1 \implies x = 0$. Thus, **$\mathcal{D}_f = \mathbb{R} \setminus \{0\}$**.
+* **Intercepts:** Since $x = 0 \notin \mathcal{D}_f$, there is **no $y$-intercept**. Since $2e^x > 0$ everywhere, $f(x) \neq 0$, so there is **no $x$-intercept**.
+* **Vertical Asymptote at $x = 0$:**  
+  * As $x \to 0^+$: $e^x - 1 \to 0^+ \implies \lim_{x \to 0^+} \dfrac{2e^x}{e^x - 1} = \dfrac{2}{0^+} = +\infty$.
+  * As $x \to 0^-$: $e^x - 1 \to 0^- \implies \lim_{x \to 0^-} \dfrac{2e^x}{e^x - 1} = \dfrac{2}{0^-} = -\infty$.  
+  Thus, **$x = 0$** (the $y$-axis) is a two-sided **Vertical Asymptote**.
+* **Two Distinct Horizontal Asymptotes:**  
+  * Right end ($x \to +\infty$): Factor out $e^x$ to get $\lim_{x \to +\infty} \dfrac{2}{1 - e^{-x}} = \dfrac{2}{1 - 0} = 2$ $\implies$ **Right HA: $y = 2$**.
+  * Left end ($x \to -\infty$): Since $e^x \to 0$, $\lim_{x \to -\infty} \dfrac{2e^x}{e^x - 1} = \dfrac{0}{0 - 1} = 0$ $\implies$ **Left HA: $y = 0$**.
+
+**Step 2: First & Second Derivatives ($f'(x)$ and $f''(x)$)**  
+Using the Quotient Rule:
+
+$$
+f'(x) = \frac{2e^x(e^x - 1) - 2e^x(e^x)}{(e^x - 1)^2} = \frac{-2e^x}{(e^x - 1)^2} < 0 \quad \text{for all } x \neq 0
+$$
+So $f(x)$ is **strictly decreasing ($\searrow$)** on both $(-\infty, 0)$ and $(0, +\infty)$, with **no turning points**. Differentiating again gives:
+$$
+f''(x) = \frac{-2e^x(e^x - 1)^2 - (-2e^x) \cdot 2(e^x - 1)e^x}{(e^x - 1)^4} = \frac{2e^x(e^x + 1)}{(e^x - 1)^3}
+$$
+Since $2e^x(e^x + 1) > 0$ everywhere, the sign of $f''(x)$ matches $(e^x - 1)^3$: concave down ($\cap$) on $(-\infty, 0)$ and concave up ($\cup$) on $(0, +\infty)$.
+
+**Step 3: Variations Chart & Final Sketch**  
+
+| Interval | $(-\infty, 0)$ | $x = 0$ | $(0, +\infty)$ |
+|:---|:---:|:---:|:---:|
+| **Sign of $f'(x)$** | $-$ | $\parallel$ | $-$ |
+| **Sign of $f''(x)$** | $-$ | $\parallel$ | $+$ |
+| **Behavior of $f(x)$** | $0 \searrow -\infty$ ($\cap$) | **VA ($x = 0$)** | $+\infty \searrow 2$ ($\cup$) |
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0 4px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px;">
+    FINAL SKETCH: f(x) = 2eˣ / (eˣ − 1)
+  </div>
+  <svg viewBox="-120 -115 245 205" width="100%" style="max-width: 370px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="s9-ex2-grid-v2" width="32" height="22" patternUnits="userSpaceOnUse">
+        <path d="M 32 0 L 0 0 0 22" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+      </pattern>
+    </defs>
+    <!-- Scale: sx = 32px per x-unit (-3 to 3), sy = 22px per y-unit (-3.2 to 4.2) -->
+    <rect x="-96" y="-92" width="192" height="164" fill="url(#s9-ex2-grid-v2)" />
+
+    <!-- Right HA: y = 2 (py = -44), label placed cleanly BELOW the green dashed line -->
+    <line x1="0" y1="-44" x2="96" y2="-44" stroke="#10b981" stroke-width="1.8" stroke-dasharray="5,4"/>
+    <text x="92" y="-31" fill="#10b981" font-size="9" font-weight="bold" text-anchor="end">Right HA: y = 2</text>
+
+    <!-- Left HA: y = 0 -->
+    <line x1="-96" y1="0" x2="0" y2="0" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5,4"/>
+    <text x="-92" y="-8" fill="#f59e0b" font-size="9" font-weight="bold">Left HA: y = 0</text>
+
+    <!-- Vertical Asymptote x = 0, label placed cleanly to the LEFT of the red dashed line -->
+    <line x1="0" y1="-92" x2="0" y2="72" stroke="#ef4444" stroke-width="2" stroke-dasharray="5,4"/>
+    <text x="-7" y="-81" fill="#ef4444" font-size="9" font-weight="bold" text-anchor="end">VA: x = 0</text>
+
+    <!-- Horizontal Axis -->
+    <line x1="-96" y1="0" x2="96" y2="0" stroke="#64748b" stroke-width="1.2"/>
+    <text x="102" y="4" fill="#94a3b8" font-size="10.5" font-weight="bold">x</text>
+
+    <!-- Ticks placed cleanly away from curves -->
+    <text x="-64" y="-22" fill="#94a3b8" font-size="9.5" text-anchor="middle">−2</text>
+    <text x="64" y="14" fill="#94a3b8" font-size="9.5" text-anchor="middle">2</text>
+    <text x="-7" y="-41" fill="#10b981" font-size="9.5" font-weight="bold" text-anchor="end">2</text>
+
+    <!-- Left Branch: x in [-2.9, -0.52] -->
+    <path d="M -92.8 2.6 C -54.0 6.5 -32.0 16.0 -22.0 34.0 C -19.0 44.0 -17.5 56.0 -16.6 69.5"
+          fill="none" stroke="#06b6d4" stroke-width="2.8" stroke-linecap="round"/>
+
+    <!-- Right Branch: x in [0.68, 2.9] -->
+    <path d="M 21.8 -89.8 C 25.0 -72.0 32.0 -58.0 48.0 -50.0 C 66.0 -46.5 80.0 -45.2 92.8 -44.6"
+          fill="none" stroke="#06b6d4" stroke-width="2.8" stroke-linecap="round"/>
+  </svg>
+</div>
+```
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Complete Analysis & Sketching of Product Exponentials**
+
+For each function below, find the domain, intercepts, asymptotes, stationary points, and inflection points, build the 4-row Variations Chart, and sketch the curve:
+
+::: {.grid-2}
+1. $f(x) = x e^x$
+2. $g(x) = (x + 3)e^x$
+3. $h(x) = (x^2 - 2x)e^x$
+4. $k(x) = (3 - x)e^{-x}$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+
+1. $\mathcal{D}_f = \mathbb{R}$, Root & $y$-int $(0, 0)$, Left HA $y = 0$, Min $(-1, -e^{-1})$, Infl $(-2, -2e^{-2})$
+2. $\mathcal{D}_g = \mathbb{R}$, Root $(-3, 0)$, $y$-int $(0, 3)$, Left HA $y = 0$, Min $(-4, -e^{-4})$, Infl $(-5, -2e^{-5})$
+3. $\mathcal{D}_h = \mathbb{R}$, Roots $(0, 0), (2, 0)$, Left HA $y = 0$, Max $(-\sqrt{2}, (2 + 2\sqrt{2})e^{-\sqrt{2}})$, Min $(\sqrt{2}, (2 - 2\sqrt{2})e^{\sqrt{2}})$
+4. $\mathcal{D}_k = \mathbb{R}$, Root $(3, 0)$, $y$-int $(0, 3)$, Right HA $y = 0$, Max $(4, -e^{-4})$, Infl $(5, -2e^{-5})$
+
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Constant Spacing Property**
+
+Consider the exponential product $f(x) = (2x - 1)e^x$ defined on $\mathbb{R}$.
+
+1. Compute $f'(x)$ and $f''(x)$ in fully factored form.
+2. Find the exact $x$-coordinates of the $x$-intercept $x_{\text{root}}$, the local extremum $x_{\text{ext}}$, and the inflection point $x_{\text{infl}}$, and verify that they are equally spaced along the $x$-axis.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $f'(x) = (2x + 1)e^x$ and $f''(x) = (2x + 3)e^x$. <br>
+2. $x_{\text{root}} = \dfrac{1}{2}$, $x_{\text{ext}} = -\dfrac{1}{2}$ (Local Min at $(-1/2, -2e^{-1/2})$), <br> $x_{\text{infl}} = -\dfrac{3}{2}$ (Inflection at $(-3/2, -4e^{-3/2})$) <br> Conclusion: Each landmark is shifted left by exactly $1$ unit.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Two-Turning-Point Analysis & Sketch**
+
+Consider the function $f(x) = (x^2 - 4)e^x$ on $\mathbb{R}$.
+
+1. Determine the intercepts and both end-behavior limits ($\lim_{x \to +\infty} f(x)$ and $\lim_{x \to -\infty} f(x)$).
+2. Solve $f'(x) = 0$ and $f''(x) = 0$ to find the exact coordinates of all turning points and inflection points.
+3. Assemble the 4-row Variations Chart and sketch $y = f(x)$ showing its left-hand horizontal asymptote, turning points, and intercepts.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $y$-int $(0, -4)$, $x$-ints $(-2, 0)$ and $(2, 0)$, <br> $\lim_{x \to +\infty} f(x) = +\infty$, Left HA $y = 0$ ($\lim_{x \to -\infty} f(x) = 0$). <br>
+2. $f'(x) = (x^2 + 2x - 4)e^x = 0 \implies x = -1 \pm \sqrt{5}$: <br> Local Max at $(-1 - \sqrt{5}, (2 + 2\sqrt{5})e^{-1-\sqrt{5}})$ and Local Min at $(-1 + \sqrt{5}, (2 - 2\sqrt{5})e^{-1+\sqrt{5}})$. <br> $f''(x) = (x^2 + 4x - 2)e^x = 0 \implies$ Inflection points at $x = -2 \pm \sqrt{6}$. <br>
+3. From left to right: starts just above $y = 0$, rises ($\nearrow$) to Local Max at $x = -1 - \sqrt{5}$, crosses $x = -2$, falls ($\searrow$) through $(0, -4)$ to Local Min at $x = -1 + \sqrt{5}$, crosses $x = 2$, and rises ($\nearrow$) to $+\infty$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Rational Exponential Function**
+
+Perform a complete asymptote and variation analysis for:
+$$
+f(x) = \frac{3e^x + 6}{e^x - 2}
+$$
+
+1. State the exact domain $\mathcal{D}_f$ and find the exact equation of the **Vertical Asymptote (VA)**.
+2. Evaluate $\lim_{x \to +\infty} f(x)$ and $\lim_{x \to -\infty} f(x)$ to identify **both Horizontal Asymptotes (HA)**.
+3. Compute $f'(x)$ to prove that $f(x)$ has no turning points and state whether each branch is increasing or decreasing.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $e^x - 2 = 0 \implies x = \ln(2)$, so $\mathcal{D}_f = \mathbb{R} \setminus \{\ln(2)\}$ and VA is $x = \ln(2)$. <br>
+2. Right HA ($x \to +\infty$): $y = 3$; Left HA ($x \to -\infty$): $\dfrac{0 + 6}{0 - 2} = -3 \implies y = -3$. <br>
+3. $f'(x) = \dfrac{-12e^x}{(e^x - 2)^2} < 0$ for all $x \neq \ln(2)$, so both branches are strictly decreasing ($\searrow$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: [Advanced Challenge] Graphical Verification**
+
+The graph below shows $f(x) = 4x \cdot e^{-0.5x}$ on $\mathbb{R}$, rising from $-\infty$ on the left to a peak before decaying asymptotically toward $y = 0$.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px;">
+    EXERCISE 5 GRAPH: f(x) = 4x · e⁻⁰·⁵ˣ
+  </div>
+  <svg viewBox="-65 -115 265 170" width="100%" style="max-width: 380px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="s9-ex5-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+        <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+      </pattern>
+    </defs>
+    <!-- Scale: sx = 24px per x-unit (-1.5 to 7.5), sy = 24px per y-unit (-1.5 to 4.0) -->
+    <rect x="-36" y="-96" width="216" height="136" fill="url(#s9-ex5-grid)" />
+
+    <!-- Right Horizontal Asymptote y = 0 -->
+    <line x1="0" y1="0" x2="180" y2="0" stroke="#10b981" stroke-width="1.8" stroke-dasharray="5,4"/>
+    <text x="176" y="25" fill="#10b981" font-size="9" font-weight="bold" text-anchor="end">Right HA: y = 0</text>
+
+    <!-- Axes -->
+    <line x1="-36" y1="0" x2="180" y2="0" stroke="#64748b" stroke-width="1.3"/>
+    <line x1="0" y1="-96" x2="0" y2="40" stroke="#64748b" stroke-width="1.5"/>
+    <text x="186" y="4" fill="#94a3b8" font-size="10.5" font-weight="bold">x</text>
+    <text x="-7" y="-84" fill="#06b6d4" font-size="10.5" font-weight="bold" text-anchor="end">y = f(x)</text>
+
+    <!-- Ticks -->
+    <text x="48" y="14" fill="#f59e0b" font-size="9.5" font-weight="bold" text-anchor="middle">2</text>
+    <text x="96" y="14" fill="#a855f7" font-size="9.5" font-weight="bold" text-anchor="middle">4</text>
+    <text x="144" y="14" fill="#94a3b8" font-size="9.5" text-anchor="middle">6</text>
+
+    <!-- Curve f(x) = 4x * e^(-0.5x) on [-0.35, 7.4] -->
+    <path d="M -8.4 40.0 C -3.0 14.0 0.0 0.0 0.0 0.0 C 18.0 -48.0 34.0 -70.6 48.0 -70.6 C 68.0 -70.6 82.0 -52.0 96.0 -52.0 C 122.0 -35.0 150.0 -18.0 177.6 -17.6"
+          fill="none" stroke="#06b6d4" stroke-width="2.8" stroke-linecap="round"/>
+
+    <!-- Origin (0, 0) -->
+    <circle cx="0" cy="0" r="4" fill="#06b6d4" stroke="#090d16" stroke-width="1.3"/>
+
+    <!-- Global Max (2, 8/e) -->
+    <circle cx="48" cy="-70.6" r="4.5" fill="#f59e0b" stroke="#090d16" stroke-width="1.4"/>
+    <text x="48" y="-80" fill="#f59e0b" font-size="9" font-weight="bold" text-anchor="middle">Max (2, 8/e)</text>
+
+    <!-- Inflection Point (4, 16/e^2) -->
+    <circle cx="96" cy="-52.0" r="4.2" fill="#a855f7" stroke="#090d16" stroke-width="1.3"/>
+    <text x="103" y="-56" fill="#a855f7" font-size="9" font-weight="bold">Infl (4, 16/e²)</text>
+  </svg>
+</div>
+```
+
+1. Compute $f'(x)$ and verify algebraically that the **Global Maximum** sits at $\left(2, \, \dfrac{8}{e}\right)$.
+2. Compute $f''(x)$ and verify algebraically that the **Inflection Point** sits at $\left(4, \, \dfrac{16}{e^2}\right)$, where the curve switches from concave down ($\cap$) to concave up ($\cup$) as it approaches $y = 0$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $f'(x) = 4e^{-0.5x} + 4x(-0.5e^{-0.5x}) = (4 - 2x)e^{-0.5x} = 0 \implies x = 2$, with $f(2) = \dfrac{8}{e}$. <br>
+2. $f''(x) = -2e^{-0.5x} + (4 - 2x)(-0.5e^{-0.5x}) = (x - 4)e^{-0.5x} = 0 \implies x = 4$, with $f(4) = \dfrac{16}{e^2}$.
+</div>
+</details>
+:::
