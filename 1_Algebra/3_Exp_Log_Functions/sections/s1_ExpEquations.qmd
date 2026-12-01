@@ -1,0 +1,416 @@
+## 1. Solving Exponential Equations {#sec-analysis-exponential-equations}
+
+Before moving into more advanced calculus operations, we must master how to solve equations where the unknown variable $x$ sits up inside an exponent. Because the natural logarithm ($\ln$) is the exact inverse of the natural exponential ($e^x$), taking $\ln$ of both sides brings the variable down from the exponent onto a normal algebraic line. For equations with multiple exponential terms, we pair this step with factoring and substitution.
+
+### Using Logarithms to Remove Exponents
+
+To solve exponential equations effortlessly without getting tripped up by basic simplifications, lock in these core inverse identities first:
+
+::: {.block-theorem}
+**Inverse Cancellation & Fundamental Anchor Values**
+
+* **General Cancellation Rules:** Because $\ln$ and $e^{(\cdot)}$ undo each other directly:
+  $$\ln\big(e^{g(x)}\big) = g(x) \qquad \text{and} \qquad e^{\ln(k)} = k \;\; (k > 0)$$
+* **General Base Power Rule:** For any positive base $b > 0$:
+  $$\ln\big(b^{g(x)}\big) = g(x) \cdot \ln(b)$$
+* **Two Anchor Values to Know by Heart:**
+  $$e^0 = 1 \iff \ln(1) = 0 \qquad \qquad e^1 = e \iff \ln(e) = 1$$
+:::
+
+::: {.block-attention}
+**🚨 The Negative & Zero Value Mistake ($e^x > 0$ Always)**
+
+An exponential term like $e^x$ or $b^x$ ($b > 0$) is **strictly positive** for every real number $x \in \mathbb{R}$—its graph always stays strictly above the $x$-axis ($e^x > 0$).
+
+If isolating or factoring leads to an equation like **$e^x = -5$** or **$e^x = 0$**, **stop that branch immediately**: it has **no real solution** because $\ln(0)$ and $\ln(\text{negative})$ do not exist.
+:::
+
+```{=html}
+<!-- 📈 INTERACTIVE EXPONENTIAL EQUATION SOLVER: e^x = k -->
+<div class="visual-wrapper">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+    📈 INTERACTIVE LAB: WHY eˣ = k ONLY HAS A SOLUTION WHEN k &gt; 0
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 560px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Slide the target height <strong style="color: var(--neon-amber);">k</strong> in <strong style="color: var(--neon-cyan);">eˣ = k</strong> to see where the horizontal line <strong style="color: var(--neon-amber);">y = k</strong> intersects the curve <strong style="color: var(--neon-cyan);">y = eˣ</strong>.
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px;">
+    <button class="s1-exp-btn" data-k="-1.5" style="background: #1e293b; color: #ef4444; border: 1px solid #ef4444; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">k = −1.5 (No Solution)</button>
+    <button class="s1-exp-btn" data-k="0.0" style="background: #1e293b; color: #ef4444; border: 1px solid #ef4444; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">k = 0 (Asymptote)</button>
+    <button class="s1-exp-btn" data-k="1.0" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">k = 1 → x = ln(1) = 0</button>
+    <button class="s1-exp-btn" data-k="2.72" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">k ≈ e → x = ln(e) = 1</button>
+  </div>
+
+  <div style="width: 100%; max-width: 480px; margin-bottom: 10px;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="s1-exp-k" class="readout-badge" style="color: var(--neon-amber);">Target k = 3.00</span>
+      <span id="s1-exp-sol" class="readout-badge" style="color: var(--neon-green);">Solution: x = ln(3.00) ≈ 1.10</span>
+    </div>
+    <input id="s1-exp-slider" class="slider-control" type="range" min="-2.0" max="6.0" step="0.1" value="3.0" />
+  </div>
+
+  <svg id="s1-exp-svg" viewBox="-120 -175 260 235" width="100%" style="max-width: 380px; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="s1-exp-status" style="margin-top: 10px; font-size: 0.85rem; font-weight: 600; text-align: center;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("s1-exp-slider");
+  const kOut = document.getElementById("s1-exp-k");
+  const solOut = document.getElementById("s1-exp-sol");
+  const svg = document.getElementById("s1-exp-svg");
+  const statusEl = document.getElementById("s1-exp-status");
+  const btns = document.querySelectorAll(".s1-exp-btn");
+
+  const sx = 42, sy = 25;
+
+  function renderExp() {
+    const k = parseFloat(slider.value);
+    kOut.textContent = `Target k = ${k.toFixed(2)}`;
+
+    let hitHtml = "";
+    if (k <= 0) {
+      solOut.style.color = "#ef4444";
+      solOut.textContent = "No Real Solution (∅)";
+      statusEl.style.color = "#ef4444";
+      statusEl.textContent = k === 0
+        ? "🚨 y = 0 is the horizontal asymptote: eˣ approaches 0 as x → −∞ but never touches it!"
+        : `🚨 No intersection: eˣ > 0 everywhere, so eˣ = ${k.toFixed(2)} has zero real solutions.`;
+    } else {
+      const xSol = Math.log(k);
+      const px = (xSol * sx).toFixed(1);
+      const py = (-k * sy).toFixed(1);
+      solOut.style.color = "#10b981";
+      solOut.textContent = `x = ln(${k.toFixed(2)}) ≈ ${xSol.toFixed(2)}`;
+      statusEl.style.color = "#10b981";
+      statusEl.textContent = Math.abs(k - 1.0) < 0.05
+        ? "✅ Key Anchor: e⁰ = 1, so taking ln gives x = ln(1) = 0!"
+        : `✅ Single intersection at (${xSol.toFixed(2)}, ${k.toFixed(2)}) → x = ln(${k.toFixed(2)}).`;
+
+      hitHtml = `
+        <line x1="${px}" y1="0" x2="${px}" y2="${py}" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <circle cx="${px}" cy="${py}" r="5.5" fill="#10b981" stroke="#090d16" stroke-width="1.5"/>
+        <circle cx="${px}" cy="0" r="4" fill="#10b981"/>
+      `;
+    }
+
+    let expPath = "";
+    for (let t = -2.5; t <= 1.9; t += 0.05) {
+      const px = (t * sx).toFixed(1);
+      const py = (-Math.exp(t) * sy).toFixed(1);
+      expPath += (expPath === "" ? `M ${px} ${py}` : ` L ${px} ${py}`);
+    }
+
+    const lineColor = k > 0 ? "#f59e0b" : "#ef4444";
+    const pyLine = (-k * sy).toFixed(1);
+
+    svg.innerHTML = `
+      <defs>
+        <pattern id="s1-exp-grid" width="42" height="25" patternUnits="userSpaceOnUse">
+          <path d="M 42 0 L 0 0 0 25" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+        </pattern>
+      </defs>
+      <rect x="-105" y="-162" width="220" height="215" fill="url(#s1-exp-grid)" />
+
+      <!-- Axes -->
+      <line x1="-105" y1="0" x2="115" y2="0" stroke="#64748b" stroke-width="1.5"/>
+      <line x1="0" y1="-162" x2="0" y2="53" stroke="#64748b" stroke-width="1.5"/>
+      <text x="108" y="14" fill="#94a3b8" font-size="10.5" font-weight="bold">x</text>
+      <text x="8" y="-152" fill="#94a3b8" font-size="10.5" font-weight="bold">y</text>
+
+      <!-- Ticks -->
+      <text x="-42" y="14" fill="#94a3b8" font-size="9.5" text-anchor="middle">−1</text>
+      <text x="42" y="14" fill="#94a3b8" font-size="9.5" text-anchor="middle">1</text>
+      <text x="84" y="14" fill="#94a3b8" font-size="9.5" text-anchor="middle">2</text>
+      <text x="-7" y="-22" fill="#94a3b8" font-size="9.5" text-anchor="end">1</text>
+      <text x="-7" y="-72" fill="#94a3b8" font-size="9.5" text-anchor="end">3</text>
+      <text x="-7" y="-122" fill="#94a3b8" font-size="9.5" text-anchor="end">5</text>
+
+      <!-- Curve y = e^x -->
+      <path d="${expPath}" fill="none" stroke="#06b6d4" stroke-width="2.8" stroke-linecap="round"/>
+      <text x="68" y="-145" fill="#06b6d4" font-size="10.5" font-weight="bold">y = eˣ</text>
+
+      <!-- Horizontal Target Line y = k -->
+      <line x1="-105" y1="${pyLine}" x2="115" y2="${pyLine}" stroke="${lineColor}" stroke-width="2" stroke-dasharray="5,4"/>
+      <text x="-100" y="${parseFloat(pyLine) - 6}" fill="${lineColor}" font-size="9.5" font-weight="bold">y = ${k.toFixed(1)}</text>
+
+      ${hitHtml}
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      slider.value = btn.getAttribute("data-k");
+      renderExp();
+    });
+  });
+
+  slider.addEventListener("input", renderExp);
+  renderExp();
+})();
+</script>
+```
+
+### Worked Examples
+
+::: {.block-example}
+**Example 1: Grounded Warm-Up — Direct Inversion & The $\ln(1) = 0$ Anchor**
+
+Solve each basic exponential equation for the exact value of $x$:
+
+::: {.grid-2}
+1. $e^x = 7$
+2. $3e^{2x} - 3 = 0$
+:::
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Part 1 ($e^x = 7$):**  
+Since $e^x$ is already isolated and $7 > 0$, apply the natural logarithm $\ln$ directly to both sides:
+
+$$
+\ln(e^x) = \ln(7) \implies x = \ln(7) \approx 1.95
+$$
+
+**Part 2 ($3e^{2x} - 3 = 0$):**  
+
+1. **Isolate the exponential term first:** Add $3$ to both sides and divide by $3$:
+
+   $$3e^{2x} = 3 \implies e^{2x} = 1$$
+2. **Apply $\ln$ and use the anchor value $\ln(1) = 0$:**
+
+   $$\ln(e^{2x}) = \ln(1) \implies 2x = 0 \implies x = 0$$
+:::
+:::
+
+::: {.block-example}
+**Example 2: Isolating a Linear-Exponent Term**
+
+Solve the following exponential equation for the exact value of $x$:
+$$
+5e^{3x - 1} - 2 = 13
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Isolate the exponential term $e^{3x - 1}$**  
+Add $2$ to both sides, then divide by $5$:
+$$
+5e^{3x - 1} = 15 \implies e^{3x - 1} = 3
+$$
+
+**Step 2: Apply the natural logarithm ($\ln$) to both sides**  
+Because $3 > 0$, take $\ln$ of both sides to bring the exponent $3x - 1$ down:
+$$
+\ln\big(e^{3x - 1}\big) = \ln(3) \implies 3x - 1 = \ln(3)
+$$
+
+**Step 3: Solve the resulting linear equation for $x$**  
+$$
+3x = 1 + \ln(3) \implies x = \frac{1 + \ln(3)}{3} \approx 0.70
+$$
+:::
+:::
+
+::: {.block-example}
+**Example 3: Quadratic Substitution ($u = e^x$)**
+
+Find all real roots of the exponential equation:
+
+$$
+e^{2x} - 4e^x + 3 = 0
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Rewrite using exponent rules and substitute $u = e^x$**  
+Recall that $e^{2x} = (e^x)^2$. Letting $u = e^x$ (with the strict domain condition $u > 0$) transforms the equation into a standard quadratic:
+$$
+u^2 - 4u + 3 = 0
+$$
+
+**Step 2: Factor the quadratic equation**  
+$$
+(u - 1)(u - 3) = 0 \implies u = 1 \quad \text{or} \quad u = 3
+$$
+
+**Step 3: Restore $u = e^x$ and solve each branch**  
+
+* **Branch 1 ($e^x = 1$):** $\ln(e^x) = \ln(1) \implies x = 0$.
+* **Branch 2 ($e^x = 3$):** $\ln(e^x) = \ln(3) \implies x = \ln(3) \approx 1.10$.
+
+Thus, the two real solutions are **$x = 0$** and **$x = \ln(3)$**, matching the two $x$-intercepts of $f(x) = e^{2x} - 4e^x + 3$ below:
+
+:::
+:::
+
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Grounded Warm-Up — Anchor Values & Direct Inversion**
+
+Solve each basic exponential equation for the exact value of $x$ (no calculator needed):
+
+::: {.grid-2}
+1. $e^x = 1$
+2. $e^x = e^4$
+3. $4e^x - 4 = 0$
+4. $2e^{3x} = 10$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $x = \ln(1) = 0$
+2. $x = \ln(e^4) = 4$
+3. $e^x = 1 \implies x = \ln(1) = 0$
+4. $e^{3x} = 5 \implies x = \dfrac{\ln(5)}{3}$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Isolating Exponential Terms**
+
+Solve each exponential equation for the exact value of $x$:
+
+::: {.grid-2}
+1. $e^{2x} = 7$
+2. $3e^{x - 2} = 15$
+3. $4e^{-x} + 1 = 9$
+4. $2^{3x + 1} = 10$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $x = \dfrac{\ln(7)}{2}$
+2. $x = 2 + \ln(5)$
+3. $x = -\ln(2) = \ln\left(\dfrac{1}{2}\right)$
+4. $x = \dfrac{\ln(10) - \ln(2)}{3\ln(2)} = \dfrac{\ln(5)}{3\ln(2)}$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Multi-Term Exponential Equations (Factoring & Substitution)**
+
+Find all real solutions to each equation below (watch out for impossible branches where $e^x \le 0$):
+
+::: {.grid-2}
+1. $e^{2x} - 5e^x + 6 = 0$
+2. $e^{2x} + 2e^x - 8 = 0$
+3. $e^x - 4e^{-x} = 0$
+4. $2e^{2x} - 7e^x + 3 = 0$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $(e^x - 2)(e^x - 3) = 0 \implies x = \ln(2)$ or $x = \ln(3)$
+2. $(e^x - 2)(e^x + 4) = 0 \implies x = \ln(2)$ only ($e^x = -4$ has no solution)
+3. Multiply by $e^x$: $e^{2x} = 4 \implies e^x = 2 \implies x = \ln(2)$
+4. $(2e^x - 1)(e^x - 3) = 0 \implies x = \ln\left(\dfrac{1}{2}\right) = -\ln(2)$ or $x = \ln(3)$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Graphical Root Interpretation ($f(x) = e^{-x} - 1$)**
+
+The graph below shows the exponential decay curve $f(x) = e^{-x} - 1$ alongside its horizontal asymptote at $y = -1$.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px;">
+    EXERCISE 4 GRAPH: f(x) = e⁻ˣ − 1
+  </div>
+  <svg viewBox="-110 -125 220 190" width="100%" style="max-width: 340px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="s1-ex4-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+        <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+      </pattern>
+    </defs>
+    <!-- Scale: sx = 32px per x-unit (-2.5 to 3), sy = 32px per y-unit (-1.5 to 3.5) -->
+    <rect x="-80" y="-112" width="176" height="164" fill="url(#s1-ex4-grid)" />
+
+    <!-- Horizontal Asymptote y = -1 -->
+    <line x1="-80" y1="32" x2="96" y2="32" stroke="#10b981" stroke-width="1.6" stroke-dasharray="5,4"/>
+    <text x="92" y="45" fill="#10b981" font-size="9.5" font-weight="bold" text-anchor="end">HA: y = −1</text>
+
+    <!-- Axes -->
+    <line x1="-80" y1="0" x2="96" y2="0" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="0" y1="-112" x2="0" y2="52" stroke="#64748b" stroke-width="1.5"/>
+    <text x="90" y="14" fill="#94a3b8" font-size="10.5" font-weight="bold">x</text>
+    <text x="8" y="-102" fill="#06b6d4" font-size="10.5" font-weight="bold">y = f(x)</text>
+
+    <!-- Ticks -->
+    <text x="-32" y="14" fill="#94a3b8" font-size="9.5" text-anchor="middle">−1</text>
+    <text x="32" y="14" fill="#94a3b8" font-size="9.5" text-anchor="middle">1</text>
+    <text x="64" y="14" fill="#94a3b8" font-size="9.5" text-anchor="middle">2</text>
+    <text x="-7" y="-60" fill="#94a3b8" font-size="9.5" text-anchor="end">2</text>
+
+    <!-- Smooth Curve f(x) = e^(-x) - 1 on [-1.5, 2.8] -->
+    <path d="M -48.0 -111.4 C -36.0 -78.0 -18.0 -35.0 0.0 0.0 C 22.0 21.0 52.0 28.5 89.6 30.1"
+          fill="none" stroke="#06b6d4" stroke-width="2.8" stroke-linecap="round"/>
+
+    <!-- Origin Root -->
+    <circle cx="0" cy="0" r="4.5" fill="#f59e0b" stroke="#090d16" stroke-width="1.4"/>
+    <text x="8" y="-8" fill="#f59e0b" font-size="9.5" font-weight="bold">(0, 0)</text>
+  </svg>
+</div>
+```
+
+1. Solve $f(x) = 0$ algebraically to confirm the exact $x$-intercept shown on the graph.
+2. Solve $f(x) = 2$ algebraically to find the exact $x$-coordinate where the curve reaches height $y = 2$.
+3. Explain visually and algebraically why the equation $f(x) = -2$ has **no real solution**.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $e^{-x} - 1 = 0 \implies e^{-x} = 1 \implies -x = \ln(1) = 0 \implies x = 0$. <br>
+2. $e^{-x} - 1 = 2 \implies e^{-x} = 3 \implies -x = \ln(3) \implies x = -\ln(3) \approx -1.10$. <br>
+3. $e^{-x} - 1 = -2 \implies e^{-x} = -1$, which is impossible because $e^{-x} > 0$ everywhere (visually, the curve stays strictly above its horizontal asymptote $y = -1$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: [Advanced Challenge] Finding Stationary Points of $g(x) = (x^2 - 3)e^x$**
+
+Consider the product function $g(x) = (x^2 - 3)e^x$ defined on $\mathbb{R}$.
+
+1. Compute the first derivative $g'(x)$ and write it in fully factored form.
+2. Solve $g'(x) = 0$ to find the exact coordinates of all stationary points of $g(x)$. *(Hint: Remember that $e^x \neq 0$ for all $x \in \mathbb{R}$.)*
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $g'(x) = 2x \cdot e^x + (x^2 - 3)e^x = (x^2 + 2x - 3)e^x = (x + 3)(x - 1)e^x$. <br>
+2. Since $e^x > 0$ for all $x \in \mathbb{R}$, <br>
+$g'(x) = 0 \iff (x + 3)(x - 1) = 0 \implies x = -3$ or $x = 1$. <br>
+The two stationary points are $\left(-3, \, 6e^{-3}\right)$ and $\left(1, \, -2e\right)$.
+</div>
+</details>
+:::

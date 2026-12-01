@@ -466,21 +466,25 @@ strong {
 }
 
 /* Typography alignment resets for solution steps inside the block */
-.block-solution ol {
+.block-solution ol, .block-solution ul {
     margin: 0;
     padding-left: 20px;
     line-height: 1.6;
     color: var(--text-muted);
+    font-size: inherit;
 }
 
 .block-solution li {
     margin-top: 8px;
+    color: var(--text-muted) !important;
+    font-size: 0.95rem !important;
 }
 
-/* Ensure step headers inherit primary text contrast colors */
+/* Ensure step headers inherit primary text contrast colors 
 .block-solution li span {
     color: var(--text-main);
-}
+}*/
+
 
 
 /* ==========================================================================
@@ -577,7 +581,7 @@ strong {
     font-size: 0.85rem !important;
     margin-top: 6px !important;
     margin-bottom: 0 !important;
-    color: var(--text-main) !important;
+    color: var(--text-muted) !important;
     line-height: 1.4 !important;
 }
 

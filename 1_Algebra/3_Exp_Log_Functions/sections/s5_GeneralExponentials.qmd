@@ -1,0 +1,265 @@
+## 5. General Exponential Functions and Base Conversions {#sec-analysis-general-exponentials}
+
+Now that we have mastered solving both **equations** and **inequalities** involving $e^x$ and $\ln(x)$, we pivot from pure algebra back to **calculus**. In this section, we expand our differentiation toolkit to handle exponential expressions with **any positive base** $b > 0$ (such as $2^x$, $10^x$, or $(1/2)^x$) as well as composite functions where an algebraic expression sits inside the exponent (such as $e^{x^2 - x}$). By rewriting any base $b$ in terms of the natural base $e$, we can apply the Chain Rule uniformly across every exponential problem.
+
+
+### Converting to Base $e$
+
+Because the natural exponential function and the natural logarithm completely reverse each other, any positive number $b > 0$ can be written as $b = e^{\ln(b)}$. Substituting this identity into $b^x$ converts it directly into a base-$e$ exponential function:
+
+::: {.block-theorem}
+**The Exponential Base Conversion Rule**
+
+For any positive base $b > 0$ ($b \neq 1$):
+
+$$
+b^x = \left(e^{\ln(b)}\right)^x = e^{x \cdot \ln(b)} \qquad \implies \qquad \Big(b^x\Big)' = b^x \cdot \ln(b)
+$$
+When a general composite expression $g(x)$ sits inside the exponent:
+
+$$
+\Big(e^{g(x)}\Big)' = e^{g(x)} \cdot g'(x) \qquad \text{and} \qquad \Big(b^{g(x)}\Big)' = b^{g(x)} \cdot \ln(b) \cdot g'(x)
+$$
+:::
+
+::: {.block-attention}
+**🚨 The Constant Multiplier Reminder**
+
+When differentiating $e^{x \cdot \ln(b)}$, remember that **$\ln(b)$ is simply a fixed constant number** (just like $2$ or $5$). Do **not** apply the Product Rule to $x \cdot \ln(b)$—the derivative of $x \cdot \ln(b)$ is simply $\ln(b)$.
+:::
+
+
+### Worked Examples
+
+::: {.block-example}
+**Example 1: Differentiating a Composite Natural Exponential ($e^{g(x)}$)**
+
+Differentiate the composite exponential function:
+$$
+f(x) = e^{x^2 - x}
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Identify the inner exponent function $g(x)$**  
+Set $g(x) = x^2 - x$, which differentiates to:
+$$
+g'(x) = 2x - 1
+$$
+
+**Step 2: Apply the Chain Rule $\big(e^{g(x)}\big)' = e^{g(x)} \cdot g'(x)$**  
+Keep the exponential term unchanged and multiply by $g'(x)$:
+$$
+f'(x) = e^{x^2 - x} \cdot (2x - 1) = (2x - 1)e^{x^2 - x}
+$$
+:::
+:::
+
+::: {.block-example}
+**Example 2: Complete Variation Study of a Non-$e$ Base ($f(x) = 2^x - x$)**
+
+Find all stationary points, inflection points, and build the complete **Variations Chart** for:
+$$
+f(x) = 2^x - x
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Convert $2^x$ to base $e$ and differentiate**  
+Rewrite $2^x = e^{x \ln(2)}$ so we can differentiate cleanly:
+
+$$
+f(x) = e^{x \ln(2)} - x \implies f'(x) = e^{x \ln(2)} \cdot \ln(2) - 1 = 2^x \ln(2) - 1
+$$
+Differentiating a second time gives:
+$$
+f''(x) = 2^x \big(\ln(2)\big)^2
+$$
+
+**Step 2: Solve $f'(x) = 0$ for the stationary point**  
+$$
+2^x \ln(2) - 1 = 0 \implies 2^x = \frac{1}{\ln(2)}
+$$
+Take $\ln$ of both sides and use $\ln(2^x) = x \ln(2)$:
+
+$$
+x \ln(2) = \ln\left(\frac{1}{\ln(2)}\right) = -\ln\big(\ln(2)\big) \implies x_0 = -\frac{\ln\big(\ln(2)\big)}{\ln(2)} \approx 0.53
+$$
+Evaluating the height at $x_0$ gives:
+$$
+y_0 = f(x_0) = \frac{1}{\ln(2)} + \frac{\ln\big(\ln(2)\big)}{\ln(2)} \approx 0.91
+$$
+
+**Step 3: Check concavity ($f''(x)$) and assemble the Variations Chart**  
+Because $2^x > 0$ and $\big(\ln(2)\big)^2 > 0$ for all $x \in \mathbb{R}$, we have **$f''(x) > 0$ everywhere**: the curve is strictly **Concave Up ($\cup$)** on $\mathbb{R}$, has **no inflection points**, and $(x_0, y_0) \approx (0.53, 0.91)$ is a **Global Minimum**:
+
+| Interval | $(-\infty, x_0)$ | $x = x_0 \approx 0.53$ | $(x_0, +\infty)$ |
+|:---|:---:|:---:|:---:|
+| **Sign of $f'(x)$** | $-$ | $0$ | $+$ |
+| **Sign of $f''(x)$** | $+$ | $+$ | $+$ |
+| **Behavior of $f(x)$** | $\searrow$ ($\cup$) | **Global Min** ($\approx 0.91$) | $\nearrow$ ($\cup$) |
+
+:::
+
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Differentiating Composite Natural Exponentials ($e^{g(x)}$)**
+
+Apply the Chain Rule $\big(e^{g(x)}\big)' = e^{g(x)} \cdot g'(x)$ to differentiate each function below:
+
+::: {.grid-2}
+1. $f(x) = e^{3x^2 - 4x + 1}$
+2. $g(x) = e^{\sqrt{x}} \;\; (x > 0)$
+3. $h(x) = e^{-x^3 + 2x}$
+4. $k(x) = x \cdot e^{-x^2}$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+
+1. $f'(x) = (6x - 4)e^{3x^2 - 4x + 1}$
+2. $g'(x) = \dfrac{e^{\sqrt{x}}}{2\sqrt{x}}$
+3. $h'(x) = (-3x^2 + 2)e^{-x^3 + 2x}$
+4. $k'(x) = 1 \cdot e^{-x^2} + x(-2x)e^{-x^2} = (1 - 2x^2)e^{-x^2}$
+
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: General Base Exponentials ($b^x$ and $b^{g(x)}$)**
+
+Convert to base $e$ or apply the general base rule $\big(b^{g(x)}\big)' = b^{g(x)} \cdot \ln(b) \cdot g'(x)$ to differentiate:
+
+::: {.grid-2}
+1. $f(x) = 3^x$
+2. $g(x) = 10^{2x - 1}$
+3. $h(x) = 5^{x^2 + 1}$
+4. $k(x) = \left(\dfrac{1}{2}\right)^x$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $f'(x) = 3^x \ln(3)$
+2. $g'(x) = 2\ln(10) \cdot 10^{2x - 1}$
+3. $h'(x) = 2x \ln(5) \cdot 5^{x^2 + 1}$
+4. $k'(x) = \left(\dfrac{1}{2}\right)^x \ln\left(\dfrac{1}{2}\right) = -\ln(2) \cdot 2^{-x}$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Exponential Growth & Decay Models**
+
+A bacterial culture grows according to the base-$2$ exponential model $P(t) = 500 \cdot 2^{t/3}$, where $t$ is measured in hours ($t \ge 0$).
+
+1. Rewrite $P(t)$ in natural exponential form $P(t) = 500 e^{k t}$, stating the exact value of the continuous growth constant $k$.
+2. Compute the instantaneous rate of growth $P'(t)$ and find the exact growth rate at $t = 3$ hours.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $2^{t/3} = e^{(t/3)\ln(2)} \implies P(t) = 500e^{\frac{\ln(2)}{3}t}$, so $k = \dfrac{\ln(2)}{3} \approx 0.231\text{ hr}^{-1}$. <br>
+2. $P'(t) = \dfrac{500\ln(2)}{3} \cdot 2^{t/3}$. At $t = 3$, $P'(3) = \dfrac{500\ln(2)}{3} \cdot 2^1 = \dfrac{1000\ln(2)}{3} \approx 231.05$ bacteria/hour.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Graphical Connection ($f(x) = 2^x - x$)**
+
+The graph below shows the curve $f(x) = 2^x - x$ analyzed in Example 2 alongside its oblique asymptote $y = -x$ as $x \to -\infty$.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px;">
+    EXERCISE 4 GRAPH: f(x) = 2ˣ − x
+  </div>
+  <svg viewBox="-120 -135 240 175" width="100%" style="max-width: 350px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="s3-ex4-grid" width="32" height="28" patternUnits="userSpaceOnUse">
+        <path d="M 32 0 L 0 0 0 28" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+      </pattern>
+    </defs>
+    <!-- Scale: sx = 32px per x-unit (-3 to 3), sy = 28px per y-unit (-0.5 to 4) -->
+    <rect x="-96" y="-118" width="192" height="142" fill="url(#s3-ex4-grid)" />
+
+    <!-- Oblique Asymptote y = -x -->
+    <line x1="-96" y1="-84" x2="24" y2="21" stroke="#10b981" stroke-width="1.5" stroke-dasharray="5,4" opacity="0.75"/>
+    <text x="-90" y="-92" fill="#10b981" font-size="9.5" font-weight="bold">Asymptote: y = −x</text>
+
+    <!-- Axes -->
+    <line x1="-96" y1="0" x2="96" y2="0" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="0" y1="-118" x2="0" y2="24" stroke="#64748b" stroke-width="1.5"/>
+    <text x="102" y="4" fill="#94a3b8" font-size="10.5" font-weight="bold">x</text>
+    <text x="8" y="-108" fill="#06b6d4" font-size="10.5" font-weight="bold">y = f(x)</text>
+
+    <!-- Ticks -->
+    <text x="-64" y="14" fill="#94a3b8" font-size="9.5" text-anchor="middle">−2</text>
+    <text x="32" y="14" fill="#94a3b8" font-size="9.5" text-anchor="middle">1</text>
+    <text x="64" y="14" fill="#94a3b8" font-size="9.5" text-anchor="middle">2</text>
+    <text x="-7" y="-25" fill="#94a3b8" font-size="9.5" text-anchor="end">1</text>
+    <text x="-7" y="-81" fill="#94a3b8" font-size="9.5" text-anchor="end">3</text>
+
+    <!-- Smooth Curve f(x) = 2^x - x on [-2.8, 2.55] -->
+    <path d="M -89.6 -82.4 C -48.0 -47.0 -16.0 -26.0 16.9 -25.6 C 42.0 -25.2 64.0 -56.0 81.6 -112.0"
+          fill="none" stroke="#06b6d4" stroke-width="2.8" stroke-linecap="round"/>
+
+    <!-- Global Min (0.53, 0.91) -->
+    <circle cx="16.9" cy="-25.6" r="4.5" fill="#f59e0b" stroke="#090d16" stroke-width="1.4"/>
+    <text x="24" y="-14" fill="#f59e0b" font-size="9.5" font-weight="bold">Min (0.53, 0.91)</text>
+  </svg>
+</div>
+```
+
+1. Explain why $f(x) = 2^x - x$ has **no real roots** ($2^x = x$ has no real solution) using the Global Minimum from Example 2.
+2. Explain why $y = -x$ acts as a slant asymptote for $f(x) = 2^x - x$ as $x \to -\infty$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Because the Global Minimum height is $y_0 \approx 0.91 > 0$, we have $f(x) \ge 0.91 > 0$ for every $x \in \mathbb{R}$, so the graph stays strictly above the $x$-axis and $2^x = x$ has no real solutions. <br>
+2. As $x \to -\infty$, the exponential term $2^x \to 0$, leaving $f(x) = 2^x - x \approx -x$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: [Advanced Challenge] Finding Extrema of $g(x) = b^x - k x$ ($b > 1, k > 0$)**
+
+Let $b > 1$ and $k > 0$ be positive constants, and consider the general function:
+$$
+g(x) = b^x - k x
+$$
+
+1. Compute $g'(x)$ and solve $g'(x) = 0$ to find the exact $x$-coordinate $x_0$ of the stationary point in terms of $b$ and $k$.
+2. Verify using $g''(x)$ that $x_0$ is always a **Global Minimum** of $g(x)$ for every $b > 1$ and $k > 0$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $g'(x) = b^x \ln(b) - k = 0 \implies b^x = \dfrac{k}{\ln(b)} \implies x_0 = \dfrac{\ln\big(k / \ln(b)\big)}{\ln(b)} = \dfrac{\ln(k) - \ln\big(\ln(b)\big)}{\ln(b)}$. <br>
+2. $g''(x) = b^x \big(\ln(b)\big)^2 > 0$ for all $x \in \mathbb{R}$ (since $b^x > 0$ and $\ln(b) > 0$), so $x_0$ is always a Global Minimum.
+</div>
+</details>
+:::

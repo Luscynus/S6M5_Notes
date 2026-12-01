@@ -1,5 +1,49 @@
 <aside id="active-section-nav"></aside>
 
+<style>
+  #active-section-nav .toc-jump-wrap {
+    width: 100%;
+  }
+  #active-section-nav .toc-dropdown {
+    max-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    opacity: 0;
+    margin-top: 0;
+    padding: 0;
+    border-top: 1px solid transparent;
+    transition: max-height 0.25s ease, opacity 0.2s ease, margin-top 0.2s ease, padding-top 0.2s ease;
+  }
+  #active-section-nav .toc-jump-wrap:hover .toc-dropdown,
+  #active-section-nav .toc-jump-wrap.open .toc-dropdown {
+    max-height: 240px;
+    opacity: 1;
+    margin-top: 0.45rem;
+    padding-top: 0.45rem;
+    border-top-color: #1e293b;
+  }
+  #active-section-nav .toc-dropdown a {
+    display: block;
+    padding: 4px 6px;
+    margin: 2px 0;
+    font-size: 0.76rem;
+    line-height: 1.3;
+    border-radius: 4px;
+    color: #94a3b8;
+    text-decoration: none;
+  }
+  #active-section-nav .toc-dropdown a:hover {
+    background: rgba(59, 130, 246, 0.14);
+    color: #f8fafc;
+  }
+  #active-section-nav .toc-dropdown a.is-active {
+    color: var(--neon-cyan);
+    font-weight: 700;
+    background: rgba(6, 182, 212, 0.1);
+  }
+</style>
+
+
 <script>
 (function() {
   const sections = [];
@@ -7,6 +51,7 @@
 
   h2List.forEach((h2) => {
     const wrapper = h2.closest("section.level2");
+    const secId = h2.id || (wrapper && wrapper.id) || "";
     let subLinks = [];
     let lastEl = h2;
 
@@ -39,10 +84,11 @@
     footer.appendChild(backLink);
     lastEl.insertAdjacentElement("afterend", footer);
 
-    sections.push({ h2, subLinks });
+    sections.push({ h2, id: secId, title: h2.textContent.trim(), subLinks });
   });
 
   const sideNav = document.getElementById("active-section-nav");
+  let lastRenderedIndex = -1;
 
   function updateSideNav() {
     if (!sections.length) {
@@ -56,34 +102,67 @@
       return;
     }
 
-    let current = sections.at(0);
+    let currentIndex = 0;
     const atBottom = (window.innerHeight + window.scrollY) >= (document.body.offsetHeight - 40);
 
     if (atBottom) {
-      current = sections.at(-1);
+      currentIndex = sections.length - 1;
     } else {
-      for (const sec of sections) {
+      sections.forEach((sec, idx) => {
         if (sec.h2.getBoundingClientRect().top <= 260) {
-          current = sec;
+          currentIndex = idx;
         }
-      }
+      });
     }
 
+    const current = sections[currentIndex];
+
     if (current.subLinks.length) {
+      sideNav.style.display = "block";
+      sideNav.style.opacity = "1";
+      sideNav.style.pointerEvents = "auto";
+
+      // Only rebuild DOM when switching sections so hover state stays rock-solid
+      if (currentIndex === lastRenderedIndex) return;
+      lastRenderedIndex = currentIndex;
+
+      const prevSec = currentIndex > 0 ? sections[currentIndex - 1] : null;
+      const nextSec = currentIndex < sections.length - 1 ? sections[currentIndex + 1] : null;
+
       const items = current.subLinks
         .map(l => '<a href="#' + l.id + '">' + l.text + '</a>')
         .join("");
 
+      const allSectionsList = sections
+        .filter(s => s.id)
+        .map((s, idx) => '<a href="#' + s.id + '" class="' + (idx === currentIndex ? 'is-active' : '') + '">' + s.title + '</a>')
+        .join("");
+
+      const prevHtml = prevSec && prevSec.id
+        ? '<a href="#' + prevSec.id + '" title="Previous Section" style="flex:1; text-align:center; padding:2px 4px; color:var(--neon-blue); font-weight:600; margin:0; font-size:0.8rem;">← Prev</a>'
+        : '<span style="flex:1; text-align:center; padding:2px 4px; color:#475569; font-size:0.8rem; opacity:0.45; cursor:default;">← Prev</span>';
+
+      const nextHtml = nextSec && nextSec.id
+        ? '<a href="#' + nextSec.id + '" title="Next Section" style="flex:1; text-align:center; padding:2px 4px; color:var(--neon-blue); font-weight:600; margin:0; font-size:0.8rem;">Next →</a>'
+        : '<span style="flex:1; text-align:center; padding:2px 4px; color:#475569; font-size:0.8rem; opacity:0.45; cursor:default;">Next →</span>';
+
       sideNav.innerHTML =
-        '<div class="side-title">In This Section</div>' +
+        '<div class="side-title" style="line-height:1.35; margin-bottom:0.55rem;">' + current.title + '</div>' +
         items +
         '<div style="margin-top:0.6rem; padding-top:0.5rem; border-top:1px solid #1e293b;">' +
-        '<a href="#TOC" style="color:var(--neon-blue); font-weight:600; margin:0;">↑ Chapter Contents</a>' +
+        '<div style="display:flex; align-items:center; margin-bottom:0.35rem;">' +
+        prevHtml +
+        '<span style="color:#334155; font-size:0.75rem;">|</span>' +
+        nextHtml +
+        '</div>' +
+        '<div class="toc-jump-wrap">' +
+        '<a href="#TOC" style="display:block; text-align:center; color:var(--neon-blue); font-weight:600; margin:0; font-size:0.82rem;">↑ Chapter Contents ▾</a>' +
+        '<div class="toc-dropdown">' +
+        allSectionsList +
+        '</div>' +
+        '</div>' +
         '</div>';
 
-      sideNav.style.display = "block";
-      sideNav.style.opacity = "1";
-      sideNav.style.pointerEvents = "auto";
     } else {
       sideNav.style.opacity = "0";
       sideNav.style.pointerEvents = "none";

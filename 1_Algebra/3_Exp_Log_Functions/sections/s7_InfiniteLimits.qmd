@@ -1,0 +1,388 @@
+## 7. Limits at Infinity and Growth Hierarchies {#sec-analysis-infinite-limits}
+
+Now that we can solve equations and inequalities and differentiate any exponential or logarithmic expression, we turn to **end-behavior limits** as $x \to +\infty$ and $x \to -\infty$. When polynomials, exponentials ($e^x$), and logarithms ($\ln(x)$) compete inside the same fraction or product, indeterminate forms such as $\frac{\infty}{\infty}$ or $0 \cdot \infty$ appear constantly. By ranking these function families in a strict **growth hierarchy**, we can read off limits at infinity cleanly and pinpoint every horizontal asymptote.
+
+### Basic End-Behavior Limits & The Growth Hierarchy
+
+Before comparing mixed expressions, keep the baseline end-behavior of $e^x$, $e^{-x}$, and $\ln(x)$—along with their universal speed ranking—firmly in mind:
+
+::: {.block-theorem}
+**Fundamental Limits & The Growth Hierarchy Theorem**
+
+1. **Baseline Limits at Infinity:**
+   $$\lim_{x \to +\infty} e^x = +\infty \qquad \lim_{x \to -\infty} e^x = 0 \qquad \lim_{x \to +\infty} e^{-x} = 0 \qquad \lim_{x \to +\infty} \ln(x) = +\infty$$
+2. **Universal Growth Hierarchy ($e^{ax} \gg x^n \gg \ln(x)$):**  
+   For any positive exponent $n > 0$ and positive rate $a > 0$, exponential growth dominates every power of $x$, which in turn dominates logarithmic growth as $x \to +\infty$:
+
+   $$\lim_{x \to +\infty} \frac{e^{ax}}{x^n} = +\infty \quad \Longleftrightarrow \quad \lim_{x \to +\infty} \frac{x^n}{e^{ax}} = 0$$
+   $$\lim_{x \to +\infty} \frac{x^n}{\ln(x)} = +\infty \quad \Longleftrightarrow \quad \lim_{x \to +\infty} \frac{\ln(x)}{x^n} = 0$$
+3. **General Base-$b$ Extensions ($b > 1$ vs. $0 < b < 1$):** 
+
+   * For **$b > 1$**: $\lim_{x \to +\infty} b^x = +\infty$, $\lim_{x \to -\infty} b^x = 0$, and $b^x \gg x^n$ ($\lim_{x \to +\infty} \dfrac{x^n}{b^x} = 0$).
+   * For **$0 < b < 1$**: $\lim_{x \to +\infty} b^x = 0$ and $\lim_{x \to -\infty} b^x = +\infty$.
+:::
+
+
+::: {.block-preview}
+**🧭 The Dominant-Term Factoring Strategy**
+
+When evaluating $\lim_{x \to +\infty} \dfrac{\text{Top}}{\text{Bottom}}$ where multiple families compete:
+
+1. **Identify the fastest-growing term** according to the hierarchy $e^{ax} \gg x^n \gg \ln(x)$.
+2. **Factor out that dominant term** from both the numerator and the denominator.
+3. **Cancel the common dominant factor** and send every remaining lower-order ratio to **$0$**.
+:::
+
+::: {.block-attention}
+**🚨 Two Classic Infinity Traps ($0 \cdot \infty$ and $x \to -\infty$)**
+
+1. **Never Treat $0 \cdot \infty$ as $0$:**  
+   In a product like $\lim_{x \to +\infty} x^2 e^{-x}$, the factor $x^2 \to +\infty$ fights against $e^{-x} \to 0$. Always rewrite negative exponents as fractions first: $x^2 e^{-x} = \dfrac{x^2}{e^x} \to 0$ because $e^x$ wins the race.
+2. **Watch the Sign on $x \to -\infty$:**  
+   The growth hierarchy $e^x \gg x^n$ applies as **$x \to +\infty$**. When evaluating a limit as **$x \to -\infty$**, substitute **$u = -x$** so that $u \to +\infty$ before applying the hierarchy rules!
+:::
+
+```{=html}
+<!-- 🚀 INTERACTIVE LAB: GROWTH HIERARCHY RACE (e^x vs x^2 vs ln(x)) -->
+<div class="visual-wrapper">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.94rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+    🚀 INTERACTIVE LAB: THE GROWTH HIERARCHY RACE AS x → +∞
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 560px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Slide <strong style="color: var(--neon-amber);">x</strong> forward to watch <strong style="color: var(--neon-green);">eˣ</strong> overtake <strong style="color: var(--neon-cyan);">x²</strong> and leave <strong style="color: #a855f7;">ln(x)</strong> behind—driving both ratios <strong style="color: var(--neon-cyan);">x² / eˣ</strong> and <strong style="color: #a855f7;">ln(x) / x²</strong> straight to <strong style="color: var(--neon-amber);">0</strong>.
+  </div>
+
+  <div style="width: 100%; max-width: 520px; margin-bottom: 10px;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="s7-race-x" class="readout-badge" style="color: var(--neon-amber);">x = 3.0</span>
+      <span id="s7-race-r1" class="readout-badge" style="color: var(--neon-cyan);">x² / eˣ = 0.448</span>
+      <span id="s7-race-r2" class="readout-badge" style="color: #a855f7;">ln(x) / x² = 0.122</span>
+    </div>
+    <input id="s7-race-slider" class="slider-control" type="range" min="1.0" max="10.0" step="0.2" value="3.0" />
+  </div>
+
+  <div id="s7-race-bars" style="width: 100%; max-width: 540px; background: #0b132b; border: 1px solid #1e293b; border-radius: 8px; padding: 12px 16px;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("s7-race-slider");
+  const xOut = document.getElementById("s7-race-x");
+  const r1Out = document.getElementById("s7-race-r1");
+  const r2Out = document.getElementById("s7-race-r2");
+  const barsEl = document.getElementById("s7-race-bars");
+
+  function fmt(v) {
+    if (v >= 1000) return v.toFixed(0);
+    if (v >= 10) return v.toFixed(1);
+    return v.toFixed(3);
+  }
+
+  function renderRace() {
+    const x = parseFloat(slider.value);
+    const vExp = Math.exp(x);
+    const vPow = x * x;
+    const vLog = Math.log(x);
+
+    const ratio1 = vPow / vExp;
+    const ratio2 = vLog / vPow;
+
+    xOut.textContent = `x = ${x.toFixed(1)}`;
+    r1Out.textContent = `x² / eˣ = ${ratio1 < 0.001 ? ratio1.toExponential(1) : ratio1.toFixed(3)}`;
+    r2Out.textContent = `ln(x) / x² = ${ratio2.toFixed(3)}`;
+
+    const maxVal = Math.max(vExp, vPow, 1);
+    const wExp = Math.max(4, Math.min(100, (vExp / maxVal) * 100));
+    const wPow = Math.max(3, Math.min(100, (vPow / maxVal) * 100));
+    const wLog = Math.max(2, Math.min(100, (vLog / maxVal) * 100));
+
+    barsEl.innerHTML = `
+      <div style="margin-bottom: 10px;">
+        <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 3px;">
+          <span style="color: #10b981; font-weight: 700;">1. Exponential: eˣ</span>
+          <span style="color: #10b981; font-family: monospace; font-weight: 700;">${fmt(vExp)}</span>
+        </div>
+        <div style="background: #1e293b; height: 9px; border-radius: 5px; overflow: hidden;">
+          <div style="width: ${wExp.toFixed(1)}%; height: 100%; background: #10b981; transition: width 0.1s;"></div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 10px;">
+        <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 3px;">
+          <span style="color: #06b6d4; font-weight: 700;">2. Polynomial: x²</span>
+          <span style="color: #06b6d4; font-family: monospace; font-weight: 700;">${fmt(vPow)}</span>
+        </div>
+        <div style="background: #1e293b; height: 9px; border-radius: 5px; overflow: hidden;">
+          <div style="width: ${wPow.toFixed(1)}%; height: 100%; background: #06b6d4; transition: width 0.1s;"></div>
+        </div>
+      </div>
+
+      <div>
+        <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 3px;">
+          <span style="color: #a855f7; font-weight: 700;">3. Logarithmic: ln(x)</span>
+          <span style="color: #a855f7; font-family: monospace; font-weight: 700;">${fmt(vLog)}</span>
+        </div>
+        <div style="background: #1e293b; height: 9px; border-radius: 5px; overflow: hidden;">
+          <div style="width: ${wLog.toFixed(1)}%; height: 100%; background: #a855f7; transition: width 0.1s;"></div>
+        </div>
+      </div>
+    `;
+  }
+
+  slider.addEventListener("input", renderRace);
+  renderRace();
+})();
+</script>
+```
+
+### Worked Examples
+
+::: {.block-example}
+**Example 1: Exponential vs. Polynomial Dominance ($x \to +\infty$)**
+
+Evaluate the following limit at infinity:
+$$
+\lim_{x \to +\infty} \frac{e^x - 4x^3}{2e^x + x^5}
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Identify the dominant term**  
+This expression produces the indeterminate form $\dfrac{\infty}{\infty}$. By the growth hierarchy $e^x \gg x^n$, the exponential term **$e^x$** dominates both $x^3$ and $x^5$.
+
+**Step 2: Factor out $e^x$ from numerator and denominator**  
+$$
+\lim_{x \to +\infty} \frac{e^x\left(1 - \dfrac{4x^3}{e^x}\right)}{e^x\left(2 + \dfrac{x^5}{e^x}\right)} = \lim_{x \to +\infty} \frac{1 - \dfrac{4x^3}{e^x}}{2 + \dfrac{x^5}{e^x}}
+$$
+
+**Step 3: Apply the growth hierarchy limits**  
+Since $\lim_{x \to +\infty} \dfrac{x^3}{e^x} = 0$ and $\lim_{x \to +\infty} \dfrac{x^5}{e^x} = 0$:
+$$
+\lim_{x \to +\infty} \frac{e^x - 4x^3}{2e^x + x^5} = \frac{1 - 4(0)}{2 + 0} = \frac{1}{2}
+$$
+:::
+:::
+
+::: {.block-example}
+**Example 2: Polynomial vs. Logarithmic Dominance ($x \to +\infty$)**
+
+Evaluate the following limit at infinity:
+$$
+\lim_{x \to +\infty} \frac{5x^2 + 3\ln(x)}{2x^2 - \ln(x)}
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Identify the dominant term**  
+By the growth hierarchy $x^2 \gg \ln(x)$, the polynomial power **$x^2$** grows vastly faster than $\ln(x)$.
+
+**Step 2: Factor out $x^2$ from numerator and denominator**  
+$$
+\lim_{x \to +\infty} \frac{x^2\left(5 + \dfrac{3\ln(x)}{x^2}\right)}{x^2\left(2 - \dfrac{\ln(x)}{x^2}\right)} = \lim_{x \to +\infty} \frac{5 + 3 \cdot \dfrac{\ln(x)}{x^2}}{2 - \dfrac{\ln(x)}{x^2}}
+$$
+
+**Step 3: Send the lower-order logarithmic ratio to $0$**  
+Because $\lim_{x \to +\infty} \dfrac{\ln(x)}{x^2} = 0$:
+$$
+\lim_{x \to +\infty} \frac{5x^2 + 3\ln(x)}{2x^2 - \ln(x)} = \frac{5 + 3(0)}{2 - 0} = \frac{5}{2}
+$$
+:::
+:::
+
+::: {.block-example}
+**Example 3: Resolving $0 \cdot \infty$ at $x \to -\infty$ via Substitution**
+
+Evaluate the following limit as $x \to -\infty$:
+$$
+\lim_{x \to -\infty} (x^2 + 3x)e^x
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Recognize the $0 \cdot \infty$ indeterminate form**  
+As $x \to -\infty$, we have $(x^2 + 3x) \to +\infty$ while $e^x \to 0$.
+
+**Step 2: Substitute $u = -x$ so that $u \to +\infty$**  
+Replacing $x = -u$ converts the limit into a standard $+\infty$ growth-hierarchy ratio:
+$$
+\lim_{x \to -\infty} (x^2 + 3x)e^x = \lim_{u \to +\infty} \big((-u)^2 + 3(-u)\big)e^{-u} = \lim_{u \to +\infty} \frac{u^2 - 3u}{e^u}
+$$
+
+**Step 3: Split and apply $\lim_{u \to +\infty} \dfrac{u^n}{e^u} = 0$**  
+$$
+\lim_{u \to +\infty} \left(\frac{u^2}{e^u} - 3 \cdot \frac{u}{e^u}\right) = 0 - 3(0) = 0
+$$
+*(Geometrically, this proves that $y = 0$ is the left-hand horizontal asymptote of $f(x) = (x^2 + 3x)e^x$.)*
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Baseline Exponential & Logarithmic End-Behavior**
+
+Evaluate each basic limit at infinity directly:
+
+::: {.grid-2}
+1. $\lim_{x \to +\infty} \big(3e^{-x} - 4\big)$
+2. $\lim_{x \to -\infty} \big(2e^x + 5\big)$
+3. $\lim_{x \to +\infty} \frac{6}{\ln(x)}$
+4. $\lim_{x \to +\infty} \big(e^{2x} - e^x\big)$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+
+1. $3(0) - 4 = -4$
+2. $2(0) + 5 = 5$
+3. $\dfrac{6}{+\infty} = 0$
+4. Factor out $e^{2x}$: $\lim_{x \to +\infty} e^{2x}\big(1 - e^{-x}\big) = (+\infty)(1 - 0) = +\infty$
+
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Growth Hierarchy Ratios ($e^{ax} \gg x^n \gg \ln(x)$)**
+
+Apply the universal growth hierarchy to evaluate each limit as $x \to +\infty$:
+
+::: {.grid-2}
+1. $\lim_{x \to +\infty} \frac{4x^5}{e^{2x}}$
+2. $\lim_{x \to +\infty} \frac{e^{3x}}{x^{10}}$
+3. $\lim_{x \to +\infty} \frac{\ln(x)}{\sqrt{x}}$
+4. $\lim_{x \to +\infty} \frac{x^3}{\big(\ln(x)\big)^2}$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $0$ *(exponential $e^{2x}$ dominates $x^5$)*
+2. $+\infty$ *(exponential $e^{3x}$ dominates $x^{10}$)*
+3. $0$ *(fractional power $x^{1/2}$ dominates $\ln(x)$)*
+4. $+\infty$ *(polynomial power $x^3$ dominates any power of $\ln(x)$)*
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Dominant-Term Factoring in Mixed Fractions**
+
+Factor out the fastest-growing term from numerator and denominator to find each limit:
+
+::: {.grid-2}
+1. $\lim_{x \to +\infty} \frac{3e^x + x^4}{e^x - 2x^2}$
+2. $\lim_{x \to +\infty} \frac{4x - 5\ln(x)}{2x + 3\ln(x)}$
+3. $\lim_{x \to +\infty} \frac{x^2 + e^x}{3e^{2x} - x}$
+4. $\lim_{x \to +\infty} \frac{\ln(x) + 4}{x - \ln(x)}$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+
+1. Factor $e^x$: $\dfrac{3 + 0}{1 - 0} = 3$
+2. Factor $x$: $\dfrac{4 - 0}{2 + 0} = 2$
+3. Factor $e^{2x}$: $\lim_{x \to +\infty} \dfrac{\frac{x^2}{e^{2x}} + e^{-x}}{3 - \frac{x}{e^{2x}}} = \dfrac{0 + 0}{3 - 0} = 0$
+4. Factor $x$: $\dfrac{0 + 0}{1 - 0} = 0$
+
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Handling $x \to -\infty$ via Substitution ($u = -x$)**
+
+Substitute $u = -x$ ($u \to +\infty$) carefully to resolve each limit as $x \to -\infty$:
+
+::: {.grid-2}
+1. $\lim_{x \to -\infty} x e^x$
+2. $\lim_{x \to -\infty} (2x^3 - 5x)e^{2x}$
+3. $\lim_{x \to -\infty} \frac{e^x + x}{2x - 1}$
+4. $\lim_{x \to -\infty} \frac{3x^2}{e^{-x} + x^2}$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+
+1. $\lim_{u \to +\infty} \dfrac{-u}{e^u} = 0$
+2. $\lim_{u \to +\infty} \dfrac{-2u^3 + 5u}{e^{2u}} = 0$
+3. Since $e^x \to 0$ as $x \to -\infty$, divide by $x$: $\dfrac{0 + 1}{2 - 0} = \dfrac{1}{2}$
+4. With $u = -x$: $\lim_{u \to +\infty} \dfrac{3u^2}{e^u + u^2} = 0$ *(since $e^u \gg u^2$)*
+
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: [Advanced Challenge] Horizontal Asymptote & Peak of $f(x) = x e^{-x}$**
+
+Consider the function $f(x) = x e^{-x}$ defined on $\mathbb{R}$.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px;">
+    EXERCISE 5 GRAPH: f(x) = x · e⁻ˣ
+  </div>
+  <svg viewBox="-115 -85 245 160" width="100%" style="max-width: 360px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="s7-ex5-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+        <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+      </pattern>
+    </defs>
+    <!-- Scale: sx = 32px per x-unit (-2.2 to 4.5), sy = 64px per y-unit (-0.9 to 1.0) -->
+    <rect x="-70" y="-68" width="214" height="128" fill="url(#s7-ex5-grid)" />
+
+    <!-- Right-Hand Horizontal Asymptote y = 0 -->
+    <line x1="0" y1="0" x2="144" y2="0" stroke="#10b981" stroke-width="2" stroke-dasharray="5,4"/>
+    <text x="140" y="-8" fill="#10b981" font-size="9" font-weight="bold" text-anchor="end">Right HA: y = 0</text>
+
+    <!-- Axes -->
+    <line x1="-70" y1="0" x2="144" y2="0" stroke="#64748b" stroke-width="1.3"/>
+    <line x1="0" y1="-68" x2="0" y2="60" stroke="#64748b" stroke-width="1.5"/>
+    <text x="150" y="4" fill="#94a3b8" font-size="10.5" font-weight="bold">x</text>
+    <text x="8" y="-58" fill="#06b6d4" font-size="10.5" font-weight="bold">y = x e⁻ˣ</text>
+
+    <!-- Ticks -->
+    <text x="32" y="14" fill="#f59e0b" font-size="9.5" font-weight="bold" text-anchor="middle">1</text>
+    <text x="64" y="14" fill="#94a3b8" font-size="9.5" text-anchor="middle">2</text>
+    <text x="96" y="14" fill="#94a3b8" font-size="9.5" text-anchor="middle">3</text>
+    <text x="128" y="14" fill="#94a3b8" font-size="9.5" text-anchor="middle">4</text>
+
+    <!-- Smooth Curve f(x) = x * e^(-x) on [-0.55, 4.4] -->
+    <path d="M -17.6 61.0 C -9.0 30.0 -4.0 14.0 0.0 0.0 C 12.0 -18.0 22.0 -23.5 32.0 -23.5 C 52.0 -23.5 84.0 -7.0 140.8 -3.5"
+          fill="none" stroke="#06b6d4" stroke-width="2.8" stroke-linecap="round"/>
+
+    <!-- Origin & Global Max (1, 1/e) -->
+    <circle cx="0" cy="0" r="4" fill="#06b6d4" stroke="#090d16" stroke-width="1.3"/>
+    <circle cx="32" cy="-23.5" r="4.5" fill="#f59e0b" stroke="#090d16" stroke-width="1.4"/>
+    <text x="38" y="-31" fill="#f59e0b" font-size="9.5" font-weight="bold">Max (1, 1/e)</text>
+  </svg>
+</div>
+```
+
+1. Evaluate $\lim_{x \to +\infty} f(x)$ and $\lim_{x \to -\infty} f(x)$ to determine any **Horizontal Asymptotes** of $f(x)$.
+2. Compute $f'(x)$ and find the exact coordinates of the **Global Maximum** of $f(x)$ before the curve decays toward its right-hand horizontal asymptote.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. As $x \to +\infty$, $\lim_{x \to +\infty} \dfrac{x}{e^x} = 0 \implies y = 0$ is a right-hand Horizontal Asymptote. As $x \to -\infty$, $x \to -\infty$ and $e^{-x} \to +\infty$, so $\lim_{x \to -\infty} x e^{-x} = -\infty$ (no left-hand asymptote). <br>
+2. $f'(x) = 1 \cdot e^{-x} + x(-e^{-x}) = (1 - x)e^{-x} = 0 \implies x = 1$, giving the Global Maximum $\left(1, \, \dfrac{1}{e}\right)$.
+</div>
+</details>
+:::

@@ -1,0 +1,456 @@
+## 10. Curve Sketching and Asymptotes {#sec-analysis-curve-sketching}
+
+We bring together every analytical tool from Sections 1 through 9—domains, intercepts, symmetry, limits, first derivatives, and second derivatives—to sketch complete, accurate graphs of complex functions by hand. Before assembling our step-by-step blueprint, we first study how curves behave near infinite breaks and at the far edges of the coordinate plane.
+
+### Asymptotes and Infinite End-Behavior
+
+An <span class="kw-inline">asymptote</span> is a straight boundary line that a curve approaches infinitely closely without ever merging into it as either $x$ or $y$ heads toward $\pm\infty$. In this course, rational functions display two types of asymptotic lines:
+
+::: {.block-definition}
+**Vertical and Horizontal Asymptotes**
+
+1. **Vertical Asymptote ($x = a$):** Occurs at a domain exclusion $x = a$ where the function explodes toward $+\infty$ or $-\infty$:
+   $$\lim_{x \to a^-} f(x) = \pm\infty \qquad \text{or} \qquad \lim_{x \to a^+} f(x) = \pm\infty$$
+2. **Horizontal Asymptote ($y = L$):** Occurs when the curve levels off toward a constant height $L$ at the far left or far right edges of the graph:
+   $$\lim_{x \to +\infty} f(x) = L \qquad \text{or} \qquad \lim_{x \to -\infty} f(x) = L$$
+:::
+
+::: {.block-attention}
+**🚨 The Hole vs. Vertical Asymptote Trap ($\frac{0}{0}$ vs. $\frac{c}{0}$)**
+
+Never assume every value that makes the denominator equal to zero creates a vertical asymptote! Always test the numerator at $x = a$ as well:
+
+* **Non-Zero Over Zero ($\dfrac{c}{0}$, $c \neq 0$):** The fraction blows up toward $\pm\infty$, creating a true **Vertical Asymptote** at $x = a$.
+* **Zero Over Zero ($\dfrac{0}{0}$):** A common factor $(x - a)$ cancels out between top and bottom, creating a **Removable Hole** (open circle) rather than a vertical wall!
+:::
+
+```{=html}
+<!-- 📈 INTERACTIVE ASYMPTOTE & END-BEHAVIOR EXPLORER -->
+<div class="visual-wrapper">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+    📈 INTERACTIVE LAB: VERTICAL &amp; HORIZONTAL ASYMPTOTES
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; text-align: center;">
+    Switch presets and drag <strong style="color: var(--neon-amber);">x</strong> to watch how the curve hugs its <strong style="color: #ef4444;">Vertical Asymptote</strong> near the pole and locks onto its <strong style="color: var(--neon-green);">Horizontal Asymptote</strong> as x → ±∞.
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 12px;">
+    <button id="s10-asym-p1" class="btn-action" style="padding: 6px 12px; font-size: 0.8rem;">
+      Preset 1: f(x) = (2x + 1)/(x − 1)
+    </button>
+    <button id="s10-asym-p2" style="background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 6px 12px; border-radius: 6px; font-weight: 600; font-size: 0.8rem; cursor: pointer;">
+      Preset 2: g(x) = 3/(x − 1)
+    </button>
+  </div>
+
+  <div style="width: 100%; max-width: 500px; margin-bottom: 10px;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="s10-asym-x" class="readout-badge" style="color: var(--neon-amber);">x = 2.80</span>
+      <span id="s10-asym-fx" class="readout-badge" style="color: var(--neon-cyan);">Curve = 3.67</span>
+      <span id="s10-asym-line" class="readout-badge" style="color: var(--neon-green);">HA: y = 2.00</span>
+    </div>
+    <input id="s10-asym-slider" class="slider-control" type="range" min="-3.8" max="5.4" step="0.05" value="2.80" />
+  </div>
+
+  <svg id="s10-asym-svg" viewBox="-150 -160 340 310" width="100%" style="max-width: 420px; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="s10-asym-status" style="margin-top: 10px; font-size: 0.85rem; font-weight: 600; text-align: center;"></div>
+</div>
+
+<script>
+(function() {
+  let preset = 1;
+  const slider = document.getElementById("s10-asym-slider");
+  const xOut = document.getElementById("s10-asym-x");
+  const fxOut = document.getElementById("s10-asym-fx");
+  const lineOut = document.getElementById("s10-asym-line");
+  const svg = document.getElementById("s10-asym-svg");
+  const statusEl = document.getElementById("s10-asym-status");
+  const b1 = document.getElementById("s10-asym-p1");
+  const b2 = document.getElementById("s10-asym-p2");
+
+  const sc = 34;
+
+  function setPreset(p) {
+    preset = p;
+    if (p === 1) {
+      b1.style.background = "var(--neon-blue)";
+      b1.style.color = "#090d16";
+      b1.style.border = "none";
+      b2.style.background = "#1e293b";
+      b2.style.color = "#f8fafc";
+      b2.style.border = "1px solid #334155";
+    } else {
+      b2.style.background = "var(--neon-blue)";
+      b2.style.color = "#090d16";
+      b2.style.border = "none";
+      b1.style.background = "#1e293b";
+      b1.style.color = "#f8fafc";
+      b1.style.border = "1px solid #334155";
+    }
+    renderAsym();
+  }
+
+  function evalCurve(x) {
+    if (preset === 1) return (2 * x + 1) / (x - 1);
+    return 3 / (x - 1);
+  }
+
+  function evalHA() {
+    return preset === 1 ? 2 : 0;
+  }
+
+  function renderAsym() {
+    const x = parseFloat(slider.value);
+    const nearPole = Math.abs(x - 1.0) < 0.08;
+    const yHA = evalHA();
+
+    xOut.textContent = `x = ${x.toFixed(2)}`;
+    lineOut.textContent = `HA: y = ${yHA.toFixed(2)}`;
+
+    if (nearPole) {
+      fxOut.style.color = "#ef4444";
+      fxOut.textContent = "Vertical Pole (x = 1)";
+      statusEl.style.color = "#ef4444";
+      statusEl.textContent = "🚨 Vertical Asymptote at x = 1: denominator hits 0 while numerator ≠ 0, sending f(x) → ±∞!";
+    } else {
+      const y = evalCurve(x);
+      const gap = Math.abs(y - yHA).toFixed(2);
+      fxOut.style.color = "#06b6d4";
+      fxOut.textContent = `Curve = ${y.toFixed(2)}`;
+      statusEl.style.color = "#10b981";
+      statusEl.textContent = `Vertical gap between curve and Horizontal Asymptote: |Δy| = ${gap} (shrinks to 0 as x → ±∞)`;
+    }
+
+    let leftPath = "", rightPath = "";
+    for (let t = -3.95; t <= 0.985; t += 0.015) {
+      const yt = evalCurve(t);
+      if (Math.abs(yt) <= 8) {
+        const px = (t * sc).toFixed(1);
+        const py = (-yt * sc).toFixed(1);
+        leftPath += (leftPath === "" ? `M ${px} ${py}` : ` L ${px} ${py}`);
+      }
+    }
+    for (let t = 1.015; t <= 5.55; t += 0.015) {
+      const yt = evalCurve(t);
+      if (Math.abs(yt) <= 8) {
+        const px = (t * sc).toFixed(1);
+        const py = (-yt * sc).toFixed(1);
+        rightPath += (rightPath === "" ? `M ${px} ${py}` : ` L ${px} ${py}`);
+      }
+    }
+
+    let trackerHtml = "";
+    if (!nearPole) {
+      const y = evalCurve(x);
+      if (Math.abs(y) <= 4.35) {
+        const px = x * sc;
+        const py = -y * sc;
+        const pyLine = -yHA * sc;
+        trackerHtml = `
+          <line x1="${px}" y1="${py}" x2="${px}" y2="${pyLine}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <circle cx="${px}" cy="${py}" r="5.5" fill="#f59e0b" stroke="#090d16" stroke-width="1.5"/>
+          <circle cx="${px}" cy="${pyLine}" r="4" fill="#10b981"/>
+        `;
+      }
+    }
+
+    svg.innerHTML = `
+      <defs>
+        <pattern id="s10-grid" width="34" height="34" patternUnits="userSpaceOnUse">
+          <path d="M 34 0 L 0 0 0 34" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+        </pattern>
+        <clipPath id="s10-clip">
+          <rect x="-135" y="-148" width="325" height="290" rx="4"/>
+        </clipPath>
+      </defs>
+      <rect x="-135" y="-148" width="325" height="290" fill="url(#s10-grid)" />
+
+      <!-- Axes -->
+      <line x1="-135" y1="0" x2="190" y2="0" stroke="#475569" stroke-width="1.5"/>
+      <line x1="0" y1="-148" x2="0" y2="142" stroke="#475569" stroke-width="1.5"/>
+      <text x="182" y="14" fill="#94a3b8" font-size="11" font-weight="bold">x</text>
+      <text x="8" y="-138" fill="#94a3b8" font-size="11" font-weight="bold">y</text>
+
+      <!-- Clipped Curves & Asymptotes -->
+      <g clip-path="url(#s10-clip)">
+        <line x1="${1 * sc}" y1="-148" x2="${1 * sc}" y2="142" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="5,4"/>
+        <line x1="-135" y1="${-yHA * sc}" x2="190" y2="${-yHA * sc}" stroke="#10b981" stroke-width="1.8" stroke-dasharray="5,4"/>
+
+        <path d="${leftPath}" fill="none" stroke="#3b82f6" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="${rightPath}" fill="none" stroke="#3b82f6" stroke-width="2.8" stroke-linecap="round"/>
+
+        ${trackerHtml}
+      </g>
+
+      <!-- Labels -->
+      <text x="${1 * sc + 6}" y="132" fill="#ef4444" font-size="10" font-weight="bold">VA: x = 1</text>
+      <text x="125" y="${-yHA * sc - 8}" fill="#10b981" font-size="10" font-weight="bold">HA: y = ${yHA}</text>
+    `;
+  }
+
+  b1.addEventListener("click", () => setPreset(1));
+  b2.addEventListener("click", () => setPreset(2));
+  slider.addEventListener("input", renderAsym);
+  renderAsym();
+})();
+</script>
+```
+
+### Finding Horizontal Asymptotes at Infinity
+
+To find the horizontal asymptote of a rational function $f(x) = \dfrac{P(x)}{Q(x)}$ as $x \to \pm\infty$, compare the highest power of $x$ in the numerator ($\deg P$) and the denominator ($\deg Q$)—or divide top and bottom by the highest power of $x$ in the denominator:
+
+::: {.block-theorem}
+**Horizontal Asymptote Degree Rules ($\lim_{x \to \pm\infty} \dfrac{a_n x^n + \dots}{b_m x^m + \dots}$)**
+
+* **Bottom-Heavy ($\deg P < \deg Q$):** The denominator grows faster than the numerator, pulling the fraction to zero $\implies$ **Horizontal Asymptote at $y = 0$**.
+* **Balanced Degrees ($\deg P = \deg Q$):** The highest-power terms dominate at infinity $\implies$ **Horizontal Asymptote at $y = \dfrac{a_n}{b_m}$** (the ratio of leading coefficients).
+* **Top-Heavy ($\deg P > \deg Q$):** The function grows toward $\pm\infty$ without leveling off $\implies$ **No Horizontal Asymptote**.
+:::
+
+### The 6-Step Master Curve Sketching Blueprint
+
+When asked to analyze and sketch a function $f(x)$ completely from scratch, follow this systematic checklist so no critical feature is missed:
+
+::: {.block-preview}
+**🗺️ The 6-Step Curve Sketching Checklist**
+
+1. **Domain ($\mathcal{D}_f$):** Identify any forbidden $x$-values — denominators     cannot equal $0$, expressions inside even roots must be $\ge 0$, and expressions inside logarithms ($\ln$) must be strictly positive ($> 0$).
+2. **Axis Intercepts:**
+   * **$y$-intercept:** Evaluate $f(0)$ (if $0 \in \mathcal{D}_f$).
+   * **$x$-intercepts (Roots):** Solve $f(x) = 0$.
+3. **Asymptotes & End-Behavior:**
+   * Compute one-sided limits near domain breaks to find **Vertical Asymptotes** ($x = a$) or **Holes**.
+   * Compute $\lim_{x \to \pm\infty} f(x)$ to find any **Horizontal Asymptotes** ($y = L$).
+4. **First Derivative & Variation Table ($f'(x)$):** Solve $f'(x) = 0$ to find stationary points, build the sign table of $f'(x)$, and classify every **Local Maximum** and **Local Minimum**.
+5. **Second Derivative & Concavity ($f''(x)$):** Solve $f''(x) = 0$ to locate **Inflection Points** and confirm concavity ($\cup$ vs. $\cap$). *(Mandatory on polynomials—even if a rational function has no inflection points, always state its concavity on each interval.)*
+6. **Assemble the Sketch:** Draw all dashed asymptotes first, plot intercepts, extrema, and inflection points, and connect them smoothly following your variation arrows.
+:::
+
+### Worked Examples
+
+::: {.block-example}
+**Example 1: Finding Vertical & Horizontal Asymptotes vs. Removable Holes**
+
+Determine the domain and find all vertical asymptotes, horizontal asymptotes, and removable holes for the rational function:
+$$
+f(x) = \frac{2x^2 - 8}{x^2 - x - 6}
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Factor the numerator and denominator completely**  
+Factor out $2$ on top (difference of squares) and factor the quadratic on the bottom:
+
+$$
+f(x) = \frac{2(x^2 - 4)}{(x - 3)(x + 2)} = \frac{2(x - 2)(x + 2)}{(x - 3)(x + 2)}
+$$
+Setting the original denominator to zero gives two domain exclusions: **$x = 3$** and **$x = -2$**, so $\mathcal{D}_f = \mathbb{R} \setminus \{-2, 3\}$.
+
+**Step 2: Classify $x = -2$ and $x = 3$ (Hole vs. Vertical Asymptote)**  
+
+* **At $x = -2$:** Plugging in $x = -2$ produces $\dfrac{0}{0}$, and $(x + 2)$ cancels out cleanly to leave $f(x) = \dfrac{2(x - 2)}{x - 3}$ for $x \neq -2$. Evaluating the simplified expression at $x = -2$ gives:
+  $$\lim_{x \to -2} f(x) = \frac{2(-2 - 2)}{-2 - 3} = \frac{-8}{-5} = \frac{8}{5}$$
+  Therefore, there is a **Removable Hole** at $\left(-2, \, \dfrac{8}{5}\right)$.
+* **At $x = 3$:** Plugging $x = 3$ into the simplified fraction gives $\dfrac{2}{0}$ ($c \neq 0$), so **$x = 3$** is a **Vertical Asymptote**.
+
+**Step 3: Compute the limit at infinity for the Horizontal Asymptote**  
+Because the numerator and denominator have balanced degrees ($\deg P = \deg Q = 2$), take the ratio of the leading coefficients:
+$$
+\lim_{x \to \pm\infty} \frac{2x^2 - 8}{x^2 - x - 6} = \frac{2}{1} = 2
+$$
+Therefore, **$y = 2$** is the **Horizontal Asymptote**.
+:::
+:::
+
+::: {.block-example}
+**Example 2: Complete 6-Step Curve Sketch**
+
+Perform a complete analytical study and sketch the graph of the rational function:
+$$
+f(x) = \frac{2x}{x - 1}
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Domain**  
+The denominator vanishes when $x - 1 = 0$, so $x = 1$ is excluded:
+
+$$
+\mathcal{D}_f = \mathbb{R} \setminus \{1\} = (-\infty, 1) \cup (1, +\infty)
+$$
+
+**Step 2: Axis Intercepts** 
+
+* **$y$-intercept:** $f(0) = \dfrac{2(0)}{0 - 1} = 0 \implies (0, 0)$.
+* **$x$-intercept:** Setting $2x = 0$ gives $x = 0 \implies (0, 0)$ is the only intercept.
+
+**Step 3: Asymptotes & End-Behavior**  
+
+* **Vertical Asymptote at $x = 1$:** Plugging in $x = 1$ yields $\dfrac{2}{0}$ ($c \neq 0$). Checking one-sided signs:
+  $$\lim_{x \to 1^-} \frac{2x}{x - 1} = -\infty \qquad \text{and} \qquad \lim_{x \to 1^+} \frac{2x}{x - 1} = +\infty$$
+* **Horizontal Asymptote:** Since numerator and denominator have equal degree ($\deg P = \deg Q = 1$), take the ratio of leading coefficients:
+  $$\lim_{x \to \pm\infty} \frac{2x}{x - 1} = \frac{2}{1} = 2 \implies y = 2$$
+
+**Step 4: First Derivative & Variation Table**  
+Apply the Quotient Rule to $f(x) = \dfrac{2x}{x - 1}$:
+
+$$
+f'(x) = \frac{2(x - 1) - 2x(1)}{(x - 1)^2} = \frac{-2}{(x - 1)^2}
+$$
+Because $-2 < 0$ and $(x - 1)^2 > 0$ for all $x \neq 1$, we have **$f'(x) < 0$ everywhere on $\mathcal{D}_f$** (strictly decreasing on both branches, with **no stationary points**):
+
+| Interval | $(-\infty, 1)$ | $x = 1$ | $(1, +\infty)$ |
+|:---|:---:|:---:|:---:|
+| **Sign of $f'(x)$** | $-$ | $\parallel$ | $-$ |
+| **Behavior of $f(x)$** | $\searrow$ | **VA** | $\searrow$ |
+
+**Step 5: Second Derivative & Concavity**  
+Rewriting $f'(x) = -2(x - 1)^{-2}$ and differentiating again gives:
+
+$$
+f''(x) = \frac{4}{(x - 1)^3}
+$$
+Since $f''(x) \neq 0$ everywhere, there are **no inflection points**: the curve is **concave down ($\cap$)** for $x < 1$ and **concave up ($\cup$)** for $x > 1$.
+
+**Step 6: Finished Curve Sketch**
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0 4px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px;">
+    COMPLETE SKETCH OF f(x) = 2x / (x − 1)
+  </div>
+  <svg viewBox="-155 -175 330 300" width="100%" style="max-width: 400px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="s10-ex2-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+        <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+      </pattern>
+      <clipPath id="s10-ex2-clip">
+        <rect x="-140" y="-160" width="300" height="270" rx="4"/>
+      </clipPath>
+    </defs>
+    <!-- Scale: sx = 32px per x-unit (-4.3 to 5), sy = 32px per y-unit (-3.4 to 5) -->
+    <rect x="-140" y="-160" width="300" height="270" fill="url(#s10-ex2-grid)" />
+
+    <!-- Axes -->
+    <line x1="-140" y1="0" x2="160" y2="0" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="0" y1="-160" x2="0" y2="110" stroke="#64748b" stroke-width="1.5"/>
+    <text x="152" y="14" fill="#94a3b8" font-size="10.5" font-weight="bold">x</text>
+    <text x="8" y="-150" fill="#94a3b8" font-size="10.5" font-weight="bold">y</text>
+
+    <!-- Ticks -->
+    <text x="-64" y="14" fill="#94a3b8" font-size="9.5" text-anchor="middle">−2</text>
+    <text x="24" y="14" fill="#ef4444" font-size="10" font-weight="bold" text-anchor="end">1</text>
+    <text x="64" y="14" fill="#94a3b8" font-size="9.5" text-anchor="middle">2</text>
+    <text x="128" y="14" fill="#94a3b8" font-size="9.5" text-anchor="middle">4</text>
+    <text x="-7" y="-60" fill="#10b981" font-size="10" font-weight="bold" text-anchor="end">2</text>
+    <text x="-7" y="-124" fill="#94a3b8" font-size="9.5" text-anchor="end">4</text>
+
+    <g clip-path="url(#s10-ex2-clip)">
+      <!-- Vertical Asymptote x = 1 (px = 32) -->
+      <line x1="32" y1="-160" x2="32" y2="110" stroke="#ef4444" stroke-width="1.7" stroke-dasharray="5,4"/>
+
+      <!-- Horizontal Asymptote y = 2 (py = -64) -->
+      <line x1="-140" y1="-64" x2="160" y2="-64" stroke="#10b981" stroke-width="1.7" stroke-dasharray="5,4"/>
+
+      <!-- Smooth Left Branch (x < 1) -->
+      <path d="M -140.8 -52.1 L -112.0 -49.8 L -96.0 -48.0 L -80.0 -45.7 L -64.0 -42.7 L -48.0 -38.4 L -32.0 -32.0 L -24.0 -27.4 L -16.0 -21.3 L -8.0 -12.8 L 0.0 0.0 L 4.0 9.1 L 8.0 21.3 L 12.0 38.4 L 16.0 64.0 L 17.6 78.2 L 19.2 96.0 L 20.8 118.9"
+            fill="none" stroke="#3b82f6" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Smooth Right Branch (x > 1) -->
+      <path d="M 48.0 -192.0 L 51.2 -170.7 L 54.4 -154.7 L 56.0 -149.3 L 59.2 -139.3 L 64.0 -128.0 L 70.4 -117.3 L 80.0 -106.7 L 89.6 -100.0 L 96.0 -96.0 L 112.0 -89.6 L 128.0 -85.3 L 144.0 -82.3 L 160.0 -80.0"
+            fill="none" stroke="#3b82f6" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Asymptote Labels -->
+    <text x="38" y="100" fill="#ef4444" font-size="9.5" font-weight="bold">VA: x = 1</text>
+    <text x="-134" y="-71" fill="#10b981" font-size="9.5" font-weight="bold">HA: y = 2</text>
+
+    <!-- Key Plotted Points -->
+    <circle cx="0" cy="0" r="4.5" fill="#06b6d4" stroke="#090d16" stroke-width="1.4"/>
+    <text x="-7" y="14" fill="#06b6d4" font-size="9.5" font-weight="bold" text-anchor="end">(0, 0)</text>
+
+    <circle cx="64" cy="-128" r="4.5" fill="#f59e0b" stroke="#090d16" stroke-width="1.4"/>
+    <text x="71" y="-131" fill="#f59e0b" font-size="9.5" font-weight="bold">(2, 4)</text>
+  </svg>
+</div>
+```
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Identifying Vertical & Horizontal Asymptotes**
+
+For each rational function below, state its domain $\mathcal{D}_f$ and find the exact equations of all **Vertical Asymptotes** and **Horizontal Asymptotes**:
+
+::: {.grid-2}
+1. $f(x) = \dfrac{3x - 6}{x + 2}$
+2. $g(x) = \dfrac{5}{2x - 4}$
+3. $h(x) = \dfrac{4x}{x^2 - 9}$
+4. $k(x) = \dfrac{2x^2 + 1}{x^2 - 1}$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. Domain: $\mathbb{R} \setminus \{-2\}$ <br> VA: $x = -2$; HA: $y = 3$
+2. Domain: $\mathbb{R} \setminus \{2\}$ <br> VA: $x = 2$; HA: $y = 0$
+3. Domain: $\mathbb{R} \setminus \{-3, 3\}$ <br> VAs: $x = -3$ and $x = 3$; HA: $y = 0$
+4. Domain: $\mathbb{R} \setminus \{-1, 1\}$ <br> VAs: $x = -1$ and $x = 1$; HA: $y = 2$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Full Analytical Curve Sketching**
+
+Apply the **6-Step Curve Sketching Blueprint** (domain, intercepts, asymptotes, $f'(x)$ variation table, $f''(x)$ concavity, and sketch) to each function below:
+
+::: {.grid-2}
+1. $f(x) = x^3 - 3x^2 + 2$
+2. $g(x) = \dfrac{2x - 4}{x + 1}$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Domain: $\mathbb{R}$ (No asymptotes) <br> $y$-intercept: $(0, 2)$; $x$-intercepts: $(1, 0)$ and $(1 \pm \sqrt{3}, 0)$ <br> $f'(x) = 3x(x - 2) \implies$ Local Max: $(0, 2)$; Local Min: $(2, -2)$ <br> $f''(x) = 6x - 6 \implies$ Inflection Point at $(1, 0)$ (Concave down $\cap$ on $(-\infty, 1)$, concave up $\cup$ on $(1, +\infty)$)
+2. Domain: $\mathbb{R} \setminus \{-1\}$ <br> Intercepts: $(0, -4)$ and $(2, 0)$ <br> VA: $x = -1$; HA: $y = 2$ <br> $g'(x) = \dfrac{6}{(x + 1)^2} > 0$ (Strictly increasing on both branches, no extrema) <br> $g''(x) = \dfrac{-12}{(x + 1)^3} \implies$ No inflection points (Concave up $\cup$ on $(-\infty, -1)$, concave down $\cap$ on $(-1, +\infty)$)
+</div>
+</details>
+
+:::
+
+::: {.block-exercise}
+**Exercise 3: [Advanced Challenge] Reverse-Engineering a Rational Function from Asymptotes**
+
+A rational function has the algebraic form:
+$$
+f(x) = \frac{a x + b}{x - c}
+$$
+
+1. Suppose $f(x)$ has a **vertical asymptote** at $x = 3$ and a **horizontal asymptote** at $y = -2$. Determine the exact values of $c$ and $a$.
+2. Suppose further that the curve crosses the $y$-axis at $(0, 4)$. Find the exact value of $b$.
+3. Compute $f'(x)$ and determine whether $f(x)$ is strictly increasing or strictly decreasing on each interval of its domain.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+1. VA at $x = 3 \implies c = 3$. HA at $y = -2$ requires leading coefficient ratio $\dfrac{a}{1} = -2 \implies a = -2$.
+2. Using $f(0) = \dfrac{b}{-3} = 4 \implies b = -12$, giving $f(x) = \dfrac{-2x - 12}{x - 3}$.
+3. $f'(x) = \dfrac{-2(x - 3) - (-2x - 12)(1)}{(x - 3)^2} = \dfrac{18}{(x - 3)^2} > 0$ for all $x \neq 3$, so $f(x)$ is strictly increasing on $(-\infty, 3)$ and on $(3, +\infty)$.
+</details>
+:::

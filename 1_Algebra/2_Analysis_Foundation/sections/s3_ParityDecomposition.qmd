@@ -1,0 +1,361 @@
+## 3. Symmetry, Parity and Factoring Polynomials {#sec-analysis-parity-decomposition}
+
+We expand our algebra skills by studying symmetry in functions and learning techniques to factor higher-degree polynomials into linear parts. Recognising geometric symmetry allows us to simplify multi-step proofs, while factoring polynomials provides a solid foundation for calculating limits involving fractions.
+
+### Even and Odd Functions
+
+A function $f$ is classified by its <span class="kw-inline">parity</span> (whether it is even or odd) if its domain contains the negative value for every $x$ value ($\forall x \in \mathcal{D}_f \implies -x \in \mathcal{D}_f$) and it satisfies one of two basic symmetry rules:
+
+::: {.grid-2}
+::: {.block-theorem}
+**Even Functions (Y-Axis Symmetry)**
+
+$$
+f(-x) = f(x)
+$$
+Replacing the variable $x$ with $-x$ leaves the original expression unchanged. Geometrically, the curve forms a mirror reflection across the vertical $y$-axis ($x = 0$).
+:::
+
+::: {.block-theorem}
+**Odd Functions (Origin Symmetry)**
+
+$$
+f(-x) = -f(x)
+$$
+Replacing the variable $x$ with $-x$ changes the sign of the entire expression. Geometrically, the curve remains the same after a $180^\circ$ rotation around the origin $(0,0)$.
+:::
+:::
+
+::: {.block-preview}
+**🚀 Advanced Calculus Preview — Why Parity Matters**
+
+Mastering parity unlocks major algebraic shortcuts later in integral calculus when calculating the **area under a curve** or **volumes of revolution**:
+
+* **Even Functions ($\cos(x)$, $x^2$, $|x|$):** Integrating over a symmetric interval $[-a, a]$ collapses into a simple shortcut: $\text{Total Area} = 2 \times \text{Right-Half Area}$.
+* **Odd Functions ($\sin(x)$, $x^3$, $\text{sgn}(x)$):** Integrating over symmetric boundaries $[-a, a]$ instantly equals **$0$** because the positive and negative halves cancel each other out completely without needing a single calculation!
+:::
+
+```{=html}
+<!-- 📐 INTERACTIVE PARITY & SYMMETRY EXPLORER -->
+<div class="visual-wrapper">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+    📐 INTERACTIVE SYMMETRY LAB: TEST f(−x) VS. f(x)
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; text-align: center;">
+    Drag <strong style="color: var(--neon-amber);">x</strong> to compare <strong style="color: var(--neon-blue);">(x, f(x))</strong> with <strong style="color: var(--neon-cyan);">(−x, f(−x))</strong> across Even, Odd, and Neither functions.
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 12px;">
+    <button id="s3-par-even" class="btn-action" style="padding: 6px 12px; font-size: 0.8rem;">
+      Even: f(x) = 0.5x² − 2
+    </button>
+    <button id="s3-par-odd" style="background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 6px 12px; border-radius: 6px; font-weight: 600; font-size: 0.8rem; cursor: pointer;">
+      Odd: f(x) = 0.25x³ − 1.5x
+    </button>
+    <button id="s3-par-neither" style="background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 6px 12px; border-radius: 6px; font-weight: 600; font-size: 0.8rem; cursor: pointer;">
+      Neither: f(x) = 0.4(x − 1)² − 1
+    </button>
+  </div>
+
+  <div style="width: 100%; max-width: 460px; margin-bottom: 10px;">
+    <div style="display: flex; justify-content: space-between; font-size: 0.82rem;">
+      <span id="s3-par-pos" class="readout-badge" style="color: var(--neon-blue);">f(2.0) = 0.00</span>
+      <span id="s3-par-neg" class="readout-badge" style="color: var(--neon-cyan);">f(−2.0) = 0.00</span>
+    </div>
+    <input id="s3-par-slider" class="slider-control" type="range" min="0.2" max="3.2" step="0.1" value="2.0" />
+  </div>
+
+  <svg id="s3-par-svg" viewBox="-170 -140 340 280" width="100%" style="max-width: 420px; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="s3-par-status" style="margin-top: 10px; font-size: 0.85rem; font-weight: 600; text-align: center;"></div>
+</div>
+
+<script>
+(function() {
+  let type = "even";
+  const slider = document.getElementById("s3-par-slider");
+  const posRead = document.getElementById("s3-par-pos");
+  const negRead = document.getElementById("s3-par-neg");
+  const svg = document.getElementById("s3-par-svg");
+  const statusEl = document.getElementById("s3-par-status");
+  const bEven = document.getElementById("s3-par-even");
+  const bOdd = document.getElementById("s3-par-odd");
+  const bNeither = document.getElementById("s3-par-neither");
+  const scale = 32;
+
+  function setType(t) {
+    type = t;
+    const map = { even: bEven, odd: bOdd, neither: bNeither };
+    Object.entries(map).forEach(([key, btn]) => {
+      if (key === t) {
+        btn.style.background = "var(--neon-blue)";
+        btn.style.color = "#090d16";
+        btn.style.border = "none";
+      } else {
+        btn.style.background = "#1e293b";
+        btn.style.color = "#f8fafc";
+        btn.style.border = "1px solid #334155";
+      }
+    });
+    renderParity();
+  }
+
+  function evalFn(x) {
+    if (type === "even") return 0.5 * x * x - 2;
+    if (type === "odd") return 0.25 * x * x * x - 1.5 * x;
+    return 0.4 * (x - 1) * (x - 1) - 1;
+  }
+
+  function renderParity() {
+    const x = parseFloat(slider.value);
+    const yPos = evalFn(x);
+    const yNeg = evalFn(-x);
+
+    posRead.textContent = `f(${x.toFixed(1)}) = ${yPos.toFixed(2)}`;
+    negRead.textContent = `f(−${x.toFixed(1)}) = ${yNeg.toFixed(2)}`;
+
+    let path = "";
+    for (let t = -4.5; t <= 4.5; t += 0.08) {
+      const y = evalFn(t);
+      if (Math.abs(y) <= 4.1) {
+        const px = (t * scale).toFixed(1);
+        const py = (-y * scale).toFixed(1);
+        path += (path === "" ? `M ${px} ${py}` : ` L ${px} ${py}`);
+      }
+    }
+
+    const x1 = (x * scale).toFixed(1);
+    const y1 = (-yPos * scale).toFixed(1);
+    const x2 = (-x * scale).toFixed(1);
+    const y2 = (-yNeg * scale).toFixed(1);
+
+    let curveColor = "#3b82f6";
+    let extraGuide = "";
+    if (type === "even") {
+      curveColor = "#3b82f6";
+      extraGuide = `<line x1="${x2}" y1="${y2}" x2="${x1}" y2="${y1}" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4,3"/>`;
+      statusEl.style.color = "#10b981";
+      statusEl.textContent = `✅ Even Symmetry: f(−${x.toFixed(1)}) = f(${x.toFixed(1)}) = ${yPos.toFixed(2)} (Mirrored across the y-axis)`;
+    } else if (type === "odd") {
+      curveColor = "#06b6d4";
+      extraGuide = `<line x1="${x2}" y1="${y2}" x2="${x1}" y2="${y1}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4,3"/>`;
+      statusEl.style.color = "#06b6d4";
+      statusEl.textContent = `✅ Odd Symmetry: f(−${x.toFixed(1)}) = −f(${x.toFixed(1)}) = ${yNeg.toFixed(2)} (180° rotation through origin)`;
+    } else {
+      curveColor = "#a855f7";
+      extraGuide = `<line x1="${x2}" y1="${y2}" x2="${x1}" y2="${y1}" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,3"/>`;
+      statusEl.style.color = "#ef4444";
+      statusEl.textContent = `❌ Neither: f(−${x.toFixed(1)}) = ${yNeg.toFixed(2)} matches neither f(x) nor −f(x).`;
+    }
+
+    svg.innerHTML = `
+      <defs>
+        <pattern id="s3-par-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+          <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.6"/>
+        </pattern>
+      </defs>
+      <rect x="-155" y="-130" width="310" height="260" fill="url(#s3-par-grid)" />
+
+      <line x1="-150" y1="0" x2="150" y2="0" stroke="#475569" stroke-width="1.5"/>
+      <line x1="0" y1="-125" x2="0" y2="125" stroke="${type === 'even' ? '#10b981' : '#475569'}" stroke-width="${type === 'even' ? '2' : '1.5'}"/>
+      <text x="142" y="14" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+      <text x="8" y="-115" fill="#94a3b8" font-size="10" font-weight="bold">y</text>
+
+      ${extraGuide}
+      <path d="${path}" fill="none" stroke="${curveColor}" stroke-width="3" stroke-linecap="round"/>
+
+      <circle cx="0" cy="0" r="3.5" fill="#f59e0b"/>
+      <circle cx="${x1}" cy="${y1}" r="5.5" fill="#3b82f6" stroke="#090d16" stroke-width="1.5"/>
+      <circle cx="${x2}" cy="${y2}" r="5.5" fill="#06b6d4" stroke="#090d16" stroke-width="1.5"/>
+    `;
+  }
+
+  bEven.addEventListener("click", () => setType("even"));
+  bOdd.addEventListener("click", () => setType("odd"));
+  bNeither.addEventListener("click", () => setType("neither"));
+  slider.addEventListener("input", renderParity);
+  renderParity();
+})();
+</script>
+```
+
+### Polynomial Decomposition (Factoring)
+
+A <span class="kw-inline">polynomial</span> of degree $n$ is a mathematical expression written in standard decreasing power order:
+$$
+P(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_1 x + a_0 \qquad (a_n \neq 0)
+$$
+Factoring breaks a complex polynomial down into simpler linear and quadratic expressions, which makes finding $x$-intercepts and cancelling terms in limits much easier.
+
+::: {.block-theorem}
+**Fundamental Theorem of Algebra & Root Shortcuts**
+
+Every polynomial $P(x)$ of degree $n \ge 1$ can be factored completely into $n$ linear factors over the complex numbers:
+$$
+P(x) = a_n (x - r_1)(x - r_2)\dots(x - r_n)
+$$
+where $a_n$ is the leading coefficient and $r_1, r_2, \dots, r_n$ are the **roots** (or zeros) satisfying $P(r_i) = 0$.
+
+::: {.inner-card}
+**Over the Real Numbers ($\mathbb{R}$):** If a polynomial has no real roots for certain terms, those pieces stay as irreducible quadratics $(ax^2 + bx + c)$ with a negative discriminant ($\Delta = b^2 - 4ac < 0$).
+
+**Quick Root Shortcuts (Integer Coefficients):**
+
+* **Divisor Rule:** Any integer root must divide evenly into the constant term $a_0$ (typically start by testing $\pm 1, \pm 2, \pm 3$).
+* **Test $r = 1$:** If all coefficients add up to **$0$** ($a_n + a_{n-1} + \dots + a_0 = 0$), then **$r = 1$** is guaranteed to be a root.
+* **Test $r = -1$:** If the alternating sum of coefficients equals **$0$**, then **$r = -1$** is guaranteed to be a root.
+:::
+
+:::
+
+#### Step 1: Finding an "Obvious Root"
+
+Before dividing a higher-degree polynomial, use the shortcuts above to find a single starting root $r$ that satisfies $P(r) = 0$ (starting with $r = 1$, $r = -1$, and small divisors of $a_0$).
+
+#### Step 2: Synthetic Division (Horner's Method)
+
+Once you confirm a root $r$ satisfies $P(r) = 0$, the Factor Theorem guarantees $(x - r)$ divides $P(x)$ evenly with zero remainder. Use **Synthetic Division** to drop the polynomial's degree by $1$ in three fast steps:
+
+1. **Set Up:** Write the root $r$ on the left and list every coefficient of $P(x)$ across the top row. *(Remember to insert a **$0$** placeholder for any missing power of $x$!)*
+2. **Drop & Multiply:** Bring the leading coefficient straight down to the bottom row, multiply it by $r$, and write the result under the next column.
+3. **Add & Repeat:** Add the column vertically, multiply the new sum by $r$, and repeat until the final column equals **$0$** (the remainder). The remaining bottom numbers give the coefficients of the reduced quotient polynomial $Q(x)$.
+
+### Worked Examples
+
+::: {.block-example}
+**Example 1: Determining Algebraic Parity**
+
+Determine whether the function $f(x) = \dfrac{x^3 - 2x}{x^2 + 1}$ is even, odd, or neither.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Verify domain symmetry**  
+The denominator $x^2 + 1$ is strictly positive for all real numbers, so $\mathcal{D}_f = \mathbb{R}$. Since every $x \in \mathbb{R}$ has $-x \in \mathbb{R}$, the domain is symmetric.
+
+**Step 2: Substitute $-x$ into the formula and simplify**  
+Replace every $x$ with $(-x)$ and simplify odd vs. even powers carefully:
+$$
+f(-x) = \frac{(-x)^3 - 2(-x)}{(-x)^2 + 1} = \frac{-x^3 + 2x}{x^2 + 1}
+$$
+
+**Step 3: Factor out $-1$ and compare with $f(x)$**  
+Pull a negative sign out of the numerator to check against the original formula:
+$$
+f(-x) = -\left(\frac{x^3 - 2x}{x^2 + 1}\right) = -f(x)
+$$
+Because $f(-x) = -f(x)$ holds for all $x \in \mathbb{R}$, **$f(x)$ is an odd function**.
+:::
+:::
+
+::: {.block-example}
+**Example 2: Complete Cubic Decomposition Using Synthetic Division**
+
+Factor the cubic polynomial $P(x) = x^3 - 4x^2 + x + 6$ completely into linear factors.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Find an obvious root among the divisors of $6$ ($\pm 1, \pm 2, \pm 3, \pm 6$)**  
+Test $x = 1$ using the sum of coefficients: $1 - 4 + 1 + 6 = 4 \neq 0$.  
+Next, test $x = -1$:
+$$
+P(-1) = (-1)^3 - 4(-1)^2 + (-1) + 6 = -1 - 4 - 1 + 6 = 0
+$$
+Since $P(-1) = 0$, **$r = -1$ is a root**, so $(x + 1)$ is a factor.
+
+**Step 2: Divide $P(x)$ by $(x + 1)$ via Synthetic Division**  
+Set up the coefficients $[1, \; -4, \; 1, \; 6]$ with $r = -1$:
+
+| | $x^3$ | $x^2$ | $x^1$ | $x^0$ |
+|:---:|:---:|:---:|:---:|:---:|
+| **$r = -1$** | $1$ | $-4$ | $1$ | $6$ |
+| **$+$** | — | $-1$ | $5$ | $-6$ |
+| **Result** | **$1$** | **$-5$** | **$6$** | **$0$** |
+
+The bottom row gives the quadratic quotient $Q(x) = x^2 - 5x + 6$ with remainder $0$.
+
+**Step 3: Factor the remaining quadratic**  
+Find two numbers that multiply to $6$ and add to $-5$ ($-2$ and $-3$):
+$$
+x^2 - 5x + 6 = (x - 2)(x - 3)
+$$
+Combining all three linear factors yields the complete decomposition:
+$$
+P(x) = \mathbf{(x + 1)(x - 2)(x - 3)}
+$$
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Testing Parity Algebraically**
+
+Determine whether each function below is **even**, **odd**, or **neither**. Justify your answer algebraically by evaluating $f(-x)$.
+
+::: {.grid-2}
+1. $f(x) = 3x^4 - 5x^2 + 7$
+2. $g(x) = x^3 + 4x$
+3. $h(x) = x^2 - 3x + 1$
+4. $k(x) = \dfrac{|x|}{x^3 - x}$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. Even <br> $f(-x) = 3(-x)^4 - 5(-x)^2 + 7 = f(x)$
+2. Odd <br> $g(-x) = -x^3 - 4x = -g(x)$
+3. Neither <br> $h(-x) = x^2 + 3x + 1 \neq \pm h(x)$
+4. Odd <br> $k(-x) = \dfrac{|-x|}{(-x)^3 - (-x)} = \dfrac{|x|}{-(x^3 - x)} = -k(x)$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Factoring Polynomials via Synthetic Division**
+
+Find an obvious root and factor each polynomial completely over $\mathbb{R}$. *(Remember to insert a $0$ placeholder for any missing power of $x$!)*
+
+::: {.grid-2}
+1. $P(x) = x^3 - 2x^2 - 5x + 6$
+2. $Q(x) = x^3 - 7x + 6$
+3. $R(x) = 2x^3 - 3x^2 - 3x + 2$
+4. $S(x) = x^3 + x^2 + x - 3$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $P(x) = (x - 1)(x + 2)(x - 3)$ <br> *(Roots: $1, -2, 3$)*
+2. $Q(x) = (x - 1)(x - 2)(x + 3)$ <br> *(Missing $x^2$ term uses $0$; roots: $1, 2, -3$)*
+3. $R(x) = (x + 1)(x - 2)(2x - 1)$ <br> *(Roots: $-1, 2, \frac{1}{2}$)*
+4. $S(x) = (x - 1)(x^2 + 2x + 3)$ <br> *($x^2 + 2x + 3$ is irreducible over $\mathbb{R}$ since $\Delta = -8 < 0$)*
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: [Advanced Challenge] Limit Cancellation & Quartic Roots**
+
+1. Use polynomial factoring to simplify the rational expression and evaluate the limit:
+   $$
+   \lim_{x \to 2} \frac{x^3 - 8}{x^2 + x - 6}
+   $$
+2. Factor the degree-$4$ polynomial $T(x) = x^4 - 3x^3 - 3x^2 + 11x - 6$ completely into linear factors by applying synthetic division twice.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+1. $\dfrac{(x - 2)(x^2 + 2x + 4)}{(x - 2)(x + 3)} = \dfrac{x^2 + 2x + 4}{x + 3} \implies \lim_{x \to 2} = \dfrac{12}{5}$
+2. $T(x) = (x - 1)^2(x + 2)(x - 3)$ *(Root $r = 1$ has multiplicity $2$)*
+</details>
+:::

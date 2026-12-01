@@ -1,0 +1,215 @@
+## 8. The Chain Rule and Composite Derivatives {#sec-analysis-chain-rule}
+
+Many real-world functions are nested inside one another like layers of an onion—such as $(3x^2 + 1)^5$, $\sqrt{4x - 7}$, or $e^{-x^2}$. To differentiate a <span class="kw-inline">composite function</span> $h(x) = f\big(g(x)\big)$, we cannot simply apply a standard rule to the outer shell and ignore what sits inside. Instead, we use the <span class="kw-inline">Chain Rule</span> to link the rates of change of every nested layer together.
+
+### The Chain Rule: Linking Nested Rates
+
+Think of a composite function as two connected gears: as $x$ turns the inner gear $u = g(x)$ at rate $g'(x)$, the inner gear drives the outer gear $y = f(u)$ at rate $f'(u)$. Because rates of change compound multiplicatively, the total rate of change of $y$ with respect to $x$ is the **product** of the two individual rates.
+
+::: {.block-theorem}
+**The Chain Rule**
+
+If $g$ is differentiable at $x$ and $f$ is differentiable at $u = g(x)$, then the composite function $h(x) = (f \circ g)(x) = f\big(g(x)\big)$ is differentiable at $x$, and its derivative is:
+$$
+h'(x) = f'\big(g(x)\big) \cdot g'(x)
+$$
+
+* **Leibniz Notation:** Setting $y = f(u)$ and $u = g(x)$, the rates multiply like cancelling fractions:
+  $$\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx}$$
+* **In words:** *"Derivative of the outer layer (keeping the inside untouched) $\times$ Derivative of the inner layer."*
+:::
+
+::: {.block-attention}
+**🚨 The Missing Inner Derivative Trap**
+
+The single most common mistake in calculus is differentiating the outer shell while forgetting to multiply by the derivative of the inside expression $g'(x)$:
+
+$$
+\frac{d}{dx}\Big[(3x + 2)^4\Big] \neq 4(3x + 2)^3
+$$
+Because the inside expression $u = 3x + 2$ changes at rate $u' = 3$, you **must** multiply by $3$ at the end to get $4(3x + 2)^3 \cdot 3 = 12(3x + 2)^3$. Always check whether your inner function has a derivative other than $1$!
+:::
+
+### Generalized Chain Rule Patterns
+
+Once you combine the Chain Rule with your standard differentiation formulas from Section 6, every basic rule upgrades into a **generalized rule** for an inner function $u = g(x)$.
+
+::: {.block-preview}
+**🧅 The "Onion-Peeling" Strategy for Multi-Layer Functions**
+
+When differentiating a nested expression, work strictly from the **outside in**:
+
+1. **Identify the outer shell** (a power, square root, exponential, or trig function) and differentiate it while keeping the inside expression $u$ completely frozen.
+2. **Multiply by $u'$** (the derivative of the expression sitting inside).
+3. **Repeat if there are 3+ layers** (such as $\sin^3(2x)$), peeling one layer at a time until you reach bare $x$.
+:::
+
+
+| Function Family | Composite Formula | Generalized Derivative |
+|:---|:---|:---|
+| **General Power** | $[u(x)]^n$ | $n[u(x)]^{n-1} \cdot u'(x)$ |
+| **Square Root** | $\sqrt{u(x)}$ | $\dfrac{u'(x)}{2\sqrt{u(x)}}$ |
+| **Natural Exponential** | $e^{u(x)}$ | $e^{u(x)} \cdot u'(x)$ |
+| **Natural Logarithm** | $\ln\big(u(x)\big)$ | $\dfrac{u'(x)}{u(x)}$ |
+| **Sine** | $\sin\big(u(x)\big)$ | $\cos\big(u(x)\big) \cdot u'(x)$ |
+| **Cosine** | $\cos\big(u(x)\big)$ | $-\sin\big(u(x)\big) \cdot u'(x)$ |
+
+
+### Worked Examples
+
+::: {.block-example}
+**Example 1: Differentiating Nested Powers and Square Roots**
+
+Find the derivative of each function using the generalized Chain Rule:
+
+1. $f(x) = (2x^3 - 5x + 1)^4$
+2. $g(x) = \sqrt{3x^2 + 4}$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Part 1: Differentiating $f(x) = (2x^3 - 5x + 1)^4$**  
+Identify the outer shell $u^4$ and the inner polynomial $u = 2x^3 - 5x + 1$ (whose derivative is $u' = 6x^2 - 5$):
+$$
+\begin{aligned}
+f'(x) &= 4(2x^3 - 5x + 1)^3 \cdot \frac{d}{dx}(2x^3 - 5x + 1) \\
+      &= 4(2x^3 - 5x + 1)^3 (6x^2 - 5)
+\end{aligned}
+$$
+
+**Part 2: Differentiating $g(x) = \sqrt{3x^2 + 4}$**  
+Identify the inner expression $u = 3x^2 + 4 \implies u' = 6x$ and apply the generalized square root rule $\big(\sqrt{u}\big)' = \dfrac{u'}{2\sqrt{u}}$:
+$$
+g'(x) = \frac{6x}{2\sqrt{3x^2 + 4}} = \frac{3x}{\sqrt{3x^2 + 4}}
+$$
+:::
+:::
+
+::: {.block-example}
+**Example 2: Exponentials and Multi-Layer "Onion Peeling"**
+
+Compute the derivative of each composite function:
+
+1. $h(x) = e^{-4x^2 + 3x}$
+2. $k(x) = \sin^3(2x) = \big[\sin(2x)\big]^3$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Part 1: Differentiating $h(x) = e^{-4x^2 + 3x}$**  
+The outer exponential shell $e^u$ keeps its exponent frozen while multiplying by $u' = -8x + 3$:
+$$
+h'(x) = e^{-4x^2 + 3x} \cdot (-8x + 3) = (-8x + 3)e^{-4x^2 + 3x}
+$$
+
+**Part 2: Peeling three layers on $k(x) = \big[\sin(2x)\big]^3$**  
+Work strictly from the outermost cube down to the innermost $2x$:
+
+* **Layer 1 (Outer Cube):** $3\big[\sin(2x)\big]^2$
+* **Layer 2 (Middle Sine):** $\times \cos(2x)$
+* **Layer 3 (Inner Linear $2x$):** $\times 2$
+
+Multiplying all three layers together gives:
+$$
+k'(x) = 3\sin^2(2x) \cdot \cos(2x) \cdot 2 = 6\sin^2(2x)\cos(2x)
+$$
+:::
+:::
+
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Generalized Power & Root Chain Rule**
+
+Use the Chain Rule to find and simplify the derivative $f'(x)$ for each function below.
+
+::: {.grid-2}
+1. $f(x) = (4x^2 - 3x + 5)^6$
+2. $g(x) = \sqrt{5x^2 - 2x}$
+3. $h(x) = \dfrac{3}{(2x + 1)^4}$
+4. $p(x) = \sqrt[3]{x^3 + 7}$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $f'(x) = 6(8x - 3)(4x^2 - 3x + 5)^5$
+2. $g'(x) = \dfrac{5x - 1}{\sqrt{5x^2 - 2x}}$
+3. $h'(x) = \dfrac{-24}{(2x + 1)^5}$ <br> *(Rewrite first as $3(2x + 1)^{-4}$)*
+4. $p'(x) = \dfrac{x^2}{(x^3 + 7)^{2/3}}$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Exponentials, Trigonometry & Combined Rules**
+
+Differentiate each function below. *(Watch for places where the Product Rule and Chain Rule work together!)*
+
+::: {.grid-2}
+1. $f(x) = e^{3x^2 - 4x}$
+2. $g(x) = \cos(4x^2 + 1)$
+3. $h(x) = x^2 \cdot e^{-3x}$
+4. $k(x) = \cos^4(3x)$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $f'(x) = (6x - 4)e^{3x^2 - 4x}$
+2. $g'(x) = -8x\sin(4x^2 + 1)$
+3. $h'(x) = x(2 - 3x)e^{-3x}$ <br> *(Product Rule + Chain Rule on $e^{-3x}$)*
+4. $k'(x) = -12\cos^3(3x)\sin(3x)$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Tangent Lines with the Chain Rule**
+
+Find the equation of the tangent line in $y = mx + p$ form for each composite curve at the given value of $c$.
+
+::: {.grid-2}
+1. $f(x) = \sqrt{2x + 7}$ at $c = 1$
+2. $g(x) = (2x - 3)^4$ at $c = 2$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. Anchor $(1, 3)$, slope $m = f'(1) = \dfrac{1}{3}$ <br> Tangent: $y = \dfrac{1}{3}x + \dfrac{8}{3}$
+2. Anchor $(2, 1)$, slope $m = g'(2) = 8$ <br> Tangent: $y = 8x - 15$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Multi-Layer & Combined Rules**
+
+Differentiate each function completely and factor your final expression where possible:
+
+1. $f(x) = \sin^4(3x^2 - 1)$
+2. $g(x) = (2x + 1)^3 \cdot \sqrt{x - 4}$ $\quad (x > 4)$
+3. $h(x) = \dfrac{e^{2x}}{(3x - 1)^2}$ $\quad \left(x \neq \frac{1}{3}\right)$
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+1. $f'(x) = 24x\sin^3(3x^2 - 1)\cos(3x^2 - 1)$
+2. $g'(x) = \dfrac{(2x + 1)^2(14x - 47)}{2\sqrt{x - 4}}$ <br> *(Combine over common denominator $2\sqrt{x - 4}$)*
+3. $h'(x) = \dfrac{2(3x - 4)e^{2x}}{(3x - 1)^3}$ <br> *(Factor out $(3x - 1)$ from numerator and cancel)*
+</details>
+:::
+

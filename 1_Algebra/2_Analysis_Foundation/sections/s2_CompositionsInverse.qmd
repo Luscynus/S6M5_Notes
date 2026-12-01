@@ -1,0 +1,570 @@
+## 2. Composite and Inverse Functions {#sec-analysis-compositions-inverses}
+
+Functions can be combined arithmetically or nested together to build more advanced mathematical models. When the output of one function becomes the input for another function, we form a <span class="kw-inline">Composite Function</span>. Learning how these rules work in reverse allows us to take a final output and recover the original starting input via an <span class="kw-inline">Inverse Function</span>.
+
+### Function Composition: Chains of Operations
+
+Imagine passing a number into a machine, taking the output it produces, and dropping it directly into a second machine. This two-stage pipeline is called **function composition**.
+
+::: {.block-definition}
+**Composite Function Notation**
+
+Given two functions $f$ and $g$, the composite function $f \circ g$ (read as "$f$ composed with $g$") feeds the output of the inner function $g(x)$ into the outer function $f$:
+$$
+(f \circ g)(x) = f\big(g(x)\big)
+$$
+
+* **Order matters:** Always evaluate from the **inside out**. Work out $g(x)$ first, then substitute that entire algebraic expression into $f$. In general, $(f \circ g)(x) \neq (g \circ f)(x)$.
+:::
+
+::: {.block-attention}
+**🚨 The Composite Domain Trap — Finding Restrictions**
+
+The valid domain $\mathcal{D}_{f \circ g}$ cannot always be found just by looking at the final simplified formula. For an input $x$ to pass safely through the composition $f\big(g(x)\big)$, it must survive **two checkpoints** simultaneously:
+
+1. **Inner Checkpoint ($x \in \mathcal{D}_g$):** The starting input $x$ must be valid inside the inner function $g(x)$.
+2. **Outer Checkpoint ($g(x) \in \mathcal{D}_f$):** The intermediate output coming out of $g(x)$ must sit cleanly inside the valid domain of the outer function $f$.
+:::
+
+
+```{=html}
+<!-- ⚙️ INTERACTIVE TWO-STAGE FUNCTION MACHINE CHAIN -->
+<div class="visual-wrapper">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+    ⚙️ INTERACTIVE CHAIN: TEST THE COMPOSITE DOMAIN TRAP
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; text-align: center;">
+    Drag the input slider <strong style="color: var(--neon-amber);">x</strong> to watch values travel through <strong style="color: var(--neon-cyan);">g(x)</strong> and <strong style="color: var(--neon-blue);">f(u)</strong>—and see where the machine jams!
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 12px;">
+    <button id="s2-pipe-preset1" class="btn-action" style="padding: 6px 12px; font-size: 0.8rem;">
+      Preset 1: f(u) = 1/(u − 4), g(x) = √x
+    </button>
+    <button id="s2-pipe-preset2" style="background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 6px 12px; border-radius: 6px; font-weight: 600; font-size: 0.8rem; cursor: pointer;">
+      Preset 2: f(u) = u² + 3, g(x) = 2x − 1
+    </button>
+  </div>
+
+  <div style="width: 100%; max-width: 480px; margin-bottom: 10px;">
+    <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-main);">
+      <span>Input Value: <span id="s2-x-readout" class="readout-badge" style="color: var(--neon-amber);">x = 9</span></span>
+      <span id="s2-domain-hint" style="color: var(--text-muted); font-size: 0.8rem;">Domain: [0, 16) ∪ (16, +∞)</span>
+    </div>
+    <input id="s2-x-slider" class="slider-control" type="range" min="-4" max="20" step="1" value="9" />
+  </div>
+
+  <svg id="s2-pipe-svg" viewBox="0 0 540 165" width="100%" style="max-width: 540px; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="s2-pipe-status" style="margin-top: 10px; font-size: 0.85rem; font-weight: 600; text-align: center;"></div>
+</div>
+
+<script>
+(function() {
+  let preset = 1;
+  const slider = document.getElementById("s2-x-slider");
+  const xReadout = document.getElementById("s2-x-readout");
+  const domainHint = document.getElementById("s2-domain-hint");
+  const svg = document.getElementById("s2-pipe-svg");
+  const statusEl = document.getElementById("s2-pipe-status");
+  const btn1 = document.getElementById("s2-pipe-preset1");
+  const btn2 = document.getElementById("s2-pipe-preset2");
+
+  function setPreset(p) {
+    preset = p;
+    if (p === 1) {
+      btn1.style.background = "var(--neon-blue)";
+      btn1.style.color = "#090d16";
+      btn1.style.border = "none";
+      btn2.style.background = "#1e293b";
+      btn2.style.color = "#f8fafc";
+      btn2.style.border = "1px solid #334155";
+      domainHint.textContent = "Domain: [0, 16) ∪ (16, +∞)";
+    } else {
+      btn2.style.background = "var(--neon-blue)";
+      btn2.style.color = "#090d16";
+      btn2.style.border = "none";
+      btn1.style.background = "#1e293b";
+      btn1.style.color = "#f8fafc";
+      btn1.style.border = "1px solid #334155";
+      domainHint.textContent = "Domain: (−∞, +∞)";
+    }
+    renderPipeline();
+  }
+
+  function renderPipeline() {
+    const x = parseFloat(slider.value);
+    xReadout.textContent = `x = ${x}`;
+
+    let gLabel, fLabel, gValText, fValText, gOk = true, fOk = true, msg = "", msgColor = "#10b981";
+
+    if (preset === 1) {
+      gLabel = "g(x) = √x";
+      fLabel = "f(u) = 1 / (u − 4)";
+      if (x < 0) {
+        gOk = false;
+        fOk = false;
+        gValText = "ERROR";
+        fValText = "BLOCKED";
+        msgColor = "#ef4444";
+        msg = `🚨 Inner Trap! x = ${x} < 0 cannot enter g(x) = √x (negative inside square root).`;
+      } else {
+        const u = Math.sqrt(x);
+        gValText = Number.isInteger(u) ? `${u}` : u.toFixed(2);
+        if (Math.abs(u - 4) < 1e-9) {
+          fOk = false;
+          fValText = "1 / 0 ⚠️";
+          msgColor = "#ef4444";
+          msg = `🚨 Outer Trap! x = 16 passes g(16) = 4, which makes the denominator of f(u) equal to zero!`;
+        } else {
+          const out = 1 / (u - 4);
+          fValText = out.toFixed(3);
+          msg = `✅ Valid Chain: ${x} → g(${x}) = ${gValText} → f(${gValText}) = ${fValText}`;
+        }
+      }
+    } else {
+      gLabel = "g(x) = 2x − 1";
+      fLabel = "f(u) = u² + 3";
+      const u = 2 * x - 1;
+      const out = u * u + 3;
+      gValText = `${u}`;
+      fValText = `${out}`;
+      msg = `✅ Valid Chain: ${x} → g(${x}) = ${u} → f(${u}) = ${out}`;
+    }
+
+    const gStroke = gOk ? "#06b6d4" : "#ef4444";
+    const fStroke = fOk ? "#3b82f6" : "#ef4444";
+    const outStroke = (gOk && fOk) ? "#10b981" : "#ef4444";
+
+    svg.innerHTML = `
+      <!-- Input Node -->
+      <rect x="10" y="52" width="76" height="56" rx="8" fill="#090d16" stroke="#f59e0b" stroke-width="2"/>
+      <text x="48" y="73" fill="#94a3b8" font-size="10" text-anchor="middle">INPUT x</text>
+      <text x="48" y="95" fill="#f59e0b" font-size="15" font-weight="bold" text-anchor="middle">${x}</text>
+
+      <!-- Arrow 1 -->
+      <line x1="86" y1="80" x2="122" y2="80" stroke="${gStroke}" stroke-width="2.5"/>
+      <polygon points="122,80 114,75 114,85" fill="${gStroke}"/>
+
+      <!-- Inner Machine g -->
+      <rect x="124" y="36" width="132" height="88" rx="10" fill="#0b132b" stroke="${gStroke}" stroke-width="2.5"/>
+      <text x="190" y="57" fill="${gStroke}" font-size="11" font-weight="bold" text-anchor="middle">INNER MACHINE</text>
+      <text x="190" y="77" fill="#f8fafc" font-size="13" font-weight="bold" text-anchor="middle">${gLabel}</text>
+      <rect x="142" y="88" width="96" height="24" rx="4" fill="#090d16"/>
+      <text x="190" y="104" fill="${gStroke}" font-size="12" font-weight="bold" text-anchor="middle">u = ${gValText}</text>
+
+      <!-- Arrow 2 -->
+      <line x1="256" y1="80" x2="292" y2="80" stroke="${fStroke}" stroke-width="2.5"/>
+      <polygon points="292,80 284,75 284,85" fill="${fStroke}"/>
+
+      <!-- Outer Machine f -->
+      <rect x="294" y="36" width="136" height="88" rx="10" fill="#0b132b" stroke="${fStroke}" stroke-width="2.5"/>
+      <text x="362" y="57" fill="${fStroke}" font-size="11" font-weight="bold" text-anchor="middle">OUTER MACHINE</text>
+      <text x="362" y="77" fill="#f8fafc" font-size="13" font-weight="bold" text-anchor="middle">${fLabel}</text>
+      <rect x="312" y="88" width="100" height="24" rx="4" fill="#090d16"/>
+      <text x="362" y="104" fill="${outStroke}" font-size="12" font-weight="bold" text-anchor="middle">y = ${fValText}</text>
+
+      <!-- Arrow 3 -->
+      <line x1="430" y1="80" x2="454" y2="80" stroke="${outStroke}" stroke-width="2.5"/>
+      <polygon points="454,80 446,75 446,85" fill="${outStroke}"/>
+
+      <!-- Output Node -->
+      <rect x="456" y="52" width="76" height="56" rx="8" fill="#090d16" stroke="${outStroke}" stroke-width="2"/>
+      <text x="494" y="73" fill="#94a3b8" font-size="10" text-anchor="middle">OUTPUT</text>
+      <text x="494" y="95" fill="${outStroke}" font-size="14" font-weight="bold" text-anchor="middle">${fValText}</text>
+    `;
+
+    statusEl.style.color = msgColor;
+    statusEl.textContent = msg;
+  }
+
+  btn1.addEventListener("click", () => setPreset(1));
+  btn2.addEventListener("click", () => setPreset(2));
+  slider.addEventListener("input", renderPipeline);
+  renderPipeline();
+})();
+</script>
+```
+
+### Inverse Functions ($f^{-1}$): Reversing the Machine
+
+An <span class="kw-inline">Inverse Function</span> $f^{-1}$ acts as an undo operation. If the original function maps an input $x$ to a height $y$, the inverse function takes that height $y$ and tracks it back to the original starting input $x$.
+
+::: {.block-theorem}
+**⚙️ Core Inverse Identities & 3-Step Algebraic Procedure**
+
+An inverse function exists across a domain if and only if the original function is strictly increasing or strictly decreasing (passing the Horizontal Line Test).
+
+* **Cancellation Identities:** Applying $f$ and $f^{-1}$ back-to-back returns the original input:
+  $$f\big(f^{-1}(x)\big) = x \qquad \text{and} \qquad f^{-1}\big(f(x)\big) = x$$
+* **Domain & Range Flip:** Inputs and outputs trade roles completely:
+  $$\mathcal{D}_{f^{-1}} = \mathcal{R}_f \qquad \text{and} \qquad \mathcal{R}_{f^{-1}} = \mathcal{D}_f$$
+* **Graphical Symmetry:** The graph of $y = f^{-1}(x)$ is the exact mirror reflection of $y = f(x)$ across the diagonal line $y = x$.
+
+::: {.inner-card}
+**The 3-Step Procedure to Find $f^{-1}(x)$:**
+
+1. **Write with $y$:** Replace $f(x)$ with $y$ so the equation reads $y = f(x)$.
+2. **Swap $x$ and $y$:** Interchange the variables $x$ and $y$ to reverse the input-output roles.
+3. **Isolate $y$:** Solve algebraically for $y$ and write the final expression as $f^{-1}(x)$.
+:::
+:::
+
+::: {.block-attention}
+**🚨 The Inverse Domain Trap — Always Check the Original Range ($\mathcal{D}_{f^{-1}} = \mathcal{R}_f$)**
+
+Never find the domain of $f^{-1}(x)$ just by looking at your final simplified formula! Squaring or canceling terms during algebra can hide restrictions that existed in the original function.
+
+* **The Golden Rule:** Because inputs and outputs trade places, the valid domain of $f^{-1}$ is **strictly locked to the range of the original function $f$**:
+  $$\mathcal{D}_{f^{-1}} = \mathcal{R}_f$$
+* **Quick Boundary Trick:** Since any invertible function moves steadily in one direction, find the starting point of $\mathcal{D}_f$ and plug it into $f(x)$ to get your boundary output—then check whether the outputs grow upward ($[y_{\min}, +\infty)$) or downward ($(-\infty, y_{\max}]$) from there!
+:::
+
+
+
+```{=html}
+<div class="visual-wrapper">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+    🪞 INTERACTIVE MIRROR: SYMMETRY ACROSS y = x
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; text-align: center;">
+    Drag the point <strong style="color: var(--neon-blue);">(a, b)</strong> along <strong style="color: var(--neon-blue);">f(x)</strong> to watch its reflected partner <strong style="color: var(--neon-green);">(b, a)</strong> trace <strong style="color: var(--neon-green);">f⁻¹(x)</strong>.
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 12px;">
+    <button id="s2-inv-fn1" class="btn-action" style="padding: 6px 12px; font-size: 0.8rem;">
+      f(x) = 2x − 1
+    </button>
+    <button id="s2-inv-fn2" style="background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 6px 12px; border-radius: 6px; font-weight: 600; font-size: 0.8rem; cursor: pointer;">
+      f(x) = √(x + 3)
+    </button>
+    <button id="s2-inv-fn3" style="background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 6px 12px; border-radius: 6px; font-weight: 600; font-size: 0.8rem; cursor: pointer;">
+      f(x) = 0.25x³
+    </button>
+  </div>
+
+  <div style="width: 100%; max-width: 440px; margin-bottom: 10px;">
+    <div style="display: flex; justify-content: space-between; font-size: 0.82rem;">
+      <span id="s2-pt-orig" class="readout-badge" style="color: var(--neon-blue);">Point on f: (1.0, 1.0)</span>
+      <span id="s2-pt-inv" class="readout-badge" style="color: var(--neon-green);">Point on f⁻¹: (1.0, 1.0)</span>
+    </div>
+    <input id="s2-inv-slider" class="slider-control" type="range" min="-2.5" max="3.0" step="0.1" value="1.0" />
+  </div>
+
+  <svg id="s2-inv-svg" viewBox="-160 -160 320 320" width="100%" style="max-width: 380px; font-family: sans-serif; overflow: visible;"></svg>
+</div>
+
+<script>
+(function() {
+  let mode = 1;
+  const slider = document.getElementById("s2-inv-slider");
+  const ptOrig = document.getElementById("s2-pt-orig");
+  const ptInv = document.getElementById("s2-pt-inv");
+  const svg = document.getElementById("s2-inv-svg");
+  const b1 = document.getElementById("s2-inv-fn1");
+  const b2 = document.getElementById("s2-inv-fn2");
+  const b3 = document.getElementById("s2-inv-fn3");
+  const scale = 28; // 28px per unit (-5 to 5)
+
+  function setMode(m) {
+    mode = m;
+    [b1, b2, b3].forEach((btn, idx) => {
+      if (idx + 1 === m) {
+        btn.style.background = "var(--neon-blue)";
+        btn.style.color = "#090d16";
+        btn.style.border = "none";
+      } else {
+        btn.style.background = "#1e293b";
+        btn.style.color = "#f8fafc";
+        btn.style.border = "1px solid #334155";
+      }
+    });
+    if (m === 2) {
+      slider.min = "-3.0";
+      slider.max = "4.5";
+      if (parseFloat(slider.value) < -3) slider.value = "1.0";
+    } else {
+      slider.min = "-2.2";
+      slider.max = "2.5";
+    }
+    renderInv();
+  }
+
+  function fVal(x) {
+    if (mode === 1) return 2 * x - 1;
+    if (mode === 2) return Math.sqrt(Math.max(0, x + 3));
+    return 0.25 * x * x * x;
+  }
+
+  function invVal(y) {
+    if (mode === 1) return (y + 1) / 2;
+    if (mode === 2) return y * y - 3;
+    return Math.cbrt(4 * y);
+  }
+
+  function renderInv() {
+    const a = parseFloat(slider.value);
+    const b = fVal(a);
+
+    ptOrig.textContent = `f(${a.toFixed(1)}) = ${b.toFixed(2)}`;
+    ptInv.textContent = `f⁻¹(${b.toFixed(2)}) = ${a.toFixed(1)}`;
+
+    let pathF = "";
+    let pathInv = "";
+    const startX = mode === 2 ? -3 : -5;
+    const endX = 5;
+
+    for (let x = startX; x <= endX; x += 0.1) {
+      const y = fVal(x);
+      if (Math.abs(y) <= 5.2) {
+        const px = (x * scale).toFixed(1);
+        const py = (-y * scale).toFixed(1);
+        pathF += (pathF === "" ? `M ${px} ${py}` : ` L ${px} ${py}`);
+      }
+    }
+
+    const startInvX = mode === 2 ? 0 : -5;
+    for (let x = startInvX; x <= 5; x += 0.1) {
+      const y = invVal(x);
+      if (Math.abs(y) <= 5.2) {
+        const px = (x * scale).toFixed(1);
+        const py = (-y * scale).toFixed(1);
+        pathInv += (pathInv === "" ? `M ${px} ${py}` : ` L ${px} ${py}`);
+      }
+    }
+
+    const ax = (a * scale).toFixed(1);
+    const ay = (-b * scale).toFixed(1);
+    const bx = (b * scale).toFixed(1);
+    const by = (-a * scale).toFixed(1);
+
+    svg.innerHTML = `
+      <defs>
+        <pattern id="s2-inv-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+          <path d="M 28 0 L 0 0 0 28" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.6"/>
+        </pattern>
+      </defs>
+      <rect x="-150" y="-150" width="300" height="300" fill="url(#s2-inv-grid)" />
+
+      <line x1="-145" y1="0" x2="145" y2="0" stroke="#475569" stroke-width="1.5"/>
+      <line x1="0" y1="-145" x2="0" y2="145" stroke="#475569" stroke-width="1.5"/>
+      <text x="138" y="14" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+      <text x="8" y="-135" fill="#94a3b8" font-size="10" font-weight="bold">y</text>
+
+      <line x1="-140" y1="140" x2="140" y2="-140" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <text x="98" y="-112" fill="#f59e0b" font-size="10" font-weight="bold">y = x</text>
+
+      <line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+
+      <path d="${pathF}" fill="none" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/>
+      <path d="${pathInv}" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+
+      <circle cx="${ax}" cy="${ay}" r="5.5" fill="#3b82f6" stroke="#090d16" stroke-width="1.5"/>
+      <circle cx="${bx}" cy="${by}" r="5.5" fill="#10b981" stroke="#090d16" stroke-width="1.5"/>
+    `;
+  }
+
+  b1.addEventListener("click", () => setMode(1));
+  b2.addEventListener("click", () => setMode(2));
+  b3.addEventListener("click", () => setMode(3));
+  slider.addEventListener("input", renderInv);
+  renderInv();
+})();
+</script>
+```
+
+### Worked Examples
+
+::: {.block-example}
+**Example 1: Evaluating an Algebraic Composition**
+
+Given $f(x) = x^2 + 3$ and $g(x) = 2x - 1$, find the simplified formula for $(f \circ g)(x)$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Set up the outer function skeleton**  
+Replace the variable $x$ in $f(x)$ with an open bracket slot:
+$$
+f\big([\;\;]\big) = [\;\;]^2 + 3
+$$
+
+**Step 2: Substitute the inner function $g(x)$ into the slot**  
+Drop the entire expression $g(x) = 2x - 1$ inside the brackets:
+$$
+(f \circ g)(x) = f\big(g(x)\big) = (2x - 1)^2 + 3
+$$
+
+**Step 3: Expand and collect like terms**  
+Expand the squared binomial carefully and simplify:
+$$
+(f \circ g)(x) = (4x^2 - 4x + 1) + 3 = \mathbf{4x^2 - 4x + 4}
+$$
+:::
+:::
+
+::: {.block-example}
+**Example 2: Composite Formula and Domain Restrictions**
+
+Consider the functions $f(x) = \dfrac{1}{x - 4}$ and $g(x) = \sqrt{x}$. Find the formula for $(f \circ g)(x)$ and determine its exact domain $\mathcal{D}_{f \circ g}$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Find the formula for the composite function**  
+Substitute the inner function $g(x) = \sqrt{x}$ into the variable position of $f(x)$:
+$$
+(f \circ g)(x) = f\big(g(x)\big) = f\left(\sqrt{x}\right) = \mathbf{\frac{1}{\sqrt{x} - 4}}
+$$
+
+**Step 2: Check the inner and outer domain restrictions**  
+Verify both checkpoints needed to keep the square root and denominator valid:
+
+* **Inner Constraint (Square Root Rule):** For $g(x) = \sqrt{x}$ to produce a real number, we require $x \geq 0$.
+* **Outer Constraint (Denominator Rule):** The denominator of the composite fraction cannot equal zero:
+  $$
+  \sqrt{x} - 4 \neq 0 \implies \sqrt{x} \neq 4 \implies x \neq 16
+  $$
+
+**Step 3: Combine the restrictions into interval notation**  
+Combining $x \geq 0$ and $x \neq 16$ gives a half-open ray with a single break at $16$:
+$$
+\mathcal{D}_{f \circ g} = [0, \; 16) \cup (16, \; +\infty)
+$$
+:::
+:::
+
+::: {.block-example}
+**Example 3: Finding the Inverse of a Rational Function**
+
+Find the formula for the inverse function $f^{-1}(x)$ for the rational function:
+$$
+f(x) = \frac{3x + 1}{x - 2} \qquad (\text{for } x \neq 2)
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Swap the $x$ and $y$ variables**  
+Write $y = f(x)$ and interchange $x$ and $y$ to reverse the mapping:
+$$
+y = \frac{3x + 1}{x - 2} \implies x = \frac{3y + 1}{y - 2}
+$$
+
+**Step 2: Clear the fraction and collect all $y$-terms**  
+Multiply both sides by $(y - 2)$, expand the brackets, and group every term containing $y$ on the left:
+$$
+x(y - 2) = 3y + 1 \implies xy - 2x = 3y + 1 \implies xy - 3y = 2x + 1
+$$
+
+**Step 3: Factor out $y$ and solve for $f^{-1}(x)$**  
+Factor $y$ out on the left-hand side and divide by $(x - 3)$:
+$$
+y(x - 3) = 2x + 1 \implies y = \frac{2x + 1}{x - 3} \implies f^{-1}(x) = \mathbf{\frac{2x + 1}{x - 3}} \qquad (\text{for } x \neq 3)
+$$
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Function Operations & Chains**
+
+Consider the functions defined by:
+
+$$
+f(x) = 2x^2 - 3 \qquad \text{and} \qquad g(x) = 3x + 2
+$$
+Find the simplified formula for each of the following expressions:
+
+::: {.grid-2}
+1. $(f + g)(x)$
+2. $(g \cdot f)(x)$
+3. $(f \circ g)(x)$
+4. $(g \circ f)(x)$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $(f + g)(x) = 2x^2 + 3x - 1$
+2. $(g \cdot f)(x) = 6x^3 + 4x^2 - 9x - 6$
+3. $(f \circ g)(x) = 18x^2 + 24x + 5$
+4. $(g \circ f)(x) = 6x^2 - 7$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Composite Domains**
+
+Find the algebraic formula for the composite function $(f \circ g)(x)$, and determine its exact domain $\mathcal{D}_{f \circ g}$ using interval notation.
+
+::: {.grid-2}
+1. $f(x) = \dfrac{4}{x - 2}, \quad g(x) = \dfrac{1}{x}$
+2. $f(x) = \sqrt{x - 3}, \quad g(x) = x^2 + 2$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $(f \circ g)(x) = \dfrac{4x}{1 - 2x}$ <br> $\mathcal{D}_{f \circ g} = (-\infty, 0) \cup \left(0, \frac{1}{2}\right) \cup \left(\frac{1}{2}, +\infty\right)$
+2. $(f \circ g)(x) = \sqrt{x^2 - 1}$ <br> $\mathcal{D}_{f \circ g} = (-\infty, -1] \cup [1, +\infty)$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Finding Inverse Functions**
+
+Find the explicit formula for the inverse function $f^{-1}(x)$ for each function below. State any domain exclusions for the resulting inverse function.
+
+::: {.grid-2}
+1. $f(x) = 4x - 7$
+2. $f(x) = \sqrt{x + 5}$
+3. $f(x) = \dfrac{2}{x + 1}$
+4. $f(x) = \dfrac{x - 5}{2x + 3}$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $f^{-1}(x) = \dfrac{x + 7}{4}$ $\quad (\mathcal{D}_{f^{-1}} = \mathbb{R})$
+2. $f^{-1}(x) = x^2 - 5$ $\quad (\text{for } x \geq 0)$
+3. $f^{-1}(x) = \dfrac{2 - x}{x}$ $\quad (\text{for } x \neq 0)$
+4. $f^{-1}(x) = \dfrac{3x + 5}{1 - 2x}$ $\quad \left(\text{for } x \neq \frac{1}{2}\right)$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Composite Rational Engine**
+
+Consider the two rational functions defined by:
+$$
+f(x) = \frac{2x}{x - 1} \qquad \text{and} \qquad g(x) = \frac{3}{x + 2}
+$$
+
+1. Construct the composite function expression $h(x) = (g \circ f)(x)$ and simplify it into a single reduced rational fraction.
+2. Determine the complete valid domain interval $\mathcal{D}_{g \circ f}$. *(Hint: Track the inner restriction of $f(x)$ first, then check the outer denominator boundary of $g$.)*
+3. Find the explicit formula for the inverse function $h^{-1}(x)$ and state its domain exclusions.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+1. $h(x) = (g \circ f)(x) = \dfrac{3x - 3}{4x - 2}$
+2. $\mathcal{D}_{g \circ f} = \left(-\infty, \frac{1}{2}\right) \cup \left(\frac{1}{2}, 1\right) \cup (1, +\infty)$
+3. $h^{-1}(x) = \dfrac{2x - 3}{4x - 3}$ $\quad \left(\text{for } x \neq \frac{3}{4} \text{ and } x \neq 0\right)$
+</details>
+:::

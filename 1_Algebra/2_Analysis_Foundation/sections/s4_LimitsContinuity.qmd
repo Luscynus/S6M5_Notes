@@ -1,0 +1,558 @@
+## 4. Limits of Functions and Continuity {#sec-analysis-limits-continuity}
+
+We formally build our calculus toolkit by moving from limits of sequences to limits of functions. Tracking the value of a function $f(x)$ as $x$ gets arbitrarily close to a target number ($x \to c$) allows us to study how a curve behaves near a point, resolve fractions that produce undefined results, and define what it means for a curve to be continuous.
+
+### The Limit of a Function and Indeterminate Forms
+
+A <span class="kw-inline">limit</span> tracks the output path of a function $f(x)$ as its input $x$ approaches a constant $c$. It focuses purely on how the curve behaves *near* $c$ without caring what happens at the exact point $x = c$ itself:
+$$
+\lim_{x \to c} f(x) = L \qquad (L \in \mathbb{R})
+$$
+
+::: {.block-theorem}
+**Linear Limit Laws**
+
+Provided the individual limits $\lim_{x \to c} f(x)$ and $\lim_{x \to c} g(x)$ both exist, limits distribute cleanly across standard arithmetic operations:
+
+* **Sum & Difference Rule:** $\lim_{x \to c} \big[f(x) \pm g(x)\big] = \lim_{x \to c} f(x) \pm \lim_{x \to c} g(x)$
+* **Product Rule:** $\lim_{x \to c} \big[f(x) \cdot g(x)\big] = \lim_{x \to c} f(x) \cdot \lim_{x \to c} g(x)$
+* **Quotient Rule:** $\lim_{x \to c} \dfrac{f(x)}{g(x)} = \dfrac{\lim_{x \to c} f(x)}{\lim_{x \to c} g(x)}$ $\quad \left(\text{provided } \lim_{x \to c} g(x) \neq 0\right)$
+:::
+
+::: {.block-attention}
+**🚨 The 4 Algebraic Indeterminate Forms — Don't Stop at Direct Substitution!**
+
+Plugging $x = c$ directly into a limit often produces an undefined expression called an **indeterminate form**. Getting one of these four results does **not** mean the limit fails to exist—it is a signal that you must simplify the algebra first:
+
+1. **Cancellation Form ($\dfrac{0}{0}$):** Signals a removable hole in the graph. Resolve it by factoring and cancelling common brackets (or rationalizing roots).
+2. **Infinite Ratio ($\dfrac{\infty}{\infty}$):** Appears when comparing growth rates toward infinity. Resolve it by dividing numerator and denominator by the highest power of $x$.
+3. **Zero–Infinity Product ($0 \cdot \infty$):** Occurs when one factor shrinks toward zero while another grows without bound. Rewrite the product as a fraction to turn it into $\frac{0}{0}$ or $\frac{\infty}{\infty}$.
+4. **Infinite Difference ($\infty - \infty$):** Happens when subtracting two expressions that both grow infinitely large. Combine them over a common denominator or multiply by a conjugate.
+:::
+
+```{=html}
+<!-- 🔍 INTERACTIVE REMOVABLE HOLE EXPLORER -->
+<div class="visual-wrapper">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+    🔍 INTERACTIVE HOLE LAB: APPROACHING x = 2 WITHOUT TOUCHING IT
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; text-align: center;">
+    Slide <strong style="color: var(--neon-amber);">x</strong> toward <strong style="color: var(--neon-blue);">c = 2</strong> on $f(x) = \dfrac{x^2 - 4}{x - 2}$. Notice how $f(x)$ approaches <strong style="color: var(--neon-green);">L = 4</strong> even though $f(2)$ is undefined ($\frac{0}{0}$)!
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px;">
+    <button class="s4-hole-btn" data-x="1.5" style="background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 5px 10px; border-radius: 6px; font-weight: 600; font-size: 0.78rem; cursor: pointer;">x = 1.5</button>
+    <button class="s4-hole-btn" data-x="1.9" style="background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 5px 10px; border-radius: 6px; font-weight: 600; font-size: 0.78rem; cursor: pointer;">x = 1.9</button>
+    <button class="s4-hole-btn" data-x="1.99" style="background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 5px 10px; border-radius: 6px; font-weight: 600; font-size: 0.78rem; cursor: pointer;">x = 1.99</button>
+    <button class="s4-hole-btn" data-x="2.0" style="background: #1e293b; color: #ef4444; border: 1px solid #ef4444; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">x = 2 (Hole)</button>
+    <button class="s4-hole-btn" data-x="2.01" style="background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 5px 10px; border-radius: 6px; font-weight: 600; font-size: 0.78rem; cursor: pointer;">x = 2.01</button>
+    <button class="s4-hole-btn" data-x="2.1" style="background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 5px 10px; border-radius: 6px; font-weight: 600; font-size: 0.78rem; cursor: pointer;">x = 2.1</button>
+  </div>
+
+  <div style="width: 100%; max-width: 460px; margin-bottom: 10px;">
+    <div style="display: flex; justify-content: space-between; font-size: 0.82rem;">
+      <span id="s4-hole-x" class="readout-badge" style="color: var(--neon-amber);">x = 1.50</span>
+      <span id="s4-hole-y" class="readout-badge" style="color: var(--neon-green);">f(1.50) = 3.50</span>
+    </div>
+    <input id="s4-hole-slider" class="slider-control" type="range" min="0.5" max="3.2" step="0.01" value="1.50" />
+  </div>
+
+  <svg id="s4-hole-svg" viewBox="-40 -260 360 300" width="100%" style="max-width: 420px; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="s4-hole-status" style="margin-top: 10px; font-size: 0.85rem; font-weight: 600; text-align: center;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("s4-hole-slider");
+  const xOut = document.getElementById("s4-hole-x");
+  const yOut = document.getElementById("s4-hole-y");
+  const svg = document.getElementById("s4-hole-svg");
+  const statusEl = document.getElementById("s4-hole-status");
+  const btns = document.querySelectorAll(".s4-hole-btn");
+
+  const sx = 75; // px per x-unit
+  const sy = 40; // px per y-unit
+
+  function renderHole() {
+    const x = parseFloat(slider.value);
+    const isHole = Math.abs(x - 2.0) < 0.005;
+    const y = x + 2;
+
+    xOut.textContent = `x = ${x.toFixed(2)}`;
+    if (isHole) {
+      yOut.style.color = "#ef4444";
+      yOut.textContent = "f(2.00) = 0 / 0 (Undefined)";
+      statusEl.style.color = "#ef4444";
+      statusEl.textContent = "🚨 At x = 2 exactly, the function hits a 0/0 hole—yet the limit from both sides is still L = 4!";
+    } else {
+      yOut.style.color = "#10b981";
+      yOut.textContent = `f(${x.toFixed(2)}) = ${y.toFixed(2)}`;
+      statusEl.style.color = "#10b981";
+      const side = x < 2 ? "left (x < 2)" : "right (x > 2)";
+      statusEl.textContent = `✅ Approaching from the ${side}: as x → 2, f(x) → 4.00`;
+    }
+
+    const px = x * sx;
+    const py = -y * sy;
+    const holeX = 2 * sx;
+    const holeY = -4 * sy;
+
+    svg.innerHTML = `
+      <defs>
+        <pattern id="s4-hole-grid" width="75" height="40" patternUnits="userSpaceOnUse">
+          <path d="M 75 0 L 0 0 0 40" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+        </pattern>
+      </defs>
+      <rect x="-25" y="-245" width="320" height="270" fill="url(#s4-hole-grid)" />
+
+      <!-- Axes -->
+      <line x1="-25" y1="0" x2="295" y2="0" stroke="#475569" stroke-width="1.5"/>
+      <line x1="0" y1="-245" x2="0" y2="25" stroke="#475569" stroke-width="1.5"/>
+      <text x="286" y="15" fill="#94a3b8" font-size="11" font-weight="bold">x</text>
+      <text x="-14" y="-235" fill="#94a3b8" font-size="11" font-weight="bold">y</text>
+
+      <!-- Axis Ticks -->
+      <text x="${1 * sx}" y="15" fill="#94a3b8" font-size="10" text-anchor="middle">1</text>
+      <text x="${2 * sx}" y="15" fill="#f59e0b" font-size="11" font-weight="bold" text-anchor="middle">2</text>
+      <text x="${3 * sx}" y="15" fill="#94a3b8" font-size="10" text-anchor="middle">3</text>
+      <text x="-10" y="${-2 * sy + 4}" fill="#94a3b8" font-size="10" text-anchor="end">2</text>
+      <text x="-10" y="${-4 * sy + 4}" fill="#10b981" font-size="11" font-weight="bold" text-anchor="end">4</text>
+      <text x="-10" y="${-5 * sy + 4}" fill="#94a3b8" font-size="10" text-anchor="end">5</text>
+
+      <!-- Target dashed lines to (2, 4) -->
+      <line x1="${holeX}" y1="0" x2="${holeX}" y2="${holeY}" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="4,3"/>
+      <line x1="0" y1="${holeY}" x2="${holeX}" y2="${holeY}" stroke="#10b981" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+      <!-- Curve y = x + 2 -->
+      <line x1="0" y1="${-2 * sy}" x2="${3.3 * sx}" y2="${-5.3 * sy}" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- Open Removable Hole at (2, 4) -->
+      <circle cx="${holeX}" cy="${holeY}" r="6" fill="#090d16" stroke="#ef4444" stroke-width="2.5"/>
+
+      <!-- Moving Tracker Point -->
+      ${isHole ? "" : `
+        <line x1="${px}" y1="0" x2="${px}" y2="${py}" stroke="#06b6d4" stroke-width="1" stroke-dasharray="2,2"/>
+        <circle cx="${px}" cy="${py}" r="5.5" fill="#f59e0b" stroke="#090d16" stroke-width="1.5"/>
+      `}
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      slider.value = btn.getAttribute("data-x");
+      renderHole();
+    });
+  });
+
+  slider.addEventListener("input", renderHole);
+  renderHole();
+})();
+</script>
+```
+
+### One-Sided Limits and Continuity
+
+When a function is defined in separate pieces or has a break in its graph, the curve can approach different heights depending on which side you travel from. We use <span class="kw-inline">one-sided limits</span> to check each direction separately:
+
+* **Left-Hand Limit ($x \to c^-$):** The limit computed using only input values slightly smaller than $c$ ($x < c$).
+* **Right-Hand Limit ($x \to c^+$):** The limit computed using only input values slightly larger than $c$ ($x > c$).
+
+The overall two-sided limit $\lim_{x \to c} f(x)$ exists **if and only if** both one-sided limits meet at the exact same height:
+$$
+\lim_{x \to c^-} f(x) = \lim_{x \to c^+} f(x) = L
+$$
+
+::: {.block-definition}
+**Definition of Continuity at a Point**
+
+A function $f(x)$ is <span class="kw-inline">continuous</span> at a point $x = c$ (meaning you can draw the curve through $c$ without lifting your pencil) if and only if it satisfies **three conditions** simultaneously:
+
+1. **$f(c)$ is defined** (there is a solid point at $x = c$, not a hole or vertical asymptote).
+2. **$\lim_{x \to c} f(x)$ exists** (the left-hand limit and right-hand limit are equal).
+3. **$\lim_{x \to c} f(x) = f(c)$** (the limit height matches the solid dot's exact value).
+:::
+
+```{=html}
+<!-- 📈 PIECEWISE BOUNDARY VISUALIZER -->
+<div class="visual-wrapper">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+    📈 PIECEWISE BOUNDARY VISUALIZER: CLOSING A JUMP DISCONTINUITY
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; text-align: center;">
+    Adjust the vertical shift <strong style="color: var(--neon-amber);">k</strong> of the right-hand branch at <strong style="color: var(--neon-blue);">c = 1</strong> until the Left-Hand Limit (LHL) and Right-Hand Limit (RHL) snap together!
+  </div>
+
+  <div style="width: 100%; max-width: 540px; margin-bottom: 10px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; gap: 8px; margin-bottom: 6px;">
+      <span class="readout-badge" style="color: var(--neon-cyan); white-space: nowrap;">LHL (x → 1⁻): 1.00</span>
+      <span id="s4-pw-k" class="readout-badge" style="color: var(--neon-blue); white-space: nowrap;">Shift k = 0.40</span>
+      <span id="s4-pw-rhl" class="readout-badge" style="color: var(--neon-amber); white-space: nowrap;">RHL (x → 1⁺): 0.40</span>
+    </div>
+    <input id="s4-pw-slider" class="slider-control" type="range" min="-0.4" max="2.2" step="0.05" value="0.40" />
+  </div>
+
+
+  <svg id="s4-pw-svg" viewBox="-40 -210 360 250" width="100%" style="max-width: 420px; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="s4-pw-status" style="margin-top: 10px; font-size: 0.85rem; font-weight: 600; text-align: center;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("s4-pw-slider");
+  const rhlOut = document.getElementById("s4-pw-rhl");
+  const kOut = document.getElementById("s4-pw-k");
+  const svg = document.getElementById("s4-pw-svg");
+  const statusEl = document.getElementById("s4-pw-status");
+
+  const sx = 95;
+  const sy = 65;
+
+  function renderPiecewise() {
+    const k = parseFloat(slider.value);
+    const isCont = Math.abs(k - 1.0) < 0.025;
+    const snapK = isCont ? 1.0 : k;
+
+    kOut.textContent = `Shift k = ${snapK.toFixed(2)}`;
+    rhlOut.textContent = `RHL (x → 1⁺): ${snapK.toFixed(2)}`;
+
+    if (isCont) {
+      rhlOut.style.color = "#10b981";
+      statusEl.style.color = "#10b981";
+      statusEl.textContent = "✅ Continuous at c = 1! LHL = RHL = f(1) = 1.00 — both branches connect smoothly.";
+    } else {
+      rhlOut.style.color = "#f59e0b";
+      statusEl.style.color = "#ef4444";
+      statusEl.textContent = `🚨 Jump Discontinuity at c = 1: LHL (1.00) ≠ RHL (${snapK.toFixed(2)}), so the overall limit does not exist.`;
+    }
+
+    // Left branch: f(x) = 0.8x + 0.2 for x < 1 (approaches 1.0 at x=1)
+    const lx1 = -0.2 * sx, ly1 = -(0.8 * (-0.2) + 0.2) * sy;
+    const lx2 = 1.0 * sx, ly2 = -1.0 * sy;
+
+    // Right branch: f(x) = 0.35*(x - 1)^2 + snapK for x >= 1
+    let rightPath = "";
+    for (let x = 1.0; x <= 2.9; x += 0.05) {
+      const y = 0.35 * (x - 1) * (x - 1) + snapK;
+      const px = (x * sx).toFixed(1);
+      const py = (-y * sy).toFixed(1);
+      rightPath += (rightPath === "" ? `M ${px} ${py}` : ` L ${px} ${py}`);
+    }
+
+    const bx = 1.0 * sx;
+    const byLeft = -1.0 * sy;
+    const byRight = -snapK * sy;
+    const rightColor = isCont ? "#10b981" : "#f59e0b";
+
+    svg.innerHTML = `
+      <defs>
+        <pattern id="s4-pw-grid" width="95" height="65" patternUnits="userSpaceOnUse">
+          <path d="M 95 0 L 0 0 0 65" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+        </pattern>
+      </defs>
+      <rect x="-25" y="-195" width="320" height="220" fill="url(#s4-pw-grid)" />
+
+      <!-- Axes -->
+      <line x1="-25" y1="0" x2="295" y2="0" stroke="#475569" stroke-width="1.5"/>
+      <line x1="0" y1="-195" x2="0" y2="25" stroke="#475569" stroke-width="1.5"/>
+      <text x="286" y="15" fill="#94a3b8" font-size="11" font-weight="bold">x</text>
+      <text x="-14" y="-185" fill="#94a3b8" font-size="11" font-weight="bold">y</text>
+
+      <!-- Axis Ticks -->
+      <text x="${bx}" y="16" fill="#3b82f6" font-size="11" font-weight="bold" text-anchor="middle">c = 1</text>
+      <text x="${2 * sx}" y="15" fill="#94a3b8" font-size="10" text-anchor="middle">2</text>
+      <text x="-10" y="${-1 * sy + 4}" fill="#06b6d4" font-size="11" font-weight="bold" text-anchor="end">1</text>
+      <text x="-10" y="${-2 * sy + 4}" fill="#94a3b8" font-size="10" text-anchor="end">2</text>
+
+      <!-- Boundary line x = 1 -->
+      <line x1="${bx}" y1="-190" x2="${bx}" y2="0" stroke="#3b82f6" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+      <!-- Left Branch -->
+      <line x1="${lx1}" y1="${ly1}" x2="${lx2}" y2="${ly2}" stroke="#06b6d4" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- Right Branch -->
+      <path d="${rightPath}" fill="none" stroke="${rightColor}" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- Endpoints -->
+      ${isCont ? `
+        <circle cx="${bx}" cy="${byLeft}" r="6" fill="#10b981" stroke="#090d16" stroke-width="1.5"/>
+      ` : `
+        <circle cx="${bx}" cy="${byLeft}" r="5.5" fill="#090d16" stroke="#06b6d4" stroke-width="2.5"/>
+        <circle cx="${bx}" cy="${byRight}" r="5.5" fill="#f59e0b" stroke="#090d16" stroke-width="1.5"/>
+      `}
+    `;
+  }
+
+  slider.addEventListener("input", renderPiecewise);
+  renderPiecewise();
+})();
+</script>
+```
+
+::: {.block-theorem}
+**Intermediate Value Theorem (IVT — Guaranteed Root Existence)**
+
+If a function $f(x)$ is **continuous** across a closed interval $[a, b]$ and $f(a)$ and $f(b)$ have **opposite signs** (one is negative and the other is positive), then there must exist at least one root $c \in (a, b)$ where the graph crosses the $x$-axis ($f(c) = 0$).
+:::
+
+### Worked Examples
+
+::: {.block-example}
+**Example 1: Evaluating an Indeterminate Limit via Factoring**
+
+Compute the exact value of the limit:
+$$
+\lim_{x \to 2} \frac{x^3 - 8}{x^2 - 4}
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Test direct substitution to identify the form**  
+Plugging $x = 2$ directly into the numerator and denominator yields:
+$$
+\frac{2^3 - 8}{2^2 - 4} = \frac{0}{0} \qquad (\text{Indeterminate Form})
+$$
+By the Factor Theorem (from Section 3), since $x = 2$ makes both polynomials equal to zero, **$(x - 2)$** must be a shared linear factor hiding inside both the top and bottom expressions.
+
+**Step 2: Factor both polynomials to expose $(x - 2)$**  
+Apply the difference of cubes formula $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$ in the numerator and the difference of squares formula in the denominator:
+$$
+\lim_{x \to 2} \frac{(x - 2)(x^2 + 2x + 4)}{(x - 2)(x + 2)}
+$$
+
+**Step 3: Cancel the common factor and substitute $x = 2$**  
+Because $x \to 2$ means $x$ gets arbitrarily close to $2$ without ever equaling $2$ ($x \neq 2$), we can safely divide out $(x - 2)$:
+$$
+\lim_{x \to 2} \frac{x^2 + 2x + 4}{x + 2} = \frac{2^2 + 2(2) + 4}{2 + 2} = \frac{12}{4} = \mathbf{3}
+$$
+:::
+:::
+
+::: {.block-example}
+**Example 2: Enforcing Piecewise Continuity**
+
+Find the exact value of the constant $k$ that makes the piecewise function $f(x)$ continuous across all real numbers $\mathbb{R}$:
+$$
+f(x) =
+\begin{cases}
+  x^2 + k & \text{if } x < 1 \\
+  3x - 2  & \text{if } x \ge 1
+\end{cases}
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Identify the boundary point**  
+Both individual pieces ($x^2 + k$ and $3x - 2$) are polynomials, so they are already continuous everywhere on their own intervals. The only point where the curve could break is at the boundary **$c = 1$**.
+
+**Step 2: Compute the Left-Hand Limit, Right-Hand Limit, and function value at $c = 1$**  
+* **Left-Hand Limit ($x \to 1^-$):** Use the $x < 1$ branch:
+  $$\lim_{x \to 1^-} f(x) = \lim_{x \to 1^-} (x^2 + k) = 1^2 + k = 1 + k$$
+* **Right-Hand Limit ($x \to 1^+$) and Function Value $f(1)$:** Use the $x \ge 1$ branch:
+  $$\lim_{x \to 1^+} f(x) = f(1) = 3(1) - 2 = 1$$
+
+**Step 3: Set $\text{LHL} = \text{RHL}$ and solve for $k$**  
+For the two branches to meet cleanly with no jump discontinuity, the left-hand limit must equal the right-hand limit:
+$$
+1 + k = 1 \implies \mathbf{k = 0}
+$$
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Evaluating Algebraic Limits**
+
+Compute each limit algebraically. Show how you resolve any indeterminate forms ($\frac{0}{0}$ or $\infty - \infty$).
+
+::: {.grid-2}
+1. $\lim_{x \to 3} \dfrac{x^2 - 9}{x - 3}$
+2. $\lim_{x \to -2} \dfrac{x^2 + 5x + 6}{x^2 - 4}$
+3. $\lim_{x \to 4} \dfrac{\sqrt{x} - 2}{x - 4}$
+4. $\lim_{x \to 1} \left(\dfrac{1}{x - 1} - \dfrac{2}{x^2 - 1}\right)$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $\lim_{x \to 3} (x + 3) = 6$
+2. $\lim_{x \to -2} \dfrac{x + 3}{x - 2} = -\dfrac{1}{4}$
+3. $\lim_{x \to 4} \dfrac{1}{\sqrt{x} + 2} = \dfrac{1}{4}$ <br> *(Multiply top & bottom by $\sqrt{x} + 2$)*
+4. $\lim_{x \to 1} \dfrac{x - 1}{(x - 1)(x + 1)} = \dfrac{1}{2}$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: One-Sided Limits & Continuity Parameters**
+
+1. Evaluate the left-hand and right-hand limits at $x = 2$, and determine whether $\lim_{x \to 2} g(x)$ exists:
+   $$
+   g(x) = \frac{|x - 2|}{x - 2}
+   $$
+2. Find the value of the constant $a$ that makes $h(x)$ continuous across all real numbers $\mathbb{R}$:
+   $$
+   h(x) =
+   \begin{cases}
+     a x + 5 & \text{if } x \le 2 \\
+     x^2 - 1 & \text{if } x > 2
+   \end{cases}
+   $$
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+1. $\lim_{x \to 2^-} g(x) = -1$ and $\lim_{x \to 2^+} g(x) = 1$. Since $\text{LHL} \neq \text{RHL}$, $\lim_{x \to 2} g(x)$ does not exist.
+2. Setting $2a + 5 = 2^2 - 1 \implies 2a + 5 = 3 \implies a = -1$.
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Proving Root Existence via the Intermediate Value Theorem**
+
+Consider the cubic polynomial function $f(x) = x^3 + 2x - 5$.
+
+1. Explain briefly why $f(x)$ is continuous on the closed interval $[1, 2]$.
+2. Evaluate $f(1)$ and $f(2)$, and use the **Intermediate Value Theorem (IVT)** to prove that the equation $x^3 + 2x - 5 = 0$ has at least one real root $c \in (1, 2)$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+1. Every polynomial function is continuous everywhere on $\mathbb{R}$, so $f(x)$ is continuous on $[1, 2]$.
+2. $f(1) = 1 + 2 - 5 = -2 < 0$ and $f(2) = 8 + 4 - 5 = 7 > 0$. Because $f$ is continuous on $[1, 2]$ and $f(1) < 0 < f(2)$, the **IVT** guarantees at least one root $c \in (1, 2)$ where $f(c) = 0$.
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Double-Parameter Continuity**
+
+Determine the exact values of **both** constants $a$ and $b$ so that the piecewise function below is continuous everywhere on $\mathbb{R}$:
+$$
+f(x) =
+\begin{cases}
+  2x + 1   & \text{if } x < -1 \\
+  ax + b   & \text{if } -1 \le x \le 3 \\
+  x^2 - 4  & \text{if } x > 3
+\end{cases}
+$$
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+Matching limits at both boundaries gives a system of two linear equations:
+
+* At $x = -1$: $2(-1) + 1 = a(-1) + b \implies -a + b = -1$
+* At $x = 3$: $a(3) + b = 3^2 - 4 \implies 3a + b = 5$
+
+Subtracting the two equations gives $4a = 6 \implies a = \dfrac{3}{2}$, and substituting back gives $b = \dfrac{1}{2}$.
+
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Graphical Limit & Continuity Analysis**
+
+Use the graph of $y = f(x)$ below to determine each limit and function value (or state **DNE** if a limit or value does not exist):
+
+```{=html}
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px;">
+    GRAPH OF y = f(x) ON [−2, 5]
+  </div>
+  <svg viewBox="-115 -185 370 255" width="100%" style="max-width: 460px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="s4-ex5-grid" width="45" height="40" patternUnits="userSpaceOnUse">
+        <path d="M 45 0 L 0 0 0 40" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+      </pattern>
+    </defs>
+    <!-- Scale: sx = 45px per unit, sy = 40px per unit -->
+    <rect x="-105" y="-175" width="345" height="225" fill="url(#s4-ex5-grid)" />
+
+    <!-- Axes -->
+    <line x1="-105" y1="0" x2="240" y2="0" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="0" y1="-175" x2="0" y2="50" stroke="#64748b" stroke-width="1.5"/>
+    <text x="234" y="15" fill="#94a3b8" font-size="11" font-weight="bold">x</text>
+    <text x="-12" y="-165" fill="#94a3b8" font-size="11" font-weight="bold">y</text>
+
+    <!-- X-Axis Ticks (-2 to 5) -->
+    <text x="-90" y="15" fill="#94a3b8" font-size="10" text-anchor="middle">−2</text>
+    <text x="-45" y="15" fill="#94a3b8" font-size="10" text-anchor="middle">−1</text>
+    <text x="45" y="15" fill="#94a3b8" font-size="10" text-anchor="middle">1</text>
+    <text x="90" y="15" fill="#94a3b8" font-size="10" text-anchor="middle">2</text>
+    <text x="135" y="15" fill="#94a3b8" font-size="10" text-anchor="middle">3</text>
+    <text x="180" y="15" fill="#94a3b8" font-size="10" text-anchor="middle">4</text>
+    <text x="225" y="15" fill="#94a3b8" font-size="10" text-anchor="middle">5</text>
+
+    <!-- Y-Axis Ticks (-1 to 4) -->
+    <text x="-8" y="44" fill="#94a3b8" font-size="10" text-anchor="end">−1</text>
+    <text x="-8" y="-36" fill="#94a3b8" font-size="10" text-anchor="end">1</text>
+    <text x="-8" y="-76" fill="#94a3b8" font-size="10" text-anchor="end">2</text>
+    <text x="-8" y="-116" fill="#94a3b8" font-size="10" text-anchor="end">3</text>
+    <text x="-8" y="-156" fill="#94a3b8" font-size="10" text-anchor="end">4</text>
+
+    <!-- Guide lines -->
+    <line x1="45" y1="0" x2="45" y2="-120" stroke="#475569" stroke-width="1" stroke-dasharray="3,3"/>
+    <line x1="135" y1="0" x2="135" y2="-160" stroke="#475569" stroke-width="1" stroke-dasharray="3,3"/>
+
+    <!-- Branch 1: (-2, 1) to (1, 3) -->
+    <line x1="-90" y1="-40" x2="45" y2="-120" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Branch 2: (1, 1) to (3, 4) -->
+    <line x1="45" y1="-40" x2="135" y2="-160" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Branch 3: (3, 4) to (5, 2) -->
+    <line x1="135" y1="-160" x2="225" y2="-80" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Solid Dots -->
+    <circle cx="-90" cy="-40" r="4.5" fill="#3b82f6"/>
+    <!-- At x = 1: open at (1,3), solid at (1,2) -->
+    <circle cx="45" cy="-120" r="5" fill="#090d16" stroke="#3b82f6" stroke-width="2.5"/>
+    <circle cx="45" cy="-80" r="5" fill="#f59e0b"/>
+    <circle cx="45" cy="-40" r="5" fill="#090d16" stroke="#3b82f6" stroke-width="2.5"/>
+
+    <!-- At x = 3: open hole at (3,4), undefined at x=3 -->
+    <circle cx="135" cy="-160" r="5" fill="#090d16" stroke="#ef4444" stroke-width="2.5"/>
+
+    <!-- Solid end at (5, 2) -->
+    <circle cx="225" cy="-80" r="4.5" fill="#3b82f6"/>
+  </svg>
+</div>
+```
+
+::: {.grid-2}
+1. $\lim_{x \to 1^-} f(x)$
+2. $\lim_{x \to 1^+} f(x)$
+3. $\lim_{x \to 1} f(x)$
+4. $f(1)$
+5. $\lim_{x \to 3} f(x)$
+6. $f(3)$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $\lim_{x \to 1^-} f(x) = 3$
+2. $\lim_{x \to 1^+} f(x) = 1$
+3. $\lim_{x \to 1} f(x) = \text{DNE}$ <br> *(Since $\text{LHL} \neq \text{RHL}$)*
+4. $f(1) = 2$ <br> *(Solid amber dot at $(1, 2)$)*
+5. $\lim_{x \to 3} f(x) = 4$ <br> *(Both sides approach $y = 4$)*
+6. $f(3) = \text{DNE}$ <br> *(Open hole at $(3, 4)$ with no solid dot)*
+:::
+</details>
+:::

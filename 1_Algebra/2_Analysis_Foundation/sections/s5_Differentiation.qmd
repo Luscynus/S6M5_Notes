@@ -1,0 +1,520 @@
+## 5. Introduction to Derivatives and Tangents {#sec-analysis-differentiation-intro}
+
+We enter the study of calculus by learning how to find the instantaneous rate of change of a function. Instead of calculating the average slope between two separate points on a graph, the derivative allows us to find the exact slope of a curve at a single individual point, which provides the foundation for finding equations of tangent lines.
+
+### From Average Rate to Instantaneous Slope
+
+Imagine tracking a skier accelerating down a smooth slope where the distance covered (in meters) over time $t$ (in seconds) is modeled by $f(t) = t^2$. 
+
+Between two separate timestamps $a$ and $b$, the **average speed** is simply the slope of the straight <span class="kw-inline">secant line</span> connecting the two points:
+$$
+\text{Average Rate of Change} = \frac{f(b) - f(a)}{b - a}
+$$
+
+::: {.block-attention}
+**🚨 The Single-Point Trap ($\frac{0}{0}$ Division Error)**
+
+If we lock our anchor point at $t = 1$ and try to find the skier's exact speed *at that single instant* by setting $b = 1$, the time gap vanishes ($\Delta t = 1 - 1 = 0$) and our formula crashes into $\frac{0}{0}$. Basic algebra cannot measure change at a single frozen point—we need a limit to shrink the gap without ever hitting zero.
+:::
+
+```{=html}
+<!-- 🎿 INTERACTIVE SECANT-TO-TANGENT LAB -->
+<div class="visual-wrapper">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+    🎿 INTERACTIVE LAB: SHRINKING THE GAP (h → 0) ON f(t) = t²
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; text-align: center;">
+    Drag <strong style="color: var(--neon-amber);">h</strong> toward <strong style="color: var(--neon-green);">0</strong> to slide Point B into Anchor Point A at <strong style="color: var(--neon-blue);">c = 1</strong> and watch the secant slope converge to <strong style="color: var(--neon-green);">f'(1) = 2.00</strong>.
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px;">
+    <button class="s5-sec-btn" data-h="2.0" style="background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 5px 10px; border-radius: 6px; font-weight: 600; font-size: 0.78rem; cursor: pointer;">h = 2.0 (Wide)</button>
+    <button class="s5-sec-btn" data-h="1.0" style="background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 5px 10px; border-radius: 6px; font-weight: 600; font-size: 0.78rem; cursor: pointer;">h = 1.0</button>
+    <button class="s5-sec-btn" data-h="0.25" style="background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 5px 10px; border-radius: 6px; font-weight: 600; font-size: 0.78rem; cursor: pointer;">h = 0.25 (Zoom)</button>
+    <button class="s5-sec-btn" data-h="0.00" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">h → 0 (Tangent)</button>
+  </div>
+
+  <div style="width: 100%; max-width: 470px; margin-bottom: 10px;">
+    <div style="display: flex; justify-content: space-between; font-size: 0.82rem; flex-wrap: wrap; gap: 6px;">
+      <span id="s5-sec-h" class="readout-badge" style="color: var(--neon-amber);">Step h = 1.50</span>
+      <span id="s5-sec-alg" class="readout-badge" style="color: var(--neon-cyan);">Slope = 2 + h</span>
+      <span id="s5-sec-val" class="readout-badge" style="color: var(--neon-green);">Rate = 3.50 m/s</span>
+    </div>
+    <input id="s5-sec-slider" class="slider-control" type="range" min="0.00" max="2.20" step="0.02" value="1.50" />
+  </div>
+
+  <svg id="s5-sec-svg" viewBox="-40 -235 360 270" width="100%" style="max-width: 420px; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="s5-sec-status" style="margin-top: 10px; font-size: 0.85rem; font-weight: 600; text-align: center;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("s5-sec-slider");
+  const hOut = document.getElementById("s5-sec-h");
+  const algOut = document.getElementById("s5-sec-alg");
+  const valOut = document.getElementById("s5-sec-val");
+  const svg = document.getElementById("s5-sec-svg");
+  const statusEl = document.getElementById("s5-sec-status");
+  const btns = document.querySelectorAll(".s5-sec-btn");
+
+  const sx = 82; // px per t-unit
+  const sy = 20; // px per y-unit
+
+  function renderSecant() {
+    const rawH = parseFloat(slider.value);
+    const isTangent = rawH < 0.015;
+    const h = isTangent ? 0 : rawH;
+    const slope = 2 + h;
+
+    hOut.textContent = isTangent ? "Limit h → 0" : `Step h = ${h.toFixed(2)}`;
+    algOut.textContent = `2 + h = ${slope.toFixed(2)}`;
+    valOut.textContent = isTangent ? "f'(1) = 2.00 m/s" : `Secant = ${slope.toFixed(2)} m/s`;
+
+    if (isTangent) {
+      statusEl.style.color = "#10b981";
+      statusEl.textContent = "✅ Tangent Reached! After cancelling h, lim(2 + h) = 2.00 m/s — exact instantaneous speed at t = 1.";
+    } else {
+      statusEl.style.color = "#f59e0b";
+      statusEl.textContent = `Secant line between A(1, 1) and B(${(1 + h).toFixed(2)}, ${((1 + h) * (1 + h)).toFixed(2)}) has average slope ${slope.toFixed(2)} m/s.`;
+    }
+
+    // Curve f(t) = t^2 from t = 0 to 3.3
+    let curvePath = "";
+    for (let t = 0; t <= 3.3; t += 0.05) {
+      const y = t * t;
+      const px = (t * sx).toFixed(1);
+      const py = (-y * sy).toFixed(1);
+      curvePath += (curvePath === "" ? `M ${px} ${py}` : ` L ${px} ${py}`);
+    }
+
+    // Line passing through (1, 1) with slope m = 2 + h: y = 1 + m*(t - 1)
+    const tStart = 0.1;
+    const tEnd = 3.2;
+    const yStart = 1 + slope * (tStart - 1);
+    const yEnd = 1 + slope * (tEnd - 1);
+
+    const ax = 1 * sx, ay = -1 * sy;
+    const bx = (1 + h) * sx, by = -((1 + h) * (1 + h)) * sy;
+    const lineColor = isTangent ? "#10b981" : "#f59e0b";
+
+    svg.innerHTML = `
+      <defs>
+        <pattern id="s5-sec-grid" width="82" height="40" patternUnits="userSpaceOnUse">
+          <path d="M 82 0 L 0 0 0 40" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+        </pattern>
+      </defs>
+      <rect x="-25" y="-220" width="320" height="245" fill="url(#s5-sec-grid)" />
+
+      <!-- Axes -->
+      <line x1="-25" y1="0" x2="295" y2="0" stroke="#475569" stroke-width="1.5"/>
+      <line x1="0" y1="-220" x2="0" y2="25" stroke="#475569" stroke-width="1.5"/>
+      <text x="286" y="15" fill="#94a3b8" font-size="11" font-weight="bold">t</text>
+      <text x="-14" y="-210" fill="#94a3b8" font-size="11" font-weight="bold">y</text>
+
+      <!-- Axis Ticks -->
+      <text x="${1 * sx}" y="15" fill="#3b82f6" font-size="11" font-weight="bold" text-anchor="middle">1</text>
+      <text x="${2 * sx}" y="15" fill="#94a3b8" font-size="10" text-anchor="middle">2</text>
+      <text x="${3 * sx}" y="15" fill="#94a3b8" font-size="10" text-anchor="middle">3</text>
+      <text x="-10" y="${-2 * sy + 4}" fill="#94a3b8" font-size="10" text-anchor="end">2</text>
+      <text x="-10" y="${-4 * sy + 4}" fill="#94a3b8" font-size="10" text-anchor="end">4</text>
+      <text x="-10" y="${-8 * sy + 4}" fill="#94a3b8" font-size="10" text-anchor="end">8</text>
+
+      <!-- Secant / Tangent Line -->
+      <line x1="${tStart * sx}" y1="${-yStart * sy}" x2="${tEnd * sx}" y2="${-yEnd * sy}" stroke="${lineColor}" stroke-width="2.5" stroke-dasharray="${isTangent ? 'none' : '5,3'}"/>
+
+      <!-- Parabola f(t) = t^2 -->
+      <path d="${curvePath}" fill="none" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- Anchor Point A(1, 1) -->
+      <circle cx="${ax}" cy="${ay}" r="5.5" fill="#3b82f6" stroke="#090d16" stroke-width="1.5"/>
+      <text x="${ax - 10}" y="${ay - 10}" fill="#3b82f6" font-size="11" font-weight="bold" text-anchor="end">A (1, 1)</text>
+
+      <!-- Moving Point B -->
+      ${isTangent ? "" : `
+        <circle cx="${bx}" cy="${by}" r="5.5" fill="#f59e0b" stroke="#090d16" stroke-width="1.5"/>
+        <text x="${bx + 8}" y="${by + 4}" fill="#f59e0b" font-size="11" font-weight="bold">B</text>
+      `}
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      slider.value = btn.getAttribute("data-h");
+      renderSecant();
+    });
+  });
+
+  slider.addEventListener("input", renderSecant);
+  renderSecant();
+})();
+</script>
+```
+
+
+### The Derivative at a Point
+
+To bypass the zero-gap crash, we replace the second point $b$ with $c + h$, where $h$ represents a tiny horizontal step away from $c$. As $h \to 0$, the secant line rotates smoothly until it touches the curve at a single point as a <span class="kw-inline">tangent line</span>.
+
+::: {.block-definition}
+**The Limit Definition of the Derivative**
+
+The <span class="kw-inline">derivative</span> of a function $f$ at a specific point $x = c$, written as $f'(c)$, is the exact slope of the tangent line touching the curve at $(c, f(c))$:
+
+$$
+f'(c) = \lim_{h \to 0} \frac{f(c + h) - f(c)}{h}
+$$
+If this limit exists and gives a finite real number, the function $f$ is said to be <span class="kw-inline">differentiable</span> at $x = c$.
+:::
+
+
+
+### The Equation of a Tangent Line
+
+Once you know the derivative $f'(c)$ at a specific point $x = c$, you have the exact steepness of the curve at that location. Combining this slope with the anchor point $\big(c, \, f(c)\big)$ allows you to build the linear equation of the <span class="kw-inline">tangent line</span> touching the curve there.
+
+::: {.block-definition}
+**Equation of a Tangent Line**
+
+If $f$ is differentiable at $x = c$, the tangent line to the curve $y = f(x)$ at the anchor point $\big(c, \, f(c)\big)$ is defined by the point-slope equation:
+$$
+y - f(c) = f'(c)(x - c)
+$$
+:::
+
+**3-Step Recipe to Write $y = mx + p$:**
+
+1. **Find the Anchor Height $y_0$:** Plug $x = c$ into the original function to get $y_0 = f(c)$.
+2. **Find the Instantaneous Slope $m$:** Compute the derivative at $x = c$ to get $m = f'(c)$.
+3. **Substitute & Simplify:** Plug $(c, y_0)$ and $m$ into $y - y_0 = m(x - c)$, expand the brackets, and isolate $y$ to get $y = mx + p$.
+
+
+```{=html}
+<!-- 📐 INTERACTIVE TANGENT LINE EXPLORER -->
+<div class="visual-wrapper">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+    📐 INTERACTIVE TANGENT LAB: SLIDING ALONG f(x) = 0.25x²
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; text-align: center;">
+    Drag the anchor point <strong style="color: var(--neon-amber);">c</strong> along the parabola to watch how both the instantaneous slope <strong style="color: var(--neon-green);">m = f'(c)</strong> and the tangent equation <strong style="color: var(--neon-cyan);">y = mx + p</strong> update in real time.
+  </div>
+
+  <div style="width: 100%; max-width: 480px; margin-bottom: 10px;">
+    <div style="display: flex; justify-content: space-between; font-size: 0.82rem; flex-wrap: wrap; gap: 6px;">
+      <span id="s5-tan-pt" class="readout-badge" style="color: var(--neon-amber);">Anchor: (2.0, 1.00)</span>
+      <span id="s5-tan-m" class="readout-badge" style="color: var(--neon-green);">Slope m = f'(2.0) = 1.00</span>
+      <span id="s5-tan-eq" class="readout-badge" style="color: var(--neon-cyan);">y = 1.00x − 1.00</span>
+    </div>
+    <input id="s5-tan-slider" class="slider-control" type="range" min="-3.0" max="3.0" step="0.2" value="2.0" />
+  </div>
+
+  <svg id="s5-tan-svg" viewBox="-175 -165 350 230" width="100%" style="max-width: 430px; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="s5-tan-status" style="margin-top: 10px; font-size: 0.85rem; font-weight: 600; text-align: center;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("s5-tan-slider");
+  const ptOut = document.getElementById("s5-tan-pt");
+  const mOut = document.getElementById("s5-tan-m");
+  const eqOut = document.getElementById("s5-tan-eq");
+  const svg = document.getElementById("s5-tan-svg");
+  const statusEl = document.getElementById("s5-tan-status");
+
+  const sx = 40; // px per x-unit
+  const sy = 40; // px per y-unit
+
+  function renderTangent() {
+    const c = parseFloat(slider.value);
+    const yc = 0.25 * c * c;
+    const m = 0.5 * c;
+    const p = yc - m * c; // p = -0.25 * c^2
+
+    ptOut.textContent = `Anchor: (${c.toFixed(1)}, ${yc.toFixed(2)})`;
+    mOut.textContent = `m = f'(${c.toFixed(1)}) = ${m.toFixed(2)}`;
+
+    const pSign = p >= 0 ? `+ ${p.toFixed(2)}` : `− ${Math.abs(p).toFixed(2)}`;
+    eqOut.textContent = Math.abs(m) < 0.01 ? `y = 0.00` : `y = ${m.toFixed(2)}x ${pSign}`;
+
+    if (Math.abs(c) < 0.05) {
+      statusEl.style.color = "#10b981";
+      statusEl.textContent = "✅ Horizontal Tangent at Vertex (0, 0): m = f'(0) = 0 (turning point where slope switches sign).";
+    } else if (c > 0) {
+      statusEl.style.color = "#06b6d4";
+      statusEl.textContent = `📈 Rising Curve at c = ${c.toFixed(1)}: positive derivative m = +${m.toFixed(2)} tilts the tangent upward.`;
+    } else {
+      statusEl.style.color = "#f59e0b";
+      statusEl.textContent = `📉 Falling Curve at c = ${c.toFixed(1)}: negative derivative m = ${m.toFixed(2)} tilts the tangent downward.`;
+    }
+
+    // Parabola f(x) = 0.25x^2 from x = -4 to 4
+    let curvePath = "";
+    for (let x = -4.0; x <= 4.0; x += 0.1) {
+      const y = 0.25 * x * x;
+      const px = (x * sx).toFixed(1);
+      const py = (-y * sy).toFixed(1);
+      curvePath += (curvePath === "" ? `M ${px} ${py}` : ` L ${px} ${py}`);
+    }
+
+    // Tangent segment spanning c - 2.2 to c + 2.2
+    const x1 = Math.max(-4.1, c - 2.2);
+    const x2 = Math.min(4.1, c + 2.2);
+    const y1 = yc + m * (x1 - c);
+    const y2 = yc + m * (x2 - c);
+
+    const cx = c * sx;
+    const cy = -yc * sy;
+
+    svg.innerHTML = `
+      <defs>
+        <pattern id="s5-tan-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+        </pattern>
+      </defs>
+      <rect x="-165" y="-155" width="330" height="205" fill="url(#s5-tan-grid)" />
+
+      <!-- Axes -->
+      <line x1="-165" y1="0" x2="165" y2="0" stroke="#475569" stroke-width="1.5"/>
+      <line x1="0" y1="-155" x2="0" y2="50" stroke="#475569" stroke-width="1.5"/>
+      <text x="156" y="14" fill="#94a3b8" font-size="11" font-weight="bold">x</text>
+      <text x="8" y="-145" fill="#94a3b8" font-size="11" font-weight="bold">y</text>
+
+      <!-- Axis Ticks -->
+      <text x="${-3 * sx}" y="14" fill="#94a3b8" font-size="10" text-anchor="middle">−3</text>
+      <text x="${-2 * sx}" y="14" fill="#94a3b8" font-size="10" text-anchor="middle">−2</text>
+      <text x="${-1 * sx}" y="14" fill="#94a3b8" font-size="10" text-anchor="middle">−1</text>
+      <text x="${1 * sx}" y="14" fill="#94a3b8" font-size="10" text-anchor="middle">1</text>
+      <text x="${2 * sx}" y="14" fill="#94a3b8" font-size="10" text-anchor="middle">2</text>
+      <text x="${3 * sx}" y="14" fill="#94a3b8" font-size="10" text-anchor="middle">3</text>
+      <text x="-8" y="${-1 * sy + 4}" fill="#94a3b8" font-size="10" text-anchor="end">1</text>
+      <text x="-8" y="${-2 * sy + 4}" fill="#94a3b8" font-size="10" text-anchor="end">2</text>
+      <text x="-8" y="${-3 * sy + 4}" fill="#94a3b8" font-size="10" text-anchor="end">3</text>
+
+      <!-- Dashed projections -->
+      <line x1="${cx}" y1="0" x2="${cx}" y2="${cy}" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3,3"/>
+
+      <!-- Parabola -->
+      <path d="${curvePath}" fill="none" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- Tangent Line -->
+      <line x1="${x1 * sx}" y1="${-y1 * sy}" x2="${x2 * sx}" y2="${-y2 * sy}" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/>
+
+      <!-- Anchor Point -->
+      <circle cx="${cx}" cy="${cy}" r="5.5" fill="#f59e0b" stroke="#090d16" stroke-width="1.5"/>
+    `;
+  }
+
+  slider.addEventListener("input", renderTangent);
+  renderTangent();
+})();
+</script>
+```
+
+### Worked Examples
+
+::: {.block-example}
+**Example 1: Computing a Derivative via the Limit Definition**
+
+Use the limit definition of the derivative to calculate $f'(2)$ for the quadratic function:
+$$
+f(x) = x^2 - 3x + 4
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Evaluate the anchor height $f(2)$ and the shifted expression $f(2 + h)$**  
+First find the exact height at $x = 2$:
+
+$$
+f(2) = 2^2 - 3(2) + 4 = 4 - 6 + 4 = 2
+$$
+Next, replace every $x$ in the formula with $(2 + h)$ and expand carefully:
+$$
+\begin{aligned}
+f(2 + h) &= (2 + h)^2 - 3(2 + h) + 4 \\
+         &= (4 + 4h + h^2) - 6 - 3h + 4 \\
+         &= h^2 + h + 2
+\end{aligned}
+$$
+
+**Step 2: Substitute into the limit definition and simplify the numerator**  
+Plug both expressions into $f'(2) = \lim_{h \to 0} \dfrac{f(2 + h) - f(2)}{h}$:
+$$
+f'(2) = \lim_{h \to 0} \frac{(h^2 + h + 2) - 2}{h} = \lim_{h \to 0} \frac{h^2 + h}{h}
+$$
+
+**Step 3: Factor out $h$, cancel, and evaluate as $h \to 0$**  
+Factor $h$ out of the numerator to resolve the $\frac{0}{0}$ indeterminate form:
+
+$$
+f'(2) = \lim_{h \to 0} \frac{h(h + 1)}{h} = \lim_{h \to 0} (h + 1) = 0 + 1 = 1
+$$
+The instantaneous slope of $f(x)$ at $x = 2$ is **$f'(2) = 1$**.
+:::
+:::
+
+::: {.block-example}
+**Example 2: Finding the Equation of a Tangent Line**
+
+Find the equation of the tangent line to the curve $g(x) = \dfrac{4}{x}$ at the point where $x = 2$. Write your final answer in $y = mx + p$ form.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Find the anchor coordinates $\big(2, \, g(2)\big)$**  
+Plug $x = 2$ into $g(x)$ to locate the point of tangency:
+$$
+g(2) = \frac{4}{2} = 2 \implies \text{Anchor Point: } (2, 2)
+$$
+
+**Step 2: Compute the slope $m = g'(2)$ using the limit definition**  
+Substitute $g(2 + h) = \dfrac{4}{2 + h}$ and $g(2) = 2$ into the derivative formula, then combine the top fractions over a common denominator:
+$$
+\begin{aligned}
+g'(2) &= \lim_{h \to 0} \frac{\dfrac{4}{2 + h} - 2}{h} = \lim_{h \to 0} \frac{\dfrac{4 - 2(2 + h)}{2 + h}}{h} \\
+      &= \lim_{h \to 0} \frac{-2h}{h(2 + h)} = \lim_{h \to 0} \frac{-2}{2 + h} = \frac{-2}{2 + 0} = -1
+\end{aligned}
+$$
+So the slope of the tangent line at $x = 2$ is **$m = -1$**.
+
+**Step 3: Build the tangent line equation**  
+Substitute $c = 2$, $g(2) = 2$, and $m = -1$ into the point-slope formula $y - g(c) = m(x - c)$:
+$$
+y - 2 = -1(x - 2) \implies y - 2 = -x + 2 \implies y = -x + 4
+$$
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Computing Derivatives via the Limit Definition**
+
+Use the limit definition $f'(c) = \lim_{h \to 0} \dfrac{f(c + h) - f(c)}{h}$ to find the exact derivative at the specified point for each function below.
+
+::: {.grid-2}
+1. $f(x) = 3x^2 - 5$ at $c = 2$
+2. $g(x) = x^2 + 4x - 1$ at $c = -1$
+3. $h(x) = \dfrac{6}{x + 1}$ at $c = 2$
+4. $k(x) = \sqrt{x + 3}$ at $c = 1$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $f'(2) = \lim_{h \to 0} (12 + 3h) = 12$
+2. $g'(-1) = \lim_{h \to 0} (2 + h) = 2$
+3. $h'(2) = \lim_{h \to 0} \dfrac{-2}{3 + h} = -\dfrac{2}{3}$
+4. $k'(1) = \lim_{h \to 0} \dfrac{1}{\sqrt{4 + h} + 2} = \dfrac{1}{4}$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Finding Tangent Line Equations**
+
+Find the equation of the tangent line in $y = mx + p$ form for each function at the given value of $c$.
+
+::: {.grid-2}
+1. $f(x) = 2x^2 - 3x + 1$ at $c = 2$
+2. $g(x) = \dfrac{3}{x - 1}$ at $c = 4$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. Anchor $(2, 3)$, slope $m = f'(2) = 5$ <br> Tangent: $y = 5x - 7$
+2. Anchor $(4, 1)$, slope $m = g'(4) = -\dfrac{1}{3}$ <br> Tangent: $y = -\dfrac{1}{3}x + \dfrac{7}{3}$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: [Graphical & Algebraic Synthesis] Secant vs. Tangent on $f(x) = 0.5x^2$**
+
+Consider the parabolic curve $f(x) = 0.5x^2$ shown below with anchor points $A(1, 0.5)$ and $B(3, 4.5)$:
+
+```{=html}
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px;">
+    CURVE f(x) = 0.5x² WITH SECANT AB AND TANGENT AT A
+  </div>
+  <svg viewBox="-65 -215 330 250" width="100%" style="max-width: 430px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="s5-ex3-grid" width="60" height="35" patternUnits="userSpaceOnUse">
+        <path d="M 60 0 L 0 0 0 35" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+      </pattern>
+    </defs>
+    <!-- Scale: sx = 60px per x-unit (-1 to 4), sy = 35px per y-unit (-0.5 to 5.5) -->
+    <rect x="-55" y="-200" width="305" height="225" fill="url(#s5-ex3-grid)" />
+
+    <!-- Axes -->
+    <line x1="-55" y1="0" x2="250" y2="0" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="0" y1="-200" x2="0" y2="25" stroke="#64748b" stroke-width="1.5"/>
+    <text x="252" y="15" fill="#94a3b8" font-size="11" font-weight="bold">x</text>
+    <text x="-12" y="-190" fill="#94a3b8" font-size="11" font-weight="bold">y</text>
+
+    <!-- X-Axis Ticks -->
+    <text x="60" y="15" fill="#94a3b8" font-size="10" text-anchor="middle">1</text>
+    <text x="120" y="15" fill="#94a3b8" font-size="10" text-anchor="middle">2</text>
+    <text x="180" y="15" fill="#94a3b8" font-size="10" text-anchor="middle">3</text>
+    <text x="240" y="15" fill="#94a3b8" font-size="10" text-anchor="middle">4</text>
+
+    <!-- Y-Axis Ticks -->
+    <text x="-8" y="-31" fill="#94a3b8" font-size="10" text-anchor="end">1</text>
+    <text x="-8" y="-66" fill="#94a3b8" font-size="10" text-anchor="end">2</text>
+    <text x="-8" y="-101" fill="#94a3b8" font-size="10" text-anchor="end">3</text>
+    <text x="-8" y="-136" fill="#94a3b8" font-size="10" text-anchor="end">4</text>
+    <text x="-8" y="-171" fill="#94a3b8" font-size="10" text-anchor="end">5</text>
+
+    <!-- Dashed guides for A(1, 0.5) and B(3, 4.5) -->
+    <line x1="60" y1="0" x2="60" y2="-17.5" stroke="#475569" stroke-width="1" stroke-dasharray="3,3"/>
+    <line x1="0" y1="-17.5" x2="60" y2="-17.5" stroke="#475569" stroke-width="1" stroke-dasharray="3,3"/>
+    <line x1="180" y1="0" x2="180" y2="-157.5" stroke="#475569" stroke-width="1" stroke-dasharray="3,3"/>
+    <line x1="0" y1="-157.5" x2="180" y2="-157.5" stroke="#475569" stroke-width="1" stroke-dasharray="3,3"/>
+
+    <!-- Secant Line through A(1, 0.5) and B(3, 4.5): y = 2x - 1.5 -->
+    <line x1="30" y1="17.5" x2="210" y2="-192.5" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,4"/>
+    <text x="196" y="-182" fill="#f59e0b" font-size="10" font-weight="bold">Secant AB</text>
+
+    <!-- Tangent Line at A(1, 0.5): y = x - 0.5 -->
+    <line x1="0" y1="17.5" x2="225" y2="-113.75" stroke="#10b981" stroke-width="2.2"/>
+    <text x="225" y="-98" fill="#10b981" font-size="10" font-weight="bold" text-anchor="end">Tangent at A</text>
+
+
+    <!-- Parabola f(x) = 0.5x^2 from x = -0.8 to 3.35 -->
+    <path d="M -48 -11.2 L -36 -6.3 L -24 -2.8 L -12 -0.7 L 0 0 L 12 -0.7 L 24 -2.8 L 36 -6.3 L 48 -11.2 L 60 -17.5 L 72 -25.2 L 84 -34.3 L 96 -44.8 L 108 -56.7 L 120 -70 L 132 -84.7 L 144 -100.8 L 156 -118.3 L 168 -137.2 L 180 -157.5 L 192 -179.2 L 201 -196.4"
+          fill="none" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Points A and B -->
+    <circle cx="60" cy="-17.5" r="5" fill="#10b981" stroke="#090d16" stroke-width="1.5"/>
+    <text x="68" y="-12" fill="#10b981" font-size="11" font-weight="bold">A(1, 0.5)</text>
+
+    <circle cx="180" cy="-157.5" r="5" fill="#f59e0b" stroke="#090d16" stroke-width="1.5"/>
+    <text x="170" y="-162" fill="#f59e0b" font-size="11" font-weight="bold" text-anchor="end">B(3, 4.5)</text>
+  </svg>
+</div>
+```
+
+1. Calculate the average rate of change (slope of the dashed **Secant Line $AB$**) between $x = 1$ and $x = 3$.
+2. Use the limit definition $f'(1) = \lim_{h \to 0} \dfrac{f(1 + h) - f(1)}{h}$ to find the exact instantaneous slope of the green **Tangent Line** at point $A(1, 0.5)$.
+3. Write the equation of the tangent line at point $A$ in $y = mx + p$ form.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+1. $m_{\text{secant}} = \dfrac{f(3) - f(1)}{3 - 1} = \dfrac{4.5 - 0.5}{2} = \dfrac{4}{2} = 2$
+2. $f'(1) = \lim_{h \to 0} \dfrac{0.5(1 + h)^2 - 0.5}{h} = \lim_{h \to 0} \dfrac{h + 0.5h^2}{h} = \lim_{h \to 0} (1 + 0.5h) = 1$
+3. $y - 0.5 = 1(x - 1) \implies y = x - 0.5$
+</details>
+:::

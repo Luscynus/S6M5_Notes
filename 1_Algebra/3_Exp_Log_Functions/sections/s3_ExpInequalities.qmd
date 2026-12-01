@@ -1,0 +1,265 @@
+## 3. Solving Exponential Inequalities {#sec-analysis-exponential-inequalities}
+
+In the preceding sections, we solved exponential and logarithmic equations to locate exact intersection points. Now we extend those methods to **exponential inequalities**—determining the exact intervals of $x$ where an exponential expression sits above or below a target threshold. While isolating terms and taking logarithms follow the exact same algebra as equations, **the base of the exponential determines whether the inequality sign stays the same or flips**.
+
+### Monotonicity & Direction of Exponential Inequalities
+
+Because exponential functions $f(x) = b^x$ ($b > 0, b \neq 1$) are strictly monotonic across all real numbers $\mathbb{R}$, applying a logarithm to both sides preserves or reverses the inequality depending purely on whether the base is greater than $1$ or between $0$ and $1$:
+
+::: {.block-theorem}
+**Rules for Solving Exponential Inequalities**
+
+* **Natural Base $e$ or Any Base $b > 1$ (Strictly Increasing $\nearrow$ — Sign Stays the Same):**
+  $$e^{g(x)} > e^{h(x)} \iff g(x) > h(x) \qquad \text{and} \qquad b^{g(x)} > k \iff g(x) > \frac{\ln(k)}{\ln(b)} \;\; (k > 0)$$
+* **Fractional Base $0 < b < 1$ (Strictly Decreasing $\searrow$ — Sign Flips):**
+  $$b^{g(x)} > b^{h(x)} \iff g(x) < h(x) \qquad \text{and} \qquad b^{g(x)} > k \iff g(x) < \frac{\ln(k)}{\ln(b)} \;\; (k > 0)$$
+  *(Equivalently, dividing by $\ln(b) < 0$ reverses the inequality direction automatically.)*
+:::
+
+::: {.block-attention}
+**🚨 Two Classic Exponential Inequality Traps**
+
+1. **The Strict Positivity Bound ($e^x > 0$ Always):**  
+   Because $e^x > 0$ for every real number $x \in \mathbb{R}$:
+   * $e^x > -3$ and $e^x \ge 0$ are **always true** $\implies$ solution is **$\mathbb{R} = (-\infty, +\infty)$**.
+   * $e^x < -3$ and $e^x \le 0$ are **never true** $\implies$ **No solution ($\emptyset$)**.
+2. **Forgetting to Flip on Fractional Bases ($0 < b < 1$):**  
+   When solving $\left(\frac{1}{2}\right)^x > 8$, remember that $\ln\left(\frac{1}{2}\right) = -\ln(2) < 0$—dividing by a negative number **must reverse** $>$ to $<$, giving $x < -3$.
+:::
+
+### Worked Examples
+
+::: {.block-example}
+**Example 1: Isolating a Linear-Exponent Inequality**
+
+Solve the exponential inequality and express the solution set in interval notation:
+$$
+3e^{2x - 1} + 2 > 14
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Isolate the exponential term $e^{2x - 1}$**  
+Subtract $2$ from both sides, then divide by $3 > 0$ (the inequality sign stays the same):
+$$
+3e^{2x - 1} > 12 \implies e^{2x - 1} > 4
+$$
+
+**Step 2: Apply the natural logarithm ($\ln$) to both sides**  
+Because $4 > 0$ and $\ln$ is strictly increasing, the inequality direction is preserved:
+$$
+\ln\big(e^{2x - 1}\big) > \ln(4) \implies 2x - 1 > \ln(4)
+$$
+
+**Step 3: Solve the resulting linear inequality for $x$**  
+$$
+2x > 1 + \ln(4) \implies x > \frac{1 + \ln(4)}{2} \approx 1.19
+$$
+In interval notation, the solution set is:
+$$
+x \in \left(\frac{1 + \ln(4)}{2}, \, +\infty\right)
+$$
+:::
+:::
+
+::: {.block-example}
+**Example 2: Quadratic Exponential Inequality ($u = e^x$)**
+
+Find all real values of $x$ that satisfy the quadratic exponential inequality:
+$$
+e^{2x} - 5e^x + 6 \le 0
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Substitute $u = e^x$ ($u > 0$) and factor**  
+Rewriting $e^{2x} = (e^x)^2$ gives a standard quadratic in $u$:
+$$
+u^2 - 5u + 6 \le 0 \implies (u - 2)(u - 3) \le 0
+$$
+
+**Step 2: Determine the valid interval for $u = e^x$ via a sign table**  
+The quadratic $(u - 2)(u - 3)$ has roots at $u = 2$ and $u = 3$ and opens upward:
+
+| Interval for $u$ | $(0, 2)$ | $u = 2$ | $(2, 3)$ | $u = 3$ | $(3, +\infty)$ |
+|:---|:---:|:---:|:---:|:---:|:---:|
+| Sign of <br> $(u - 2)$ | $-$ | $0$ | $+$ | $+$ | $+$ |
+| Sign of <br> $(u - 3)$ | $-$ | $-$ | $-$ | $0$ | $+$ |
+| Sign of inequality | $+$ | $0$ | $-$ | $0$ | $+$ |
+
+Thus, $(u - 2)(u - 3) \le 0$ holds when:
+$$
+2 \le e^x \le 3
+$$
+
+**Step 3: Apply $\ln$ across all three parts to solve for $x$**  
+Because $\ln$ is strictly increasing, applying $\ln$ preserves both inequality signs:
+$$
+\ln(2) \le x \le \ln(3) \implies x \in \big[\ln(2), \, \ln(3)\big] \approx [0.69, \, 1.10]
+$$
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Linear-Exponent Inequalities (Base $e$)**
+
+Solve each exponential inequality and write your final answer in interval notation:
+
+::: {.grid-2}
+1. $e^{x + 3} > 5$
+2. $2e^{3x} - 4 \le 10$
+3. $5 - e^{2x} \ge 1$
+4. $4e^{-x} + 3 < 11$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+
+1. $x + 3 > \ln(5) \implies x \in \big(\ln(5) - 3, \, +\infty\big)$
+2. $e^{3x} \le 7 \implies x \in \left(-\infty, \, \dfrac{\ln(7)}{3}\right]$
+3. $e^{2x} \le 4 \implies x \in \left(-\infty, \, \dfrac{\ln(4)}{2}\right] = \big(-\infty, \, \ln(2)\big]$
+4. $e^{-x} < 2 \implies -x < \ln(2) \implies x \in \big(-\ln(2), \, +\infty\big)$
+
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: General Bases & Positivity Bound Traps**
+
+Solve each inequality carefully, watching for fractional bases ($0 < b < 1$) and impossible bounds ($b^x \le 0$):
+
+::: {.grid-2}
+1. $3^{2x - 1} \ge 9$
+2. $\left(\dfrac{1}{2}\right)^x > 8$
+3. $\left(\dfrac{1}{3}\right)^{x + 1} \le 5$
+4. $e^{3x} + 4 \le 1$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+
+1. $3^{2x - 1} \ge 3^2 \implies 2x - 1 \ge 2 \implies x \in \left[\dfrac{3}{2}, \, +\infty\right)$
+2. $2^{-x} > 2^3 \implies -x > 3 \implies x \in (-\infty, \, -3)$ *(sign flips)*
+3. $(x + 1)\ln\left(\frac{1}{3}\right) \le \ln(5) \implies x + 1 \ge -\dfrac{\ln(5)}{\ln(3)} \implies x \in \left[-1 - \dfrac{\ln(5)}{\ln(3)}, \, +\infty\right)$
+4. $e^{3x} \le -3 \implies$ No solution ($\emptyset$), since $e^{3x} > 0$ everywhere
+
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Quadratic Exponential Inequalities ($u = e^x$)**
+
+Use the substitution $u = e^x$ ($u > 0$) and a sign table to solve each inequality:
+
+::: {.grid-2}
+1. $e^{2x} - 3e^x + 2 > 0$
+2. $e^{2x} + e^x - 6 \le 0$
+3. $2e^{2x} - 5e^x + 2 < 0$
+4. $e^{2x} - 4e^x \ge 0$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+
+1. $(e^x - 1)(e^x - 2) > 0 \implies e^x < 1$ or $e^x > 2 \implies x \in (-\infty, 0) \cup \big(\ln(2), +\infty\big)$
+2. $(e^x + 3)(e^x - 2) \le 0 \implies 0 < e^x \le 2$ *(since $e^x + 3 > 0$ always)* $\implies x \in \big(-\infty, \ln(2)\big]$
+3. $(2e^x - 1)(e^x - 2) < 0 \implies \dfrac{1}{2} < e^x < 2 \implies x \in \big(-\ln(2), \, \ln(2)\big)$
+4. $e^x(e^x - 4) \ge 0 \implies e^x \ge 4$ *(since $e^x > 0$)* $\implies x \in \big[\ln(4), \, +\infty\big)$
+
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Graphical Connection ($f(x) = e^{2x} - 4e^x + 3$)**
+
+The graph below shows $f(x) = e^{2x} - 4e^x + 3$, which crosses the $x$-axis at $(0, 0)$ and $(\ln 3, 0)$ and reaches its minimum at $(\ln 2, -1)$.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px;">
+    EXERCISE 4 GRAPH: f(x) = e²ˣ − 4eˣ + 3
+  </div>
+  <svg viewBox="-125 -95 255 170" width="100%" style="max-width: 360px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="s3-ineq-ex4-grid" width="36" height="28" patternUnits="userSpaceOnUse">
+        <path d="M 36 0 L 0 0 0 28" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+      </pattern>
+    </defs>
+    <!-- Scale: sx = 54px per x-unit (-2 to 2), sy = 26px per y-unit (-2 to 3) -->
+    <rect x="-108" y="-82" width="216" height="146" fill="url(#s3-ineq-ex4-grid)" />
+
+    <!-- Axes -->
+    <line x1="-108" y1="0" x2="108" y2="0" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="0" y1="-82" x2="0" y2="64" stroke="#64748b" stroke-width="1.5"/>
+    <text x="114" y="4" fill="#94a3b8" font-size="10.5" font-weight="bold">x</text>
+    <text x="8" y="-70" fill="#06b6d4" font-size="10.5" font-weight="bold">y = f(x)</text>
+
+    <!-- Ticks -->
+    <text x="-54" y="14" fill="#94a3b8" font-size="9.5" text-anchor="middle">−1</text>
+    <text x="48" y="-7" fill="#94a3b8" font-size="9" text-anchor="end">1</text>
+    <text x="-7" y="29" fill="#94a3b8" font-size="9.5" text-anchor="end">−1</text>
+
+    <!-- Smooth Curve f(x) = e^(2x) - 4e^x + 3 -->
+    <path d="M -97.2 -66.5 C -60.0 -52.0 -22.0 -22.0 0.0 0.0 C 16.0 18.0 27.0 26.0 37.4 26.0 C 47.0 26.0 53.0 14.0 59.3 0.0 C 66.0 -16.0 72.0 -42.0 76.5 -76.0"
+          fill="none" stroke="#06b6d4" stroke-width="2.8" stroke-linecap="round"/>
+
+    <!-- Roots -->
+    <circle cx="0" cy="0" r="4.5" fill="#f59e0b" stroke="#090d16" stroke-width="1.4"/>
+    <text x="-7" y="14" fill="#f59e0b" font-size="9.5" font-weight="bold" text-anchor="end">(0, 0)</text>
+
+    <circle cx="59.3" cy="0" r="4.5" fill="#f59e0b" stroke="#090d16" stroke-width="1.4"/>
+    <text x="66" y="15" fill="#f59e0b" font-size="9.5" font-weight="bold">(ln 3, 0)</text>
+  </svg>
+</div>
+```
+
+1. Use the graph to state the interval where $e^{2x} - 4e^x + 3 < 0$.
+2. Use the graph to state the intervals where $e^{2x} - 4e^x + 3 \ge 0$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. The curve dips strictly below the $x$-axis between its two roots, so $f(x) < 0 \iff x \in \big(0, \, \ln(3)\big)$. <br>
+2. The curve lies on or above the $x$-axis outside the roots, so $f(x) \ge 0 \iff x \in (-\infty, \, 0] \cup \big[\ln(3), \, +\infty\big)$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: [Advanced Challenge] Monotonicity & Sign of $g'(x) = (x - 2)e^{2x} + e^x$**
+
+Consider the derivative expression:
+$$
+g'(x) = e^{2x} - 2e^x
+$$
+
+1. Solve the inequality $g'(x) > 0$ to find the exact interval where the parent function $g(x)$ is **strictly increasing**.
+2. Solve the inequality $g'(x) < 0$ to find the exact interval where $g(x)$ is **strictly decreasing**, and identify the $x$-coordinate of the local minimum of $g(x)$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Factor out $e^x$: $g'(x) = e^x(e^x - 2) > 0$. Since $e^x > 0$ always, we need $e^x - 2 > 0 \implies e^x > 2 \implies x \in \big(\ln(2), \, +\infty\big)$. <br>
+2. Similarly, $g'(x) < 0 \iff e^x - 2 < 0 \implies x \in \big(-\infty, \, \ln(2)\big)$, so $g(x)$ has a Local Minimum at $x = \ln(2)$.
+</div>
+</details>
+:::

@@ -1,0 +1,366 @@
+## 9. Stationary Points and the Second Derivative {#sec-analysis-stationary-second-derivative}
+
+With our differentiation rules in place, we now shift from algebra to **graph analysis**. By studying the signs of the first derivative $f'(x)$ and the second derivative $f''(x)$, we can pinpoint every peak, valley, and change in curvature on a graph without plotting dozens of points by hand.
+
+### Monotonicity and Stationary Points
+
+Because the first derivative $f'(x)$ measures the instantaneous slope of the tangent line at $x$, its sign immediately tells us whether the curve is climbing or falling:
+
+* **Strictly Increasing ($f'(x) > 0$):** Positive slope — the curve rises from left to right ($\nearrow$).
+* **Strictly Decreasing ($f'(x) < 0$):** Negative slope — the curve falls from left to right ($\searrow$).
+* **Stationary ($f'(x) = 0$):** Zero slope — the tangent line is completely flat ($\rightarrow$).
+
+::: {.block-definition}
+**Stationary Points**
+
+A point $\big(c, \, f(c)\big)$ on the graph of a differentiable function $f$ is called a **stationary point** if its first derivative equals zero:
+$$
+\mathbf{f'(c) = 0}
+$$
+Geometrically, the tangent line to the curve at $x = c$ is horizontal.
+:::
+
+#### Classifying Stationary Points via the First Derivative Sign Table
+
+::: {.block-theorem}
+**The First Derivative Test (Table of Variations)**
+
+To classify a stationary point $x = c$ where $f'(c) = 0$, test the sign of $f'(x)$ immediately to the left ($x < c$) and immediately to the right ($x > c$):
+
+| Sign Transition of $f'(x)$ | Curve Behavior | Classification at $\big(c, \, f(c)\big)$ |
+|:---:|:---:|:---|
+| **$+ \;\longrightarrow\; 0 \;\longrightarrow\; -$** | $\nearrow \;\longrightarrow\; \searrow$ | **Local Maximum** (Peak) |
+| **$- \;\longrightarrow\; 0 \;\longrightarrow\; +$** | $\searrow \;\longrightarrow\; \nearrow$ | **Local Minimum** (Valley) |
+| **$+ \;\longrightarrow\; 0 \;\longrightarrow\; +$** <br> **$- \;\longrightarrow\; 0 \;\longrightarrow\; -$** | $\nearrow \;\longrightarrow\; \nearrow$ <br> $\searrow \;\longrightarrow\; \searrow$ | **Horizontal Inflection Point** <br> *(Flattens out without changing direction)* |
+:::
+
+```{=html}
+<!-- 📈 INTERACTIVE STATIONARY & INFLECTION EXPLORER -->
+<div class="visual-wrapper">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+    📈 INTERACTIVE LAB: PEAKS, VALLEYS &amp; CONCAVITY ON f(x) = ⅓x³ − x
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; text-align: center;">
+    Drag <strong style="color: var(--neon-amber);">x</strong> across the <strong style="color: var(--neon-green);">Local Max (−1)</strong>, <strong style="color: var(--neon-cyan);">Inflection Point (0)</strong>, and <strong style="color: var(--neon-green);">Local Min (+1)</strong> to track both slope <strong style="color: var(--neon-blue);">f'(x)</strong> and concavity <strong style="color: #a855f7;">f''(x)</strong>.
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px;">
+    <button class="s9-btn" data-x="-1.0" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">x = −1 (Local Max)</button>
+    <button class="s9-btn" data-x="0.0" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">x = 0 (Inflection)</button>
+    <button class="s9-btn" data-x="1.0" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">x = +1 (Local Min)</button>
+  </div>
+
+  <div style="width: 100%; max-width: 500px; margin-bottom: 10px;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="s9-x-out" class="readout-badge" style="color: var(--neon-amber);">x = −1.0</span>
+      <span id="s9-df-out" class="readout-badge" style="color: var(--neon-blue);">Slope f'(x) = 0.00</span>
+      <span id="s9-ddf-out" class="readout-badge" style="color: #c084fc;">Concavity f''(x) = −2.00</span>
+    </div>
+    <input id="s9-slider" class="slider-control" type="range" min="-2.1" max="2.1" step="0.1" value="-1.0" />
+  </div>
+
+  <svg id="s9-svg" viewBox="-165 -140 330 280" width="100%" style="max-width: 410px; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="s9-status" style="margin-top: 10px; font-size: 0.85rem; font-weight: 600; text-align: center;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("s9-slider");
+  const xOut = document.getElementById("s9-x-out");
+  const dfOut = document.getElementById("s9-df-out");
+  const ddfOut = document.getElementById("s9-ddf-out");
+  const svg = document.getElementById("s9-svg");
+  const statusEl = document.getElementById("s9-status");
+  const btns = document.querySelectorAll(".s9-btn");
+
+  const sx = 68;
+  const sy = 68;
+
+  function f(x) { return (x * x * x) / 3 - x; }
+  function df(x) { return x * x - 1; }
+  function ddf(x) { return 2 * x; }
+
+  function render() {
+    const x = parseFloat(slider.value);
+    const y = f(x);
+    const m = df(x);
+    const c2 = ddf(x);
+
+    xOut.textContent = `x = ${x.toFixed(1)}`;
+    dfOut.textContent = `Slope f'(${x.toFixed(1)}) = ${m.toFixed(2)}`;
+    ddfOut.textContent = `Concavity f''(${x.toFixed(1)}) = ${c2.toFixed(2)}`;
+
+    if (Math.abs(x + 1.0) < 0.05) {
+      statusEl.style.color = "#10b981";
+      statusEl.textContent = "✅ Local Maximum at (−1, 0.67): f'(−1) = 0 and f''(−1) = −2 < 0 (Concave Down ∩ peak).";
+    } else if (Math.abs(x - 1.0) < 0.05) {
+      statusEl.style.color = "#10b981";
+      statusEl.textContent = "✅ Local Minimum at (1, −0.67): f'(1) = 0 and f''(1) = +2 > 0 (Concave Up ∪ valley).";
+    } else if (Math.abs(x) < 0.05) {
+      statusEl.style.color = "#06b6d4";
+      statusEl.textContent = "🔄 Inflection Point at (0, 0): f''(0) = 0 — curve switches from Concave Down (∩) to Concave Up (∪)!";
+    } else if (m > 0) {
+      statusEl.style.color = "#cbd5e1";
+      statusEl.textContent = `📈 Increasing Region (f' > 0) | ${c2 < 0 ? "Concave Down (f'' < 0)" : "Concave Up (f'' > 0)"}`;
+    } else {
+      statusEl.style.color = "#cbd5e1";
+      statusEl.textContent = `📉 Decreasing Region (f' < 0) | ${c2 < 0 ? "Concave Down (f'' < 0)" : "Concave Up (f'' > 0)"}`;
+    }
+
+    // Build cubic path
+    let path = "";
+    for (let t = -2.25; t <= 2.25; t += 0.05) {
+      const yt = f(t);
+      if (Math.abs(yt) <= 1.9) {
+        const px = (t * sx).toFixed(1);
+        const py = (-yt * sy).toFixed(1);
+        path += (path === "" ? `M ${px} ${py}` : ` L ${px} ${py}`);
+      }
+    }
+
+    // Tangent line around x
+    const tx1 = x - 0.7;
+    const tx2 = x + 0.7;
+    const ty1 = y + m * (tx1 - x);
+    const ty2 = y + m * (tx2 - x);
+
+    const cx = x * sx;
+    const cy = -y * sy;
+    const tanColor = Math.abs(m) < 0.05 ? "#10b981" : "#f59e0b";
+
+    svg.innerHTML = `
+      <defs>
+        <pattern id="s9-grid" width="68" height="68" patternUnits="userSpaceOnUse">
+          <path d="M 68 0 L 0 0 0 68" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+        </pattern>
+      </defs>
+      <rect x="-155" y="-130" width="310" height="260" fill="url(#s9-grid)" />
+
+      <!-- Axes -->
+      <line x1="-155" y1="0" x2="155" y2="0" stroke="#475569" stroke-width="1.5"/>
+      <line x1="0" y1="-130" x2="0" y2="130" stroke="#475569" stroke-width="1.5"/>
+      <text x="146" y="14" fill="#94a3b8" font-size="11" font-weight="bold">x</text>
+      <text x="8" y="-120" fill="#94a3b8" font-size="11" font-weight="bold">y</text>
+
+      <!-- Axis Ticks -->
+      <text x="${-2 * sx}" y="14" fill="#94a3b8" font-size="10" text-anchor="middle">−2</text>
+      <text x="${-1 * sx}" y="14" fill="#10b981" font-size="10.5" font-weight="bold" text-anchor="middle">−1</text>
+      <text x="${1 * sx}" y="14" fill="#10b981" font-size="10.5" font-weight="bold" text-anchor="middle">1</text>
+      <text x="${2 * sx}" y="14" fill="#94a3b8" font-size="10" text-anchor="middle">2</text>
+      <text x="-8" y="${-1 * sy + 4}" fill="#94a3b8" font-size="10" text-anchor="end">1</text>
+      <text x="-8" y="${1 * sy + 4}" fill="#94a3b8" font-size="10" text-anchor="end">−1</text>
+
+      <!-- Stationary & Inflection Markers -->
+      <circle cx="${-1 * sx}" cy="${-f(-1) * sy}" r="4" fill="none" stroke="#10b981" stroke-width="1.5"/>
+      <circle cx="0" cy="0" r="4" fill="none" stroke="#06b6d4" stroke-width="1.5"/>
+      <circle cx="${1 * sx}" cy="${-f(1) * sy}" r="4" fill="none" stroke="#10b981" stroke-width="1.5"/>
+
+      <!-- Curve -->
+      <path d="${path}" fill="none" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- Tangent Line -->
+      <line x1="${tx1 * sx}" y1="${-ty1 * sy}" x2="${tx2 * sx}" y2="${-ty2 * sy}" stroke="${tanColor}" stroke-width="2.4" stroke-linecap="round"/>
+
+      <!-- Active Tracker Point -->
+      <circle cx="${cx}" cy="${cy}" r="5.5" fill="#f59e0b" stroke="#090d16" stroke-width="1.5"/>
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      slider.value = btn.getAttribute("data-x");
+      render();
+    });
+  });
+
+  slider.addEventListener("input", render);
+  render();
+})();
+</script>
+```
+
+### The Second Derivative and Concavity
+
+Differentiating the first derivative $f'(x)$ a second time produces the <span class="kw-inline">second derivative</span>, written as $f''(x)$ or $\dfrac{d^2 y}{dx^2}$. Because $f''(x)$ measures the rate at which the tangent slope $f'(x)$ is changing, its sign reveals how the curve bends—a geometric property called **concavity**.
+
+::: {.block-definition}
+**Concavity and Inflection Points**
+
+For a twice-differentiable function $f(x)$ on an open interval:
+
+* **Concave Up ($f''(x) > 0$):** The slope $f'(x)$ is increasing, causing the curve to bend upward like a cup ($\cup$) and sit **above** its tangent lines.
+* **Concave Down ($f''(x) < 0$):** The slope $f'(x)$ is decreasing, causing the curve to bend downward like a cap ($\cap$) and sit **below** its tangent lines.
+* **Inflection Point:** A point $\big(c, \, f(c)\big)$ on the graph where $f''(x)$ **changes sign** (switching from concave up to concave down, or vice versa). At any smooth inflection point, $f''(c) = 0$.
+:::
+
+### The Second Derivative Test
+
+Instead of building a full sign table around every stationary point, you can often classify a stationary point $x = c$ (where $f'(c) = 0$) in a single substitution by checking the sign of $f''(c)$:
+
+::: {.block-theorem}
+**The Second Derivative Test**
+
+Suppose $f'(c) = 0$ and $f''$ is continuous near $x = c$:
+
+* **If $f''(c) < 0$:** The curve is concave down ($\cap$) at its flat spot $\implies$ $\big(c, \, f(c)\big)$ is a **Local Maximum**.
+* **If $f''(c) > 0$:** The curve is concave up ($\cup$) at its flat spot $\implies$ $\big(c, \, f(c)\big)$ is a **Local Minimum**.
+* **If $f''(c) = 0$:** The test is **inconclusive** — you must fall back on a First Derivative Sign Table to classify the point.
+:::
+
+::: {.block-attention}
+**🚨 The "When $f''(c) = 0$" Trap — Don't Assume It's Always an Inflection Point!**
+
+Getting both $f'(c) = 0$ and $f''(c) = 0$ does **not** automatically guarantee an inflection point!
+
+* **Counterexample ($f(x) = x^4$ at $x = 0$):** Here $f'(0) = 0$ and $f''(0) = 12(0)^2 = 0$, yet $f''(x) = 12x^2 > 0$ on **both** sides of $0$ (no sign change!), so $(0, 0)$ is actually a **Local Minimum**, not an inflection point.
+* **Golden Rule:** Whenever $f''(c) = 0$, always build a quick sign table around $c$ to verify whether the sign actually flips!
+:::
+
+### Worked Examples
+
+::: {.block-example}
+**Example 1: Finding and Classifying Stationary Points (Sign Table Method)**
+
+Find all stationary points of the cubic polynomial $f(x) = 2x^3 - 3x^2 - 12x + 5$ and classify each one using a First Derivative Sign Table.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Compute $f'(x)$ and solve $f'(x) = 0$**  
+Differentiate $f(x)$ term by term, factor out the common coefficient $6$, and factor the remaining quadratic:
+$$
+\begin{aligned}
+f'(x) &= 6x^2 - 6x - 12 \\
+      &= 6(x^2 - x - 2) = 6(x + 1)(x - 2)
+\end{aligned}
+$$
+Setting $f'(x) = 0$ gives two stationary $x$-values: **$x = -1$** and **$x = 2$**.
+
+**Step 2: Build the First Derivative Sign Table around $x = -1$ and $x = 2$**  
+Test a point inside each interval ($x = -2$, $x = 0$, and $x = 3$) in $f'(x) = 6(x + 1)(x - 2)$:
+
+| Interval | $(-\infty, -1)$ | $x = -1$ | $(-1, 2)$ | $x = 2$ | $(2, +\infty)$ |
+|:---|:---:|:---:|:---:|:---:|:---:|
+| **Sign of $f'(x)$** | $+$ | $0$ | $-$ | $0$ | $+$ |
+| **Behavior of $f(x)$** | $\nearrow$ | **Local Max** | $\searrow$ | **Local Min** | $\nearrow$ |
+
+**Step 3: Calculate the exact $y$-coordinates on $f(x)$**  
+Plug both $x$-values back into the **original** function $f(x)$:
+
+* At $x = -1$: $f(-1) = 2(-1)^3 - 3(-1)^2 - 12(-1) + 5 = 12 \implies (-1, 12)$ is a **Local Maximum**.
+* At $x = 2$: $f(2) = 2(2)^3 - 3(2)^2 - 12(2) + 5 = -15 \implies (2, -15)$ is a **Local Minimum**.
+
+:::
+:::
+
+::: {.block-example}
+**Example 2: Using the Second Derivative Test & Finding Inflection Points**
+
+Consider the polynomial function $g(x) = x^4 - 4x^3 + 10$.
+
+1. Find all stationary points and classify them using the **Second Derivative Test** (falling back to a sign table if $g''(c) = 0$).
+2. Determine all **inflection points** of $g(x)$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Compute $g'(x)$ and $g''(x)$**  
+Differentiate twice using the Power Rule:
+$$
+g'(x) = 4x^3 - 12x^2 = 4x^2(x - 3) \qquad \text{and} \qquad g''(x) = 12x^2 - 24x = 12x(x - 2)
+$$
+
+**Step 2: Classify stationary points ($g'(x) = 0$)**  
+Setting $4x^2(x - 3) = 0$ gives **$x = 0$** and **$x = 3$**:
+
+* **At $x = 3$:** $g''(3) = 12(3)(3 - 2) = +36 > 0$ ($\cup$). With $g(3) = -17$, **$(3, -17)$ is a Local Minimum**.
+* **At $x = 0$:** $g''(0) = 0$ (Inconclusive), so check the sign of $g'(x) = 4x^2(x - 3)$ around $0$:
+
+| Interval | $(-\infty, 0)$ | $x = 0$ | $(0, 3)$ |
+|:---|:---:|:---:|:---:|
+| **Sign of $g'(x)$** | $-$ | $0$ | $-$ |
+| **Behavior of $g(x)$** | $\searrow$ | **Horizontal Inflection** | $\searrow$ |
+
+Since $g(0) = 10$, **$(0, 10)$ is a Horizontal Inflection Point**.
+
+**Step 3: Build the concavity sign table ($g''(x) = 0$)**  
+Setting $12x(x - 2) = 0$ gives candidate inflection points at **$x = 0$** and **$x = 2$**:
+
+| Interval | $(-\infty, 0)$ | $x = 0$ | $(0, 2)$ | $x = 2$ | $(2, +\infty)$ |
+|:---|:---:|:---:|:---:|:---:|:---:|
+| **Sign of $g''(x)$** | $+$ | $0$ | $-$ | $0$ | $+$ |
+| **Concavity** | $\cup$ | **Inflection** | $\cap$ | **Inflection** | $\cup$ |
+
+Because $g''(x)$ changes sign at both points, $g(x)$ has two inflection points: **$(0, 10)$** and **$(2, -6)$**.
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Stationary Points & Monotonicity Intervals**
+
+For each function below, find all stationary points $(x, y)$, classify each as a **Local Maximum**, **Local Minimum**, or **Horizontal Inflection Point**, and state the intervals where the function is increasing ($f' > 0$) and decreasing ($f' < 0$).
+
+::: {.grid-2}
+1. $f(x) = x^3 - 6x^2 + 9x + 1$
+2. $g(x) = 3x^4 - 4x^3 + 2$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. Local Max: $(1, 5)$, Local Min: $(3, 1)$ <br> Increasing on $(-\infty, 1) \cup (3, +\infty)$; Decreasing on $(1, 3)$.
+2. Horizontal Inflection: $(0, 2)$, Local Min: $(1, 1)$ <br> Decreasing on $(-\infty, 1)$; Increasing on $(1, +\infty)$.
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Concavity & Second Derivative Test**
+
+Find the intervals of **Concave Up** ($f'' > 0$) and **Concave Down** ($f'' < 0$), locate all **inflection points** $(x, y)$, and use the Second Derivative Test to classify any stationary points:
+
+::: {.grid-2}
+1. $f(x) = 2x^3 - 9x^2 + 12x - 4$
+2. $g(x) = x \cdot e^{-x}$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. Local Max: $(1, 1)$ ($f''(1) = -6 < 0$) <br> Local Min: $(2, 0)$ ($f''(2) = +6 > 0$) <br> Inflection Point: $\left(\frac{3}{2}, \frac{1}{2}\right)$ <br> Concave Down on $\left(-\infty, \frac{3}{2}\right)$; Concave Up on $\left(\frac{3}{2}, +\infty\right)$.
+2. Local Max: $\left(1, \frac{1}{e}\right)$ ($g''(1) = -e^{-1} < 0$) <br> Inflection Point: $\left(2, \frac{2}{e^2}\right)$ <br> Concave Down on $(-\infty, 2)$; Concave Up on $(2, +\infty)$.
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: [Advanced Challenge] Finding Unknown Coefficients from Graph Features**
+
+Consider the cubic curve defined by:
+$$
+f(x) = a x^3 + b x^2 + c x + d
+$$
+
+1. Suppose $f(x)$ passes through the $y$-intercept $(0, 4)$ and has a **stationary point** at $(1, 2)$. Use these two facts to find $d$ and establish a linear equation relating $a$, $b$, and $c$.
+2. Suppose further that $(1, 2)$ is also an **inflection point** of $f(x)$. Determine the exact values of $a$, $b$, $c$, and $d$.
+3. Verify whether $(1, 2)$ is a Local Maximum, Local Minimum, or Horizontal Inflection Point for your resulting cubic function.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+1. $f(0) = 4 \implies d = 4$. Since $f(1) = 2 \implies a + b + c = -2$, and $f'(1) = 0 \implies 3a + 2b + c = 0$.
+2. Inflection at $x = 1$ requires $f''(1) = 0 \implies 6a + 2b = 0 \implies b = -3a$. Substituting into $3a + 2b + c = 0$ gives $c = 3a$. Finally, $a - 3a + 3a = -2 \implies a = -2$, $b = 6$, $c = -6$, $d = 4$.
+3. $f(x) = -2x^3 + 6x^2 - 6x + 4 \implies f'(x) = -6(x - 1)^2 \le 0$ everywhere ($\searrow \;\rightarrow\; \searrow$), so $(1, 2)$ is a Horizontal Inflection Point.
+</details>
+:::

@@ -1,4 +1,13 @@
 # Analysis Foundations
 
 {{< include sections/s1_AnalysisFunctions.qmd >}}
-{{< include sections/s2_Test.qmd >}}
+{{< include sections/s2_CompositionsInverse.qmd >}}
+{{< include sections/s3_ParityDecomposition.qmd >}}
+{{< include sections/s4_LimitsContinuity.qmd >}}
+{{< include sections/s5_Differentiation.qmd >}}
+{{< include sections/s6_DerivativeFunction.qmd >}}
+{{< include sections/s7_DerivOperations.qmd >}}
+{{< include sections/s8_ChainRule.qmd >}}
+{{< include sections/s9_StationaryPointsSecondDev.qmd >}}
+{{< include sections/s10_CurveAsymptotes.qmd >}}
+{{< include sections/s11_GraphicalDeriv.qmd >}}

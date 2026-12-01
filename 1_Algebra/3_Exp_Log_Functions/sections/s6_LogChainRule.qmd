@@ -1,0 +1,245 @@
+## 6. The Chain Rule with Logarithmic Functions {#sec-analysis-logarithmic-chain-rule}
+
+In the preceding section, we paired the Chain Rule with exponential functions of any base. Now we complete our non-polynomial differentiation toolkit by pairing the Chain Rule with **logarithmic functions** of the form $\ln\big(g(x)\big)$ and $\log_b\big(g(x)\big)$. Because the derivative of $\ln(u)$ is $\frac{1}{u}$, differentiating a composite logarithm always produces a clean rational fraction—putting the derivative of the inside on top and the original inner function untouched on the bottom.
+
+### Differentiating ln(g(x))$ and General Base Logarithms log_b(g(x))
+
+Combining the basic derivative $\big(\ln(x)\big)' = \frac{1}{x}$ with the Chain Rule—and using the change-of-base identity $\log_b(u) = \frac{\ln(u)}{\ln(b)}$ for any positive base $b > 0$ ($b \neq 1$)—yields two compact formulas:
+
+::: {.block-theorem}
+**The Logarithmic Chain Rule**
+
+For any differentiable function $g(x) > 0$ on its domain:
+
+$$
+\Big(\ln\big(g(x)\big)\Big)' = \frac{1}{g(x)} \cdot g'(x) = \frac{g'(x)}{g(x)}
+$$
+For a general base $b > 0$ ($b \neq 1$), rewriting $\log_b\big(g(x)\big) = \dfrac{\ln\big(g(x)\big)}{\ln(b)}$ gives:
+
+$$
+\Big(\log_b\big(g(x)\big)\Big)' = \frac{g'(x)}{g(x) \cdot \ln(b)}
+$$
+*(Memory cue: **"Derivative of the inside over the inside"**—never leave $\ln$ inside the final derivative of $\ln\big(g(x)\big)$!)*
+:::
+
+::: {.block-preview}
+**🚨 Pro-Tip: Expand Before Differentiating!**
+
+When a complicated product, quotient, or radical sits inside $\ln(\,\cdot\,)$, **do not jump straight into the Quotient Rule inside $\frac{g'(x)}{g(x)}$**. Use logarithm expansion laws **first** to split it into simple terms:
+
+$$
+\ln\left(\frac{\sqrt{x + 1}}{(2x - 3)^4}\right) = \frac{1}{2}\ln(x + 1) - 4\ln(2x - 3)
+$$
+Differentiating the expanded form takes one single line: $\dfrac{1}{2(x + 1)} - \dfrac{8}{2x - 3}$!
+:::
+
+### Worked Examples
+
+::: {.block-example}
+**Example 1: Differentiating a Composite Natural Logarithm ($\ln\big(g(x)\big)$)**
+
+Differentiate the composite logarithmic function:
+$$
+f(x) = \ln(3x^2 - 4x + 5)
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Verify the domain & identify the inner function $g(x)$**  
+Notice that the discriminant of $3x^2 - 4x + 5$ is $\Delta = (-4)^2 - 4(3)(5) = -44 < 0$, so $3x^2 - 4x + 5 > 0$ for all $x \in \mathbb{R}$.  
+Set $g(x) = 3x^2 - 4x + 5$, which differentiates to:
+$$
+g'(x) = 6x - 4
+$$
+
+**Step 2: Apply the Logarithmic Chain Rule $\Big(\ln\big(g(x)\big)\Big)' = \dfrac{g'(x)}{g(x)}$**  
+Place $g'(x)$ in the numerator and the untouched inner polynomial $g(x)$ in the denominator:
+$$
+f'(x) = \frac{6x - 4}{3x^2 - 4x + 5}
+$$
+:::
+:::
+
+::: {.block-example}
+**Example 2: Expanding Before Differentiating**
+
+Differentiate the logarithmic quotient on $x > 2$:
+$$
+g(x) = \ln\left(\frac{x^3}{\sqrt{x - 2}}\right)
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Expand using the Quotient and Power Laws first**  
+Rewrite $\sqrt{x - 2} = (x - 2)^{1/2}$ and split the logarithm into two simple terms:
+$$
+g(x) = \ln(x^3) - \ln\big((x - 2)^{1/2}\big) = 3\ln(x) - \frac{1}{2}\ln(x - 2)
+$$
+
+**Step 2: Differentiate each term cleanly**  
+$$
+g'(x) = \frac{3}{x} - \frac{1}{2(x - 2)}
+$$
+:::
+:::
+
+::: {.block-example}
+**Example 3: Complete Variation & Concavity Study ($f(x) = \ln(x^2 + 1)$)**
+
+Find all stationary points, inflection points, and build the complete **Variations Chart** for:
+$$
+f(x) = \ln(x^2 + 1)
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Determine the domain & compute $f'(x)$**  
+Since $x^2 + 1 \ge 1 > 0$ for every $x \in \mathbb{R}$, the domain is $\mathcal{D}_f = \mathbb{R}$. Applying the Logarithmic Chain Rule gives:
+$$
+f'(x) = \frac{2x}{x^2 + 1}
+$$
+Setting $f'(x) = 0$ yields $2x = 0 \implies x = 0$, with height $f(0) = \ln(1) = 0$.
+
+**Step 2: Compute $f''(x)$ using the Quotient Rule to find inflection points**  
+$$
+f''(x) = \frac{2(x^2 + 1) - 2x(2x)}{(x^2 + 1)^2} = \frac{2 - 2x^2}{(x^2 + 1)^2} = \frac{2(1 - x)(1 + x)}{(x^2 + 1)^2}
+$$
+Since $(x^2 + 1)^2 > 0$ everywhere, $f''(x) = 0 \iff 1 - x^2 = 0 \implies x = -1$ or $x = 1$, giving heights $f(\pm 1) = \ln(2) \approx 0.69$.
+
+
+**Step 3: Assemble the Complete Variations Chart**  
+
+| Interval | $(-\infty, -1)$ | $x = -1$ | $(-1, 0)$ | $x = 0$ | $(0, 1)$ | $x = 1$ | $(1, +\infty)$ |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **Sign of $f'(x)$** | $-$ | $-$ | $-$ | $0$ | $+$ | $+$ | $+$ |
+| **Sign of $f''(x)$** | $-$ | $0$ | $+$ | $+2$ | $+$ | $0$ | $-$ |
+| **Shape of $f(x)$** | $\searrow$ ($\cap$) | **Inflection** ($\ln 2$) | $\searrow$ ($\cup$) | **Global Min** ($0$) | $\nearrow$ ($\cup$) | **Inflection** ($\ln 2$) | $\nearrow$ ($\cap$) |
+
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Differentiating Composite Natural Logarithms ($\ln\big(g(x)\big)$)**
+
+Apply the Logarithmic Chain Rule $\Big(\ln\big(g(x)\big)\Big)' = \dfrac{g'(x)}{g(x)}$ to differentiate each function on its natural domain:
+
+::: {.grid-2}
+1. $f(x) = \ln(5x - 2)$
+2. $g(x) = \ln(x^3 + 4x)$
+3. $h(x) = \ln\big(\sin(x)\big)$
+4. $k(x) = \ln(e^x + 1)$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $f'(x) = \dfrac{5}{5x - 2}$
+2. $g'(x) = \dfrac{3x^2 + 4}{x^3 + 4x}$
+3. $h'(x) = \dfrac{\cos(x)}{\sin(x)} = \cot(x)$
+4. $k'(x) = \dfrac{e^x}{e^x + 1}$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: General Base Logarithms ($\log_b\big(g(x)\big)$)**
+
+Use the base-conversion formula $\Big(\log_b\big(g(x)\big)\Big)' = \dfrac{g'(x)}{g(x)\ln(b)}$ to differentiate each function below:
+
+::: {.grid-2}
+1. $f(x) = \log_{10}(x)$
+2. $g(x) = \log_2(3x + 1)$
+3. $h(x) = \log_5(x^2 + 4)$
+4. $k(x) = x \cdot \log_3(x)$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+
+1. $f'(x) = \dfrac{1}{x \ln(10)}$
+2. $g'(x) = \dfrac{3}{(3x + 1)\ln(2)}$
+3. $h'(x) = \dfrac{2x}{(x^2 + 4)\ln(5)}$
+4. $k'(x) = 1 \cdot \log_3(x) + x \cdot \dfrac{1}{x \ln(3)} = \log_3(x) + \dfrac{1}{\ln(3)}$
+
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Logarithmic Expansion Shortcuts**
+
+Expand each expression using logarithm laws **first**, then differentiate cleanly in one line:
+
+::: {.grid-2}
+1. $f(x) = \ln\big((2x + 1)^5\big)$
+2. $g(x) = \ln\big(\sqrt{x^2 + 3}\big)$
+3. $h(x) = \ln\left(\dfrac{x^2}{x - 1}\right) \;\; (x > 1)$
+4. $k(x) = \ln\Big(e^{3x} \cdot (x + 2)^4\Big) \;\; (x > -2)$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+
+1. $f(x) = 5\ln(2x + 1) \implies f'(x) = \dfrac{10}{2x + 1}$
+2. $g(x) = \dfrac{1}{2}\ln(x^2 + 3) \implies g'(x) = \dfrac{x}{x^2 + 3}$
+3. $h(x) = 2\ln(x) - \ln(x - 1) \implies h'(x) = \dfrac{2}{x} - \dfrac{1}{x - 1} = \dfrac{x - 2}{x(x - 1)}$
+4. $k(x) = 3x + 4\ln(x + 2) \implies k'(x) = 3 + \dfrac{4}{x + 2}$
+
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Graphical Connection ($f(x) = \ln(x^2 + 1)$)**
+
+Refer back to the curve $f(x) = \ln(x^2 + 1)$ analyzed in Example 2:
+
+1. Compute the exact slope of the tangent line to $y = \ln(x^2 + 1)$ at the right-hand inflection point $x = 1$.
+2. Explain why $f'(x) = \dfrac{2x}{x^2 + 1}$ approaches $0$ as $x \to +\infty$ even though $\ln(x^2 + 1) \to +\infty$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $f'(1) = \dfrac{2(1)}{1^2 + 1} = \dfrac{2}{2} = 1$ (this is the steepest upward slope on the entire curve since $x = 1$ is an inflection point). <br>
+2. As $x \to +\infty$, the denominator $x^2 + 1$ grows quadratically while the numerator $2x$ grows only linearly, so $\lim_{x \to +\infty} \dfrac{2x}{x^2 + 1} = 0$—the curve keeps climbing forever, but flattens out more and more slowly.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: [Advanced Challenge] Differentiating $\ln(|x|)$ for $x \neq 0$**
+
+Consider the function $g(x) = \ln(|x|)$ defined on $\mathbb{R} \setminus \{0\}$:
+$$
+g(x) = \begin{cases} \ln(x) & \text{if } x > 0 \\ \ln(-x) & \text{if } x < 0 \end{cases}
+$$
+
+1. Differentiate the branch $g(x) = \ln(-x)$ for $x < 0$ using the Logarithmic Chain Rule.
+2. Combine both branches ($x > 0$ and $x < 0$) to write a single unified formula for $\Big(\ln(|x|)\Big)'$ valid for every $x \neq 0$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. For $x < 0$, $\big(\ln(-x)\big)' = \dfrac{(-x)'}{-x} = \dfrac{-1}{-x} = \dfrac{1}{x}$. <br>
+2. Because both branches ($x > 0$ and $x < 0$) yield the exact same derivative, $\Big(\ln(|x|)\Big)' = \dfrac{1}{x}$ for all $x \neq 0$.
+</div>
+</details>
+:::

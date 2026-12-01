@@ -1,0 +1,357 @@
+## 2. Solving Logarithmic Equations {#sec-analysis-logarithmic-equations}
+
+Now we reverse our perspective and study how to solve equations where the unknown variable $x$ sits trapped inside a logarithm. Because the natural exponential $e^x$ and the natural logarithm $\ln(x)$ are exact inverses, raising base $e$ to both sides removes a single logarithm cleanly. When multiple logarithms appear in the same equation, we first merge them into a single logarithm using the **Condensing Laws** before exponentiating.
+
+### Using Exponents & Condensing Laws to Remove Logarithms
+
+Keep both the **Inverse Cancellation Property** and the **Three Condensing Laws** side by side before solving any logarithmic equation:
+
+::: {.block-theorem}
+**Inverse Property & Logarithmic Condensing Laws**
+
+1. **Inverse Cancellation Property:**  
+   Because $e^{(\cdot)}$ and $\ln(\cdot)$ reverse each other completely:
+   $$e^{\ln(g(x))} = g(x) \quad \big(g(x) > 0\big) \qquad \text{and} \qquad \ln\big(e^{g(x)}\big) = g(x)$$
+2. **Three Condensing Laws (Merging Multiple Logs into One):**  
+   For positive arguments $A > 0$ and $B > 0$:
+   * **Product Law (Addition $\to$ Multiplication):** $\ln(A) + \ln(B) = \ln(A \cdot B)$
+   * **Quotient Law (Subtraction $\to$ Division):** $\ln(A) - \ln(B) = \ln\left(\dfrac{A}{B}\right)$
+   * **Power Law (Coefficient $\to$ Exponent):** $k \cdot \ln(A) = \ln\left(A^k\right)$
+:::
+
+::: {.block-attention}
+**🚨 Checking for Invalid (Extraneous) Solutions is Mandatory**
+
+Logarithmic functions only accept **strictly positive** inputs: $\ln\big(g(x)\big)$ is only defined when **$g(x) > 0$**.
+
+Condensing logarithms (such as turning $\ln(x + 2) + \ln(x - 1)$ into $\ln\big((x + 2)(x - 1)\big)$) can quietly widen the algebraic domain and introduce fake solutions. **Every numerical answer must be substituted back into the original equation**—if it makes any original logarithm zero or negative, reject it immediately.
+:::
+
+```{=html}
+<div class="visual-wrapper">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.92rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+    MIRROR SYMMETRY OF INVERSE FUNCTIONS: y = eˣ AND y = ln(x)
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 540px; margin: 0 auto 10px auto; text-align: center; line-height: 1.4;">
+    Reflecting <strong style="color: var(--neon-green);">y = eˣ</strong> across <strong style="color: #ef4444;">y = x</strong> swaps coordinates: <strong style="color: var(--neon-amber);">(0, 1) ↔ (1, 0)</strong> and restricts <strong style="color: var(--neon-cyan);">y = ln(x)</strong> strictly to <strong style="color: var(--neon-cyan);">x &gt; 0</strong>.
+  </div>
+  <svg viewBox="-95 -148 250 232" width="100%" style="max-width: 360px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="s2-inv-grid-v2" width="32" height="32" patternUnits="userSpaceOnUse">
+        <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+      </pattern>
+    </defs>
+    <!-- Scale: sx = 32px per x-unit (-2.5 to 4.2), sy = 32px per y-unit (-2.2 to 4) -->
+    <rect x="-80" y="-128" width="214" height="198" fill="url(#s2-inv-grid-v2)" />
+
+    <!-- Axes -->
+    <line x1="-80" y1="0" x2="134" y2="0" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="0" y1="-128" x2="0" y2="70" stroke="#64748b" stroke-width="1.5"/>
+    <text x="140" y="4" fill="#94a3b8" font-size="10.5" font-weight="bold">x</text>
+    <text x="0" y="-134" fill="#94a3b8" font-size="10.5" font-weight="bold" text-anchor="middle">y</text>
+
+    <!-- Ticks -->
+    <text x="-64" y="14" fill="#94a3b8" font-size="9.5" text-anchor="middle">−2</text>
+    <text x="64" y="-7" fill="#94a3b8" font-size="9.5" text-anchor="middle">2</text>
+    <text x="128" y="14" fill="#94a3b8" font-size="9.5" text-anchor="middle">4</text>
+    <text x="-7" y="-60" fill="#94a3b8" font-size="9.5" text-anchor="end">2</text>
+    <text x="-7" y="-120" fill="#94a3b8" font-size="9.5" text-anchor="end">4</text>
+    <text x="-7" y="67" fill="#94a3b8" font-size="9.5" text-anchor="end">−2</text>
+
+    <!-- Mirror Line y = x -->
+    <line x1="-70" y1="70" x2="128" y2="-128" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <text x="128" y="-112" fill="#ef4444" font-size="9.5" font-weight="bold" text-anchor="start">y = x</text>
+
+
+    <!-- Curve y = e^x -->
+    <path d="M -80.0 -2.6 C -42.0 -7.0 -16.0 -18.0 0.0 -32.0 C 16.0 -52.0 30.0 -82.0 44.5 -128.0"
+          fill="none" stroke="#10b981" stroke-width="2.8" stroke-linecap="round"/>
+    <text x="51" y="-116" fill="#10b981" font-size="10.5" font-weight="bold">y = eˣ</text>
+
+    <!-- Curve y = ln(x) -->
+    <path d="M 3.5 70.0 C 8.0 34.0 16.0 14.0 32.0 0.0 C 56.0 -20.0 92.0 -35.0 134.0 -45.8"
+          fill="none" stroke="#06b6d4" stroke-width="2.8" stroke-linecap="round"/>
+    <text x="102" y="-53" fill="#06b6d4" font-size="10.5" font-weight="bold">y = ln(x)</text>
+
+    <!-- Anchor Swap (0, 1) <-> (1, 0) -->
+    <line x1="0" y1="-32" x2="32" y2="0" stroke="#f59e0b" stroke-width="1.3" stroke-dasharray="3,2"/>
+    <circle cx="0" cy="-32" r="4.5" fill="#f59e0b" stroke="#090d16" stroke-width="1.4"/>
+    <text x="-8" y="-34" fill="#f59e0b" font-size="9.5" font-weight="bold" text-anchor="end">(0, 1)</text>
+
+    <circle cx="32" cy="0" r="4.5" fill="#f59e0b" stroke="#090d16" stroke-width="1.4"/>
+    <text x="34" y="15" fill="#f59e0b" font-size="9.5" font-weight="bold">(1, 0)</text>
+  </svg>
+</div>
+```
+
+### Worked Examples
+
+::: {.block-example}
+**Example 1: Grounded Warm-Up — Direct Exponentiation & The $e^0 = 1$ Anchor**
+
+Solve each basic logarithmic equation for the exact value of $x$ and verify the domain restriction:
+
+::: {.grid-2}
+1. $\ln(x) = 3$
+2. $\ln(3x - 2) = 0$
+:::
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Part 1 ($\ln(x) = 3$):**  
+Since $\ln(x)$ is already isolated, raise base $e$ to both sides to undo $\ln$:
+
+$$
+e^{\ln(x)} = e^3 \implies x = e^3 \approx 20.09
+$$
+*Domain check:* $x = e^3 > 0$, so the solution is valid.
+
+**Part 2 ($\ln(3x - 2) = 0$):**  
+1. **Exponentiate both sides using the anchor value $e^0 = 1$:**
+
+   $$e^{\ln(3x - 2)} = e^0 \implies 3x - 2 = 1$$
+2. **Solve the linear equation and check the domain:**
+
+   $$3x = 3 \implies x = 1$$
+   *Domain check:* $3(1) - 2 = 1 > 0$, so $x = 1$ is valid.
+:::
+:::
+
+::: {.block-example}
+**Example 2: Isolating a Single Logarithmic Term**
+
+Solve the following logarithmic equation for the exact value of $x$:
+$$
+3\ln(2x - 5) + 4 = 10
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Isolate the logarithmic term $\ln(2x - 5)$**  
+Subtract $4$ from both sides, then divide by $3$:
+$$
+3\ln(2x - 5) = 6 \implies \ln(2x - 5) = 2
+$$
+
+**Step 2: Exponentiate both sides (raise base $e$ to each side)**  
+$$
+e^{\ln(2x - 5)} = e^2 \implies 2x - 5 = e^2
+$$
+
+**Step 3: Solve for $x$ and verify the domain condition**  
+$$
+2x = e^2 + 5 \implies x = \frac{e^2 + 5}{2} \approx 6.19
+$$
+*Domain check:* Substituting $x = \dfrac{e^2 + 5}{2}$ into $2x - 5$ gives $e^2 > 0$, confirming the solution is valid.
+:::
+:::
+
+::: {.block-example}
+**Example 3: Condensing Multiple Logarithms & Rejecting Extraneous Roots**
+
+Find all valid real solutions to the logarithmic equation:
+$$
+\ln(x + 2) + \ln(x - 1) = \ln(4)
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: State the domain restriction upfront**  
+Both original logarithms require strictly positive arguments:
+
+$$
+x + 2 > 0 \;\; (x > -2) \qquad \text{and} \qquad x - 1 > 0 \;\; (x > 1)
+$$
+Combining both conditions means any valid solution must satisfy **$x > 1$**.
+
+**Step 2: Condense the left-hand side using the Product Law**  
+Merge $\ln(x + 2) + \ln(x - 1)$ into a single logarithm:
+$$
+\ln\big((x + 2)(x - 1)\big) = \ln(4)
+$$
+
+**Step 3: Equate the arguments and solve the quadratic**  
+Since $\ln(A) = \ln(B) \iff A = B$:
+
+$$
+(x + 2)(x - 1) = 4 \implies x^2 + x - 2 = 4 \implies x^2 + x - 6 = 0
+$$
+Factoring gives:
+$$
+(x + 3)(x - 2) = 0 \implies x = -3 \quad \text{or} \quad x = 2
+$$
+
+**Step 4: Check both candidates against the domain $x > 1$**  
+
+* **Test $x = -3$:** Produces $\ln(-1)$ and $\ln(-4)$ in the original equation, which are undefined $\implies$ **Reject $x = -3$**.
+* **Test $x = 2$:** Produces $\ln(4) + \ln(1) = \ln(4) + 0 = \ln(4)$ $\implies$ **Accept $x = 2$**.
+
+Thus, the unique real solution is **$x = 2$**.
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Grounded Warm-Up — Anchor Values & Direct Exponentiation**
+
+Solve each basic logarithmic equation for the exact value of $x$ (no calculator needed):
+
+::: {.grid-2}
+1. $\ln(x) = 0$
+2. $\ln(x) = 1$
+3. $\ln(4x - 3) = 0$
+4. $2\ln(x) = 6$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $x = e^0 = 1$
+2. $x = e^1 = e$
+3. $4x - 3 = e^0 = 1 \implies 4x = 4 \implies x = 1$
+4. $\ln(x) = 3 \implies x = e^3$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Isolating Single Logarithmic Terms**
+
+Solve each logarithmic equation for the exact value of $x$ and verify that your solution lies in the domain:
+
+::: {.grid-2}
+1. $\ln(x + 4) = 2$
+2. $2\ln(3x - 1) - 5 = 3$
+3. $4 - \ln(2x) = 1$
+4. $\ln(x^2 + 1) = 2\ln(2)$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+1. $x + 4 = e^2 \implies x = e^2 - 4$
+2. $\ln(3x - 1) = 4 \implies 3x - 1 = e^4 \implies x = \dfrac{e^4 + 1}{3}$
+3. $\ln(2x) = 3 \implies 2x = e^3 \implies x = \dfrac{e^3}{2}$
+4. $\ln(x^2 + 1) = \ln(4) \implies x^2 + 1 = 4 \implies x = \pm\sqrt{3}$ (both valid since $x^2 + 1 > 0$)
+
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Condensing Multiple Logarithms & Domain Filtering**
+
+Use the Product, Quotient, and Power Condensing Laws to solve each equation below. Always reject any extraneous root that fails the original domain restriction:
+
+::: {.grid-2}
+1. $\ln(x) + \ln(x - 3) = \ln(10)$
+2. $\ln(2x + 1) - \ln(x - 1) = \ln(3)$
+3. $\ln(x - 1) + \ln(x - 2) = \ln(2)$
+4. $2\ln(x) = \ln(2x + 3)$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+
+1. $x(x - 3) = 10 \implies x^2 - 3x - 10 = 0 \implies x = 5$ only ($x = -2$ rejected since $x > 3$)
+2. $\dfrac{2x + 1}{x - 1} = 3 \implies 2x + 1 = 3x - 3 \implies x = 4$ (valid since $x > 1$)
+3. $(x - 1)(x - 2) = 2 \implies x^2 - 3x = 0 \implies x = 3$ only ($x = 0$ rejected since $x > 2$)
+4. $\ln(x^2) = \ln(2x + 3) \implies x^2 - 2x - 3 = 0 \implies x = 3$ only ($x = -1$ rejected since $x > 0$)
+
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Graphical Interpretation of Shifted Logarithms ($f(x) = \ln(x - 1)$)**
+
+The graph below shows the shifted logarithmic curve $f(x) = \ln(x - 1)$ alongside its vertical asymptote at $x = 1$.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px;">
+    EXERCISE 4 GRAPH: f(x) = ln(x − 1)
+  </div>
+  <svg viewBox="-65 -105 245 190" width="100%" style="max-width: 360px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="s2-ex4-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+        <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+      </pattern>
+    </defs>
+    <!-- Scale: sx = 32px per x-unit (-1.5 to 5.5), sy = 32px per y-unit (-2.2 to 2.5) -->
+    <rect x="-48" y="-86" width="224" height="160" fill="url(#s2-ex4-grid)" />
+
+    <!-- Vertical Asymptote x = 1 -->
+    <line x1="32" y1="-86" x2="32" y2="74" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="5,4"/>
+    <text x="38" y="-73" fill="#ef4444" font-size="9.5" font-weight="bold">VA: x = 1</text>
+
+    <!-- Axes -->
+    <line x1="-48" y1="0" x2="176" y2="0" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="0" y1="-86" x2="0" y2="74" stroke="#64748b" stroke-width="1.5"/>
+    <text x="170" y="14" fill="#94a3b8" font-size="10.5" font-weight="bold">x</text>
+    <text x="-8" y="-76" fill="#06b6d4" font-size="10.5" font-weight="bold" text-anchor="end">y = f(x)</text>
+
+    <!-- Ticks -->
+    <text x="25" y="14" fill="#ef4444" font-size="9.5" font-weight="bold" text-anchor="end">1</text>
+    <text x="64" y="14" fill="#f59e0b" font-size="9.5" font-weight="bold" text-anchor="middle">2</text>
+    <text x="128" y="14" fill="#94a3b8" font-size="9.5" text-anchor="middle">4</text>
+    <text x="160" y="14" fill="#94a3b8" font-size="9.5" text-anchor="middle">5</text>
+
+    <!-- Smooth Curve f(x) = ln(x - 1) on [1.11, 5.4] -->
+    <path d="M 35.5 70.6 C 40.0 36.0 49.0 15.0 64.0 0.0 C 90.0 -22.0 130.0 -37.0 172.8 -47.4"
+          fill="none" stroke="#06b6d4" stroke-width="2.8" stroke-linecap="round"/>
+
+    <!-- Root (2, 0) -->
+    <circle cx="64" cy="0" r="4.5" fill="#f59e0b" stroke="#090d16" stroke-width="1.4"/>
+    <text x="68" y="-9" fill="#f59e0b" font-size="9.5" font-weight="bold">(2, 0)</text>
+  </svg>
+</div>
+```
+
+1. State the exact domain $\mathcal{D}_f$ of $f(x) = \ln(x - 1)$ and explain why the vertical asymptote sits at $x = 1$.
+2. Solve $f(x) = 0$ algebraically to confirm the $x$-intercept $(2, 0)$ shown on the graph.
+3. Solve $f(x) = 1$ algebraically to find the exact $x$-coordinate where the curve reaches height $y = 1$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Domain: $x - 1 > 0 \implies \mathcal{D}_f = (1, +\infty)$. As $x \to 1^+$, $x - 1 \to 0^+$ and $\ln(x - 1) \to -\infty$, creating the vertical asymptote $x = 1$. <br>
+2. $\ln(x - 1) = 0 \implies x - 1 = e^0 = 1 \implies x = 2 \implies (2, 0)$. <br>
+3. $\ln(x - 1) = 1 \implies x - 1 = e^1 = e \implies x = e + 1 \approx 3.72$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: [Advanced Challenge] Finding Inflection Points of $g(x) = x^2 \ln(x)$**
+
+Consider the product function $g(x) = x^2 \ln(x)$ defined on $\mathcal{D}_g = (0, +\infty)$.
+
+1. Given that $g''(x) = 2\ln(x) + 3$, solve $g''(x) = 0$ to find the exact $x$-coordinate of the **Inflection Point** of $g(x)$.
+2. Compute the exact $y$-coordinate $g(x)$ at this inflection point and simplify your answer using logarithm laws.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $2\ln(x) + 3 = 0 \implies \ln(x) = -\dfrac{3}{2} \implies x = e^{-3/2} = \dfrac{1}{e\sqrt{e}}$ (valid since $x > 0$). <br>
+2. $g\left(e^{-3/2}\right) = \left(e^{-3/2}\right)^2 \cdot \ln\left(e^{-3/2}\right) = e^{-3} \cdot \left(-\dfrac{3}{2}\right) = -\dfrac{3}{2e^3}$.
+</div>
+</details>
+:::
+

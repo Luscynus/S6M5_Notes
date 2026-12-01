@@ -1,0 +1,388 @@
+## 1. Derivatives of Non-Polynomial Functions {#sec-analysis-transcendental-derivatives}
+
+Now that we are familiar with exponential, logarithmic, and trigonometric functions, we can dive deeper into advanced analysis by mixing them all together. This section serves as a quick reminder of how those foundational functions behave. While they follow the exact same product, quotient, and chain rules you have already mastered, putting them together brings out interesting repeating patterns and fractional terms to explore.
+
+### Rules for Non-Polynomial Derivatives (Reminder)
+
+To quickly refresh your memory on non-polynomial derivatives—and how each formula extends when an inner function $u(x)$ sits inside—keep this reference table handy:
+
+::: {.block-theorem}
+**Reference Table: Standard & Chain-Rule Derivatives of Common Functions**
+
+| Function Family | Basic Form $f(x)$ | Basic Derivative $f'(x)$ | Chain Form $f\big(u(x)\big)$ | Chain Derivative |
+|:---|:---:|:---:|:---:|:---:|
+| **Power** | $x^n$ | $n \cdot x^{n-1}$ | $\big(u(x)\big)^n$ | $n\big(u(x)\big)^{n-1} \cdot u'(x)$ |
+| **Square Root** | $\sqrt{x}$ | $\dfrac{1}{2\sqrt{x}}$ | $\sqrt{u(x)}$ | $\dfrac{u'(x)}{2\sqrt{u(x)}}$ |
+| **Natural Exponential** | $e^x$ | $e^x$ | $e^{u(x)}$ | $e^{u(x)} \cdot u'(x)$ |
+| **Natural Logarithm** | $\ln(x) \;\; (x > 0)$ | $\dfrac{1}{x}$ | $\ln\big(u(x)\big)$ | $\dfrac{u'(x)}{u(x)}$ |
+| **Sine** | $\sin(x)$ | $\cos(x)$ | $\sin\big(u(x)\big)$ | $\cos\big(u(x)\big) \cdot u'(x)$ |
+| **Cosine** | $\cos(x)$ | $-\sin(x)$ | $\cos\big(u(x)\big)$ | $-\sin\big(u(x)\big) \cdot u'(x)$ |
+<!-- | **Tangent** | $\tan(x)$ | $\dfrac{1}{\cos^2(x)} = 1 + \tan^2(x)$ | $\tan\big(u(x)\big)$ | $\dfrac{u'(x)}{\cos^2\big(u(x)\big)}$ | -->
+:::
+
+::: {.block-attention}
+**🚨 Two Classic Revision Traps to Watch For**
+
+1. **The Trigonometric Sign Mistake:** Differentiating $\sin(x)$ gives a positive $\cos(x)$, whereas differentiating $\cos(x)$ introduces a negative sign, giving **$-\sin(x)$**. Dropping this minus sign flips the sign of your entire expression.
+2. **The Double-Inner Chain Trap:** When three functions are nested together—like $\sin^3(4x) = \big(\sin(4x)\big)^3$—you must peel **all** layers from the outside in, multiplying by **both** the middle derivative and the innermost derivative ($\cdot 4$).
+:::
+
+```{=html}
+<!-- 🧩 INTERACTIVE LAB: MULTI-LAYER CHAIN RULE PEELER -->
+<div class="visual-wrapper">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+    🧩 INTERACTIVE LAB: DOUBLE-INNER CHAIN RULE PEELER
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 580px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Pick a nested function from this section and step through <strong style="color: var(--neon-cyan);">Layer 1 (Outer)</strong> → <strong style="color: var(--neon-amber);">Layer 2 (Middle)</strong> → <strong style="color: var(--neon-green);">Layer 3 (Inner)</strong> so you never drop an inner multiplier.
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 12px;">
+    <button class="s1-chain-preset btn-action" data-idx="0" style="padding: 6px 11px; font-size: 0.8rem;">
+      1. h(x) = sin³(4x)
+    </button>
+    <button class="s1-chain-preset" data-idx="1" style="background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 6px 11px; border-radius: 6px; font-weight: 600; font-size: 0.8rem; cursor: pointer;">
+      2. h(x) = e^(sin(3x))
+    </button>
+    <button class="s1-chain-preset" data-idx="2" style="background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 6px 11px; border-radius: 6px; font-weight: 600; font-size: 0.8rem; cursor: pointer;">
+      3. h(x) = √(e^(x²) + 1)
+    </button>
+  </div>
+
+  <div style="display: flex; gap: 8px; justify-content: center; margin-bottom: 12px; flex-wrap: wrap;">
+    <button class="s1-step-btn" data-step="1" style="background: rgba(6, 182, 212, 0.16); color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 11px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">
+      Step 1: Outer Layer
+    </button>
+    <button class="s1-step-btn" data-step="2" style="background: #1e293b; color: #94a3b8; border: 1px solid #334155; padding: 5px 11px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">
+      Step 2: × Middle Layer
+    </button>
+    <button class="s1-step-btn" data-step="3" style="background: #1e293b; color: #94a3b8; border: 1px solid #334155; padding: 5px 11px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">
+      Step 3: × Innermost + Simplify
+    </button>
+  </div>
+
+  <div id="s1-chain-card" style="width: 100%; max-width: 640px; background: #0b132b; border: 1px solid #1e293b; border-radius: 8px; padding: 14px 18px; text-align: center;"></div>
+</div>
+
+<script>
+(function() {
+  const presets = [
+    {
+      title: "h(x) = sin³(4x) = (sin(4x))³",
+      layers: "Outer: ( · )³   |   Middle: sin( · )   |   Inner: 4x",
+      step1: "h'(x) = 3 · (sin(4x))²",
+      note1: "Differentiate the outer cube ( · )³ while keeping sin(4x) frozen inside.",
+      step2: "h'(x) = 3(sin(4x))² · cos(4x)",
+      note2: "Multiply by the derivative of the middle sine layer: sin(4x) → cos(4x).",
+      step3: "h'(x) = 3(sin(4x))² · cos(4x) · 4<br><span style='color:#f8fafc;'>= 12 sin²(4x) cos(4x)</span>",
+      note3: "Multiply by the innermost derivative (4x)' = 4, then group constants (3 · 4 = 12)."
+    },
+    {
+      title: "h(x) = e^(sin(3x))",
+      layers: "Outer: e^( · )   |   Middle: sin( · )   |   Inner: 3x",
+      step1: "h'(x) = e^(sin(3x))",
+      note1: "Differentiate the outer exponential e^( · ), which stays unchanged with sin(3x) in the exponent.",
+      step2: "h'(x) = e^(sin(3x)) · cos(3x)",
+      note2: "Multiply by the derivative of the middle exponent sin(3x) → cos(3x).",
+      step3: "h'(x) = e^(sin(3x)) · cos(3x) · 3<br><span style='color:#f8fafc;'>= 3 cos(3x) · e^(sin(3x))</span>",
+      note3: "Multiply by the innermost derivative (3x)' = 3 and move the constant factor to the front."
+    },
+    {
+      title: "h(x) = √(e^(x²) + 1)",
+      layers: "Outer: √( · )   |   Middle: e^( · ) + 1   |   Inner: x²",
+      step1: "h'(x) = 1 / (2√(e^(x²) + 1))",
+      note1: "Differentiate the outer square root √( · ) → 1 / (2√( · )) with e^(x²) + 1 frozen inside.",
+      step2: "h'(x) = [ 1 / (2√(e^(x²) + 1)) ] · e^(x²)",
+      note2: "Multiply by the derivative of the middle layer (e^(x²) + 1) → e^(x²) + 0.",
+      step3: "h'(x) = [ e^(x²) / (2√(e^(x²) + 1)) ] · 2x<br><span style='color:#f8fafc;'>= (x · e^(x²)) / √(e^(x²) + 1)</span>",
+      note3: "Multiply by the innermost derivative (x²)' = 2x, then cancel the factor of 2 top and bottom."
+    }
+  ];
+
+  let activeIdx = 0;
+  let activeStep = 1;
+
+  const presetBtns = document.querySelectorAll(".s1-chain-preset");
+  const stepBtns = document.querySelectorAll(".s1-step-btn");
+  const card = document.getElementById("s1-chain-card");
+
+  function renderChain() {
+    const p = presets[activeIdx];
+
+    presetBtns.forEach((b, i) => {
+      if (i === activeIdx) {
+        b.style.background = "var(--neon-blue)";
+        b.style.color = "#090d16";
+        b.style.border = "none";
+      } else {
+        b.style.background = "#1e293b";
+        b.style.color = "#f8fafc";
+        b.style.border = "1px solid #334155";
+      }
+    });
+
+    stepBtns.forEach((b) => {
+      const s = parseInt(b.getAttribute("data-step"), 10);
+      if (s === activeStep) {
+        b.style.background = "rgba(6, 182, 212, 0.18)";
+        b.style.color = "#06b6d4";
+        b.style.border = "1px solid #06b6d4";
+      } else {
+        b.style.background = "#1e293b";
+        b.style.color = "#94a3b8";
+        b.style.border = "1px solid #334155";
+      }
+    });
+
+    const expr = activeStep === 1 ? p.step1 : (activeStep === 2 ? p.step2 : p.step3);
+    const note = activeStep === 1 ? p.note1 : (activeStep === 2 ? p.note2 : p.note3);
+    const accent = activeStep === 1 ? "#06b6d4" : (activeStep === 2 ? "#f59e0b" : "#10b981");
+
+    card.innerHTML = `
+      <div style="font-size: 0.78rem; color: #94a3b8; margin-bottom: 6px;">${p.layers}</div>
+      <div style="font-size: 0.95rem; font-weight: 700; color: #f8fafc; margin-bottom: 10px;">Target: ${p.title}</div>
+      <div style="background: #090d16; border: 1px solid ${accent}; border-radius: 6px; padding: 10px 12px; font-family: monospace; font-size: 0.96rem; font-weight: 700; color: ${accent}; margin-bottom: 8px; overflow-x: auto;">
+        ${expr}
+      </div>
+      <div style="font-size: 0.83rem; color: #cbd5e1; line-height: 1.45;">${note}</div>
+    `;
+  }
+
+  presetBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeIdx = parseInt(btn.getAttribute("data-idx"), 10);
+      activeStep = 1;
+      renderChain();
+    });
+  });
+
+  stepBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeStep = parseInt(btn.getAttribute("data-step"), 10);
+      renderChain();
+    });
+  });
+
+  renderChain();
+})();
+</script>
+```
+
+### Mastering Layered Functions
+
+When multiple function families appear in the same expression, always pause before differentiating to map out which differentiation rule sits on the **outside** (Product, Quotient, or Chain Rule) and which smaller derivatives sit on the **inside**.
+
+::: {.block-example}
+**Example 1: Product Rule with an Exponential Factor**
+
+Differentiate the product function and write your final answer in fully factored form:
+$$
+f(x) = (x^2 - 5x) \cdot e^x
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Identify the two factors $u(x)$ and $v(x)$**  
+Set $u(x) = x^2 - 5x$ and $v(x) = e^x$. Differentiate each part separately:
+$$
+u'(x) = 2x - 5 \qquad \text{and} \qquad v'(x) = e^x
+$$
+
+**Step 2: Apply the Product Rule $(u \cdot v)' = u'v + uv'$**  
+$$
+f'(x) = (2x - 5)e^x + (x^2 - 5x)e^x
+$$
+
+**Step 3: Factor out the common exponential $e^x$**  
+Since $e^x$ never vanishes and appears in every term, always pull it out to simplify sign analysis:
+$$
+f'(x) = e^x \big(2x - 5 + x^2 - 5x\big) = (x^2 - 3x - 5)e^x
+$$
+:::
+:::
+
+::: {.block-example}
+**Example 2: Multi-Layer Chain Rule with Trigonometric Powers**
+
+Differentiate the nested trigonometric power function:
+$$
+g(x) = \sin^3(4x)
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Rewrite with explicit parentheses to reveal all three layers**  
+$$
+g(x) = \big(\sin(4x)\big)^3
+$$
+* **Outer layer:** $(\,\cdot\,)^3$
+* **Middle layer:** $\sin(\,\cdot\,)$
+* **Innermost layer:** $4x$
+
+**Step 2: Differentiate from the outside in**  
+Bring down the outer exponent $3$, multiply by the derivative of the middle $\sin(4x)$ layer, and multiply by the derivative of the innermost $4x$ layer:
+$$
+g'(x) = 3\big(\sin(4x)\big)^2 \cdot \cos(4x) \cdot 4
+$$
+
+**Step 3: Group constants and restore standard trigonometric notation**  
+$$
+g'(x) = 12\sin^2(4x)\cos(4x)
+$$
+:::
+:::
+
+::: {.block-example}
+**Example 3: Quotient Rule Combined with Chain Rule**
+
+Differentiate the mixed trigonometric-exponential quotient:
+$$
+h(x) = \frac{\sin(2x)}{e^x + 1}
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Identify the numerator $u(x)$ and denominator $v(x)$**  
+* $u(x) = \sin(2x) \implies u'(x) = \cos(2x) \cdot 2 = 2\cos(2x)$ *(via Chain Rule)*
+* $v(x) = e^x + 1 \implies v'(x) = e^x$
+
+**Step 2: Apply the Quotient Rule $\left(\dfrac{u}{v}\right)' = \dfrac{u'v - uv'}{v^2}$**  
+$$
+h'(x) = \frac{2\cos(2x)(e^x + 1) - \sin(2x) \cdot e^x}{(e^x + 1)^2}
+$$
+
+**Step 3: Expand and organize the numerator cleanly**  
+*(Leave the denominator $(e^x + 1)^2$ in factored squared form.)*
+$$
+h'(x) = \frac{2(e^x + 1)\cos(2x) - e^x\sin(2x)}{(e^x + 1)^2}
+$$
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Product Rule + Chain Rule Combinations**
+
+Differentiate each function below and factor your final expression completely where possible:
+
+::: {.grid-2}
+1. $f(x) = x^3 \cdot e^{-2x}$
+2. $g(x) = \sqrt{x} \cdot \ln(x)$
+3. $h(x) = e^{3x} \cdot \cos(2x)$
+4. $k(x) = (x^2 + 1) \cdot \sin(5x)$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+1. $f'(x) = 3x^2 e^{-2x} - 2x^3 e^{-2x} = x^2(3 - 2x)e^{-2x}$
+2. $g'(x) = \dfrac{1}{2\sqrt{x}}\ln(x) + \sqrt{x} \cdot \dfrac{1}{x} = \dfrac{\ln(x) + 2}{2\sqrt{x}}$
+3. $h'(x) = 3e^{3x}\cos(2x) - 2e^{3x}\sin(2x) = e^{3x}\big(3\cos(2x) - 2\sin(2x)\big)$
+4. $k'(x) = 2x\sin(5x) + 5(x^2 + 1)\cos(5x)$
+
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Layered Quotient Rules**
+
+Differentiate each quotient function below and simplify the numerator:
+
+::: {.grid-2}
+1. $f(x) = \dfrac{\ln(x)}{x^2}$
+2. $g(x) = \dfrac{e^{2x}}{x - 1}$
+3. $h(x) = \dfrac{\cos(3x)}{x + 2}$
+4. $k(x) = \dfrac{e^x - e^{-x}}{e^x + e^{-x}}$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+1. $f'(x) = \dfrac{\frac{1}{x} \cdot x^2 - \ln(x) \cdot 2x}{x^4} = \dfrac{1 - 2\ln(x)}{x^3}$
+2. $g'(x) = \dfrac{2e^{2x}(x - 1) - e^{2x}(1)}{(x - 1)^2} = \dfrac{e^{2x}(2x - 3)}{(x - 1)^2}$
+3. $h'(x) = \dfrac{-3\sin(3x)(x + 2) - \cos(3x)}{(x + 2)^2} = -\dfrac{3(x + 2)\sin(3x) + \cos(3x)}{(x + 2)^2}$
+4. $k'(x) = \dfrac{(e^x + e^{-x})^2 - (e^x - e^{-x})^2}{(e^x + e^{-x})^2} = \dfrac{4}{(e^x + e^{-x})^2}$
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Double-Inner Chain Rule Mastery**
+
+Carefully peel all nested layers from the outside in to differentiate each function:
+
+::: {.grid-2}
+1. $f(x) = e^{\sin(3x)}$
+2. $g(x) = \ln\big(\cos(2x)\big)$
+3. $h(x) = \sqrt{e^{x^2} + 1}$
+4. $k(x) = \cos^4(5x - 1)$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+1. $f'(x) = 3\cos(3x) \cdot e^{\sin(3x)}$
+2. $g'(x) = \dfrac{-2\sin(2x)}{\cos(2x)} = -2\tan(2x)$
+3. $h'(x) = \dfrac{2x \cdot e^{x^2}}{2\sqrt{e^{x^2} + 1}} = \dfrac{x e^{x^2}}{\sqrt{e^{x^2} + 1}}$
+4. $k'(x) = 4\cos^3(5x - 1) \cdot \big(-\sin(5x - 1)\big) \cdot 5 = -20\cos^3(5x - 1)\sin(5x - 1)$
+
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Extrema & Concavity Application ($f(x) = x^2 \ln(x)$)**
+
+Consider the function $f(x) = x^2 \ln(x)$ defined on its natural domain $\mathcal{D}_f = (0, +\infty)$.
+
+1. Compute the first derivative $f'(x)$ and find the exact coordinates of the stationary point of $f(x)$.
+2. Compute the second derivative $f''(x)$ and classify the stationary point as a **Local Maximum** or **Local Minimum**.
+3. Find the exact coordinates of the **Inflection Point** where $f(x)$ switches concavity.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $f'(x) = 2x\ln(x) + x^2 \cdot \dfrac{1}{x} = x\big(2\ln(x) + 1\big)$. <br>
+Since $x > 0$, $f'(x) = 0 \implies \ln(x) = -\dfrac{1}{2} \implies x = e^{-1/2} = \dfrac{1}{\sqrt{e}}$, giving the stationary point $\left(e^{-1/2}, \, -\dfrac{1}{2e}\right)$. <br>
+2. $f''(x) = 2\ln(x) + 3$. <br>
+At $x = e^{-1/2}$, $f''(e^{-1/2}) = 2\left(-\dfrac{1}{2}\right) + 3 = 2 > 0$, so $\left(e^{-1/2}, \, -\dfrac{1}{2e}\right)$ is a Local Minimum. <br>
+3. Setting $f''(x) = 2\ln(x) + 3 = 0 \implies \ln(x) = -\dfrac{3}{2} \implies x = e^{-3/2}$, giving the Inflection Point $\left(e^{-3/2}, \, -\dfrac{3}{2e^3}\right)$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: [Advanced Challenge] Deriving the Secant Derivative Rule**
+
+The secant function is defined as the reciprocal of cosine:
+$$
+\sec(x) = \frac{1}{\cos(x)} \qquad \text{for } \cos(x) \neq 0
+$$
+
+1. Use the **Quotient Rule** (or the **Chain Rule** on $\big(\cos(x)\big)^{-1}$) to prove that:
+   $$\frac{d}{dx}\big[\sec(x)\big] = \sec(x)\tan(x)$$
+2. Use your new formula together with the Chain Rule to differentiate $g(x) = \sec(3x^2 + 1)$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Using the Quotient Rule: <br>
+$\big(\sec(x)\big)' = \dfrac{0 \cdot \cos(x) - 1 \cdot (-\sin(x))}{\cos^2(x)} = \dfrac{\sin(x)}{\cos^2(x)} = \dfrac{1}{\cos(x)} \cdot \dfrac{\sin(x)}{\cos(x)} = \sec(x)\tan(x)$. <br>
+2. Applying the Chain Rule with $u(x) = 3x^2 + 1$ ($u'(x) = 6x$): $g'(x) = 6x\sec(3x^2 + 1)\tan(3x^2 + 1)$.
+</div>
+</details>
+:::

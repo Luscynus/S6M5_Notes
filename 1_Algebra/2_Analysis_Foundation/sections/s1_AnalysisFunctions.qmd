@@ -201,6 +201,17 @@ Find the coordinates of the vertex (turning point) for each quadratic function, 
 1. $f(x) = x^2 - 4x + 7$
 2. $f(x) = -x^2 - 2x + 3$
 :::
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. Vertex: $(2, 3)$ (Minimum, since $a = 1 > 0$) <br> Range: $\mathcal{R}_f = [3, +\infty)$
+2. Vertex: $(-1, 4)$ (Maximum, since $a = -1 < 0$) <br> Range: $\mathcal{R}_f = (-\infty, 4]$
+:::
+</details>
+
 :::
 
 ::: {.block-exercise}
@@ -277,5 +288,17 @@ $$
 })();
 </script>
 ```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.alpha-list style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. Complete Domain: $\mathcal{D}_f = [-2, 1) \cup (1, +\infty)$ <br> *(Numerator requires $x + 2 \geq 0 \implies x \geq -2$; denominator requires $x - 1 \neq 0 \implies x \neq 1$.)*
+2. Number Line Sketch: Place a solid closed dot $[\bullet]$ at $x = -2$, shade continuously to the right toward $+\infty$, and place an open hole $(\circ)$ at $x = 1$.
+:::
+</details>
+
 :::
 

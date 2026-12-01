@@ -14,6 +14,8 @@ book:
     - part: "Part I: Algebra & Analysis"
       chapters:
         - 1_Algebra/2_Analysis_Foundation/ch2_Analysis.qmd
+        - 1_Algebra/3_Exp_Log_Functions/ch3_ExpLogFunctions.qmd
+        - 1_Algebra/4_Adv_Calculus/ch4_AdvAnalysis.qmd
     - part: "Part II: Geometry"
       chapters:
         - 2_Geometry/ch1_GeometryIntro.qmd

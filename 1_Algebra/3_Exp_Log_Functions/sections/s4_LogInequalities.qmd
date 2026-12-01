@@ -1,0 +1,335 @@
+## 4. Solving Logarithmic Inequalities {#sec-analysis-logarithmic-inequalities}
+
+In the previous section, we solved exponential inequalities where the domain was all real numbers $\mathbb{R}$. When we switch to **logarithmic inequalities**, every problem carries an automatic **strict positivity boundary**: a logarithm $\ln\big(g(x)\big)$ is only defined when $g(x) > 0$. Solving a logarithmic inequality therefore always requires **intersecting two conditions**—the algebraic inequality obtained by exponentiating, and the strict domain restriction of the original logarithms.
+
+### Domain Restrictions & Exponentiating Inequalities
+
+Because the natural logarithm $\ln(x)$ is strictly increasing ($\nearrow$) on $(0, +\infty)$, raising base $e$ to both sides preserves the inequality direction—provided every logarithmic argument stays strictly positive:
+
+::: {.block-preview}
+**The Three-Step Logarithmic Inequality Protocol**
+
+To solve any logarithmic inequality involving $\ln\big(g(x)\big)$:
+
+1. **Enforce the Strict Domain Restriction First:**  
+   Every original logarithm requires its inner argument to be strictly positive:
+   $$g(x) > 0$$
+2. **Exponentiate Both Sides (Base $e > 1$ Preserves Direction):**
+   * **Greater-Than Case:** $\ln\big(g(x)\big) > k \iff g(x) > e^k$ *(automatically satisfies $g(x) > 0$ since $e^k > 0$)*.
+   * **Less-Than Case:** $\ln\big(g(x)\big) < k \iff 0 < g(x) < e^k$ *(bounded below by $0$ from Step 1)*.
+3. **Intersect Both Sets ($\mathcal{D}_{\text{domain}} \cap \mathcal{S}_{\text{algebra}}$):**  
+   Your final answer is the overlap where **both** the domain condition and the exponentiated inequality hold simultaneously.
+:::
+
+::: {.block-attention}
+**🚨 The Left-Hand Domain Boundary Trap ($0 < g(x) < e^k$)**
+
+The single most common mistake in logarithmic inequalities occurs on **"less than" ($<$ or $\le$)** problems:
+
+* Writing $\ln(x) < 2 \implies x \in (-\infty, e^2)$ is **wrong**, because $\ln(x)$ does not exist for $x \le 0$!
+* The vertical asymptote at $g(x) = 0$ acts as a hard wall on the left, trapping the solution inside the bounded interval **$0 < x < e^2$**, i.e., **$x \in (0, e^2)$**.
+:::
+
+```{=html}
+<div class="visual-wrapper">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.92rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+    WHY ln(x) &lt; 1 STOPS AT THE VERTICAL ASYMPTOTE x = 0
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 10px auto; text-align: center; line-height: 1.4;">
+    Because <strong style="color: var(--neon-cyan);">y = ln(x)</strong> only exists for <strong style="color: #ef4444;">x &gt; 0</strong>, solving <strong style="color: var(--neon-amber);">ln(x) &lt; 1</strong> yields the bounded interval <strong style="color: var(--neon-amber);">(0, e)</strong>—never (−∞, e).
+  </div>
+  <svg viewBox="-65 -105 255 185" width="100%" style="max-width: 370px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="s4-log-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+        <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+      </pattern>
+    </defs>
+    <!-- Scale: sx = 32px per x-unit (-1.2 to 5.5), sy = 32px per y-unit (-2 to 2.2) -->
+    <rect x="-38" y="-82" width="214" height="150" fill="url(#s4-log-grid)" />
+
+    <!-- Bounded Solution Interval (0, e) on x-axis: px from 0 to 2.718*32 = 87.0 -->
+    <rect x="0" y="-3.5" width="87.0" height="7" fill="#f59e0b" opacity="0.75" rx="2"/>
+    <text x="43.5" y="16" fill="#f59e0b" font-size="9.5" font-weight="bold" text-anchor="middle">(0, e)</text>
+
+    <!-- Vertical Asymptote Wall at x = 0 -->
+    <line x1="0" y1="-82" x2="0" y2="68" stroke="#ef4444" stroke-width="2" stroke-dasharray="5,4"/>
+    <text x="-6" y="-68" fill="#ef4444" font-size="9" font-weight="bold" text-anchor="end">Domain Wall x = 0</text>
+
+    <!-- Horizontal Threshold y = 1 (py = -32) -->
+    <line x1="-38" y1="-32" x2="176" y2="-32" stroke="#10b981" stroke-width="1.6" stroke-dasharray="5,4"/>
+    <text x="172" y="-38" fill="#10b981" font-size="9.5" font-weight="bold" text-anchor="end">y = 1</text>
+
+    <!-- Horizontal Axis -->
+    <line x1="-38" y1="0" x2="176" y2="0" stroke="#64748b" stroke-width="1.5"/>
+    <text x="182" y="4" fill="#94a3b8" font-size="10.5" font-weight="bold">x</text>
+
+    <!-- Ticks -->
+    <text x="32" y="14" fill="#94a3b8" font-size="9.5" text-anchor="middle">1</text>
+    <text x="87" y="14" fill="#f59e0b" font-size="10" font-weight="bold" text-anchor="middle">e</text>
+    <text x="128" y="14" fill="#94a3b8" font-size="9.5" text-anchor="middle">4</text>
+
+    <!-- Curve y = ln(x) on [0.13, 5.4] -->
+    <path d="M 4.2 65.3 C 9.0 32.0 18.0 13.0 32.0 0.0 C 56.0 -19.0 87.0 -32.0 172.8 -53.9"
+          fill="none" stroke="#06b6d4" stroke-width="2.8" stroke-linecap="round"/>
+    <text x="138" y="-58" fill="#06b6d4" font-size="10" font-weight="bold">y = ln(x)</text>
+
+    <!-- Open Boundary Circles at x = 0 and x = e -->
+    <circle cx="0" cy="0" r="4.2" fill="#090d16" stroke="#ef4444" stroke-width="2"/>
+    <line x1="87.0" y1="0" x2="87.0" y2="-32" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="3,2"/>
+    <circle cx="87.0" cy="-32" r="4.5" fill="#f59e0b"/>
+    <circle cx="87.0" cy="0" r="4.2" fill="#090d16" stroke="#f59e0b" stroke-width="2"/>
+  </svg>
+</div>
+```
+
+### Worked Examples
+
+::: {.block-example}
+**Example 1: Shifted Logarithmic Inequality with a Left-Hand Domain Wall**
+
+Solve the logarithmic inequality and write the solution set in interval notation:
+$$
+2\ln(x - 3) + 1 \le 5
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Enforce the strict domain restriction first**  
+The argument inside $\ln(x - 3)$ must be strictly positive:
+$$
+x - 3 > 0 \implies \mathcal{D} = (3, +\infty)
+$$
+
+**Step 2: Isolate $\ln(x - 3)$ and exponentiate both sides**  
+Subtract $1$ and divide by $2 > 0$:
+
+$$
+2\ln(x - 3) \le 4 \implies \ln(x - 3) \le 2
+$$
+Raise base $e > 1$ to both sides (preserving $\le$):
+$$
+x - 3 \le e^2 \implies x \le e^2 + 3 \approx 10.39
+$$
+
+**Step 3: Intersect the algebraic condition with the domain $\mathcal{D} = (3, +\infty)$**  
+Combining $x > 3$ and $x \le e^2 + 3$ traps $x$ inside the half-open interval:
+$$
+3 < x \le e^2 + 3 \implies x \in \big(3, \, e^2 + 3\big]
+$$
+:::
+:::
+
+::: {.block-example}
+**Example 2: Condensing Logarithms & Intersecting Quadratic Intervals**
+
+Find all real values of $x$ that satisfy the logarithmic inequality:
+$$
+\ln(x) + \ln(x - 2) > \ln(3)
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Find the combined domain of all original logarithms**  
+Every original logarithm must have a strictly positive input:
+
+$$
+x > 0 \qquad \text{and} \qquad x - 2 > 0 \;\; (x > 2)
+$$
+Both hold simultaneously only when **$x > 2$**, so **$\mathcal{D} = (2, +\infty)$**.
+
+**Step 2: Condense the left-hand side and compare arguments**  
+Apply the Product Law $\ln(x) + \ln(x - 2) = \ln\big(x(x - 2)\big)$:
+
+$$
+\ln\big(x(x - 2)\big) > \ln(3)
+$$
+Because $\ln$ is strictly increasing, we drop $\ln$ while preserving $>$:
+$$
+x(x - 2) > 3 \implies x^2 - 2x - 3 > 0 \implies (x + 1)(x - 3) > 0
+$$
+
+**Step 3: Build a sign table for $(x + 1)(x - 3) > 0$**  
+
+| Interval for $x$ | $(-\infty, -1)$ | $x = -1$ | $(-1, 3)$ | $x = 3$ | $(3, +\infty)$ |
+|:---|:---:|:---:|:---:|:---:|:---:|
+| **Sign of <br>$(x + 1)$** | $-$ | $0$ | $+$ | $+$ | $+$ |
+| **Sign of <br>$(x - 3)$** | $-$ | $-$ | $-$ | $0$ | $+$ |
+| **Sign of inequality** | $+$ | $0$ | $-$ | $0$ | $+$ |
+
+Algebraically, $(x + 1)(x - 3) > 0$ holds on $(-\infty, -1) \cup (3, +\infty)$.
+
+**Step 4: Intersect with the domain $\mathcal{D} = (2, +\infty)$**  
+The left branch $(-\infty, -1)$ lies completely outside $x > 2$ and must be discarded:
+
+$$
+\big((-\infty, -1) \cup (3, +\infty)\big) \cap (2, +\infty) = (3, +\infty)
+$$
+Thus, the valid solution set is **$x \in (3, +\infty)$**.
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Basic Logarithmic Inequalities & Domain Walls**
+
+Solve each logarithmic inequality and express your final answer in interval notation (never forget the left-hand domain wall $g(x) > 0$!):
+
+::: {.grid-2}
+1. $\ln(x) > 2$
+2. $\ln(x) \le 0$
+3. $\ln(x - 4) < 1$
+4. $\ln(2x + 1) \ge 3$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+
+1. $x > e^2 \implies x \in \big(e^2, \, +\infty\big)$
+2. $0 < x \le e^0 = 1 \implies x \in (0, \, 1]$
+3. $0 < x - 4 < e^1 \implies 4 < x < e + 4 \implies x \in \big(4, \, e + 4\big)$
+4. $2x + 1 \ge e^3 \implies x \in \left[\dfrac{e^3 - 1}{2}, \, +\infty\right)$
+
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Isolating Multi-Step Logarithmic Inequalities**
+
+Solve each inequality carefully, watching for negative coefficients that flip the inequality sign:
+
+::: {.grid-2}
+1. $3\ln(x + 2) - 4 > 2$
+2. $5 - 2\ln(x) \ge 1$
+3. $\ln(3 - x) \le 0$
+4. $2\ln(4x - 1) + 3 < 3$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+
+1. $\ln(x + 2) > 2 \implies x + 2 > e^2 \implies x \in \big(e^2 - 2, \, +\infty\big)$
+2. $-2\ln(x) \ge -4 \implies \ln(x) \le 2 \implies 0 < x \le e^2 \implies x \in \big(0, \, e^2\big]$
+3. Domain $3 - x > 0 \;(x < 3)$ and $3 - x \le e^0 = 1 \;(x \ge 2) \implies x \in [2, \, 3)$
+4. $\ln(4x - 1) < 0 \implies 0 < 4x - 1 < 1 \implies \dfrac{1}{4} < x < \dfrac{1}{2} \implies x \in \left(\dfrac{1}{4}, \, \dfrac{1}{2}\right)$
+
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Condensing Logarithms & Domain Filtering**
+
+Use the Product, Quotient, and Power Laws to condense each inequality, solve via a sign table, and intersect with the original domain:
+
+::: {.grid-2}
+1. $\ln(x) + \ln(x - 1) \le \ln(6)$
+2. $\ln(x + 3) + \ln(x - 1) > \ln(5)$
+3. $\ln(2x - 1) - \ln(x + 1) < 0$
+4. $2\ln(x) \ge \ln(3x + 4)$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+
+1. Domain $x > 1$ and $x(x - 1) \le 6 \implies -2 \le x \le 3 \implies x \in (1, \, 3]$
+2. Domain $x > 1$ and $(x + 3)(x - 1) > 5 \implies x^2 + 2x - 8 > 0 \implies x \in (2, \, +\infty)$
+3. Domain $x > \dfrac{1}{2}$ and $\dfrac{2x - 1}{x + 1} < e^0 = 1 \implies 2x - 1 < x + 1 \implies x \in \left(\dfrac{1}{2}, \, 2\right)$
+4. Domain $x > 0$ and $x^2 \ge 3x + 4 \implies (x - 4)(x + 1) \ge 0 \implies x \in [4, \, +\infty)$
+
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Graphical Interpretation ($f(x) = \ln(x - 1)$)**
+
+The graph below shows $f(x) = \ln(x - 1)$ with its vertical asymptote at $x = 1$ and $x$-intercept at $(2, 0)$.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px;">
+    EXERCISE 4 GRAPH: f(x) = ln(x − 1)
+  </div>
+  <svg viewBox="-65 -105 245 190" width="100%" style="max-width: 360px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="s4-ineq-ex4-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+        <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+      </pattern>
+    </defs>
+    <!-- Scale: sx = 32px per x-unit (-1.5 to 5.5), sy = 32px per y-unit (-2.2 to 2.5) -->
+    <rect x="-48" y="-86" width="224" height="160" fill="url(#s4-ineq-ex4-grid)" />
+
+    <!-- Vertical Asymptote x = 1 -->
+    <line x1="32" y1="-86" x2="32" y2="74" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="5,4"/>
+    <text x="38" y="-73" fill="#ef4444" font-size="9.5" font-weight="bold">VA: x = 1</text>
+
+    <!-- Axes -->
+    <line x1="-48" y1="0" x2="176" y2="0" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="0" y1="-86" x2="0" y2="74" stroke="#64748b" stroke-width="1.5"/>
+    <text x="170" y="14" fill="#94a3b8" font-size="10.5" font-weight="bold">x</text>
+    <text x="-8" y="-76" fill="#06b6d4" font-size="10.5" font-weight="bold" text-anchor="end">y = f(x)</text>
+
+    <!-- Ticks -->
+    <text x="25" y="14" fill="#ef4444" font-size="9.5" font-weight="bold" text-anchor="end">1</text>
+    <text x="64" y="14" fill="#f59e0b" font-size="9.5" font-weight="bold" text-anchor="middle">2</text>
+    <text x="128" y="14" fill="#94a3b8" font-size="9.5" text-anchor="middle">4</text>
+    <text x="160" y="14" fill="#94a3b8" font-size="9.5" text-anchor="middle">5</text>
+
+    <!-- Smooth Curve f(x) = ln(x - 1) on [1.11, 5.4] -->
+    <path d="M 35.5 70.6 C 40.0 36.0 49.0 15.0 64.0 0.0 C 90.0 -22.0 130.0 -37.0 172.8 -47.4"
+          fill="none" stroke="#06b6d4" stroke-width="2.8" stroke-linecap="round"/>
+
+    <!-- Root (2, 0) -->
+    <circle cx="64" cy="0" r="4.5" fill="#f59e0b" stroke="#090d16" stroke-width="1.4"/>
+    <text x="68" y="-9" fill="#f59e0b" font-size="9.5" font-weight="bold">(2, 0)</text>
+  </svg>
+</div>
+```
+
+1. Use the graph to state the exact interval where $\ln(x - 1) < 0$.
+2. Use the graph to state the exact interval where $\ln(x - 1) \ge 0$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. The curve sits strictly below the $x$-axis between the vertical asymptote $x = 1$ and the root $(2, 0)$, so $\ln(x - 1) < 0 \iff x \in (1, \, 2)$. <br>
+2. The curve sits on or above the $x$-axis from $x = 2$ onward, so $\ln(x - 1) \ge 0 \iff x \in [2, \, +\infty)$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: [Advanced Challenge] Monotonicity of $g(x) = \dfrac{\ln(x)}{x}$**
+
+Consider the quotient function $g(x) = \dfrac{\ln(x)}{x}$ defined on $\mathcal{D}_g = (0, +\infty)$, whose first derivative is:
+$$
+g'(x) = \frac{1 - \ln(x)}{x^2}
+$$
+
+1. Solve the inequality $g'(x) > 0$ to find the exact interval where $g(x)$ is **strictly increasing**.
+2. Solve the inequality $g'(x) < 0$ to find the exact interval where $g(x)$ is **strictly decreasing**, and identify the exact coordinates of the **Global Maximum** of $g(x)$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Since $x^2 > 0$ on $(0, +\infty)$, $g'(x) > 0 \iff 1 - \ln(x) > 0 \iff \ln(x) < 1 \iff x \in (0, \, e)$. <br>
+2. Similarly, $g'(x) < 0 \iff \ln(x) > 1 \iff x \in (e, \, +\infty)$, giving a Global Maximum at $\left(e, \, \dfrac{1}{e}\right)$.
+</div>
+</details>
+:::
