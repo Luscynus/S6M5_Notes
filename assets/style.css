@@ -1257,5 +1257,20 @@ h1:not(.title) {
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
     }
+
+        /* 5. Center main content symmetrically on mobile screens */
+    #quarto-content.page-columns {
+        display: block !important;
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    main.content {
+        margin-left: auto !important;
+        margin-right: auto !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
 }
 
