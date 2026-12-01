@@ -1219,6 +1219,26 @@ h1:not(.title) {
 
 /* 📱 MOBILE & TABLET RESPONSIVE FIXES */
 @media (max-width: 768px) {
+
+        /* Show the in-body Chapter Contents card on phones & tablets */
+    nav#TOC,
+    #TOC {
+        display: block !important;
+        visibility: visible !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 14px 0 22px 0 !important;
+        padding: 14px 16px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Stack the 2-column TOC into 1 readable column on narrow screens */
+    #TOC ul {
+        columns: 1 !important;
+        -webkit-columns: 1 !important;
+        column-count: 1 !important;
+    }
+
     /* 1. Force Quarto's CSS Grid columns to shrink to screen width */
     #quarto-content,
     .page-columns,
@@ -1238,9 +1258,10 @@ h1:not(.title) {
     /* 3. Keep SVGs and diagram cards strictly inside the screen */
     .visual-wrapper {
         padding: 12px 10px !important;
+        width: 100% !important;
         max-width: 100% !important;
         box-sizing: border-box !important;
-        overflow-x: auto !important;
+        overflow: hidden !important;
     }
 
     .visual-wrapper svg,
@@ -1248,6 +1269,7 @@ h1:not(.title) {
         width: 100% !important;
         max-width: 100% !important;
         height: auto !important;
+        overflow: hidden !important;
     }
 
     /* 4. Allow wide Variation Tables & long display equations to scroll internally */
@@ -1258,18 +1280,26 @@ h1:not(.title) {
         -webkit-overflow-scrolling: touch;
     }
 
-        /* 5. Center main content symmetrically on mobile screens */
+    /* 5. Center main content symmetrically on mobile screens */
+    #quarto-content,
     #quarto-content.page-columns {
         display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
         padding-left: 16px !important;
         padding-right: 16px !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
     }
 
-    main.content {
-        margin-left: auto !important;
-        margin-right: auto !important;
+    main.content,
+    #quarto-document-content {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
         padding-left: 0 !important;
         padding-right: 0 !important;
+        box-sizing: border-box !important;
     }
 
 }
