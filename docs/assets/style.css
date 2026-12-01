@@ -1217,4 +1217,38 @@ h1:not(.title) {
   }
 }
 
+/* 📱 MOBILE & TABLET RESPONSIVE FIXES */
+@media (max-width: 768px) {
+    /* 1. Prevent whole-page horizontal overflow */
+    html, body {
+        overflow-x: hidden;
+        max-width: 100%;
+    }
+
+    /* 2. Stack 2-column exercise grids into 1 clean column on phones */
+    .grid-2 {
+        grid-template-columns: 1fr !important;
+        gap: 8px !important;
+    }
+
+    /* 3. Allow wide Variation Tables & long MathJax equations to scroll inside their box */
+    table, .math.display, mjx-container[display="true"] {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* 4. Keep SVGs and interactive labs strictly inside screen width */
+    .visual-wrapper {
+        padding: 12px 10px !important;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    svg {
+        max-width: 100% !important;
+        height: auto !important;
+    }
+}
 
