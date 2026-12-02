@@ -5,7 +5,6 @@ import fitz  # PyMuPDF
 from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
 
-# Map Quarto subject folders -> Master PDF names expected by deploys6m5
 SUBJECTS = {
     "1_Algebra": "S6M5_Algebra.pdf",
     "2_Geometry": "S6M5_Geometry.pdf",
@@ -14,7 +13,7 @@ SUBJECTS = {
 
 ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
 
-def build_subject_pdfs(book_dir="_book", target_base=None):
+def build_subject_pdfs(book_dir="docs", target_base=None):
     if target_base is None:
         target_base = os.path.expanduser("~/Documents/Math Notes/Curriculum/S6M5_Quarto")
 
@@ -23,7 +22,7 @@ def build_subject_pdfs(book_dir="_book", target_base=None):
         page = browser.new_page()
 
         for folder, master_pdf_name in SUBJECTS.items():
-            html_files = sorted(glob.glob(os.path.join(book_dir, folder, "*", "*.html")))
+            html_files = sorted(glob.glob(os.path.join(book_dir, folder, "*", "ch*.html")))
             if not html_files:
                 continue
 
@@ -37,8 +36,33 @@ def build_subject_pdfs(book_dir="_book", target_base=None):
             for idx, html_path in enumerate(html_files):
                 abs_url = "file://" + os.path.abspath(html_path)
                 page.goto(abs_url, wait_until="networkidle")
-                # Give MathJax a brief moment to finish typesetting all equations
-                page.wait_for_timeout(800)
+
+                # Wait for MathJax to finish typesetting
+                page.evaluate("() => window.MathJax && MathJax.startup ? MathJax.startup.promise : Promise.resolve()")
+                page.wait_for_timeout(400)
+
+                # Inject an invisible, 1px transparent marker inside each numbered h2
+                # so PyMuPDF finds the exact page after print reflow with 100% accuracy
+                sections = page.evaluate("""() => {
+                    const results = [];
+                    const headings = document.querySelectorAll('main.content h2');
+                    headings.forEach((h2, i) => {
+                        if (h2.closest('#TOC')) return;
+                        const text = h2.innerText.replace(/\\s+/g, ' ').trim();
+                        const m = text.match(/^(\\d+)\\.?\\s+(.*)$/);
+                        if (!m) return;
+                        const secNum = parseInt(m[1], 10);
+                        const cleanName = String(secNum).padStart(2, '0') + ' ' + m[2];
+                        const tag = `@@SEC_${String(secNum).padStart(2, '0')}@@`;
+                        const span = document.createElement('span');
+                        span.textContent = tag;
+                        span.style.cssText = 'font-size:1px;color:transparent;position:absolute;left:0;top:0;';
+                        h2.style.position = 'relative';
+                        h2.prepend(span);
+                        results.push({ tag, cleanName });
+                    });
+                    return results;
+                }""")
 
                 temp_pdf = html_path + ".tmp.pdf"
                 page.pdf(
@@ -48,40 +72,23 @@ def build_subject_pdfs(book_dir="_book", target_base=None):
                     margin={"top": "15mm", "bottom": "15mm", "left": "14mm", "right": "14mm"},
                 )
 
-                # Extract Chapter Title & ## Section Titles to build a clean PDF TOC
-                with open(html_path, "r", encoding="utf-8") as f:
-                    soup = BeautifulSoup(f.read(), "html.parser")
-
-                h1 = soup.find("h1")
-                chapter_title = h1.get_text(" ", strip=True) if h1 else f"Chapter {idx + 1}"
-                h2_titles = [
-                    h2.get_text(" ", strip=True)
-                    for h2 in soup.select("main.content h2")
-                    if not h2.find_parent(id="TOC")
-                ]
-
                 chap_doc = fitz.open(temp_pdf)
                 start_page = len(merged_doc) + 1  # 1-based page number for PyMuPDF TOC
 
-                # Level 1 bookmark matches split_sections.py's Part regex!
                 roman_num = ROMAN[idx] if idx < len(ROMAN) else str(idx + 1)
                 toc_entries.append([1, f"Part {roman_num}", start_page])
 
-                # Find exact starting page of each numbered ## section inside this chapter
-                # Find exact starting page of each numbered ## section inside this chapter
-                for sec_title in h2_titles:
-                    m = re.match(r"^(\d+)\.?\s+(.*)$", sec_title)
-                    if not m:
-                        continue
-                    sec_num = int(m.group(1))
-                    clean_name = f"{sec_num:02d} {m.group(2)}"
-                    sec_page = start_page
-                    for pno in range(len(chap_doc)):
-                        if m.group(2)[:25] in chap_doc[pno].get_text():
-                            sec_page = start_page + pno
-                            break
-                    toc_entries.append([2, clean_name, sec_page])
+                # Map each @@SEC_XX@@ tag to its exact PDF page
+                tag_to_page = {}
+                for pno in range(len(chap_doc)):
+                    page_text = chap_doc[pno].get_text("text")
+                    for sec in sections:
+                        if sec["tag"] in page_text and sec["tag"] not in tag_to_page:
+                            tag_to_page[sec["tag"]] = start_page + pno
 
+                for sec in sections:
+                    sec_page = tag_to_page.get(sec["tag"], start_page)
+                    toc_entries.append([2, sec["cleanName"], sec_page])
 
                 merged_doc.insert_pdf(chap_doc)
                 chap_doc.close()

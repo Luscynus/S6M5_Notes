@@ -1080,12 +1080,13 @@ h1:not(.title) {
   display: none;
 }
 
-@media (min-width: 1280px) {
+/* 1280 was before the change*/
+@media (min-width: 768px) {
   #active-section-nav {
     display: block;
     position: fixed;
     top: 3rem;
-    right: max(1.5rem, calc((100vw - 920px) / 2 - 240px));
+    right: max(1rem, calc((100vw - 920px) / 2 - 240px));
     width: 210px;
     background-color: #0f172a;
     border: 1px solid #1e293b;
@@ -1120,6 +1121,15 @@ h1:not(.title) {
   }
 }
 
+/* On tablets & smaller laptops (768px–1380px), pad main.content so #active-section-nav never overlaps text */
+@media (min-width: 768px) and (max-width: 1380px) {
+  main.content {
+    max-width: calc(100vw - 250px) !important;
+    margin-left: 1.5rem !important;
+    margin-right: auto !important;
+  }
+}
+
 /* Match Quarto Book breadcrumb and search box to custom dark theme */
 .quarto-title-breadcrumbs .breadcrumb {
   background-color: #0d1321 !important;
@@ -1134,6 +1144,7 @@ h1:not(.title) {
 }
 
 
+
 /* Clean Black-on-White Layout When Students Print or Save as PDF */
 @media print {
   :root {
@@ -1143,11 +1154,20 @@ h1:not(.title) {
     --text-muted: #1e293b !important;
   }
 
+  main.content h2 {
+  break-before: page !important;
+  page-break-before: always !important;
+  }
+
   /* Use body/p/li instead of * so block accent colors survive! */
   body, p, li, h1, h2, h3 {
     color: #0f172a !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
+  }
+
+  p, li {
+    line-height: 1.6 !important;
   }
 
   html, body {
@@ -1167,10 +1187,32 @@ h1:not(.title) {
   .block-example,
   .block-solution,
   .block-exercise,
+  .block-attention,
   .visual-wrapper {
     background-color: #f8fafc !important;
     box-shadow: none !important;
     break-inside: avoid;
+  }
+
+  /* Lighten dark inner boxes & readout badges inside interactive labs */
+  .readout-badge,
+  .inner-card,
+  .exercise-item,
+  .box {
+    background-color: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #0f172a !important;
+  }
+
+  /* Prevent MathJax symbols from clipping vertically in Chromium print */
+  mjx-container,
+  mjx-container * {
+    overflow: visible !important;
+  }
+
+  mjx-container[jax="CHTML"] {
+    padding-top: 2px !important;
+    padding-bottom: 2px !important;
   }
 
   /* Restore each block's signature border & title color on paper */
@@ -1180,6 +1222,26 @@ h1:not(.title) {
   .block-exercise, .block-exercise strong     { border-color: #f59e0b !important; color: #d97706 !important; }
   .block-attention, .block-attention strong   { border-color: #ef4444 !important; color: #dc2626 !important; }
 
+  /* Lighten ANY dark sub-box inside callout blocks */
+  .block-definition > div,
+  .block-theorem > div,
+  .block-example > div,
+  .block-solution > div,
+  .block-exercise > div,
+  .block-attention > div {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #0f172a !important;
+  }
+
+    .block-theorem .inner-card,
+  .inner-card {
+    background-color: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #0f172a !important;
+  }
+
   /* Hide interactive buttons, book sidebars, and floating nav on paper */
   #quarto-sidebar,
   .quarto-secondary-nav,
@@ -1188,7 +1250,8 @@ h1:not(.title) {
   .section-footer,
   .back-toc,
   input[type="range"],
-  button {
+  button,
+  .print-hide {
     display: none !important;
   }
 
@@ -1210,12 +1273,8 @@ h1:not(.title) {
     background-color: transparent !important;
     background-image: none !important;
   }
-
-  /* Hide other sections when printing a single section */
-  .print-hide {
-    display: none !important;
-  }
 }
+
 
 /* 📱 MOBILE & TABLET RESPONSIVE FIXES */
 @media (max-width: 768px) {
@@ -1303,10 +1362,11 @@ h1:not(.title) {
 
 }
 
-/* Hide floating desktop right-hand widget on tablets & phones */
-@media (max-width: 1100px) {
+/* Hide floating desktop right-hand widget on tablets & phones: 
+Breakpoint Mobile (767) Tablet (1100)
+@media (max-width: 767px) {
     #active-section-nav {
         display: none !important;
         visibility: hidden !important;
     }
-}
+}*/
