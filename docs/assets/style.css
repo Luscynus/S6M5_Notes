@@ -1370,11 +1370,16 @@ Breakpoint Mobile (767) Tablet (1100)*/
     }
 }
 
-/* Center main.content cleanly beside the left sidebar on 992px–1249px tablets */
+/* Center main.content across the empty right margin track on 992px–1249px tablets */
 @media (min-width: 992px) and (max-width: 1249px) {
+    #quarto-margin-sidebar {
+        display: none !important;
+    }
     main.content {
+        grid-column: page-start / margin-end !important;
         max-width: 780px !important;
-        margin-left: auto !important;
-        margin-right: auto !important;
+        width: 100% !important;
+        justify-self: center !important;
     }
 }
+
