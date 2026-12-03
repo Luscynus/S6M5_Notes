@@ -1,4 +1,4 @@
-# Exponential and Logarithm Functions
+# Exponential and Logarithmic Calculus
 
 {{< include sections/s1_ExpEquations.qmd >}}
 {{< include sections/s2_LogEquations.qmd >}}
@@ -10,3 +10,5 @@
 {{< include sections/s8_ZeroLogLimits.qmd >}}
 {{< include sections/s9_ExponentialSketching.qmd >}}
 {{< include sections/s10_LogarithmicSketching.qmd >}}
+
+

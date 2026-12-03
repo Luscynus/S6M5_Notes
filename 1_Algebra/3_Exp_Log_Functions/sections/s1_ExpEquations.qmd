@@ -7,15 +7,16 @@ Before moving into more advanced calculus operations, we must master how to solv
 To solve exponential equations effortlessly without getting tripped up by basic simplifications, lock in these core inverse identities first:
 
 ::: {.block-theorem}
-**Inverse Cancellation & Fundamental Anchor Values**
+**Inverse Cancellation, Change of Base & Fundamental Anchor Values**
 
 * **General Cancellation Rules:** Because $\ln$ and $e^{(\cdot)}$ undo each other directly:
   $$\ln\big(e^{g(x)}\big) = g(x) \qquad \text{and} \qquad e^{\ln(k)} = k \;\; (k > 0)$$
-* **General Base Power Rule:** For any positive base $b > 0$:
-  $$\ln\big(b^{g(x)}\big) = g(x) \cdot \ln(b)$$
+* **General Base Power Rule & Change of Base ($b > 0, \, b \neq 1$):** Taking $\ln$ pulls the exponent down, connecting directly to $\log_b(c)$:
+  $$\ln\big(b^{g(x)}\big) = g(x) \cdot \ln(b) \qquad \Longrightarrow \qquad b^{g(x)} = c \iff g(x) = \log_b(c) = \frac{\ln(c)}{\ln(b)} \;\; (c > 0)$$
 * **Two Anchor Values to Know by Heart:**
   $$e^0 = 1 \iff \ln(1) = 0 \qquad \qquad e^1 = e \iff \ln(e) = 1$$
 :::
+
 
 ::: {.block-attention}
 **🚨 The Negative & Zero Value Mistake ($e^x > 0$ Always)**

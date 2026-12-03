@@ -7,7 +7,7 @@ Now we reverse our perspective and study how to solve equations where the unknow
 Keep both the **Inverse Cancellation Property** and the **Three Condensing Laws** side by side before solving any logarithmic equation:
 
 ::: {.block-theorem}
-**Inverse Property & Logarithmic Condensing Laws**
+**Inverse Property, Logarithmic Condensing Laws & Change of Base**
 
 1. **Inverse Cancellation Property:**  
    Because $e^{(\cdot)}$ and $\ln(\cdot)$ reverse each other completely:
@@ -17,7 +17,11 @@ Keep both the **Inverse Cancellation Property** and the **Three Condensing Laws*
    * **Product Law (Addition $\to$ Multiplication):** $\ln(A) + \ln(B) = \ln(A \cdot B)$
    * **Quotient Law (Subtraction $\to$ Division):** $\ln(A) - \ln(B) = \ln\left(\dfrac{A}{B}\right)$
    * **Power Law (Coefficient $\to$ Exponent):** $k \cdot \ln(A) = \ln\left(A^k\right)$
+3. **Change of Base Formula (Converting Any Base $b$ to $\ln$):**  
+   For any positive base $b > 0$ ($b \neq 1$) and $A > 0$:
+   $$\log_b(A) = \frac{\ln(A)}{\ln(b)}$$
 :::
+
 
 ::: {.block-attention}
 **🚨 Checking for Invalid (Extraneous) Solutions is Mandatory**

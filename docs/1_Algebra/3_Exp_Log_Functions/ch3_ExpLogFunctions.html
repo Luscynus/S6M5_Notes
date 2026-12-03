@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Exponential and Logarithm Functions – Mathematics — S6M5</title>
+<title>Exponential and Logarithmic Calculus – Mathematics — S6M5</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -125,7 +125,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../1_Algebra/2_Analysis_Foundation/ch2_Analysis.html">Part I: Algebra &amp; Analysis</a></li><li class="breadcrumb-item"><a href="../../1_Algebra/3_Exp_Log_Functions/ch3_ExpLogFunctions.html"><span class="chapter-title">Exponential and Logarithm Functions</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../1_Algebra/1_Complex_Sequences/ch1_ComplexSequences.html">Part I: Algebra &amp; Analysis</a></li><li class="breadcrumb-item"><a href="../../1_Algebra/3_Exp_Log_Functions/ch3_ExpLogFunctions.html"><span class="chapter-title">Exponential and Logarithmic Calculus</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -164,12 +164,17 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../../1_Algebra/1_Complex_Sequences/ch1_ComplexSequences.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Complex Numbers and Sequences</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../../1_Algebra/2_Analysis_Foundation/ch2_Analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Analysis Foundations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../1_Algebra/3_Exp_Log_Functions/ch3_ExpLogFunctions.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Exponential and Logarithm Functions</span></a>
+  <a href="../../1_Algebra/3_Exp_Log_Functions/ch3_ExpLogFunctions.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Exponential and Logarithmic Calculus</span></a>
   </div>
 </li>
       </ul>
@@ -210,9 +215,9 @@ window.Quarto = {
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../1_Algebra/2_Analysis_Foundation/ch2_Analysis.html">Part I: Algebra &amp; Analysis</a></li><li class="breadcrumb-item"><a href="../../1_Algebra/3_Exp_Log_Functions/ch3_ExpLogFunctions.html"><span class="chapter-title">Exponential and Logarithm Functions</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../1_Algebra/1_Complex_Sequences/ch1_ComplexSequences.html">Part I: Algebra &amp; Analysis</a></li><li class="breadcrumb-item"><a href="../../1_Algebra/3_Exp_Log_Functions/ch3_ExpLogFunctions.html"><span class="chapter-title">Exponential and Logarithmic Calculus</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-title">Exponential and Logarithm Functions</span></h1>
+<h1 class="title"><span class="chapter-title">Exponential and Logarithmic Calculus</span></h1>
 </div>
 
 
@@ -251,10 +256,10 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="using-logarithms-to-remove-exponents">Using Logarithms to Remove Exponents</h3>
 <p>To solve exponential equations effortlessly without getting tripped up by basic simplifications, lock in these core inverse identities first:</p>
 <div class="block-theorem">
-<p><strong>Inverse Cancellation &amp; Fundamental Anchor Values</strong></p>
+<p><strong>Inverse Cancellation, Change of Base &amp; Fundamental Anchor Values</strong></p>
 <ul>
 <li><strong>General Cancellation Rules:</strong> Because <span class="math inline">\(\ln\)</span> and <span class="math inline">\(e^{(\cdot)}\)</span> undo each other directly: <span class="math display">\[\ln\big(e^{g(x)}\big) = g(x) \qquad \text{and} \qquad e^{\ln(k)} = k \;\; (k &gt; 0)\]</span></li>
-<li><strong>General Base Power Rule:</strong> For any positive base <span class="math inline">\(b &gt; 0\)</span>: <span class="math display">\[\ln\big(b^{g(x)}\big) = g(x) \cdot \ln(b)\]</span></li>
+<li><strong>General Base Power Rule &amp; Change of Base (<span class="math inline">\(b &gt; 0, \, b \neq 1\)</span>):</strong> Taking <span class="math inline">\(\ln\)</span> pulls the exponent down, connecting directly to <span class="math inline">\(\log_b(c)\)</span>: <span class="math display">\[\ln\big(b^{g(x)}\big) = g(x) \cdot \ln(b) \qquad \Longrightarrow \qquad b^{g(x)} = c \iff g(x) = \log_b(c) = \frac{\ln(c)}{\ln(b)} \;\; (c &gt; 0)\]</span></li>
 <li><strong>Two Anchor Values to Know by Heart:</strong> <span class="math display">\[e^0 = 1 \iff \ln(1) = 0 \qquad \qquad e^1 = e \iff \ln(e) = 1\]</span></li>
 </ul>
 </div>
@@ -625,7 +630,7 @@ Check Final Answers
 <h3 class="anchored" data-anchor-id="using-exponents-condensing-laws-to-remove-logarithms">Using Exponents &amp; Condensing Laws to Remove Logarithms</h3>
 <p>Keep both the <strong>Inverse Cancellation Property</strong> and the <strong>Three Condensing Laws</strong> side by side before solving any logarithmic equation:</p>
 <div class="block-theorem">
-<p><strong>Inverse Property &amp; Logarithmic Condensing Laws</strong></p>
+<p><strong>Inverse Property, Logarithmic Condensing Laws &amp; Change of Base</strong></p>
 <ol type="1">
 <li><strong>Inverse Cancellation Property:</strong><br>
 Because <span class="math inline">\(e^{(\cdot)}\)</span> and <span class="math inline">\(\ln(\cdot)\)</span> reverse each other completely: <span class="math display">\[e^{\ln(g(x))} = g(x) \quad \big(g(x) &gt; 0\big) \qquad \text{and} \qquad \ln\big(e^{g(x)}\big) = g(x)\]</span></li>
@@ -636,6 +641,8 @@ For positive arguments <span class="math inline">\(A &gt; 0\)</span> and <span c
 <li><strong>Quotient Law (Subtraction <span class="math inline">\(\to\)</span> Division):</strong> <span class="math inline">\(\ln(A) - \ln(B) = \ln\left(\dfrac{A}{B}\right)\)</span></li>
 <li><strong>Power Law (Coefficient <span class="math inline">\(\to\)</span> Exponent):</strong> <span class="math inline">\(k \cdot \ln(A) = \ln\left(A^k\right)\)</span></li>
 </ul></li>
+<li><strong>Change of Base Formula (Converting Any Base <span class="math inline">\(b\)</span> to <span class="math inline">\(\ln\)</span>):</strong><br>
+For any positive base <span class="math inline">\(b &gt; 0\)</span> (<span class="math inline">\(b \neq 1\)</span>) and <span class="math inline">\(A &gt; 0\)</span>: <span class="math display">\[\log_b(A) = \frac{\ln(A)}{\ln(b)}\]</span></li>
 </ol>
 </div>
 <div class="block-attention">

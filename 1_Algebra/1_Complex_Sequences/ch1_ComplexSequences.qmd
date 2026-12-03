@@ -1,0 +1,10 @@
+# Complex Numbers and Sequences
+
+{{< include sections/s1_ComplexNumbers.qmd >}}
+{{< include sections/s2_Complex_Plane_Conjugate.qmd >}}
+{{< include sections/s3_ComplexQuadratics.qmd >}}
+{{< include sections/s4_Sequences.qmd >}}
+{{< include sections/s5_SeqBehaviours.qmd >}}
+{{< include sections/s6_SeqLimitGrowth.qmd >}}
+{{< include sections/s7_SeqSandwich.qmd >}}
+

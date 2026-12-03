@@ -6,9 +6,20 @@ import fitz  # PyMuPDF
 from playwright.sync_api import sync_playwright
 
 # ------------------------------------------------------------------
-# CONFIGURATION & STYLING OVERRIDES FOR CLEAN PDF PRINTING
+# CONFIGURATION & STYLING OVERRIDES FOR CLEAN COLORFUL PRINT PDFs
 # ------------------------------------------------------------------
 PRINT_CSS = """
+
+  :root {
+    --neon-cyan: #0891b2 !important;
+    --neon-blue: #2563eb !important;
+    --neon-green: #059669 !important;
+    --neon-amber: #d97706 !important;
+    --neon-purple: #7e22ce !important;
+    --text-main: #0f172a !important;
+    --text-muted: #475569 !important;
+  }
+
   /* Hide web-only navigation and interactive chrome */
   #quarto-sidebar, .sidebar, #active-section-nav, #TOC,
   .section-footer, .quarto-page-breadcrumbs, nav.navbar,
@@ -24,9 +35,10 @@ PRINT_CSS = """
     display: block !important;
   }
 
-  /* Clean white page & ink-friendly blocks for PDF export */
+  /* Clean white page background with dark readable typography */
   html, body, main.content, #quarto-document-content {
     background-color: #ffffff !important;
+    background: #ffffff !important;
     color: #0f172a !important;
     margin: 0 !important;
     padding: 0 !important;
@@ -35,27 +47,50 @@ PRINT_CSS = """
     display: block !important;
   }
 
-  h1, h2, h3, h4, p, li, td, th {
+  h1, h2, h3, h4 {
     color: #0f172a !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
   }
 
+  p, li, td, th {
+    color: #1e293b !important;
+  }
+
+  /* Clean neutral card background with crisp colored left borders & labels */
   .block-definition, .block-theorem, .block-example,
   .block-exercise, .block-preview, .block-attention,
   .block-solution, .visual-wrapper {
+    background: #f8fafc !important;
     background-color: #f8fafc !important;
     color: #0f172a !important;
   }
 
-  .block-definition p, .block-theorem p, .block-example p,
-  .block-exercise p, .block-preview p, .block-attention p,
-  .block-solution p, .block-exercise li, .block-preview li, .block-attention li {
-    color: #1e293b !important;
+  .block-definition { border-left: 4px solid #10b981 !important; }
+  .block-definition strong { color: #059669 !important; }
+
+  .block-theorem { border-left: 4px solid #3b82f6 !important; }
+  .block-theorem strong { color: #2563eb !important; }
+
+  .block-preview { border-left: 4px solid #a855f7 !important; }
+  .block-preview strong { color: #7e22ce !important; }
+
+  .block-example { border-left: 4px solid #06b6d4 !important; }
+  .block-example strong { color: #0891b2 !important; }
+
+  .block-exercise { border-left: 4px solid #f59e0b !important; }
+  .block-exercise strong { color: #d97706 !important; }
+
+  .block-attention { border-left: 4px solid #ef4444 !important; }
+  .block-attention strong { color: #dc2626 !important; }
+
+
+  /* Keep SVG backgrounds light/transparent while preserving all colorful strokes & labels */
+  .visual-wrapper svg {
+    background: transparent !important;
   }
 
-
-  /* Prevent ugly mid-box page splits */
-  .block-definition, .block-theorem, .block-example,
-  .block-exercise, .block-preview, .block-attention,
+  /* Prevent ugly mid-box page splits on diagrams and tables */
   .visual-wrapper, table {
     break-inside: avoid !important;
     page-break-inside: avoid !important;
@@ -128,7 +163,7 @@ def prepare_html_and_sections(html_path, out_folder, part_idx):
 
 
 def extract_mathjax_scripts(full_html):
-    """Extracts MathJax config and library <script> tags from the bottom of Quarto's <body>."""
+    """Extracts MathJax config and library <script> tags from Quarto's HTML."""
     scripts = re.findall(r"<script\b[^>]*>.*?</script>", full_html, re.DOTALL | re.IGNORECASE)
     mj_scripts = [s for s in scripts if "mathjax" in s.lower()]
     return "\n".join(mj_scripts)
@@ -141,6 +176,8 @@ def render_html_string_to_pdf(page, html_str, base_dir, pdf_out_path):
         f.write(html_str)
 
     try:
+        # Keep screen media so Bootstrap @media print doesn't strip box & SVG colors
+        page.emulate_media(media="screen")
         file_url = "file://" + os.path.abspath(temp_html)
         page.goto(file_url, wait_until="networkidle")
         page.wait_for_function("() => Boolean(window.MathJax && window.MathJax.typesetPromise)", timeout=15000)
@@ -158,33 +195,8 @@ def render_html_string_to_pdf(page, html_str, base_dir, pdf_out_path):
             os.remove(temp_html)
 
 
-def build_clean_chapter_html(full_html):
-    """Wraps all chapter sections in the clean <main> shell with MathJax scripts preserved."""
-    head_match = re.search(r"(<head\b.*?</head>)", full_html, re.DOTALL | re.IGNORECASE)
-    head_html = head_match.group(1) if head_match else "<head><meta charset='utf-8'></head>"
-    mj_html = extract_mathjax_scripts(full_html)
-
-    main_match = re.search(
-        r"(<div class=\"pdf-sec-marker\">@@SEC_.*?)(?=</main>)",
-        full_html,
-        re.DOTALL | re.IGNORECASE
-    )
-    body_html = main_match.group(1) if main_match else ""
-
-    return f"""<!DOCTYPE html>
-<html lang="en">
-{head_html}
-<body>
-  <main class="content" id="quarto-document-content">
-    {body_html}
-  </main>
-  {mj_html}
-</body>
-</html>"""
-
-
 def build_section_only_html(full_html, target_sec):
-    """Extracts just ONE specific H2 section with MathJax scripts preserved."""
+    """Extracts ONE specific H2 section with all stylesheets and MathJax scripts preserved."""
     head_match = re.search(r"(<head\b.*?</head>)", full_html, re.DOTALL | re.IGNORECASE)
     head_html = head_match.group(1) if head_match else "<head><meta charset='utf-8'></head>"
     mj_html = extract_mathjax_scripts(full_html)
@@ -218,7 +230,7 @@ def export_part(docs_part_dir, out_folder, merged_pdf_name):
         return
 
     merged_doc = fitz.open()
-    toc_entries = []
+    merged_toc = []
 
     with sync_playwright() as p:
         browser = p.chromium.launch()
@@ -230,61 +242,47 @@ def export_part(docs_part_dir, out_folder, merged_pdf_name):
             print(f"📘 Processing chapter: {chap_folder_name}/{os.path.basename(html_path)}")
             modified_html, sections = prepare_html_and_sections(html_path, out_folder, idx + 1)
 
-            # 1. Render clean full-chapter PDF for standalone chapter + merged book
-            clean_chap_html = build_clean_chapter_html(modified_html)
-            temp_pdf = os.path.join(out_folder, f"_temp_chap_{idx}.pdf")
-            render_html_string_to_pdf(page, clean_chap_html, base_dir, temp_pdf)
-
-            if os.path.exists(temp_pdf):
-                chap_doc = fitz.open(temp_pdf)
-                start_page = len(merged_doc) + 1
-
-                roman_num = ROMAN[idx] if idx < len(ROMAN) else str(idx + 1)
-                toc_entries.append([1, f"Part {roman_num}", start_page])
-
-                tag_to_page = {}
-                chap_toc = []
-                for pno in range(len(chap_doc)):
-                    page_text = chap_doc[pno].get_text("text")
-                    for sec in sections:
-                        if sec["tag"] in page_text and sec["tag"] not in tag_to_page:
-                            tag_to_page[sec["tag"]] = start_page + pno
-                            chap_toc.append([1, sec["cleanName"], pno + 1])
-
-                for sec in sections:
-                    sec_page = tag_to_page.get(sec["tag"], start_page)
-                    toc_entries.append([2, sec["cleanName"], sec_page])
-
-                chap_pdf_path = os.path.join(out_folder, f"{chap_folder_name}.pdf")
-                if chap_toc:
-                    chap_doc.set_toc(chap_toc)
-                chap_doc.save(chap_pdf_path)
-                print(f"📄 Built chapter PDF: {chap_folder_name}.pdf ({len(chap_doc)} pages)")
-
-                merged_doc.insert_pdf(chap_doc)
-                chap_doc.close()
-                os.remove(temp_pdf)
-
-            # 2. Export individual section PDFs into Part I / Part II / ... folders
             roman_num = ROMAN[idx] if idx < len(ROMAN) else str(idx + 1)
             part_folder = os.path.join(out_folder, f"Part {roman_num}")
             os.makedirs(part_folder, exist_ok=True)
+
+            chap_doc = fitz.open()
+            chap_toc = []
+            part_start_page = len(merged_doc) + 1
+            merged_toc.append([1, f"Part {roman_num}", part_start_page])
 
             for sec in sections:
                 sec_html = build_section_only_html(modified_html, sec)
                 sec_pdf_path = os.path.join(part_folder, f"{sec['cleanName']}.pdf")
                 render_html_string_to_pdf(page, sec_html, base_dir, sec_pdf_path)
-                print(f"   ✅ Saved Part {roman_num}/{sec['cleanName']}.pdf")
+
+                if os.path.exists(sec_pdf_path):
+                    sec_doc = fitz.open(sec_pdf_path)
+                    chap_toc.append([1, sec["cleanName"], len(chap_doc) + 1])
+                    merged_toc.append([2, sec["cleanName"], len(merged_doc) + len(chap_doc) + 1])
+                    chap_doc.insert_pdf(sec_doc)
+                    sec_doc.close()
+                    print(f"   ✅ Saved Part {roman_num}/{sec['cleanName']}.pdf")
+
+            if len(chap_doc) > 0:
+                if chap_toc:
+                    chap_doc.set_toc(chap_toc)
+                chap_pdf_path = os.path.join(out_folder, f"{chap_folder_name}.pdf")
+                chap_doc.save(chap_pdf_path)
+                print(f"📄 Built chapter PDF: {chap_folder_name}.pdf ({len(chap_doc)} pages)")
+                merged_doc.insert_pdf(chap_doc)
+            chap_doc.close()
 
         browser.close()
 
     if len(merged_doc) > 0:
-        if toc_entries:
-            merged_doc.set_toc(toc_entries)
+        if merged_toc:
+            merged_doc.set_toc(merged_toc)
         merged_path = os.path.join(out_folder, merged_pdf_name)
         merged_doc.save(merged_path)
         print(f"🎉 Built merged PDF with bookmarks: {merged_path} ({len(merged_doc)} pages)")
     merged_doc.close()
+
 
 if __name__ == "__main__":
     if len(sys.argv) >= 4:
