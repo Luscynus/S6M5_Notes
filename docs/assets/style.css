@@ -1081,7 +1081,7 @@ h1:not(.title) {
 }
 
 /* 1280 was before the change*/
-@media (min-width: 1100px) {
+@media (min-width: 1250px) {
   #active-section-nav {
     display: block;
     position: fixed;
@@ -1122,7 +1122,7 @@ h1:not(.title) {
 }
 
 /* On tablets & smaller laptops (768px–1380px), pad main.content so #active-section-nav never overlaps text */
-@media (min-width: 1100px) and (max-width: 1380px) {
+@media (min-width: 1250px) and (max-width: 1380px) {
   main.content {
     max-width: calc(100vw - 250px) !important;
     margin-left: 1.5rem !important;
@@ -1277,8 +1277,7 @@ h1:not(.title) {
 
 
 /* 📱 MOBILE & TABLET RESPONSIVE FIXES */
-@media (max-width: 1100px) {
-
+@media (max-width: 991px) {
         /* Show the in-body Chapter Contents card on phones & tablets */
     nav#TOC,
     #TOC {
@@ -1364,7 +1363,7 @@ h1:not(.title) {
 
 /* Hide floating desktop right-hand widget on tablets & phones: 
 Breakpoint Mobile (767) Tablet (1100)*/
-@media (max-width: 1099px) {
+@media (max-width: 1249px) {
     #active-section-nav {
         display: none !important;
         visibility: hidden !important;

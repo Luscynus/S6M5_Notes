@@ -297,7 +297,7 @@ $$
   let lastRenderedIndex = -1;
 
   function updateSideNav() {
-    if (!sections.length || window.innerWidth < 1100) {
+    if (!sections.length || window.innerWidth < 1250) {
       sideNav.style.display = "none";
       return;
     }
@@ -377,6 +377,7 @@ $$
   }
 
   window.addEventListener("scroll", updateSideNav, { passive: true });
+  window.addEventListener("resize", updateSideNav, { passive: true });
   updateSideNav();
 })();
 </script>
