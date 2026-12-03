@@ -1277,7 +1277,7 @@ h1:not(.title) {
 
 
 /* 📱 MOBILE & TABLET RESPONSIVE FIXES */
-@media (max-width: 768px) {
+@media (max-width: 1100px) {
 
         /* Show the in-body Chapter Contents card on phones & tablets */
     nav#TOC,
