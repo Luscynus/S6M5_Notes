@@ -3604,10 +3604,11 @@ Check Final Answers
   let lastRenderedIndex = -1;
 
   function updateSideNav() {
-    if (!sections.length) {
+    if (!sections.length || window.innerWidth < 1100) {
       sideNav.style.display = "none";
       return;
     }
+
 
     if (sections.at(0).h2.getBoundingClientRect().top > 260) {
       sideNav.style.opacity = "0";
