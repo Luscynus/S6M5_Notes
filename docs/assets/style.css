@@ -1377,7 +1377,7 @@ Breakpoint Mobile (767) Tablet (1100)*/
     }
     #quarto-content.page-columns > main.content,
     body.nav-sidebar #quarto-content.page-columns > main.content {
-        grid-column: body-start / screen-end !important;
+        grid-column: body-start / margin-end !important;
         max-width: 780px !important;
         width: calc(100% - 48px) !important;
         margin-left: auto !important;
@@ -1385,5 +1385,6 @@ Breakpoint Mobile (767) Tablet (1100)*/
         justify-self: center !important;
     }
 }
+
 
 
