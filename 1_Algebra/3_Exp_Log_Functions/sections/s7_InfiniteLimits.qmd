@@ -45,7 +45,7 @@ When evaluating $\lim_{x \to +\infty} \dfrac{\text{Top}}{\text{Bottom}}$ where m
 ```{=html}
 <!-- 🚀 INTERACTIVE LAB: GROWTH HIERARCHY RACE (e^x vs x^2 vs ln(x)) -->
 <div class="visual-wrapper">
-  <div style="color: var(--text-main); font-weight: 700; font-size: 0.94rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px;">
     🚀 INTERACTIVE LAB: THE GROWTH HIERARCHY RACE AS x → +∞
   </div>
   <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 560px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">

@@ -768,13 +768,46 @@ strong {
 
 
 /* 📐 BALANCED 3-COLUMN ENGINE (Perfect for 3 or 6 items) */
-.grid-3 {
-    display: grid;
-    /* Forces exactly 3 equal columns on desktop, automatically dropping to 2 or 1 columns on smaller viewports */
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 12px;
+/* 🌐 GLOBAL 3-COLUMN CARD GRID CONTAINER */
+.grid-3 { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); 
+    gap: 12px; 
     width: 100%;
 }
+
+.grid-3 > ol,
+.grid-3 > ul {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  gap: 1.1rem 2.5rem;
+  padding-left: 1.5rem;
+  margin: 0.5rem 0 0 0;
+  /* Two vertical divider lines separating the 3 columns */
+  background: linear-gradient(
+    to right,
+    transparent calc(33.33% - 0.5px),
+    #1e293b calc(33.33% - 0.5px),
+    #1e293b calc(33.33% + 0.5px),
+    transparent calc(33.33% + 0.5px),
+    transparent calc(66.66% - 0.5px),
+    #1e293b calc(66.66% - 0.5px),
+    #1e293b calc(66.66% + 0.5px),
+    transparent calc(66.66% + 0.5px)
+  );
+}
+
+/* Stack cleanly on small mobile screens */
+@media (max-width: 650px) {
+  .grid-3 > ol,
+  .grid-3 > ul {
+    grid-template-columns: 1fr;
+    background: none;
+  }
+}
+
 
 /* 📐 SYMMETRICAL 2-COLUMN ENGINE (Perfect for pairs or clean 2-column stacks) */
 .grid-4 {

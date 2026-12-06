@@ -1,5 +1,5 @@
-==> 1_Algebra/3_Exp_Log_Functions/ch3_ExpLogFunctions.qmd <==
-# Exponential and Logarithm Functions
+==> 1_Algebra/3_Exp_Log_Functions/ch3_ExpLogCalculus.qmd <==
+# Exponential and Logarithmic Calculus
 
 {{< include sections/s1_ExpEquations.qmd >}}
 {{< include sections/s2_LogEquations.qmd >}}
@@ -11,9 +11,6 @@
 {{< include sections/s8_ZeroLogLimits.qmd >}}
 {{< include sections/s9_ExponentialSketching.qmd >}}
 {{< include sections/s10_LogarithmicSketching.qmd >}}
-
-
-
 
 
 ==> 1_Algebra/3_Exp_Log_Functions/sections/s10_LogarithmicSketching.qmd <==
@@ -264,7 +261,7 @@ For each function below, determine the exact domain $\mathcal{D}_f$, intercepts,
 :::
 
 ::: {.block-exercise}
-**Exercise 2: Rational Logarithmic Function ($f(x) = \dfrac{\ln(x) - 1}{\ln(x) + 1}$)**
+**Exercise 2: Rational Logarithmic Function**
 
 Perform a complete asymptote and monotonicity analysis for:
 $$
@@ -289,7 +286,7 @@ $$
 :::
 
 ::: {.block-exercise}
-**Exercise 3: Even Composite Logarithm ($f(x) = \ln(x^2 + 4)$)**
+**Exercise 3: Even Composite Logarithm**
 
 Consider the symmetric composite logarithm $f(x) = \ln(x^2 + 4)$.
 
@@ -311,7 +308,7 @@ Consider the symmetric composite logarithm $f(x) = \ln(x^2 + 4)$.
 :::
 
 ::: {.block-exercise}
-**Exercise 4: Two-Branch Composite Logarithm ($f(x) = \ln(x^2 - 9)$)**
+**Exercise 4: Two-Branch Composite Logarithm**
 
 Perform a complete domain, asymptote, and monotonicity analysis for:
 $$
@@ -334,7 +331,7 @@ $$
 :::
 
 ::: {.block-exercise}
-**Exercise 5: [Advanced Challenge] Graphical Verification ($f(x) = \big(\ln(x)\big)^2 - 2\ln(x)$)**
+**Exercise 5: [Advanced Challenge] Graphical Verification**
 
 The graph below shows $f(x) = \big(\ln(x)\big)^2 - 2\ln(x)$ on $\mathcal{D}_f = (0, +\infty)$, crossing the $x$-axis twice and dipping to a valley floor at $x = e$.
 
@@ -405,15 +402,16 @@ Before moving into more advanced calculus operations, we must master how to solv
 To solve exponential equations effortlessly without getting tripped up by basic simplifications, lock in these core inverse identities first:
 
 ::: {.block-theorem}
-**Inverse Cancellation & Fundamental Anchor Values**
+**Inverse Cancellation, Change of Base & Fundamental Anchor Values**
 
 * **General Cancellation Rules:** Because $\ln$ and $e^{(\cdot)}$ undo each other directly:
   $$\ln\big(e^{g(x)}\big) = g(x) \qquad \text{and} \qquad e^{\ln(k)} = k \;\; (k > 0)$$
-* **General Base Power Rule:** For any positive base $b > 0$:
-  $$\ln\big(b^{g(x)}\big) = g(x) \cdot \ln(b)$$
+* **General Base Power Rule & Change of Base ($b > 0, \, b \neq 1$):** Taking $\ln$ pulls the exponent down, connecting directly to $\log_b(c)$:
+  $$\ln\big(b^{g(x)}\big) = g(x) \cdot \ln(b) \qquad \Longrightarrow \qquad b^{g(x)} = c \iff g(x) = \log_b(c) = \frac{\ln(c)}{\ln(b)} \;\; (c > 0)$$
 * **Two Anchor Values to Know by Heart:**
   $$e^0 = 1 \iff \ln(1) = 0 \qquad \qquad e^1 = e \iff \ln(e) = 1$$
 :::
+
 
 ::: {.block-attention}
 **🚨 The Negative & Zero Value Mistake ($e^x > 0$ Always)**
@@ -426,7 +424,7 @@ If isolating or factoring leads to an equation like **$e^x = -5$** or **$e^x = 0
 ```{=html}
 <!-- 📈 INTERACTIVE EXPONENTIAL EQUATION SOLVER: e^x = k -->
 <div class="visual-wrapper">
-  <div style="color: var(--text-main); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px;">
     📈 INTERACTIVE LAB: WHY eˣ = k ONLY HAS A SOLUTION WHEN k &gt; 0
   </div>
   <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 560px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
@@ -445,7 +443,7 @@ If isolating or factoring leads to an equation like **$e^x = -5$** or **$e^x = 0
       <span id="s1-exp-k" class="readout-badge" style="color: var(--neon-amber);">Target k = 3.00</span>
       <span id="s1-exp-sol" class="readout-badge" style="color: var(--neon-green);">Solution: x = ln(3.00) ≈ 1.10</span>
     </div>
-    <input id="s1-exp-slider" class="slider-control" type="range" min="-2.0" max="6.0" step="0.1" value="3.0" />
+    <input id="s1-exp-slider" class="slider-control" type="range" min="-2.0" max="6.0" step="0.01" value="3.0" />
   </div>
 
   <svg id="s1-exp-svg" viewBox="-120 -175 260 235" width="100%" style="max-width: 380px; font-family: sans-serif; overflow: visible;"></svg>
@@ -473,9 +471,9 @@ If isolating or factoring leads to an equation like **$e^x = -5$** or **$e^x = 0
       solOut.style.color = "#ef4444";
       solOut.textContent = "No Real Solution (∅)";
       statusEl.style.color = "#ef4444";
-      statusEl.textContent = k === 0
-        ? "🚨 y = 0 is the horizontal asymptote: eˣ approaches 0 as x → −∞ but never touches it!"
-        : `🚨 No intersection: eˣ > 0 everywhere, so eˣ = ${k.toFixed(2)} has zero real solutions.`;
+statusEl.textContent = Math.abs(k) < 0.001
+  ? "🚨 y = 0 is the horizontal asymptote: eˣ approaches 0 as x → −∞ but never touches it!"
+  : `🚨 No intersection: eˣ > 0 everywhere, so eˣ = ${k.toFixed(2)} has zero real solutions.`;
     } else {
       const xSol = Math.log(k);
       const px = (xSol * sx).toFixed(1);
@@ -729,7 +727,7 @@ Find all real solutions to each equation below (watch out for impossible branche
 :::
 
 ::: {.block-exercise}
-**Exercise 4: Graphical Root Interpretation ($f(x) = e^{-x} - 1$)**
+**Exercise 4: Graphical Root Interpretation**
 
 The graph below shows the exponential decay curve $f(x) = e^{-x} - 1$ alongside its horizontal asymptote at $y = -1$.
 
@@ -792,7 +790,7 @@ The graph below shows the exponential decay curve $f(x) = e^{-x} - 1$ alongside 
 :::
 
 ::: {.block-exercise}
-**Exercise 5: [Advanced Challenge] Finding Stationary Points of $g(x) = (x^2 - 3)e^x$**
+**Exercise 5: [Advanced Challenge] Finding Stationary Points**
 
 Consider the product function $g(x) = (x^2 - 3)e^x$ defined on $\mathbb{R}$.
 
@@ -823,7 +821,7 @@ Now we reverse our perspective and study how to solve equations where the unknow
 Keep both the **Inverse Cancellation Property** and the **Three Condensing Laws** side by side before solving any logarithmic equation:
 
 ::: {.block-theorem}
-**Inverse Property & Logarithmic Condensing Laws**
+**Inverse Property, Logarithmic Condensing Laws & Change of Base**
 
 1. **Inverse Cancellation Property:**  
    Because $e^{(\cdot)}$ and $\ln(\cdot)$ reverse each other completely:
@@ -833,7 +831,11 @@ Keep both the **Inverse Cancellation Property** and the **Three Condensing Laws*
    * **Product Law (Addition $\to$ Multiplication):** $\ln(A) + \ln(B) = \ln(A \cdot B)$
    * **Quotient Law (Subtraction $\to$ Division):** $\ln(A) - \ln(B) = \ln\left(\dfrac{A}{B}\right)$
    * **Power Law (Coefficient $\to$ Exponent):** $k \cdot \ln(A) = \ln\left(A^k\right)$
+3. **Change of Base Formula (Converting Any Base $b$ to $\ln$):**  
+   For any positive base $b > 0$ ($b \neq 1$) and $A > 0$:
+   $$\log_b(A) = \frac{\ln(A)}{\ln(b)}$$
 :::
+
 
 ::: {.block-attention}
 **🚨 Checking for Invalid (Extraneous) Solutions is Mandatory**
@@ -845,7 +847,7 @@ Condensing logarithms (such as turning $\ln(x + 2) + \ln(x - 1)$ into $\ln\big((
 
 ```{=html}
 <div class="visual-wrapper">
-  <div style="color: var(--text-main); font-weight: 700; font-size: 0.92rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px;">
     MIRROR SYMMETRY OF INVERSE FUNCTIONS: y = eˣ AND y = ln(x)
   </div>
   <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 540px; margin: 0 auto 10px auto; text-align: center; line-height: 1.4;">
@@ -1089,7 +1091,7 @@ Use the Product, Quotient, and Power Condensing Laws to solve each equation belo
 :::
 
 ::: {.block-exercise}
-**Exercise 4: Graphical Interpretation of Shifted Logarithms ($f(x) = \ln(x - 1)$)**
+**Exercise 4: Graphical Interpretation of Shifted Logarithms**
 
 The graph below shows the shifted logarithmic curve $f(x) = \ln(x - 1)$ alongside its vertical asymptote at $x = 1$.
 
@@ -1152,7 +1154,7 @@ The graph below shows the shifted logarithmic curve $f(x) = \ln(x - 1)$ alongsid
 :::
 
 ::: {.block-exercise}
-**Exercise 5: [Advanced Challenge] Finding Inflection Points of $g(x) = x^2 \ln(x)$**
+**Exercise 5: [Advanced Challenge] Finding Inflection Points**
 
 Consider the product function $g(x) = x^2 \ln(x)$ defined on $\mathcal{D}_g = (0, +\infty)$.
 
@@ -1332,7 +1334,7 @@ Solve each inequality carefully, watching for fractional bases ($0 < b < 1$) and
 :::
 
 ::: {.block-exercise}
-**Exercise 3: Quadratic Exponential Inequalities ($u = e^x$)**
+**Exercise 3: Quadratic Exponential Inequalities**
 
 Use the substitution $u = e^x$ ($u > 0$) and a sign table to solve each inequality:
 
@@ -1358,7 +1360,7 @@ Use the substitution $u = e^x$ ($u > 0$) and a sign table to solve each inequali
 :::
 
 ::: {.block-exercise}
-**Exercise 4: Graphical Connection ($f(x) = e^{2x} - 4e^x + 3$)**
+**Exercise 4: Graphical Connection**
 
 The graph below shows $f(x) = e^{2x} - 4e^x + 3$, which crosses the $x$-axis at $(0, 0)$ and $(\ln 3, 0)$ and reaches its minimum at $(\ln 2, -1)$.
 
@@ -1417,7 +1419,7 @@ The graph below shows $f(x) = e^{2x} - 4e^x + 3$, which crosses the $x$-axis at 
 :::
 
 ::: {.block-exercise}
-**Exercise 5: [Advanced Challenge] Monotonicity & Sign of $g'(x) = (x - 2)e^{2x} + e^x$**
+**Exercise 5: [Advanced Challenge] Monotonicity & Sign**
 
 Consider the derivative expression:
 $$
@@ -1474,7 +1476,7 @@ The single most common mistake in logarithmic inequalities occurs on **"less tha
 
 ```{=html}
 <div class="visual-wrapper">
-  <div style="color: var(--text-main); font-weight: 700; font-size: 0.92rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px;">
     WHY ln(x) &lt; 1 STOPS AT THE VERTICAL ASYMPTOTE x = 0
   </div>
   <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 10px auto; text-align: center; line-height: 1.4;">
@@ -1693,7 +1695,7 @@ Use the Product, Quotient, and Power Laws to condense each inequality, solve via
 :::
 
 ::: {.block-exercise}
-**Exercise 4: Graphical Interpretation ($f(x) = \ln(x - 1)$)**
+**Exercise 4: Graphical Interpretation**
 
 The graph below shows $f(x) = \ln(x - 1)$ with its vertical asymptote at $x = 1$ and $x$-intercept at $(2, 0)$.
 
@@ -1754,7 +1756,7 @@ The graph below shows $f(x) = \ln(x - 1)$ with its vertical asymptote at $x = 1$
 :::
 
 ::: {.block-exercise}
-**Exercise 5: [Advanced Challenge] Monotonicity of $g(x) = \dfrac{\ln(x)}{x}$**
+**Exercise 5: [Advanced Challenge] Monotonicity of a function**
 
 Consider the quotient function $g(x) = \dfrac{\ln(x)}{x}$ defined on $\mathcal{D}_g = (0, +\infty)$, whose first derivative is:
 $$
@@ -1887,7 +1889,7 @@ Because $2^x > 0$ and $\big(\ln(2)\big)^2 > 0$ for all $x \in \mathbb{R}$, we ha
 ### Practice
 
 ::: {.block-exercise}
-**Exercise 1: Differentiating Composite Natural Exponentials ($e^{g(x)}$)**
+**Exercise 1: Differentiating Composite Natural Exponentials**
 
 Apply the Chain Rule $\big(e^{g(x)}\big)' = e^{g(x)} \cdot g'(x)$ to differentiate each function below:
 
@@ -1913,7 +1915,7 @@ Apply the Chain Rule $\big(e^{g(x)}\big)' = e^{g(x)} \cdot g'(x)$ to differentia
 :::
 
 ::: {.block-exercise}
-**Exercise 2: General Base Exponentials ($b^x$ and $b^{g(x)}$)**
+**Exercise 2: General Base Exponentials**
 
 Convert to base $e$ or apply the general base rule $\big(b^{g(x)}\big)' = b^{g(x)} \cdot \ln(b) \cdot g'(x)$ to differentiate:
 
@@ -1959,7 +1961,7 @@ A bacterial culture grows according to the base-$2$ exponential model $P(t) = 50
 :::
 
 ::: {.block-exercise}
-**Exercise 4: Graphical Connection ($f(x) = 2^x - x$)**
+**Exercise 4: Graphical Connection**
 
 The graph below shows the curve $f(x) = 2^x - x$ analyzed in Example 2 alongside its oblique asymptote $y = -x$ as $x \to -\infty$.
 
@@ -2021,7 +2023,7 @@ The graph below shows the curve $f(x) = 2^x - x$ analyzed in Example 2 alongside
 :::
 
 ::: {.block-exercise}
-**Exercise 5: [Advanced Challenge] Finding Extrema of $g(x) = b^x - k x$ ($b > 1, k > 0$)**
+**Exercise 5: [Advanced Challenge] Finding Extrema**
 
 Let $b > 1$ and $k > 0$ be positive constants, and consider the general function:
 $$
@@ -2170,7 +2172,7 @@ Since $(x^2 + 1)^2 > 0$ everywhere, $f''(x) = 0 \iff 1 - x^2 = 0 \implies x = -1
 ### Practice
 
 ::: {.block-exercise}
-**Exercise 1: Differentiating Composite Natural Logarithms ($\ln\big(g(x)\big)$)**
+**Exercise 1: Differentiating Composite Natural Logarithms**
 
 Apply the Logarithmic Chain Rule $\Big(\ln\big(g(x)\big)\Big)' = \dfrac{g'(x)}{g(x)}$ to differentiate each function on its natural domain:
 
@@ -2196,7 +2198,7 @@ Apply the Logarithmic Chain Rule $\Big(\ln\big(g(x)\big)\Big)' = \dfrac{g'(x)}{g
 :::
 
 ::: {.block-exercise}
-**Exercise 2: General Base Logarithms ($\log_b\big(g(x)\big)$)**
+**Exercise 2: General Base Logarithms**
 
 Use the base-conversion formula $\Big(\log_b\big(g(x)\big)\Big)' = \dfrac{g'(x)}{g(x)\ln(b)}$ to differentiate each function below:
 
@@ -2248,9 +2250,9 @@ Expand each expression using logarithm laws **first**, then differentiate cleanl
 :::
 
 ::: {.block-exercise}
-**Exercise 4: Graphical Connection ($f(x) = \ln(x^2 + 1)$)**
+**Exercise 4: Graphical Connection**
 
-Refer back to the curve $f(x) = \ln(x^2 + 1)$ analyzed in Example 2:
+Refer back to the curve $f(x) = \ln(x^2 + 1)$ analyzed in Example 3:
 
 1. Compute the exact slope of the tangent line to $y = \ln(x^2 + 1)$ at the right-hand inflection point $x = 1$.
 2. Explain why $f'(x) = \dfrac{2x}{x^2 + 1}$ approaches $0$ as $x \to +\infty$ even though $\ln(x^2 + 1) \to +\infty$.
@@ -2268,7 +2270,7 @@ Refer back to the curve $f(x) = \ln(x^2 + 1)$ analyzed in Example 2:
 :::
 
 ::: {.block-exercise}
-**Exercise 5: [Advanced Challenge] Differentiating $\ln(|x|)$ for $x \neq 0$**
+**Exercise 5: [Advanced Challenge] Derivative**
 
 Consider the function $g(x) = \ln(|x|)$ defined on $\mathbb{R} \setminus \{0\}$:
 $$
@@ -2338,7 +2340,7 @@ When evaluating $\lim_{x \to +\infty} \dfrac{\text{Top}}{\text{Bottom}}$ where m
 ```{=html}
 <!-- 🚀 INTERACTIVE LAB: GROWTH HIERARCHY RACE (e^x vs x^2 vs ln(x)) -->
 <div class="visual-wrapper">
-  <div style="color: var(--text-main); font-weight: 700; font-size: 0.94rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px;">
     🚀 INTERACTIVE LAB: THE GROWTH HIERARCHY RACE AS x → +∞
   </div>
   <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 560px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
@@ -2593,7 +2595,7 @@ Factor out the fastest-growing term from numerator and denominator to find each 
 :::
 
 ::: {.block-exercise}
-**Exercise 4: Handling $x \to -\infty$ via Substitution ($u = -x$)**
+**Exercise 4: Handling $x \to -\infty$ via Substitution**
 
 Substitute $u = -x$ ($u \to +\infty$) carefully to resolve each limit as $x \to -\infty$:
 
@@ -2619,7 +2621,7 @@ Substitute $u = -x$ ($u \to +\infty$) carefully to resolve each limit as $x \to 
 :::
 
 ::: {.block-exercise}
-**Exercise 5: [Advanced Challenge] Horizontal Asymptote & Peak of $f(x) = x e^{-x}$**
+**Exercise 5: [Advanced Challenge] Horizontal Asymptote & Peak**
 
 Consider the function $f(x) = x e^{-x}$ defined on $\mathbb{R}$.
 
@@ -2719,7 +2721,7 @@ Because the natural logarithm $\ln(x)$ only accepts strictly positive inputs ($\
 
 ```{=html}
 <div class="visual-wrapper">
-  <div style="color: var(--text-main); font-weight: 700; font-size: 0.92rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px;">
     ONE-SIDED APPROACH AT ZERO: f(x) = xᵖ · ln(x) AS x → 0⁺
   </div>
   <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 10px auto; text-align: center; line-height: 1.4;">
@@ -2924,7 +2926,7 @@ Using $\lim_{x \to 0^+} x^2 \ln(x) = 0$ and $\lim_{x \to 0^+} x \ln(x) = 0$, the
 :::
 
 ::: {.block-exercise}
-**Exercise 5: [Advanced Challenge] Point Hole & Global Minimum of $f(x) = x \cdot \ln(x)$**
+**Exercise 5: [Advanced Challenge] Point Hole & Global Minimum**
 
 The graph below shows $f(x) = x \cdot \ln(x)$ on $\mathcal{D}_f = (0, +\infty)$, dipping below the $x$-axis before crossing at $(1, 0)$.
 
@@ -3097,7 +3099,7 @@ Setting $f''(x) = 0 \implies x = 0$, with height $f(0) = -2$.
     <!-- Ticks -->
     <text x="-64" y="14" fill="#94a3b8" font-size="9.5" text-anchor="middle">−2</text>
     <text x="32" y="-7" fill="#94a3b8" font-size="9.5" text-anchor="middle">1</text>
-    <text x="64" y="-7" fill="#94a3b8" font-size="9.5" text-anchor="middle">2</text>
+    <text x="56" y="-7" fill="#94a3b8" font-size="9.5" text-anchor="middle">2</text>
 
     <!-- Curve f(x) = (x - 2)e^x on [-3.1, 2.38] -->
     <path d="M -99.2 5.5 C -64.0 16.0 -26.0 34.0 0.0 48.0 C 14.0 56.0 23.0 65.2 32.0 65.2 C 44.0 65.2 55.0 34.0 64.0 0.0 C 69.5 -24.0 73.5 -48.0 76.2 -72.0"
@@ -3240,7 +3242,7 @@ For each function below, find the domain, intercepts, asymptotes, stationary poi
 :::
 
 ::: {.block-exercise}
-**Exercise 2: Constant Spacing Property ($f(x) = (2x - 1)e^x$)**
+**Exercise 2: Constant Spacing Property**
 
 Consider the exponential product $f(x) = (2x - 1)e^x$ defined on $\mathbb{R}$.
 
@@ -3260,7 +3262,7 @@ Consider the exponential product $f(x) = (2x - 1)e^x$ defined on $\mathbb{R}$.
 :::
 
 ::: {.block-exercise}
-**Exercise 3: Two-Turning-Point Analysis & Sketch ($f(x) = (x^2 - 4)e^x$)**
+**Exercise 3: Two-Turning-Point Analysis & Sketch**
 
 Consider the function $f(x) = (x^2 - 4)e^x$ on $\mathbb{R}$.
 
@@ -3282,7 +3284,7 @@ Consider the function $f(x) = (x^2 - 4)e^x$ on $\mathbb{R}$.
 :::
 
 ::: {.block-exercise}
-**Exercise 4: Rational Exponential Function ($f(x) = \dfrac{3e^x + 6}{e^x - 2}$)**
+**Exercise 4: Rational Exponential Function**
 
 Perform a complete asymptote and variation analysis for:
 $$
@@ -3307,7 +3309,7 @@ $$
 :::
 
 ::: {.block-exercise}
-**Exercise 5: [Advanced Challenge] Graphical Verification ($f(x) = 4x \cdot e^{-0.5x}$)**
+**Exercise 5: [Advanced Challenge] Graphical Verification**
 
 The graph below shows $f(x) = 4x \cdot e^{-0.5x}$ on $\mathbb{R}$, rising from $-\infty$ on the left to a peak before decaying asymptotically toward $y = 0$.
 

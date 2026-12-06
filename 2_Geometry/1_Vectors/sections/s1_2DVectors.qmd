@@ -1,0 +1,427 @@
+## 1. Introduction to 2D Vectors and Lines {#sec-geom-2d-vectors}
+
+We begin our study of coordinate geometry by learning the rules of vectors. By using coordinates to describe positions and movements across the two-dimensional plane $\mathbb{R}^2$, we gain an algebraic toolset for analyzing lines and geometric shapes. In this section, we explore how vectors combine under addition and scalar multiplication, and how they define straight lines in three equivalent forms.
+
+### Vector Notation and Basic Operations
+
+A vector $\vec{v}$ in the two-dimensional plane $\mathbb{R}^2$ represents a displacement (a change in position), written as an ordered pair of coordinates $(x, y)$ either horizontally as a row or vertically as a column:
+
+::: {.block-definition}
+**The Column Form of a Vector**
+$$
+\vec{v} = (x, \; y) \iff \vec{v} = \begin{pmatrix} x \\ y \end{pmatrix}
+$$
+:::
+
+Geometrically, every vector has both a **length** (called its **magnitude**) and a **direction**. When a vector starts at point $A(x_1, y_1)$ and ends at point $B(x_2, y_2)$, its components measure the horizontal and vertical steps needed to travel from $A$ to $B$:
+
+::: {.block-theorem}
+**Basic Rules for 2D Vectors**
+
+* **Vector Between Two Points:** $\vec{AB} = \begin{pmatrix} x_2 - x_1 \\ y_2 - y_1 \end{pmatrix}$
+* **Length of a Vector (Magnitude):** $\|\vec{v}\| = \sqrt{x^2 + y^2}$
+* **Adding Two Vectors:** $\vec{v} + \vec{u} = \begin{pmatrix} x_1 + x_2 \\ y_1 + y_2 \end{pmatrix}$
+* **Multiplying a Vector by a Scalar ($k \in \mathbb{R}$):** $k \cdot \vec{v} = \begin{pmatrix} k \cdot x \\ k \cdot y \end{pmatrix}$
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: Always Subtract "End Minus Start"**
+
+When computing the displacement vector $\vec{AB}$ from $A$ to $B$, you **must** subtract the coordinates of the starting point $A$ from the ending point $B$:
+$$
+\vec{AB} = B - A = \begin{pmatrix} x_B - x_A \\ y_B - y_A \end{pmatrix}
+$$
+Reversing the order gives $\vec{BA} = -\vec{AB}$, which has the exact same length but points in the **opposite direction**.
+:::
+
+::: {.block-example}
+**Example 1: Computing Components and Magnitude**
+
+Given two points $A(1, \; 5)$ and $B(3, \; 2)$ in the plane, find the components of the vector $\vec{AB}$ and calculate its exact length.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Calculate the horizontal and vertical components**  
+Subtract the coordinates of the starting point $A(1, 5)$ from the ending point $B(3, 2)$:
+$$
+\vec{AB} = \begin{pmatrix} x_2 - x_1 \\ y_2 - y_1 \end{pmatrix} = \begin{pmatrix} 3 - 1 \\ 2 - 5 \end{pmatrix} = \mathbf{\begin{pmatrix} 2 \\ -3 \end{pmatrix}}
+$$
+
+**Step 2: Calculate the exact magnitude**  
+Substitute the components into the vector length formula:
+$$
+\|\vec{AB}\| = \sqrt{(2)^2 + (-3)^2} = \sqrt{4 + 9} = \mathbf{\sqrt{13}}
+$$
+:::
+:::
+
+### The Three Forms of a Line Equation
+
+Using vectors, a straight line is uniquely determined by a **fixed starting point** $P(x_0, y_0)$ and a **direction vector** $\vec{v} = \begin{pmatrix} x_1 \\ y_1 \end{pmatrix}$ showing its orientation. By varying a real parameter $\lambda \in \mathbb{R}$, we slide forward and backward along the line to reach every point $(x, y)$ on it:
+
+::: {.block-theorem}
+**Three Equivalent Forms of a Line Equation**
+
+For a straight line passing through $P(x_0, y_0)$ parallel to $\vec{v} = \begin{pmatrix} x_1 \\ y_1 \end{pmatrix}$:
+
+1. **Vector Equation:** $\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} x_0 \\ y_0 \end{pmatrix} + \lambda \begin{pmatrix} x_1 \\ y_1 \end{pmatrix}$
+2. **Parametric Equations:** $\begin{cases} x = x_0 + \lambda x_1 \\ y = y_0 + \lambda y_1 \end{cases}$
+3. **Cartesian Equation** *(when $x_1 \neq 0$ and $y_1 \neq 0$)*: $\dfrac{x - x_0}{x_1} = \dfrac{y - y_0}{y_1}$
+:::
+
+```{=html}
+<!-- 📐 INTERACTIVE VECTOR LINE GENERATOR -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    📐 INTERACTIVE LAB: TRACING A LINE WITH PARAMETER λ
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Slide <strong style="color: var(--neon-amber);">λ</strong> in <strong style="color: var(--neon-cyan);">(x, y) = (1, 1) + λ(2, 1)</strong> to see how scaling the direction vector <strong style="color: #a855f7;">v⃗ = (2, 1)</strong> generates every point along the line.
+  </div>
+
+  <!-- Preset Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px;">
+    <button class="g1-s1-btn" data-l="-1.5" style="background: #1e293b; color: #94a3b8; border: 1px solid #64748b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">λ = −1.5 (Reverse)</button>
+    <button class="g1-s1-btn" data-l="0" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">λ = 0 (Anchor P)</button>
+    <button class="g1-s1-btn" data-l="1" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">λ = 1 (+1 v⃗)</button>
+    <button class="g1-s1-btn" data-l="2" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">λ = 2 (+2 v⃗)</button>
+  </div>
+
+  <!-- Slider & Readout Badges -->
+  <div style="width: 100%; max-width: 480px; margin: 0 auto 10px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="g1-s1-lout" class="readout-badge" style="color: var(--neon-amber);">λ = 1.0</span>
+      <span id="g1-s1-stepout" class="readout-badge" style="color: #a855f7;">λv⃗ = (2.0, 1.0)</span>
+      <span id="g1-s1-ptout" class="readout-badge" style="color: var(--neon-cyan);">Point M = (3.0, 2.0)</span>
+    </div>
+    <input id="g1-s1-slider" class="slider-control" type="range" min="-2.0" max="2.5" step="0.5" value="1.0" />
+  </div>
+
+  <!-- Interactive Coordinate Grid SVG -->
+  <svg id="g1-s1-svg" viewBox="-100 -105 260 175" width="100%" style="max-width: 410px; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="g1-s1-status" style="margin-top: 8px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 1.5em;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("g1-s1-slider");
+  const lOut = document.getElementById("g1-s1-lout");
+  const stepOut = document.getElementById("g1-s1-stepout");
+  const ptOut = document.getElementById("g1-s1-ptout");
+  const svg = document.getElementById("g1-s1-svg");
+  const statusEl = document.getElementById("g1-s1-status");
+  const btns = document.querySelectorAll(".g1-s1-btn");
+
+  const s = 22;
+  const x0 = 1, y0 = 1, vx = 2, vy = 1;
+
+  function fmt(n) {
+    const str = Number.isInteger(n) ? n.toString() : n.toFixed(1);
+    return n < 0 ? `−${Math.abs(n)}` : str;
+  }
+
+  function renderLine() {
+    const lam = parseFloat(slider.value);
+    const sx = lam * vx;
+    const sy = lam * vy;
+    const mx = x0 + sx;
+    const my = y0 + sy;
+
+    lOut.textContent = `λ = ${fmt(lam)}`;
+    stepOut.textContent = `λv⃗ = (${fmt(sx)}, ${fmt(sy)})`;
+    ptOut.textContent = `M = (${fmt(mx)}, ${fmt(my)})`;
+
+    if (Math.abs(lam) < 0.01) {
+      statusEl.style.color = "#10b981";
+      statusEl.textContent = "✅ At λ = 0, no step is added: M lands directly on the anchor point P(1, 1).";
+    } else if (lam > 0) {
+      statusEl.style.color = "#06b6d4";
+      statusEl.textContent = `✅ Forward step: P(1, 1) + ${fmt(lam)}·(2, 1) = (${fmt(mx)}, ${fmt(my)}) along the direction of v⃗.`;
+    } else {
+      statusEl.style.color = "#f59e0b";
+      statusEl.textContent = `✅ Reverse step (λ < 0): moves opposite to v⃗ to reach (${fmt(mx)}, ${fmt(my)}).`;
+    }
+
+    const px0 = x0 * s, py0 = -y0 * s;
+    const pmx = mx * s, pmy = -my * s;
+    const mLabelY = Math.abs(lam) < 0.01 ? pmy - 11 : pmy - 10;
+
+    svg.innerHTML = `
+      <defs>
+        <pattern id="g1-s1-grid" width="22" height="22" patternUnits="userSpaceOnUse">
+          <path d="M 22 0 L 0 0 0 22" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+        </pattern>
+        <marker id="g1-s1-arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7"/>
+        </marker>
+        <marker id="g1-s1-arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+        </marker>
+      </defs>
+
+      <!-- Grid -->
+      <rect x="-77" y="-88" width="220" height="132" fill="url(#g1-s1-grid)" />
+
+      <!-- Axes -->
+      <line x1="-82" y1="0" x2="148" y2="0" stroke="#64748b" stroke-width="1.3"/>
+      <text x="153" y="4" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+      <line x1="0" y1="-92" x2="0" y2="48" stroke="#64748b" stroke-width="1.3"/>
+      <text x="0" y="-97" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">y</text>
+
+      <!-- Axis Ticks -->
+      <text x="-44" y="12" fill="#64748b" font-size="8.5" text-anchor="middle">−2</text>
+      <text x="44" y="12" fill="#64748b" font-size="8.5" text-anchor="middle">2</text>
+      <text x="88" y="12" fill="#64748b" font-size="8.5" text-anchor="middle">4</text>
+      <text x="132" y="12" fill="#64748b" font-size="8.5" text-anchor="middle">6</text>
+      <text x="-6" y="-41" fill="#64748b" font-size="8.5" text-anchor="end">2</text>
+      <text x="-6" y="-85" fill="#64748b" font-size="8.5" text-anchor="end">4</text>
+
+      <!-- Infinite Line Trace -->
+      <line x1="${-3.5 * s}" y1="${1.25 * s}" x2="${6.5 * s}" y2="${-3.75 * s}" stroke="rgba(6, 182, 212, 0.35)" stroke-width="1.6" stroke-dasharray="5,3"/>
+
+      <!-- Position Vector OP -->
+      <line x1="0" y1="0" x2="${px0}" y2="${py0}" stroke="#10b981" stroke-width="1.6" stroke-dasharray="3,2" marker-end="url(#g1-s1-arr-g)"/>
+
+      <!-- Scaled Direction Vector lambda * v from P to M -->
+      ${Math.abs(lam) > 0.01 ? `<line x1="${px0}" y1="${py0}" x2="${pmx}" y2="${pmy}" stroke="#a855f7" stroke-width="2.6" marker-end="url(#g1-s1-arr-p)"/>` : ""}
+
+      <!-- Anchor Point P -->
+      <circle cx="${px0}" cy="${py0}" r="4.5" fill="#10b981" stroke="#090d16" stroke-width="1.4"/>
+      <text x="${px0 + 8}" y="${py0 + 13}" fill="#10b981" font-size="9.5" font-weight="bold" text-anchor="start">P(1, 1)</text>
+
+      <!-- Generated Point M -->
+      <circle cx="${pmx}" cy="${pmy}" r="5" fill="#06b6d4" stroke="#090d16" stroke-width="1.5"/>
+      <text x="${pmx}" y="${mLabelY}" fill="#06b6d4" font-size="9.5" font-weight="bold" text-anchor="middle">M(${fmt(mx)}, ${fmt(my)})</text>
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      slider.value = btn.getAttribute("data-l");
+      renderLine();
+    });
+  });
+
+  slider.addEventListener("input", renderLine);
+  renderLine();
+})();
+</script>
+
+```
+
+::: {.block-example}
+**Example 2: Finding All Three Forms of a Line Equation**
+
+Find all three forms of the equation representing the straight line passing through the points $A(1, \; 5)$ and $B(3, \; 2)$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Choose an anchor point and find the direction vector**  
+Use $A(1, \; 5)$ as the starting point. From Example 1, the direction vector along the line is $\vec{v} = \vec{AB} = \begin{pmatrix} 2 \\ -3 \end{pmatrix}$.
+
+**Step 2: Write the Vector and Parametric equations**  
+Substitute $P = \begin{pmatrix} 1 \\ 5 \end{pmatrix}$ and $\vec{v} = \begin{pmatrix} 2 \\ -3 \end{pmatrix}$ directly into the line formulas:
+$$
+\text{Vector Equation:} \quad \mathbf{\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 1 \\ 5 \end{pmatrix} + \lambda \begin{pmatrix} 2 \\ -3 \end{pmatrix}}
+$$
+$$
+\text{Parametric Equations:} \quad \mathbf{\begin{cases} x = 1 + 2\lambda \\ y = 5 - 3\lambda \end{cases}}
+$$
+
+**Step 3: Eliminate $\lambda$ to find the Cartesian equation**  
+Solve both parametric equations for $\lambda$ and set them equal:
+$$
+\lambda = \frac{x - 1}{2} = \frac{y - 5}{-3} \implies \mathbf{\frac{x - 1}{2} = \frac{y - 5}{-3}}
+$$
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Computing Vector Magnitudes**
+
+Calculate the exact length (magnitude) $\|\vec{v}\|$ for each two-dimensional vector:
+
+::: {.grid-2}
+1. $\vec{v} = \begin{pmatrix} 3 \\ 4 \end{pmatrix}$
+2. $\vec{v} = \begin{pmatrix} 12 \\ -5 \end{pmatrix}$
+3. $\vec{v} = \begin{pmatrix} 8 \\ -6 \end{pmatrix}$
+4. $\vec{v} = \begin{pmatrix} -8 \\ -15 \end{pmatrix}$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $\|\vec{v}\| = \sqrt{3^2 + 4^2} = 5$
+2. $\|\vec{v}\| = \sqrt{12^2 + (-5)^2} = 13$
+3. $\|\vec{v}\| = \sqrt{8^2 + (-6)^2} = 10$
+4. $\|\vec{v}\| = \sqrt{(-8)^2 + (-15)^2} = 17$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Line Equation from a Point and Direction Vector**
+
+Find the **Vector Equation**, the **Parametric Equations**, and the **Cartesian Equation** for the straight line passing through $P(2, \; 3)$ parallel to $\vec{v} = \begin{pmatrix} 5 \\ 1 \end{pmatrix}$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+* **Vector:** $\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 2 \\ 3 \end{pmatrix} + \lambda \begin{pmatrix} 5 \\ 1 \end{pmatrix}$
+* **Parametric:** $\begin{cases} x = 2 + 5\lambda \\ y = 3 + \lambda \end{cases}$
+* **Cartesian:** $\dfrac{x - 2}{5} = y - 3$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Line Equations Through Two Points**
+
+Find the direction vector $\vec{v} = \vec{AB}$ to determine all three forms of the line equation passing through each pair of points *(using $A$ as the starting point)*:
+
+::: {.grid-2}
+1. $A(-1, \; -2) \text{ and } B(4, \; 2)$
+2. $A(1, \; 5) \text{ and } B(3, \; 1)$
+3. $A(7, \; -2) \text{ and } B(-1, \; 3)$
+4. $A(4, \; -1) \text{ and } B(8, \; 2)$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\vec{v} = \begin{pmatrix} 5 \\ 4 \end{pmatrix} \implies \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -1 \\ -2 \end{pmatrix} + \lambda\begin{pmatrix} 5 \\ 4 \end{pmatrix}, \quad \begin{cases} x = -1 + 5\lambda \\ y = -2 + 4\lambda \end{cases}, \quad \dfrac{x + 1}{5} = \dfrac{y + 2}{4}$
+2. $\vec{v} = \begin{pmatrix} 2 \\ -4 \end{pmatrix} \implies \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 1 \\ 5 \end{pmatrix} + \lambda\begin{pmatrix} 2 \\ -4 \end{pmatrix}, \quad \begin{cases} x = 1 + 2\lambda \\ y = 5 - 4\lambda \end{cases}, \quad \dfrac{x - 1}{2} = \dfrac{y - 5}{-4}$
+3. $\vec{v} = \begin{pmatrix} -8 \\ 5 \end{pmatrix} \implies \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 7 \\ -2 \end{pmatrix} + \lambda\begin{pmatrix} -8 \\ 5 \end{pmatrix}, \quad \begin{cases} x = 7 - 8\lambda \\ y = -2 + 5\lambda \end{cases}, \quad \dfrac{x - 7}{-8} = \dfrac{y + 2}{5}$
+4. $\vec{v} = \begin{pmatrix} 4 \\ 3 \end{pmatrix} \implies \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 4 \\ -1 \end{pmatrix} + \lambda\begin{pmatrix} 4 \\ 3 \end{pmatrix}, \quad \begin{cases} x = 4 + 4\lambda \\ y = -1 + 3\lambda \end{cases}, \quad \dfrac{x - 4}{4} = \dfrac{y + 1}{3}$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Converting Between Equivalent Forms**
+
+Convert each line equation into its other two equivalent forms:
+
+::: {.grid-2}
+1. $\ell : \dfrac{x - 3}{2} = y + 5$
+2. $r : \begin{cases} x = 1 - 3\lambda \\ y = 2 \end{cases}$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. **Vector:** $\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 3 \\ -5 \end{pmatrix} + \lambda\begin{pmatrix} 2 \\ 1 \end{pmatrix}$; **Parametric:** $\begin{cases} x = 3 + 2\lambda \\ y = -5 + \lambda \end{cases}$
+2. **Vector:** $\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 1 \\ 2 \end{pmatrix} + \lambda\begin{pmatrix} -3 \\ 0 \end{pmatrix}$; **Cartesian:** $y = 2$ *(horizontal line; $y_1 = 0$ so no fraction for $y$)*
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Testing Point Membership**
+
+Determine whether the specified point lies on the given line by checking if a single value of $\lambda$ satisfies both parametric equations:
+
+1. Test whether $P(3, \; 5)$ lies on $r : \begin{cases} x = -5 + 2\lambda \\ y = 6 - \lambda \end{cases}$
+2. Test whether $Q(-2, \; 12)$ lies on $s : \begin{cases} x = 2 + 4\lambda \\ y = 5 - 7\lambda \end{cases}$
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. **No:** $x = 3 \implies \lambda = 4$, whereas $y = 5 \implies \lambda = 1$ ($4 \neq 1$, so $P \notin r$).
+2. **Yes:** Both equations yield $\lambda = -1$ ($2 + 4(-1) = -2$ and $5 - 7(-1) = 12$, so $Q \in s$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 6: [Advanced Challenge] Reading a Line from a Graph**
+
+A straight line $\ell$ with parameter $\lambda \in \mathbb{R}$ is shown on the grid below:
+
+1. Read the starting anchor point coordinates and the direction column vector directly from the graph.
+2. Write the Cartesian equation of the line, and calculate the coordinates of three points on $\ell$ corresponding to $\lambda = 0, 1, 2$.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px; text-align: center;">
+    LINE ℓ WITH STARTING POINT AND DIRECTION VECTOR
+  </div>
+  <svg viewBox="-45 -45 215 175" width="100%" style="max-width: 350px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="g1-s1-ex6-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+        <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(6, 182, 212, 0.22)" stroke-width="0.8"/>
+      </pattern>
+      <marker id="g1-s1-ex6-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+      </marker>
+    </defs>
+
+    <!-- Grid: x in [-1..5.5] (-24..132), y in [-4.5..1.5] (-36..108) -->
+    <rect x="-24" y="-36" width="156" height="144" fill="url(#g1-s1-ex6-grid)" />
+
+    <!-- Axes -->
+    <line x1="-28" y1="0" x2="136" y2="0" stroke="#64748b" stroke-width="1.3"/>
+    <text x="142" y="4" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+    <line x1="0" y1="-40" x2="0" y2="112" stroke="#64748b" stroke-width="1.3"/>
+    <text x="0" y="-45" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">y</text>
+
+    <!-- X Ticks -->
+    <text x="24" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">1</text>
+    <text x="48" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">2</text>
+    <text x="72" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">3</text>
+    <text x="96" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">4</text>
+    <text x="120" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">5</text>
+
+    <!-- Y Ticks -->
+    <text x="-6" y="-21" fill="#94a3b8" font-size="8.5" text-anchor="end">1</text>
+    <text x="-6" y="27" fill="#94a3b8" font-size="8.5" text-anchor="end">−1</text>
+    <text x="-6" y="51" fill="#94a3b8" font-size="8.5" text-anchor="end">−2</text>
+    <text x="-6" y="75" fill="#94a3b8" font-size="8.5" text-anchor="end">−3</text>
+    <text x="-6" y="99" fill="#94a3b8" font-size="8.5" text-anchor="end">−4</text>
+
+    <!-- Line l -->
+    <line x1="54" y1="-36" x2="125" y2="106" stroke="#06b6d4" stroke-width="2.2" stroke-dasharray="5,3"/>
+    <text x="64" y="-22" fill="#06b6d4" font-size="9.5" font-weight="bold">Line ℓ</text>
+
+    <!-- Direction Vector Arrow (Unlabeled so student reads it from grid) -->
+    <line x1="120" y1="96" x2="96" y2="48" stroke="#f59e0b" stroke-width="2.4" marker-end="url(#g1-s1-ex6-arr)"/>
+    <text x="95" y="76" fill="#f59e0b" font-size="9.5" font-weight="bold" text-anchor="end">v⃗</text>
+
+    <!-- Anchor Point Dot (Unlabeled so student reads coordinates from grid) -->
+    <circle cx="120" cy="96" r="4.8" fill="#ef4444" stroke="#090d16" stroke-width="1.4"/>
+    <text x="127" y="99" fill="#ef4444" font-size="9.5" font-weight="bold">P₀</text>
+  </svg>
+</div>
+```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Starting point $P_0(5, \; -4)$ and direction vector $\vec{v} = \begin{pmatrix} -1 \\ 2 \end{pmatrix}$.
+2. **Cartesian Equation:** $\dfrac{x - 5}{-1} = \dfrac{y + 4}{2}$ *(or $2x + y = 6$)*; points: $\lambda = 0 \to (5, -4)$, $\lambda = 1 \to (4, -2)$, $\lambda = 2 \to (3, 0)$.
+</div>
+</details>
+:::

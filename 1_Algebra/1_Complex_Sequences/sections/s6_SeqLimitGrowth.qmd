@@ -1,0 +1,319 @@
+## 6. Convergence, Divergence, and Classical Growth Models {#sec-sequences-limits-growth}
+
+Once we know how a sequence behaves over its first few terms, the next natural question is: **what happens in the long run as $n$ grows infinitely large ($n \to +\infty$)?** Does the sequence settle down toward a single target number, or does it grow without bound or oscillate forever?
+
+### Long-Term Behaviour: Convergence and Divergence
+
+To describe the long-term destiny of a sequence $(u_n)$, we examine its limit as $n \to +\infty$:
+
+::: {.block-definition}
+**Convergence and Divergence**
+
+* **Convergent Sequence:** A sequence $(u_n)$ is **convergent** if its terms approach a unique finite real number $L \in \mathbb{R}$ as $n$ grows arbitrarily large:
+  $$\lim_{n \to +\infty} u_n = L$$
+  The number $L$ is called the **limit** of the sequence.
+* **Divergent Sequence:** Any sequence that does **not** converge to a finite real number is called **divergent**. This happens in two ways:
+  * **Divergence to Infinity:** The terms grow without bound toward $+\infty$ or $-\infty$ (for example, $u_n = n^2 \to +\infty$).
+  * **Oscillation (No Limit):** The terms bounce back and forth without ever settling on a single value (for example, $u_n = (-1)^n$).
+:::
+
+```{=html}
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px;">
+    VISUALIZING LONG-TERM DESTINY: CONVERGENCE VS. DIVERGENCE
+  </div>
+  <svg viewBox="0 0 440 148" width="100%" style="max-width: 520px; font-family: sans-serif; overflow: visible;">
+    <!-- LEFT PANEL: CONVERGENT -->
+    <g transform="translate(15, 10)">
+      <text x="90" y="8" fill="#10b981" font-size="9.5" font-weight="bold" text-anchor="middle">CONVERGENT (lim uₙ = L)</text>
+      <line x1="15" y1="110" x2="180" y2="110" stroke="#64748b" stroke-width="1.2"/>
+      <text x="185" y="113" fill="#94a3b8" font-size="9" font-weight="bold">n</text>
+      <line x1="15" y1="18" x2="15" y2="114" stroke="#64748b" stroke-width="1.2"/>
+
+      <!-- Target Limit Line L -->
+      <line x1="15" y1="56" x2="178" y2="56" stroke="#10b981" stroke-width="1.6" stroke-dasharray="4,3"/>
+      <text x="9" y="59" fill="#10b981" font-size="9.5" font-weight="bold" text-anchor="end">L</text>
+
+      <!-- Converging Points -->
+      <circle cx="30" cy="24" r="3.8" fill="#06b6d4" stroke="#090d16" stroke-width="1.1"/>
+      <circle cx="52" cy="82" r="3.8" fill="#06b6d4" stroke="#090d16" stroke-width="1.1"/>
+      <circle cx="74" cy="40" r="3.8" fill="#06b6d4" stroke="#090d16" stroke-width="1.1"/>
+      <circle cx="96" cy="67" r="3.8" fill="#06b6d4" stroke="#090d16" stroke-width="1.1"/>
+      <circle cx="118" cy="49" r="3.8" fill="#06b6d4" stroke="#090d16" stroke-width="1.1"/>
+      <circle cx="140" cy="60" r="3.8" fill="#06b6d4" stroke="#090d16" stroke-width="1.1"/>
+      <circle cx="162" cy="54" r="3.8" fill="#06b6d4" stroke="#090d16" stroke-width="1.1"/>
+      <text x="102" y="98" fill="#10b981" font-size="8.2" font-weight="bold" text-anchor="middle">Settles toward finite limit L</text>
+    </g>
+
+    <!-- RIGHT PANEL: DIVERGENT -->
+    <g transform="translate(230, 10)">
+      <text x="90" y="8" fill="#ef4444" font-size="9.5" font-weight="bold" text-anchor="middle">DIVERGENT (Escapes to +∞)</text>
+      <line x1="15" y1="110" x2="180" y2="110" stroke="#64748b" stroke-width="1.2"/>
+      <text x="185" y="113" fill="#94a3b8" font-size="9" font-weight="bold">n</text>
+      <line x1="15" y1="18" x2="15" y2="114" stroke="#64748b" stroke-width="1.2"/>
+
+      <!-- Diverging Points -->
+      <circle cx="30" cy="100" r="3.8" fill="#ef4444" stroke="#090d16" stroke-width="1.1"/>
+      <circle cx="55" cy="91" r="3.8" fill="#ef4444" stroke="#090d16" stroke-width="1.1"/>
+      <circle cx="80" cy="78" r="3.8" fill="#ef4444" stroke="#090d16" stroke-width="1.1"/>
+      <circle cx="105" cy="61" r="3.8" fill="#ef4444" stroke="#090d16" stroke-width="1.1"/>
+      <circle cx="130" cy="40" r="3.8" fill="#ef4444" stroke="#090d16" stroke-width="1.1"/>
+      <circle cx="155" cy="18" r="3.8" fill="#ef4444" stroke="#090d16" stroke-width="1.1"/>
+      <text x="115" y="96" fill="#ef4444" font-size="8.2" font-weight="bold" text-anchor="middle">Grows without bound</text>
+    </g>
+  </svg>
+</div>
+```
+
+::: {.block-example}
+**Example 1: Testing Convergence and Divergence**
+
+Determine whether each sequence converges (and find its limit $L$) or diverges:
+
+::: {.grid-3}
+1. $u_n = 5 + \dfrac{2}{n}$
+2. $v_n = 3n - 4$
+3. $w_n = (-1)^n \cdot 2$
+:::
+
+::: {.block-solution}
+**Solution Steps:**
+
+1. As $n \to +\infty$, the fraction $\dfrac{2}{n} \to 0$, so $\lim_{n \to +\infty} u_n = 5 + 0 = \mathbf{5}$. The sequence **converges** to $L = 5$.
+2. As $n \to +\infty$, $3n - 4 \to +\infty$. Because it grows without bound, $(v_n)$ **diverges** to $+\infty$.
+3. The terms alternate endlessly between $2$ and $-2$ without approaching a single number, so $(w_n)$ **diverges** by oscillation.
+:::
+:::
+
+### Two Classical Sequence Models
+
+Two fundamental types of sequences appear throughout algebra, finance, and science: **arithmetic sequences** (constant addition) and **geometric sequences** (constant multiplication).
+
+#### 1. Arithmetic Sequences (Linear Growth)
+
+An **arithmetic sequence** increases or decreases by adding a constant number $d$ (called the **common difference**) at every step:
+
+::: {.block-theorem}
+**Arithmetic Sequence Formulas**
+
+* **Recursive Formula:** $u_{n+1} = u_n + d$
+* **Explicit Formula (starting at $u_0$):** $u_n = u_0 + n \cdot d$
+* **Explicit Formula (starting at $u_1$):** $u_n = u_1 + (n - 1) \cdot d$
+* **Sum of the First $N$ Terms:**
+  $$S_N = \frac{\text{Number of Terms} \times (\text{First Term} + \text{Last Term})}{2}$$
+:::
+
+#### 2. Geometric Sequences (Exponential Growth & Decay)
+
+A **geometric sequence** grows or shrinks by multiplying by a constant factor $q$ (called the **common ratio**) at every step:
+
+::: {.block-theorem}
+**Geometric Sequence Formulas**
+
+* **Recursive Formula:** $u_{n+1} = u_n \cdot q$
+* **Explicit Formula (starting at $u_0$):** $u_n = u_0 \cdot q^n$
+* **Explicit Formula (starting at $u_1$):** $u_n = u_1 \cdot q^{n-1}$
+* **Sum of the First $N$ Terms ($q \neq 1$):**
+  $$S_N = \text{First Term} \times \frac{1 - q^N}{1 - q}$$
+* **Long-Term Limit Behaviour ($u_0 > 0$):**
+  * If $q > 1$: $u_n \to +\infty$ (**Diverges** by exponential growth).
+  * If $-1 < q < 1$: $u_n \to 0$ (**Converges** to $0$ by exponential decay).
+  * If $q \leq -1$: **Diverges** by alternating oscillation.
+:::
+
+```{=html}
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px; text-align: center;">
+    COMPARING GROWTH MODELS: ARITHMETIC (+d) VS. GEOMETRIC (×q)
+  </div>
+  <svg viewBox="-26 -116 315 148" width="100%" style="max-width: 460px; font-family: sans-serif; overflow: visible;">
+    <!-- Axes -->
+    <line x1="-6" y1="0" x2="225" y2="0" stroke="#64748b" stroke-width="1.3"/>
+    <text x="231" y="4" fill="#94a3b8" font-size="10" font-weight="bold">n</text>
+    <line x1="0" y1="-102" x2="0" y2="12" stroke="#64748b" stroke-width="1.3"/>
+    <text x="0" y="-106" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">uₙ</text>
+
+    <!-- X-Axis Step Ticks -->
+    <text x="25" y="13" fill="#64748b" font-size="8.5" text-anchor="middle">1</text>
+    <text x="70" y="13" fill="#64748b" font-size="8.5" text-anchor="middle">2</text>
+    <text x="115" y="13" fill="#64748b" font-size="8.5" text-anchor="middle">3</text>
+    <text x="160" y="13" fill="#64748b" font-size="8.5" text-anchor="middle">4</text>
+    <text x="205" y="13" fill="#64748b" font-size="8.5" text-anchor="middle">5</text>
+
+    <!-- Guide Curves -->
+    <line x1="25" y1="-16" x2="205" y2="-61" stroke="rgba(6, 182, 212, 0.35)" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <polyline points="25,-16 70,-25 115,-39 160,-61 205,-95" fill="none" stroke="rgba(168, 85, 247, 0.45)" stroke-width="1.6" stroke-dasharray="4,3"/>
+
+    <!-- Arithmetic Points (Linear: +11.25px per step) -->
+    <circle cx="25" cy="-16" r="4.2" fill="#06b6d4" stroke="#090d16" stroke-width="1.2"/>
+    <circle cx="70" cy="-27.25" r="4" fill="#06b6d4" stroke="#090d16" stroke-width="1.2"/>
+    <circle cx="115" cy="-38.5" r="4" fill="#06b6d4" stroke="#090d16" stroke-width="1.2"/>
+    <circle cx="160" cy="-49.75" r="4" fill="#06b6d4" stroke="#090d16" stroke-width="1.2"/>
+    <circle cx="205" cy="-61" r="4" fill="#06b6d4" stroke="#090d16" stroke-width="1.2"/>
+    <text x="213" y="-58" fill="#06b6d4" font-size="9" font-weight="bold">Arithmetic (+d)</text>
+
+    <!-- Geometric Points (Exact ×1.56 ratio: -16, -25, -39, -61, -95) -->
+    <circle cx="25" cy="-16" r="2.3" fill="#a855f7"/>
+    <circle cx="70" cy="-25" r="4" fill="#a855f7" stroke="#090d16" stroke-width="1.2"/>
+    <circle cx="115" cy="-39" r="4" fill="#a855f7" stroke="#090d16" stroke-width="1.2"/>
+    <circle cx="160" cy="-61" r="4" fill="#a855f7" stroke="#090d16" stroke-width="1.2"/>
+    <circle cx="205" cy="-95" r="4" fill="#a855f7" stroke="#090d16" stroke-width="1.2"/>
+    <text x="195" y="-101" fill="#a855f7" font-size="9" font-weight="bold" text-anchor="end">Geometric (×q)</text>
+  </svg>
+</div>
+```
+
+::: {.block-example}
+**Example 2: Arithmetic and Geometric Explicit Formulas**
+
+1. **Arithmetic:** An arithmetic sequence starts at $u_0 = 7$ with common difference $d = 3$. Find $u_{15}$ and the sum of the first $16$ terms ($u_0$ through $u_{15}$).
+2. **Geometric:** A geometric sequence starts at $v_0 = 80$ with common ratio $q = \dfrac{1}{2}$. Find $v_4$, the sum of the first $5$ terms ($v_0$ through $v_4$), and $\lim_{n \to +\infty} v_n$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+1. **Arithmetic Sequence:**
+   $$u_{15} = u_0 + 15d = 7 + 15(3) = 7 + 45 = \mathbf{52}$$
+   $$S_{16} = \frac{16 \times (u_0 + u_{15})}{2} = \frac{16 \times (7 + 52)}{2} = 8 \times 59 = \mathbf{472}$$
+2. **Geometric Sequence:**
+   $$v_4 = v_0 \cdot q^4 = 80 \cdot \left(\frac{1}{2}\right)^4 = \frac{80}{16} = \mathbf{5}$$
+   $$S_5 = 80 \cdot \frac{1 - (0.5)^5}{1 - 0.5} = 80 \cdot \frac{1 - 0.03125}{0.5} = 160 \times 0.96875 = \mathbf{155}$$
+   Because $-1 < q = 0.5 < 1$, the sequence **converges** with $\lim_{n \to +\infty} v_n = \mathbf{0}$.
+:::
+:::
+
+::: {.block-example}
+**Example 3: Comparing Linear vs. Exponential Growth**
+
+Two savings plans start with an initial deposit of $€1\,000$ at $n = 0$:
+
+* **Plan A (Arithmetic):** Adds a fixed $€150$ every year ($u_n = 1000 + 150n$).
+* **Plan B (Geometric):** Earns $8\%$ compound interest every year ($v_n = 1000 \cdot 1.08^n$).
+
+Compare both plans after $5$ years ($n = 5$) and after $20$ years ($n = 20$).
+
+::: {.block-solution}
+**Solution Steps:**
+
+* **After $5$ years ($n = 5$):**
+  * **Plan A:** $u_5 = 1000 + 150(5) = \mathbf{€1\,750}$
+  * **Plan B:** $v_5 = 1000 \cdot (1.08)^5 \approx \mathbf{€1\,469.33}$  
+  *(In the short term, linear addition is ahead.)*
+* **After $20$ years ($n = 20$):**
+  * **Plan A:** $u_{20} = 1000 + 150(20) = \mathbf{€4\,000}$
+  * **Plan B:** $v_{20} = 1000 \cdot (1.08)^{20} \approx \mathbf{€4\,660.96}$  
+  *(Over the long term, exponential growth overtakes linear growth rapidly.)*
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Determining Convergence and Divergence**
+
+State whether each sequence converges (and give its exact finite limit $L$) or diverges as $n \to +\infty$:
+
+::: {.grid-2}
+1. $u_n = 8 - \dfrac{5}{n}$
+2. $v_n = \dfrac{4n + 1}{n}$
+3. $a_n = 2n^2 - 7$
+4. $b_n = 3 + (-1)^n$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. **Converges** to $L = 8$
+2. **Converges** to $L = 4$ (since $\frac{4n+1}{n} = 4 + \frac{1}{n}$)
+3. **Diverges** to $+\infty$
+4. **Diverges** by oscillation (alternates between $4$ and $2$)
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Arithmetic Sequences and Sums**
+
+1. An arithmetic sequence has first term $u_0 = 12$ and common difference $d = -4$. Find $u_{10}$ and the sum $S_{11} = u_0 + u_1 + \dots + u_{10}$.
+2. An arithmetic sequence satisfies $u_1 = 5$ and $u_6 = 30$. Find the common difference $d$, the explicit formula for $u_n$, and the sum of the first $20$ terms ($u_1$ through $u_{20}$).
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $u_{10} = 12 + 10(-4) = -28$, and $S_{11} = \dfrac{11 \times (12 - 28)}{2} = -88$  
+2. $d = \dfrac{30 - 5}{6 - 1} = 5$, $u_n = 5 + 5(n - 1) = 5n$, $u_{20} = 100 \implies S_{20} = \dfrac{20 \times (5 + 100)}{2} = 1050$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Geometric Sequences, Sums, and Limits**
+
+1. A geometric sequence has $v_0 = 6$ and common ratio $q = 3$. Calculate $v_5$ and the sum of the first $6$ terms ($v_0$ through $v_5$).
+2. A geometric sequence has $w_0 = 243$ and common ratio $q = \dfrac{1}{3}$. Find $w_4$, the sum of the first $5$ terms ($w_0$ through $w_4$), and $\lim_{n \to +\infty} w_n$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $v_5 = 6 \cdot 3^5 = 1458$, and $S_6 = 6 \cdot \dfrac{1 - 3^6}{1 - 3} = 2184$  
+2. $w_4 = 243 \cdot \left(\dfrac{1}{3}\right)^4 = 3$, $S_5 = 243 \cdot \dfrac{1 - (1/3)^5}{1 - 1/3} = 363$, and $\lim_{n \to +\infty} w_n = 0$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Identifying Growth Models**
+
+For each sequence below, determine whether it is **arithmetic**, **geometric**, or **neither**, and write its explicit formula for $u_n$ ($n \geq 0$):
+
+::: {.grid-2}
+1. $4, \; 9, \; 14, \; 19, \; 24, \dots$
+2. $5, \; -10, \; 20, \; -40, \; 80, \dots$
+3. $100, \; 90, \; 81, \; 72.9, \; 65.61, \dots$
+4. $1, \; 2, \; 4, \; 7, \; 11, \dots$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. **Arithmetic** ($d = 5$): $u_n = 4 + 5n$
+2. **Geometric** ($q = -2$): $u_n = 5 \cdot (-2)^n$
+3. **Geometric** ($q = 0.9$): $u_n = 100 \cdot (0.9)^n$
+4. **Neither** (differences increase by $+1, +2, +3, +4$): $u_n = 1 + \dfrac{n(n+1)}{2}$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: [Advanced Challenge] Real-World Depreciation & Infinite Horizon**
+
+A laboratory buys a precision laser microscope for $€24\,000$. Each year, the equipment loses $15\%$ of its value from the previous year.
+
+1. Write the explicit geometric formula for the microscope's value $V_n$ after $n$ years ($n \geq 0$).
+2. Calculate its value after $6$ years (rounded to the nearest euro).
+3. Does the sequence $(V_n)$ converge or diverge as $n \to +\infty$? Interpret your mathematical limit in the context of the equipment's value.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Losing $15\%$ leaves $85\%$ each year ($q = 0.85$): $V_n = 24\,000 \cdot (0.85)^n$  
+2. $V_6 = 24\,000 \cdot (0.85)^6 \approx €9\,052$  
+3. Since $-1 < q = 0.85 < 1$, $(V_n)$ **converges** to $\lim_{n \to +\infty} V_n = €0$ (over many years, the resale value approaches zero).
+</div>
+</details>
+:::

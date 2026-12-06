@@ -20,7 +20,7 @@ When handed a raw derivative graph $f'(x)$, follow this two-step visual protocol
 ```{=html}
 <!-- 📊 INTERACTIVE GRAPHICAL SYNTHESIS LAB: f'(x) -> f(x) -->
 <div class="visual-wrapper">
-  <div style="color: var(--text-main); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px;">
     📊 INTERACTIVE LAB: TRANSLATING f'(x) INTO f(x)
   </div>
   <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; text-align: center;">
@@ -94,7 +94,7 @@ When handed a raw derivative graph $f'(x)$, follow this two-step visual protocol
     // Left Panel: Derivative f'(x) (center x=0 at px=95, y=0 at py=155, sx=34, sy=26)
     const lx0 = 95, ly0 = 155, lsx = 34, lsy = 26;
     let dPath = "";
-    for (let t = -1.6; t <= 3.6; t += 0.05) {
+    for (let t = -1.45; t <= 3.45; t += 0.05) {
       const px = (lx0 + t * lsx).toFixed(1);
       const py = (ly0 - df(t) * lsy).toFixed(1);
       dPath += (dPath === "" ? `M ${px} ${py}` : ` L ${px} ${py}`);

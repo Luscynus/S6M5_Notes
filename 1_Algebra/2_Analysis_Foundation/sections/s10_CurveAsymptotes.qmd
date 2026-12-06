@@ -27,7 +27,7 @@ Never assume every value that makes the denominator equal to zero creates a vert
 ```{=html}
 <!-- 📈 INTERACTIVE ASYMPTOTE & END-BEHAVIOR EXPLORER -->
 <div class="visual-wrapper">
-  <div style="color: var(--text-main); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px;">
     📈 INTERACTIVE LAB: VERTICAL &amp; HORIZONTAL ASYMPTOTES
   </div>
   <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; text-align: center;">

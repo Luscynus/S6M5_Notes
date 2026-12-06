@@ -30,7 +30,7 @@ The valid domain $\mathcal{D}_{f \circ g}$ cannot always be found just by lookin
 ```{=html}
 <!-- ⚙️ INTERACTIVE TWO-STAGE FUNCTION MACHINE CHAIN -->
 <div class="visual-wrapper">
-  <div style="color: var(--text-main); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px;">
     ⚙️ INTERACTIVE CHAIN: TEST THE COMPOSITE DOMAIN TRAP
   </div>
   <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; text-align: center;">
@@ -224,7 +224,7 @@ Never find the domain of $f^{-1}(x)$ just by looking at your final simplified fo
 
 ```{=html}
 <div class="visual-wrapper">
-  <div style="color: var(--text-main); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px;">
     🪞 INTERACTIVE MIRROR: SYMMETRY ACROSS y = x
   </div>
   <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; text-align: center;">

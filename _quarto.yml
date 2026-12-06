@@ -20,7 +20,7 @@ book:
         - 1_Algebra/3_Exp_Log_Functions/ch3_ExpLogCalculus.qmd
     - part: "Part II: Geometry"
       chapters:
-        - 2_Geometry/ch1_GeometryIntro.qmd
+        - 2_Geometry/1_Vectors/ch1_Vectors.qmd
     - part: "Part III: Stochastics"
       chapters:
         - 3_Stochastics/ch1_StochasticsIntro.qmd

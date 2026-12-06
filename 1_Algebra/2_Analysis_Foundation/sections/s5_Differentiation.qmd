@@ -20,7 +20,7 @@ If we lock our anchor point at $t = 1$ and try to find the skier's exact speed *
 ```{=html}
 <!-- 🎿 INTERACTIVE SECANT-TO-TANGENT LAB -->
 <div class="visual-wrapper">
-  <div style="color: var(--text-main); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px;">
     🎿 INTERACTIVE LAB: SHRINKING THE GAP (h → 0) ON f(t) = t²
   </div>
   <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; text-align: center;">
@@ -193,7 +193,7 @@ $$
 ```{=html}
 <!-- 📐 INTERACTIVE TANGENT LINE EXPLORER -->
 <div class="visual-wrapper">
-  <div style="color: var(--text-main); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px;">
     📐 INTERACTIVE TANGENT LAB: SLIDING ALONG f(x) = 0.25x²
   </div>
   <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; text-align: center;">

@@ -1,0 +1,371 @@
+## 2. The Complex Plane and Complex Conjugates {#sec-complex-geometry-conjugate}
+
+By treating the real part $\operatorname{Re}(z)$ and the imaginary part $\operatorname{Im}(z)$ of a complex number $z = a + bi$ as a coordinate pair $(a, b)$, we can represent complex numbers on a two-dimensional plane. This geometric grid is called the **Complex Plane** (or **Argand Diagram**).
+
+### The Argand Diagram
+
+In the Complex Plane, the horizontal axis represents the **Real Axis** ($\operatorname{Re}$), and the vertical axis represents the **Imaginary Axis** ($\operatorname{Im}$). Every complex number corresponds to a specific point or vector drawn from the origin:
+
+```{=html}
+<!-- 🪞 INTERACTIVE ARGAND PLANE & COMPLEX CONJUGATE LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    🪞 INTERACTIVE LAB: ARGAND PLANE &amp; COMPLEX CONJUGATE REFLECTION
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Adjust <strong style="color: var(--neon-green);">a = Re(z)</strong> and <strong style="color: var(--neon-cyan);">b = Im(z)</strong> to see how <strong style="color: var(--neon-cyan);">z = a + bi</strong> reflects across the real axis into <strong style="color: #a855f7;">z̄ = a − bi</strong>.
+  </div>
+
+  <!-- Preset Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px;">
+    <button class="c1-s2-btn" data-a="3" data-b="2" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">z = 3 + 2i</button>
+    <button class="c1-s2-btn" data-a="-2" data-b="3" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">z = −2 + 3i</button>
+    <button class="c1-s2-btn" data-a="-3" data-b="-2" style="background: #1e293b; color: #f59e0b; border: 1px solid #f59e0b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">z = −3 − 2i</button>
+    <button class="c1-s2-btn" data-a="0" data-b="3" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">z = 3i (Pure Im)</button>
+    <button class="c1-s2-btn" data-a="4" data-b="0" style="background: #1e293b; color: #94a3b8; border: 1px solid #64748b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">z = 4 (Real)</button>
+  </div>
+
+  <!-- Dual Sliders & Readout Badges -->
+  <div style="width: 100%; max-width: 480px; margin: 0 auto 10px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 8px; flex-wrap: wrap;">
+      <span id="c1-s2-zout" class="readout-badge" style="color: var(--neon-cyan);">z = 3 + 2i</span>
+      <span id="c1-s2-zbout" class="readout-badge" style="color: #a855f7;">z̄ = 3 − 2i</span>
+      <span id="c1-s2-prodout" class="readout-badge" style="color: var(--neon-green);">z · z̄ = 13</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+      <div>
+        <div style="display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--text-muted); margin-bottom: 3px;">
+          <span>Real part <strong style="color: var(--neon-green);">a</strong></span>
+          <span id="c1-s2-albl" style="color: var(--neon-green); font-weight: 700;">3</span>
+        </div>
+        <input id="c1-s2-aslider" class="slider-control" type="range" min="-4" max="4" step="1" value="3" />
+      </div>
+      <div>
+        <div style="display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--text-muted); margin-bottom: 3px;">
+          <span>Imaginary part <strong style="color: var(--neon-cyan);">b</strong></span>
+          <span id="c1-s2-blbl" style="color: var(--neon-cyan); font-weight: 700;">2</span>
+        </div>
+        <input id="c1-s2-bslider" class="slider-control" type="range" min="-4" max="4" step="1" value="2" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Argand SVG -->
+  <svg id="c1-s2-svg" viewBox="-145 -125 290 250" width="100%" style="max-width: 390px; font-family: sans-serif; overflow: visible;"></svg>
+
+  <!-- Live Insight Footer -->
+  <div id="c1-s2-status" style="margin-top: 8px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 1.5em;"></div>
+</div>
+
+<script>
+(function() {
+  const aSlider = document.getElementById("c1-s2-aslider");
+  const bSlider = document.getElementById("c1-s2-bslider");
+  const aLbl = document.getElementById("c1-s2-albl");
+  const bLbl = document.getElementById("c1-s2-blbl");
+  const zOut = document.getElementById("c1-s2-zout");
+  const zbOut = document.getElementById("c1-s2-zbout");
+  const prodOut = document.getElementById("c1-s2-prodout");
+  const svg = document.getElementById("c1-s2-svg");
+  const statusEl = document.getElementById("c1-s2-status");
+  const btns = document.querySelectorAll(".c1-s2-btn");
+
+  const step = 24; // 24px per unit (-4..4 fits cleanly inside ±96px)
+
+  function fmtComplex(a, b) {
+    const aStr = a < 0 ? `−${Math.abs(a)}` : `${a}`;
+    if (b === 0) return aStr;
+    const absB = Math.abs(b) === 1 ? "" : `${Math.abs(b)}`;
+    if (a === 0) return b < 0 ? `−${absB}i` : `${absB}i`;
+    return b < 0 ? `${aStr} − ${absB}i` : `${aStr} + ${absB}i`;
+  }
+
+  function renderArgand() {
+    const a = parseInt(aSlider.value, 10);
+    const b = parseInt(bSlider.value, 10);
+    const prod = a * a + b * b;
+
+    aLbl.textContent = a < 0 ? `−${Math.abs(a)}` : `${a}`;
+    bLbl.textContent = b < 0 ? `−${Math.abs(b)}` : `${b}`;
+
+    const zStr = fmtComplex(a, b);
+    const zbStr = fmtComplex(a, -b);
+
+    zOut.textContent = `z = ${zStr}`;
+    zbOut.textContent = `z̄ = ${zbStr}`;
+    prodOut.textContent = `z · z̄ = ${prod}`;
+
+    if (b === 0) {
+      statusEl.style.color = "#10b981";
+      statusEl.textContent = `✅ Real Number (b = 0): z lies directly on the Real axis, so z̄ = z = ${zStr}.`;
+    } else if (a === 0) {
+      statusEl.style.color = "#a855f7";
+      statusEl.textContent = `✅ Purely Imaginary (a = 0): z̄ = −z = ${zbStr}, and z · z̄ = (${b})² = ${prod}.`;
+    } else {
+      statusEl.style.color = "#06b6d4";
+      statusEl.textContent = `✅ Mirror Symmetry: z and z̄ share Re = ${a < 0 ? "−" + Math.abs(a) : a} with opposite Im signs → z · z̄ = (${a})² + (${b})² = ${prod}.`;
+    }
+
+    const px = a * step;
+    const pyZ = -b * step;
+    const pyZb = b * step;
+
+    // Smart label positioning to prevent overlap near axes or when b = 0
+    const zAnchor = a >= 0 ? "start" : "end";
+    const dxLabel = a >= 0 ? 8 : -8;
+    const dyZ = b === 0 ? -10 : (b > 0 ? -6 : 13);
+    const dyZb = b === 0 ? 15 : (-b > 0 ? -6 : 13);
+
+    svg.innerHTML = `
+      <defs>
+        <pattern id="c1-s2-igrid" width="24" height="24" patternUnits="userSpaceOnUse" x="-96" y="-96">
+          <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+        </pattern>
+        <marker id="c1-s2-ac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#06b6d4"/>
+        </marker>
+        <marker id="c1-s2-ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7"/>
+        </marker>
+      </defs>
+
+      <!-- 8x8 Unit Grid (-4 to 4) -->
+      <rect x="-96" y="-96" width="192" height="192" fill="url(#c1-s2-igrid)" />
+
+      <!-- Real and Imaginary Axes -->
+      <line x1="-106" y1="0" x2="108" y2="0" stroke="#64748b" stroke-width="1.3"/>
+      <text x="114" y="4" fill="#10b981" font-size="10.5" font-weight="bold">Re</text>
+
+      <line x1="0" y1="-106" x2="0" y2="108" stroke="#64748b" stroke-width="1.3"/>
+      <text x="0" y="-112" fill="#a855f7" font-size="10.5" font-weight="bold" text-anchor="middle">Im</text>
+
+      <!-- Axis Unit Markers (-4, -2, 2, 4) -->
+      <text x="-96" y="12" fill="#64748b" font-size="8.5" text-anchor="middle">−4</text>
+      <text x="-48" y="12" fill="#64748b" font-size="8.5" text-anchor="middle">−2</text>
+      <text x="48" y="12" fill="#64748b" font-size="8.5" text-anchor="middle">2</text>
+      <text x="96" y="12" fill="#64748b" font-size="8.5" text-anchor="middle">4</text>
+
+      <text x="-6" y="-93" fill="#64748b" font-size="8.5" text-anchor="end">4</text>
+      <text x="-6" y="-45" fill="#64748b" font-size="8.5" text-anchor="end">2</text>
+      <text x="-6" y="51" fill="#64748b" font-size="8.5" text-anchor="end">−2</text>
+      <text x="-6" y="99" fill="#64748b" font-size="8.5" text-anchor="end">−4</text>
+
+      <!-- Dashed Reflection & Projection Lines -->
+      ${b !== 0 ? `<line x1="${px}" y1="${pyZ}" x2="${px}" y2="${pyZb}" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>` : ""}
+      ${a !== 0 && b !== 0 ? `
+        <line x1="0" y1="${pyZ}" x2="${px}" y2="${pyZ}" stroke="rgba(6, 182, 212, 0.45)" stroke-width="1.1" stroke-dasharray="3,3"/>
+        <line x1="0" y1="${pyZb}" x2="${px}" y2="${pyZb}" stroke="rgba(168, 85, 247, 0.45)" stroke-width="1.1" stroke-dasharray="3,3"/>
+      ` : ""}
+
+      <!-- Vectors from Origin (if non-zero) -->
+      ${(a !== 0 || b !== 0) ? `
+        <line x1="0" y1="0" x2="${px}" y2="${pyZb}" stroke="#a855f7" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#c1-s2-ap)"/>
+        <line x1="0" y1="0" x2="${px}" y2="${pyZ}" stroke="#06b6d4" stroke-width="2.4" marker-end="url(#c1-s2-ac)"/>
+      ` : ""}
+
+      <!-- Conjugate Point z_bar -->
+      <circle cx="${px}" cy="${pyZb}" r="4.8" fill="#a855f7" stroke="#090d16" stroke-width="1.4"/>
+      ${b !== 0 ? `<text x="${px + dxLabel}" y="${pyZb + dyZb}" fill="#a855f7" font-size="10" font-weight="bold" text-anchor="${zAnchor}">z̄ = ${zbStr}</text>` : ""}
+
+      <!-- Primary Point z -->
+      <circle cx="${px}" cy="${pyZ}" r="5.2" fill="#06b6d4" stroke="#090d16" stroke-width="1.5"/>
+      <text x="${px + dxLabel}" y="${pyZ + dyZ}" fill="#06b6d4" font-size="10.5" font-weight="bold" text-anchor="${zAnchor}">${b === 0 ? `z = z̄ = ${zStr}` : `z = ${zStr}`}</text>
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      aSlider.value = btn.getAttribute("data-a");
+      bSlider.value = btn.getAttribute("data-b");
+      renderArgand();
+    });
+  });
+
+  aSlider.addEventListener("input", renderArgand);
+  bSlider.addEventListener("input", renderArgand);
+  renderArgand();
+})();
+</script>
+````
+
+### The Complex Conjugate
+
+The **complex conjugate** of a number $z = a + bi$ is written as $\bar{z}$ and is found by changing the sign of its imaginary part:
+
+::: {.block-definition}
+**The Complex Conjugate Definition**
+$$
+z = a + bi \implies \bar{z} = a - bi
+$$
+:::
+
+Geometrically, finding the complex conjugate reflects the point across the horizontal real axis, as shown in the Argand diagram above.
+
+#### Properties of the Complex Conjugate
+
+When a complex number is multiplied by its own conjugate, the imaginary parts cancel out completely, resulting in a non-negative real number:
+
+::: {.block-theorem}
+**Multiplying a Complex Number by its Conjugate**
+$$
+z \cdot \bar{z} = (a + bi)(a - bi) = a^2 - (bi)^2 = a^2 - b^2i^2 = a^2 + b^2
+$$
+:::
+
+::: {.block-example}
+**Example 1: Conjugates and Conjugate Products**
+
+Given the complex numbers $z_1 = 4 + 3i$ and $z_2 = -2 - 5i$, find their conjugates and calculate the products $z_1 \cdot \bar{z}_1$ and $z_2 \cdot \bar{z}_2$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Find the complex conjugates**  
+Change the sign of the imaginary part for each complex number:
+$$
+\bar{z}_1 = \mathbf{4 - 3i} \qquad \text{and} \qquad \bar{z}_2 = \mathbf{-2 + 5i}
+$$
+
+**Step 2: Multiply each number by its conjugate**  
+Apply the rule $z \cdot \bar{z} = a^2 + b^2$ to find each final real number:
+
+* For $z_1$: $z_1 \cdot \bar{z}_1 = 4^2 + 3^2 = 16 + 9 = \mathbf{25}$
+* For $z_2$: $z_2 \cdot \bar{z}_2 = (-2)^2 + (-5)^2 = 4 + 25 = \mathbf{29}$
+:::
+:::
+
+### Division of Complex Numbers
+
+Dividing by a complex number written as a fraction $\left(\dfrac{z_1}{z_2}\right)$ requires changing the denominator into a real number. This process is achieved by **multiplying** both the numerator and the denominator by the complex conjugate of the denominator:
+
+::: {.block-theorem}
+**Division of Complex Numbers**
+$$
+\frac{a + bi}{c + di} = \frac{(a + bi)(c - di)}{(c + di)(c - di)} = \frac{(ac + bd) + (bc - ad)i}{c^2 + d^2}
+$$
+:::
+
+::: {.block-example}
+**Example 2: Dividing Complex Numbers**
+
+Simplify the fraction completely, writing the final answer in standard Cartesian form:
+$$
+z = \frac{2 + 5i}{3 - i}
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Multiply top and bottom by the conjugate of the denominator**  
+The conjugate of the denominator $3 - i$ is $\bar{z}_{\text{den}} = 3 + i$. Multiply both numerator and denominator by $3 + i$ to remove $i$ from the bottom:
+$$
+z = \frac{(2 + 5i)(3 + i)}{(3 - i)(3 + i)}
+$$
+
+**Step 2: Expand the brackets and simplify**  
+Expand the numerator, simplify the denominator using $c^2 + d^2$, and substitute $i^2 = -1$:
+$$
+z = \frac{2(3) + 2(i) + 5i(3) + 5i(i)}{3^2 + (-1)^2} = \frac{6 + 2i + 15i + 5i^2}{9 + 1} = \frac{1 + 17i}{10} = \mathbf{\frac{1}{10} + \frac{17}{10}i}
+$$
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Argand Diagram Plotting & Conjugates**
+
+Plot the following complex numbers on a single Argand Diagram. Then, find their complex conjugates $\bar{z}$ and plot those points as well:
+
+::: {.grid-2}
+1. $z_1 = 3 + 4i$
+2. $z_2 = -2 + i$
+3. $z_3 = -4 - 3i$
+4. $z_4 = 2 - 5i$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $\bar{z}_1 = 3 - 4i$
+2. $\bar{z}_2 = -2 - i$
+3. $\bar{z}_3 = -4 + 3i$
+4. $\bar{z}_4 = 2 + 5i$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Conjugate Products**
+
+For each given complex number $z$, write down its conjugate $\bar{z}$ and compute the real number product $z \cdot \bar{z}$:
+
+::: {.grid-2}
+1. $z = 5 - 12i$
+2. $z = -3 + 7i$
+3. $z = 6i$
+4. $z = -4$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $\bar{z} = 5 + 12i, \quad z \cdot \bar{z} = 169$
+2. $\bar{z} = -3 - 7i, \quad z \cdot \bar{z} = 58$
+3. $\bar{z} = -6i, \quad z \cdot \bar{z} = 36$
+4. $\bar{z} = -4, \quad z \cdot \bar{z} = 16$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Division in Cartesian Form**
+
+Write each complex fraction in standard Cartesian form $a + bi$ by multiplying the numerator and denominator by the conjugate of the denominator:
+
+::: {.grid-2}
+1. $\dfrac{3 + 4i}{1 - 2i}$
+2. $\dfrac{5}{2 + i}$
+3. $\dfrac{1 - i}{1 + i}$
+4. $\dfrac{4 - 3i}{2i}$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $-1 + 2i$
+2. $2 - i$
+3. $-i$
+4. $-\dfrac{3}{2} - 2i$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Combining Division and Addition**
+
+Simplify the complex expression completely, writing your final answer in Cartesian form:
+$$
+z = \frac{1 + 3i}{1 - i} + \frac{2 - i}{2 + i}
+$$
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+$\dfrac{-2 + 4i}{2} + \dfrac{3 - 4i}{5} = (-1 + 2i) + \left(\dfrac{3}{5} - \dfrac{4}{5}i\right) = -\dfrac{2}{5} + \dfrac{6}{5}i$
+</div>
+</details>
+:::

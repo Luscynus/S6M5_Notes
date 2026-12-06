@@ -187,7 +187,7 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../2_Geometry/ch1_GeometryIntro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Geometry Introduction</span></a>
+  <a href="../../2_Geometry/1_Vectors/ch1_Vectors.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Vectors</span></a>
   </div>
 </li>
       </ul>
@@ -237,14 +237,1995 @@ window.Quarto = {
     <h2 id="toc-title">Chapter Contents</h2>
    
   <ul>
-  <li><a href="#sec-analysis-functions" id="toc-sec-analysis-functions">1. Introduction to Functions, Domain and Range</a></li>
+  <li><a href="#sec-complex-foundations" id="toc-sec-complex-foundations">1. Introduction to Complex Numbers and Cartesian Form</a></li>
+  <li><a href="#sec-complex-geometry-conjugate" id="toc-sec-complex-geometry-conjugate">2. The Complex Plane and Complex Conjugates</a></li>
+  <li><a href="#sec-complex-quadratics" id="toc-sec-complex-quadratics">3. Quadratic Equations with Complex Solutions</a></li>
+  <li><a href="#sec-sequences-foundations" id="toc-sec-sequences-foundations">4. Introduction to Number Sequences</a></li>
+  <li><a href="#sec-sequences-behaviours" id="toc-sec-sequences-behaviours">5. Behaviours of Sequences</a></li>
+  <li><a href="#sec-sequences-limits-growth" id="toc-sec-sequences-limits-growth">6. Convergence, Divergence, and Classical Growth Models</a></li>
+  <li><a href="#sec-sequences-sandwich-recursive" id="toc-sec-sequences-sandwich-recursive">7. The Squeeze Theorem and Recursive Sequences</a></li>
   </ul>
 </nav>
-<section id="sec-analysis-functions" class="level2">
-<h2 class="anchored" data-anchor-id="sec-analysis-functions">1. Introduction to Functions, Domain and Range</h2>
-<p>We begin our calculus module by studying the basic properties of functions. A function <span class="math inline">\(f\)</span> is a mathematical rule that links each element <span class="math inline">\(x\)</span> from a starting set, called the <span class="kw-inline">Domain</span> (<span class="math inline">\(\mathcal{D}_f\)</span>), to exactly one element <span class="math inline">\(y\)</span> inside a final set, called the <span class="kw-inline">Range</span> (<span class="math inline">\(\mathcal{R}_f\)</span>). This is represented as:</p>
+<section id="sec-complex-foundations" class="level2">
+<h2 class="anchored" data-anchor-id="sec-complex-foundations">1. Introduction to Complex Numbers and Cartesian Form</h2>
+<p>The system of real numbers <span class="math inline">\((\mathbb{R})\)</span> cannot find the square root of a negative number, leaving equations like <span class="math inline">\(x^2 + 1 = 0\)</span> with no real solutions. To solve this problem, we extend the real numbers into a new set called <strong>Complex Numbers</strong> (<span class="math inline">\(\mathbb{C}\)</span>) by defining the imaginary unit <span class="math inline">\(i\)</span>, which satisfies the following definition:</p>
+<div class="block-definition">
+<p><strong>The Imaginary Unit Definition</strong> <span class="math display">\[
+i = \sqrt{-1} \qquad \text{or} \qquad i^2 = -1
+\]</span></p>
+</div>
+<p>This extension includes all our previous types of numbers in a clear nested order: <span class="math display">\[
+\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R} \subset \mathbb{C}
+\]</span></p>
+<section id="the-cartesian-form" class="level3">
+<h3 class="anchored" data-anchor-id="the-cartesian-form">The Cartesian Form</h3>
+<p>Every complex number <span class="math inline">\(z \in \mathbb{C}\)</span> can be written in <strong>Cartesian form</strong> (or standard form) as a combination of a real part and an imaginary part:</p>
+<div class="block-definition">
+<p><strong>The Definition of Cartesian Form</strong> <span class="math display">\[
+\mathbb{C} = \big\{ z = a + bi \;\big|\; a, b \in \mathbb{R} \big\}
+\]</span></p>
+<ul>
+<li><strong>Real Part:</strong> <span class="math inline">\(a = \operatorname{Re}(z)\)</span> is the real component of <span class="math inline">\(z\)</span>.</li>
+<li><strong>Imaginary Part:</strong> <span class="math inline">\(b = \operatorname{Im}(z)\)</span> is the imaginary component of <span class="math inline">\(z\)</span>.</li>
+<li><strong>Purely Imaginary Number:</strong> When <span class="math inline">\(\operatorname{Re}(z) = 0\)</span> and <span class="math inline">\(\operatorname{Im}(z) \neq 0\)</span> (e.g., <span class="math inline">\(z = 4i\)</span>).</li>
+<li><strong>Real Number:</strong> When <span class="math inline">\(\operatorname{Im}(z) = 0\)</span> (e.g., <span class="math inline">\(z = -5\)</span>).</li>
+</ul>
+</div>
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px;">
+    ANATOMY OF A COMPLEX NUMBER: z = a + bi
+  </div>
+  <svg viewbox="-170 -95 340 165" width="100%" style="max-width: 440px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="c1-s1-grid" width="24" height="24" patternunits="userSpaceOnUse">
+        <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"></path>
+      </pattern>
+    </defs>
+    <rect x="-144" y="-76" width="288" height="128" fill="url(#c1-s1-grid)"></rect>
+
+    <!-- Axes -->
+    <line x1="-144" y1="24" x2="144" y2="24" stroke="#64748b" stroke-width="1.3"></line>
+    <text x="150" y="28" fill="#10b981" font-size="10" font-weight="bold">Re(z)</text>
+
+    <line x1="-48" y1="-76" x2="-48" y2="52" stroke="#64748b" stroke-width="1.3"></line>
+    <text x="-48" y="-82" fill="#a855f7" font-size="10" font-weight="bold" text-anchor="middle">Im(z)</text>
+
+    <!-- Dashed projection lines for z = a + bi at (72, -48) -->
+    <line x1="72" y1="-48" x2="72" y2="24" stroke="#10b981" stroke-width="1.6" stroke-dasharray="4,3"></line>
+    <line x1="-48" y1="-48" x2="72" y2="-48" stroke="#a855f7" stroke-width="1.6" stroke-dasharray="4,3"></line>
+
+    <!-- Origin to z vector -->
+    <line x1="-48" y1="24" x2="72" y2="-48" stroke="#06b6d4" stroke-width="2.4"></line>
+
+    <!-- Component Labels -->
+    <text x="72" y="39" fill="#10b981" font-size="10.5" font-weight="bold" text-anchor="middle">a = Re(z)</text>
+    <text x="-56" y="-44" fill="#a855f7" font-size="10.5" font-weight="bold" text-anchor="end">b = Im(z)</text>
+
+    <!-- Point z = a + bi -->
+    <circle cx="72" cy="-48" r="5" fill="#06b6d4" stroke="#090d16" stroke-width="1.5"></circle>
+    <text x="82" y="-52" fill="#06b6d4" font-size="11" font-weight="bold">z = a + bi</text>
+  </svg>
+</div>
+<div class="block-attention">
+<p><strong>🚨 Common Trap: The Imaginary Part is a Real Number</strong></p>
+<p>When finding the imaginary part <span class="math inline">\(\operatorname{Im}(z)\)</span> of a complex number like <span class="math inline">\(z = 3 + 5i\)</span>, the answer is just the real number <strong><span class="math inline">\(5\)</span></strong>, <strong>not <span class="math inline">\(5i\)</span></strong>. Including the letter <span class="math inline">\(i\)</span> in your answer is a common mistake that will cause errors in your later calculations.</p>
+</div>
+<div class="block-example">
+<p><strong>Example 1: Identifying Real and Imaginary Parts</strong></p>
+<p>Find the real and imaginary parts for each of the given complex numbers:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(z = 3 + 5i\)</span></li>
+<li><span class="math inline">\(z = -2i\)</span></li>
+<li><span class="math inline">\(z = \sqrt{2}\)</span></li>
+</ol>
+</div>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<ol type="1">
+<li><span class="math inline">\(\operatorname{Re}(z) = \mathbf{3} \qquad \text{and} \qquad \operatorname{Im}(z) = \mathbf{5}\)</span></li>
+<li><span class="math inline">\(\operatorname{Re}(z) = \mathbf{0} \qquad \text{and} \qquad \operatorname{Im}(z) = \mathbf{-2} \quad (\text{Purely Imaginary})\)</span></li>
+<li><span class="math inline">\(\operatorname{Re}(z) = \mathbf{\sqrt{2}} \quad \text{and} \qquad \operatorname{Im}(z) = \mathbf{0} \quad (\text{Real Number})\)</span></li>
+</ol>
+</div>
+</div>
+</section>
+<section id="operations-with-complex-numbers" class="level3">
+<h3 class="anchored" data-anchor-id="operations-with-complex-numbers">Operations with Complex Numbers</h3>
+<p>Arithmetic operations with complex numbers follow the standard rules of basic algebra (such as expanding brackets and collecting like terms), using the core fact that <span class="math inline">\(i^2 = -1\)</span>.</p>
+<section id="addition-and-subtraction" class="level4">
+<h4 class="anchored" data-anchor-id="addition-and-subtraction">Addition and Subtraction</h4>
+<p>To add or subtract complex numbers, group and combine the real parts together and the imaginary parts together:</p>
+<div class="block-theorem">
+<p><strong>Adding and Subtracting Complex Numbers</strong> <span class="math display">\[
+(a + bi) \pm (c + di) = (a \pm c) + (b \pm d)i
+\]</span></p>
+</div>
+<div class="block-example">
+<p><strong>Example 2: Adding and Subtracting Complex Numbers</strong></p>
+<p>Simplify each expression completely:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\((3 + 8i) + (5 - 6i)\)</span></li>
+<li><span class="math inline">\((5 - 4i) - (3 + 9i)\)</span></li>
+</ol>
+</div>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p>We expand the expressions by collecting the real terms and imaginary terms separately:</p>
+<ol type="1">
+<li><span class="math inline">\((3 + 8i) + (5 - 6i) = (3 + 5) + (8 - 6)i = \mathbf{8 + 2i}\)</span></li>
+<li><span class="math inline">\((5 - 4i) - (3 + 9i) = (5 - 3) + (-4 - 9)i = \mathbf{2 - 13i}\)</span></li>
+</ol>
+</div>
+</div>
+</section>
+<section id="cyclic-powers-of-i" class="level4">
+<h4 class="anchored" data-anchor-id="cyclic-powers-of-i">Cyclic Powers of <span class="math inline">\(i\)</span></h4>
+<p>Because <span class="math inline">\(i^2 = -1\)</span>, higher integer powers of <span class="math inline">\(i\)</span> repeat in a clean cycle of four every time you multiply by <span class="math inline">\(i\)</span> (a <span class="math inline">\(90^\circ\)</span> counter-clockwise rotation): <span class="math display">\[
+i^1 = i, \qquad i^2 = -1, \qquad i^3 = i^2 \cdot i = -i, \qquad i^4 = (i^2)^2 = (-1)^2 = 1
+\]</span></p>
+<p>To simplify any higher power <span class="math inline">\(i^n\)</span>, divide the exponent <span class="math inline">\(n\)</span> by <span class="math inline">\(4\)</span> and keep only the remainder <span class="math inline">\(r \in \{0, 1, 2, 3\}\)</span> (since <span class="math inline">\(i^4 = 1\)</span>, every multiple of <span class="math inline">\(4\)</span> cancels out: <span class="math inline">\(i^{4k + r} = i^r\)</span>).</p>
+<!-- 🔄 INTERACTIVE CYCLIC POWERS OF i EXPLORER -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    🔄 INTERACTIVE LAB: CYCLIC POWERS OF i (90° ROTATION CYCLE)
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 540px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Slide the exponent <strong style="color: var(--neon-amber);">n</strong> to rotate around the unit circle in <strong style="color: var(--neon-cyan);">90° counter-clockwise steps</strong> and see how dividing <strong style="color: var(--neon-amber);">n</strong> by 4 leaves remainder <strong style="color: var(--neon-green);">r</strong>.
+  </div>
+
+  <!-- Preset Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px;">
+    <button class="c1-s1-ibtn" data-n="1" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">n = 1 (i)</button>
+    <button class="c1-s1-ibtn" data-n="2" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">n = 2 (−1)</button>
+    <button class="c1-s1-ibtn" data-n="3" style="background: #1e293b; color: #f59e0b; border: 1px solid #f59e0b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">n = 3 (−i)</button>
+    <button class="c1-s1-ibtn" data-n="4" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">n = 4 (1)</button>
+  </div>
+
+  <!-- Slider & Readout Badges -->
+  <div style="width: 100%; max-width: 460px; margin: 0 auto 10px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="c1-s1-nout" class="readout-badge" style="color: var(--neon-amber);">Exponent n = 1</span>
+      <span id="c1-s1-divout" class="readout-badge" style="color: var(--neon-cyan);">1 = 4(0) + 1</span>
+      <span id="c1-s1-valout" class="readout-badge" style="color: var(--neon-green);">i¹ = i</span>
+    </div>
+    <input id="c1-s1-islider" class="slider-control" type="range" min="0" max="25" step="1" value="1">
+  </div>
+
+  <!-- Interactive Unit Circle SVG -->
+  <svg id="c1-s1-isvg" viewbox="-135 -100 270 200" width="100%" style="max-width: 340px; font-family: sans-serif; overflow: visible;"></svg>
+
+  <!-- Live Breakdown Footer -->
+  <div id="c1-s1-istatus" style="margin-top: 8px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 1.5em;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("c1-s1-islider");
+  const nOut = document.getElementById("c1-s1-nout");
+  const divOut = document.getElementById("c1-s1-divout");
+  const valOut = document.getElementById("c1-s1-valout");
+  const svg = document.getElementById("c1-s1-isvg");
+  const statusEl = document.getElementById("c1-s1-istatus");
+  const btns = document.querySelectorAll(".c1-s1-ibtn");
+
+  const states = [
+    { r: 0, label: "1",   baseLabel: "i⁰ = i⁴ = 1", cx: 58,  cy: 0,   color: "#10b981", angle: 0 },
+    { r: 1, label: "i",   baseLabel: "i¹ = i",      cx: 0,   cy: -58, color: "#06b6d4", angle: 90 },
+    { r: 2, label: "−1",  baseLabel: "i² = −1",     cx: -58, cy: 0,   color: "#a855f7", angle: 180 },
+    { r: 3, label: "−i",  baseLabel: "i³ = −i",     cx: 0,   cy: 58,  color: "#f59e0b", angle: 270 }
+  ];
+
+  function renderCycle() {
+    const n = parseInt(slider.value, 10);
+    const k = Math.floor(n / 4);
+    const r = n % 4;
+    const st = states[r];
+
+    nOut.textContent = `Exponent n = ${n}`;
+    divOut.textContent = `${n} = 4(${k}) + ${r}`;
+    valOut.style.color = st.color;
+    valOut.textContent = `i^${n} = ${st.label}`;
+
+    statusEl.style.color = st.color;
+    statusEl.textContent = k === 0
+      ? `✅ Base rotation (${st.angle}°): ${st.baseLabel}`
+      : `✅ ${k} full 360° turn${k > 1 ? "s" : ""} (i⁴ = 1) + remainder r = ${r} → i^${n} = i^${r} = ${st.label}`;
+
+    const nodesHtml = states.map(s => {
+      const active = s.r === r;
+      const rad = active ? 7 : 4.2;
+      const opacity = active ? "1" : "0.45";
+      let tx = s.cx, ty = s.cy, anchor = "middle";
+      if (s.r === 0) { tx = 74; ty = 4; anchor = "start"; }
+      if (s.r === 1) { tx = 0; ty = -75; anchor = "middle"; }
+      if (s.r === 2) { tx = -74; ty = 4; anchor = "end"; }
+      if (s.r === 3) { tx = 0; ty = 83; anchor = "middle"; }
+
+      return `
+        <circle cx="${s.cx}" cy="${s.cy}" r="${rad}" fill="${s.color}" fill-opacity="${opacity}" stroke="#090d16" stroke-width="1.5"/>
+        ${active ? `<circle cx="\${s.cx}" cy="\({s.cy}" r="11" fill="none" stroke="\){s.color}" stroke-width="1.4" stroke-dasharray="3,2"/>` : ""}
+        <text x="${tx}" y="${ty}" fill="${s.color}" fill-opacity="${active ? "1" : "0.55"}" font-size="${active ? "11" : "9.5"}" font-weight="bold" text-anchor="${anchor}">${s.baseLabel}</text>
+      `;
+    }).join("");
+
+    svg.innerHTML = `
+      <circle cx="0" cy="0" r="58" fill="none" stroke="rgba(6, 182, 212, 0.25)" stroke-width="1.6" stroke-dasharray="4,3"/>
+      <line x1="-70" y1="0" x2="70" y2="0" stroke="#64748b" stroke-width="1.1"/>
+      <line x1="0" y1="-70" x2="0" y2="70" stroke="#64748b" stroke-width="1.1"/>
+
+      <!-- Active Vector from Origin -->
+      <line x1="0" y1="0" x2="${st.cx}" y2="${st.cy}" stroke="${st.color}" stroke-width="2.8" stroke-linecap="round"/>
+
+      ${nodesHtml}
+
+      <!-- Center Badge -->
+      <rect x="-26" y="-9" width="52" height="18" rx="4" fill="#0f172a" stroke="#334155" stroke-width="0.8"/>
+      <text x="0" y="3.5" fill="#e2e8f0" font-size="9" font-weight="bold" text-anchor="middle">i^${n} = ${st.label}</text>
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      slider.value = btn.getAttribute("data-n");
+      renderCycle();
+    });
+  });
+
+  slider.addEventListener("input", renderCycle);
+  renderCycle();
+})();
+</script>
+</section>
+<section id="multiplication" class="level4">
+<h4 class="anchored" data-anchor-id="multiplication">Multiplication</h4>
+<p>Multiplication is performed by expanding the brackets using the distributive method and then substituting <span class="math inline">\(i^2 = -1\)</span> to write the final answer in Cartesian form:</p>
+<div class="block-theorem">
+<p><strong>Multiplying Complex Numbers</strong> <span class="math display">\[
+(a + bi) \cdot (c + di) = (ac - bd) + (ad + bc)i
+\]</span></p>
+</div>
+<div class="block-example">
+<p><strong>Example 3: Multiplying Two Complex Numbers</strong></p>
+<p>Find the product of the complex numbers <span class="math inline">\(z_1 = 2 - 8i\)</span> and <span class="math inline">\(z_2 = -2 - 3i\)</span>.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p>We expand the multiplication by distributing the terms across the brackets, then evaluate <span class="math inline">\(i^2 = -1\)</span> and combine like terms to finish in standard form: <span class="math display">\[
+\begin{aligned}
+(2 - 8i) \cdot (-2 - 3i) &amp;= 2(-2) + 2(-3i) + (-8i)(-2) + (-8i)(-3i) \\
+&amp;= -4 - 6i + 16i + 24i^2 \\
+&amp;= -4 + 10i + 24(-1) \\
+&amp;= -4 - 24 + 10i = \mathbf{-28 + 10i}
+\end{aligned}
+\]</span></p>
+</div>
+</div>
+</section>
+</section>
+<section id="practice" class="level3">
+<h3 class="anchored" data-anchor-id="practice">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Addition and Subtraction in Cartesian Form</strong></p>
+<p>Simplify each expression completely, writing your final answer in standard Cartesian form <span class="math inline">\(a + bi\)</span>:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\((4 - 2i) + (5 - i)\)</span></li>
+<li><span class="math inline">\((6 - 5i) - (3 - 4i)\)</span></li>
+<li><span class="math inline">\((-12 + 7i) + (4 - 7i)\)</span></li>
+<li><span class="math inline">\(\left(\dfrac{1}{2} - 3i\right) - \left(\dfrac{3}{2} - 5i\right)\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(9 - 3i\)</span></li>
+<li><span class="math inline">\(3 - i\)</span></li>
+<li><span class="math inline">\(-8\)</span></li>
+<li><span class="math inline">\(-1 + 2i\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Expanding Products of Complex Numbers</strong></p>
+<p>Expand the brackets completely, using the fact that <span class="math inline">\(i^2 = -1\)</span>:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\((-3 + 2i) \cdot (-1 + i)\)</span></li>
+<li><span class="math inline">\((3 - i) \cdot (4 - 2i)\)</span></li>
+<li><span class="math inline">\((5 + 2i) \cdot (5 - 2i)\)</span></li>
+<li><span class="math inline">\((-1 - i) \cdot (-1 + i)\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(1 - 5i\)</span></li>
+<li><span class="math inline">\(10 - 10i\)</span></li>
+<li><span class="math inline">\(29\)</span></li>
+<li><span class="math inline">\(2\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Cyclic Powers of <span class="math inline">\(i\)</span></strong></p>
+<p>Find the exact value of each power of <span class="math inline">\(i\)</span>, simplifying your answer to one of the values <span class="math inline">\(\{i, -i, 1, -1\}\)</span>:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(i^3\)</span></li>
+<li><span class="math inline">\(i^4\)</span></li>
+<li><span class="math inline">\(i^{15}\)</span></li>
+<li><span class="math inline">\(i^{42}\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(-i\)</span></li>
+<li><span class="math inline">\(1\)</span></li>
+<li><span class="math inline">\(-i\)</span></li>
+<li><span class="math inline">\(-1\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+</section>
+</section>
+<section id="sec-complex-geometry-conjugate" class="level2">
+<h2 class="anchored" data-anchor-id="sec-complex-geometry-conjugate">2. The Complex Plane and Complex Conjugates</h2>
+<p>By treating the real part <span class="math inline">\(\operatorname{Re}(z)\)</span> and the imaginary part <span class="math inline">\(\operatorname{Im}(z)\)</span> of a complex number <span class="math inline">\(z = a + bi\)</span> as a coordinate pair <span class="math inline">\((a, b)\)</span>, we can represent complex numbers on a two-dimensional plane. This geometric grid is called the <strong>Complex Plane</strong> (or <strong>Argand Diagram</strong>).</p>
+<section id="the-argand-diagram" class="level3">
+<h3 class="anchored" data-anchor-id="the-argand-diagram">The Argand Diagram</h3>
+<p>In the Complex Plane, the horizontal axis represents the <strong>Real Axis</strong> (<span class="math inline">\(\operatorname{Re}\)</span>), and the vertical axis represents the <strong>Imaginary Axis</strong> (<span class="math inline">\(\operatorname{Im}\)</span>). Every complex number corresponds to a specific point or vector drawn from the origin:</p>
+<!-- 🪞 INTERACTIVE ARGAND PLANE & COMPLEX CONJUGATE LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    🪞 INTERACTIVE LAB: ARGAND PLANE &amp; COMPLEX CONJUGATE REFLECTION
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Adjust <strong style="color: var(--neon-green);">a = Re(z)</strong> and <strong style="color: var(--neon-cyan);">b = Im(z)</strong> to see how <strong style="color: var(--neon-cyan);">z = a + bi</strong> reflects across the real axis into <strong style="color: #a855f7;">z̄ = a − bi</strong>.
+  </div>
+
+  <!-- Preset Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px;">
+    <button class="c1-s2-btn" data-a="3" data-b="2" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">z = 3 + 2i</button>
+    <button class="c1-s2-btn" data-a="-2" data-b="3" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">z = −2 + 3i</button>
+    <button class="c1-s2-btn" data-a="-3" data-b="-2" style="background: #1e293b; color: #f59e0b; border: 1px solid #f59e0b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">z = −3 − 2i</button>
+    <button class="c1-s2-btn" data-a="0" data-b="3" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">z = 3i (Pure Im)</button>
+    <button class="c1-s2-btn" data-a="4" data-b="0" style="background: #1e293b; color: #94a3b8; border: 1px solid #64748b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">z = 4 (Real)</button>
+  </div>
+
+  <!-- Dual Sliders & Readout Badges -->
+  <div style="width: 100%; max-width: 480px; margin: 0 auto 10px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 8px; flex-wrap: wrap;">
+      <span id="c1-s2-zout" class="readout-badge" style="color: var(--neon-cyan);">z = 3 + 2i</span>
+      <span id="c1-s2-zbout" class="readout-badge" style="color: #a855f7;">z̄ = 3 − 2i</span>
+      <span id="c1-s2-prodout" class="readout-badge" style="color: var(--neon-green);">z · z̄ = 13</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+      <div>
+        <div style="display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--text-muted); margin-bottom: 3px;">
+          <span>Real part <strong style="color: var(--neon-green);">a</strong></span>
+          <span id="c1-s2-albl" style="color: var(--neon-green); font-weight: 700;">3</span>
+        </div>
+        <input id="c1-s2-aslider" class="slider-control" type="range" min="-4" max="4" step="1" value="3">
+      </div>
+      <div>
+        <div style="display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--text-muted); margin-bottom: 3px;">
+          <span>Imaginary part <strong style="color: var(--neon-cyan);">b</strong></span>
+          <span id="c1-s2-blbl" style="color: var(--neon-cyan); font-weight: 700;">2</span>
+        </div>
+        <input id="c1-s2-bslider" class="slider-control" type="range" min="-4" max="4" step="1" value="2">
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Argand SVG -->
+  <svg id="c1-s2-svg" viewbox="-145 -125 290 250" width="100%" style="max-width: 390px; font-family: sans-serif; overflow: visible;"></svg>
+
+  <!-- Live Insight Footer -->
+  <div id="c1-s2-status" style="margin-top: 8px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 1.5em;"></div>
+</div>
+
+<script>
+(function() {
+  const aSlider = document.getElementById("c1-s2-aslider");
+  const bSlider = document.getElementById("c1-s2-bslider");
+  const aLbl = document.getElementById("c1-s2-albl");
+  const bLbl = document.getElementById("c1-s2-blbl");
+  const zOut = document.getElementById("c1-s2-zout");
+  const zbOut = document.getElementById("c1-s2-zbout");
+  const prodOut = document.getElementById("c1-s2-prodout");
+  const svg = document.getElementById("c1-s2-svg");
+  const statusEl = document.getElementById("c1-s2-status");
+  const btns = document.querySelectorAll(".c1-s2-btn");
+
+  const step = 24; // 24px per unit (-4..4 fits cleanly inside ±96px)
+
+  function fmtComplex(a, b) {
+    const aStr = a < 0 ? `−${Math.abs(a)}` : `${a}`;
+    if (b === 0) return aStr;
+    const absB = Math.abs(b) === 1 ? "" : `${Math.abs(b)}`;
+    if (a === 0) return b < 0 ? `−${absB}i` : `${absB}i`;
+    return b < 0 ? `${aStr} − ${absB}i` : `${aStr} + ${absB}i`;
+  }
+
+  function renderArgand() {
+    const a = parseInt(aSlider.value, 10);
+    const b = parseInt(bSlider.value, 10);
+    const prod = a * a + b * b;
+
+    aLbl.textContent = a < 0 ? `−${Math.abs(a)}` : `${a}`;
+    bLbl.textContent = b < 0 ? `−${Math.abs(b)}` : `${b}`;
+
+    const zStr = fmtComplex(a, b);
+    const zbStr = fmtComplex(a, -b);
+
+    zOut.textContent = `z = ${zStr}`;
+    zbOut.textContent = `z̄ = ${zbStr}`;
+    prodOut.textContent = `z · z̄ = ${prod}`;
+
+    if (b === 0) {
+      statusEl.style.color = "#10b981";
+      statusEl.textContent = `✅ Real Number (b = 0): z lies directly on the Real axis, so z̄ = z = ${zStr}.`;
+    } else if (a === 0) {
+      statusEl.style.color = "#a855f7";
+      statusEl.textContent = `✅ Purely Imaginary (a = 0): z̄ = −z = ${zbStr}, and z · z̄ = (${b})² = ${prod}.`;
+    } else {
+      statusEl.style.color = "#06b6d4";
+      statusEl.textContent = `✅ Mirror Symmetry: z and z̄ share Re = ${a < 0 ? "−" + Math.abs(a) : a} with opposite Im signs → z · z̄ = (${a})² + (${b})² = ${prod}.`;
+    }
+
+    const px = a * step;
+    const pyZ = -b * step;
+    const pyZb = b * step;
+
+    // Smart label positioning to prevent overlap near axes or when b = 0
+    const zAnchor = a >= 0 ? "start" : "end";
+    const dxLabel = a >= 0 ? 8 : -8;
+    const dyZ = b === 0 ? -10 : (b > 0 ? -6 : 13);
+    const dyZb = b === 0 ? 15 : (-b > 0 ? -6 : 13);
+
+    svg.innerHTML = `
+      <defs>
+        <pattern id="c1-s2-igrid" width="24" height="24" patternUnits="userSpaceOnUse" x="-96" y="-96">
+          <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+        </pattern>
+        <marker id="c1-s2-ac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#06b6d4"/>
+        </marker>
+        <marker id="c1-s2-ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7"/>
+        </marker>
+      </defs>
+
+      <!-- 8x8 Unit Grid (-4 to 4) -->
+      <rect x="-96" y="-96" width="192" height="192" fill="url(#c1-s2-igrid)" />
+
+      <!-- Real and Imaginary Axes -->
+      <line x1="-106" y1="0" x2="108" y2="0" stroke="#64748b" stroke-width="1.3"/>
+      <text x="114" y="4" fill="#10b981" font-size="10.5" font-weight="bold">Re</text>
+
+      <line x1="0" y1="-106" x2="0" y2="108" stroke="#64748b" stroke-width="1.3"/>
+      <text x="0" y="-112" fill="#a855f7" font-size="10.5" font-weight="bold" text-anchor="middle">Im</text>
+
+      <!-- Axis Unit Markers (-4, -2, 2, 4) -->
+      <text x="-96" y="12" fill="#64748b" font-size="8.5" text-anchor="middle">−4</text>
+      <text x="-48" y="12" fill="#64748b" font-size="8.5" text-anchor="middle">−2</text>
+      <text x="48" y="12" fill="#64748b" font-size="8.5" text-anchor="middle">2</text>
+      <text x="96" y="12" fill="#64748b" font-size="8.5" text-anchor="middle">4</text>
+
+      <text x="-6" y="-93" fill="#64748b" font-size="8.5" text-anchor="end">4</text>
+      <text x="-6" y="-45" fill="#64748b" font-size="8.5" text-anchor="end">2</text>
+      <text x="-6" y="51" fill="#64748b" font-size="8.5" text-anchor="end">−2</text>
+      <text x="-6" y="99" fill="#64748b" font-size="8.5" text-anchor="end">−4</text>
+
+      <!-- Dashed Reflection & Projection Lines -->
+      ${b !== 0 ? `<line x1="${px}" y1="${pyZ}" x2="${px}" y2="${pyZb}" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>` : ""}
+      ${a !== 0 && b !== 0 ? `
+        <line x1="0" y1="${pyZ}" x2="${px}" y2="${pyZ}" stroke="rgba(6, 182, 212, 0.45)" stroke-width="1.1" stroke-dasharray="3,3"/>
+        <line x1="0" y1="${pyZb}" x2="${px}" y2="${pyZb}" stroke="rgba(168, 85, 247, 0.45)" stroke-width="1.1" stroke-dasharray="3,3"/>
+      ` : ""}
+
+      <!-- Vectors from Origin (if non-zero) -->
+      ${(a !== 0 || b !== 0) ? `
+        <line x1="0" y1="0" x2="${px}" y2="${pyZb}" stroke="#a855f7" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#c1-s2-ap)"/>
+        <line x1="0" y1="0" x2="${px}" y2="${pyZ}" stroke="#06b6d4" stroke-width="2.4" marker-end="url(#c1-s2-ac)"/>
+      ` : ""}
+
+      <!-- Conjugate Point z_bar -->
+      <circle cx="${px}" cy="${pyZb}" r="4.8" fill="#a855f7" stroke="#090d16" stroke-width="1.4"/>
+      ${b !== 0 ? `<text x="${px + dxLabel}" y="${pyZb + dyZb}" fill="#a855f7" font-size="10" font-weight="bold" text-anchor="${zAnchor}">z̄ = ${zbStr}</text>` : ""}
+
+      <!-- Primary Point z -->
+      <circle cx="${px}" cy="${pyZ}" r="5.2" fill="#06b6d4" stroke="#090d16" stroke-width="1.5"/>
+      <text x="${px + dxLabel}" y="${pyZ + dyZ}" fill="#06b6d4" font-size="10.5" font-weight="bold" text-anchor="${zAnchor}">${b === 0 ? `z = z̄ = ${zStr}` : `z = ${zStr}`}</text>
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      aSlider.value = btn.getAttribute("data-a");
+      bSlider.value = btn.getAttribute("data-b");
+      renderArgand();
+    });
+  });
+
+  aSlider.addEventListener("input", renderArgand);
+  bSlider.addEventListener("input", renderArgand);
+  renderArgand();
+})();
+</script>
+</section>
+<section id="the-complex-conjugate" class="level3">
+<h3 class="anchored" data-anchor-id="the-complex-conjugate">The Complex Conjugate</h3>
+<p>The <strong>complex conjugate</strong> of a number <span class="math inline">\(z = a + bi\)</span> is written as <span class="math inline">\(\bar{z}\)</span> and is found by changing the sign of its imaginary part:</p>
+<div class="block-definition">
+<p><strong>The Complex Conjugate Definition</strong> <span class="math display">\[
+z = a + bi \implies \bar{z} = a - bi
+\]</span></p>
+</div>
+<p>Geometrically, finding the complex conjugate reflects the point across the horizontal real axis, as shown in the Argand diagram above.</p>
+<section id="properties-of-the-complex-conjugate" class="level4">
+<h4 class="anchored" data-anchor-id="properties-of-the-complex-conjugate">Properties of the Complex Conjugate</h4>
+<p>When a complex number is multiplied by its own conjugate, the imaginary parts cancel out completely, resulting in a non-negative real number:</p>
+<div class="block-theorem">
+<p><strong>Multiplying a Complex Number by its Conjugate</strong> <span class="math display">\[
+z \cdot \bar{z} = (a + bi)(a - bi) = a^2 - (bi)^2 = a^2 - b^2i^2 = a^2 + b^2
+\]</span></p>
+</div>
+<div class="block-example">
+<p><strong>Example 1: Conjugates and Conjugate Products</strong></p>
+<p>Given the complex numbers <span class="math inline">\(z_1 = 4 + 3i\)</span> and <span class="math inline">\(z_2 = -2 - 5i\)</span>, find their conjugates and calculate the products <span class="math inline">\(z_1 \cdot \bar{z}_1\)</span> and <span class="math inline">\(z_2 \cdot \bar{z}_2\)</span>.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Find the complex conjugates</strong><br>
+Change the sign of the imaginary part for each complex number: <span class="math display">\[
+\bar{z}_1 = \mathbf{4 - 3i} \qquad \text{and} \qquad \bar{z}_2 = \mathbf{-2 + 5i}
+\]</span></p>
+<p><strong>Step 2: Multiply each number by its conjugate</strong><br>
+Apply the rule <span class="math inline">\(z \cdot \bar{z} = a^2 + b^2\)</span> to find each final real number:</p>
+<ul>
+<li>For <span class="math inline">\(z_1\)</span>: <span class="math inline">\(z_1 \cdot \bar{z}_1 = 4^2 + 3^2 = 16 + 9 = \mathbf{25}\)</span></li>
+<li>For <span class="math inline">\(z_2\)</span>: <span class="math inline">\(z_2 \cdot \bar{z}_2 = (-2)^2 + (-5)^2 = 4 + 25 = \mathbf{29}\)</span></li>
+</ul>
+</div>
+</div>
+</section>
+</section>
+<section id="division-of-complex-numbers" class="level3">
+<h3 class="anchored" data-anchor-id="division-of-complex-numbers">Division of Complex Numbers</h3>
+<p>Dividing by a complex number written as a fraction <span class="math inline">\(\left(\dfrac{z_1}{z_2}\right)\)</span> requires changing the denominator into a real number. This process is achieved by <strong>multiplying</strong> both the numerator and the denominator by the complex conjugate of the denominator:</p>
+<div class="block-theorem">
+<p><strong>Division of Complex Numbers</strong> <span class="math display">\[
+\frac{a + bi}{c + di} = \frac{(a + bi)(c - di)}{(c + di)(c - di)} = \frac{(ac + bd) + (bc - ad)i}{c^2 + d^2}
+\]</span></p>
+</div>
+<div class="block-example">
+<p><strong>Example 2: Dividing Complex Numbers</strong></p>
+<p>Simplify the fraction completely, writing the final answer in standard Cartesian form: <span class="math display">\[
+z = \frac{2 + 5i}{3 - i}
+\]</span></p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Multiply top and bottom by the conjugate of the denominator</strong><br>
+The conjugate of the denominator <span class="math inline">\(3 - i\)</span> is <span class="math inline">\(\bar{z}_{\text{den}} = 3 + i\)</span>. Multiply both numerator and denominator by <span class="math inline">\(3 + i\)</span> to remove <span class="math inline">\(i\)</span> from the bottom: <span class="math display">\[
+z = \frac{(2 + 5i)(3 + i)}{(3 - i)(3 + i)}
+\]</span></p>
+<p><strong>Step 2: Expand the brackets and simplify</strong><br>
+Expand the numerator, simplify the denominator using <span class="math inline">\(c^2 + d^2\)</span>, and substitute <span class="math inline">\(i^2 = -1\)</span>: <span class="math display">\[
+z = \frac{2(3) + 2(i) + 5i(3) + 5i(i)}{3^2 + (-1)^2} = \frac{6 + 2i + 15i + 5i^2}{9 + 1} = \frac{1 + 17i}{10} = \mathbf{\frac{1}{10} + \frac{17}{10}i}
+\]</span></p>
+</div>
+</div>
+</section>
+<section id="practice-1" class="level3">
+<h3 class="anchored" data-anchor-id="practice-1">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Argand Diagram Plotting &amp; Conjugates</strong></p>
+<p>Plot the following complex numbers on a single Argand Diagram. Then, find their complex conjugates <span class="math inline">\(\bar{z}\)</span> and plot those points as well:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(z_1 = 3 + 4i\)</span></li>
+<li><span class="math inline">\(z_2 = -2 + i\)</span></li>
+<li><span class="math inline">\(z_3 = -4 - 3i\)</span></li>
+<li><span class="math inline">\(z_4 = 2 - 5i\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\bar{z}_1 = 3 - 4i\)</span></li>
+<li><span class="math inline">\(\bar{z}_2 = -2 - i\)</span></li>
+<li><span class="math inline">\(\bar{z}_3 = -4 + 3i\)</span></li>
+<li><span class="math inline">\(\bar{z}_4 = 2 + 5i\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Conjugate Products</strong></p>
+<p>For each given complex number <span class="math inline">\(z\)</span>, write down its conjugate <span class="math inline">\(\bar{z}\)</span> and compute the real number product <span class="math inline">\(z \cdot \bar{z}\)</span>:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(z = 5 - 12i\)</span></li>
+<li><span class="math inline">\(z = -3 + 7i\)</span></li>
+<li><span class="math inline">\(z = 6i\)</span></li>
+<li><span class="math inline">\(z = -4\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\bar{z} = 5 + 12i, \quad z \cdot \bar{z} = 169\)</span></li>
+<li><span class="math inline">\(\bar{z} = -3 - 7i, \quad z \cdot \bar{z} = 58\)</span></li>
+<li><span class="math inline">\(\bar{z} = -6i, \quad z \cdot \bar{z} = 36\)</span></li>
+<li><span class="math inline">\(\bar{z} = -4, \quad z \cdot \bar{z} = 16\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Division in Cartesian Form</strong></p>
+<p>Write each complex fraction in standard Cartesian form <span class="math inline">\(a + bi\)</span> by multiplying the numerator and denominator by the conjugate of the denominator:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(\dfrac{3 + 4i}{1 - 2i}\)</span></li>
+<li><span class="math inline">\(\dfrac{5}{2 + i}\)</span></li>
+<li><span class="math inline">\(\dfrac{1 - i}{1 + i}\)</span></li>
+<li><span class="math inline">\(\dfrac{4 - 3i}{2i}\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(-1 + 2i\)</span></li>
+<li><span class="math inline">\(2 - i\)</span></li>
+<li><span class="math inline">\(-i\)</span></li>
+<li><span class="math inline">\(-\dfrac{3}{2} - 2i\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: [Advanced Challenge] Combining Division and Addition</strong></p>
+<p>Simplify the complex expression completely, writing your final answer in Cartesian form: <span class="math display">\[
+z = \frac{1 + 3i}{1 - i} + \frac{2 - i}{2 + i}
+\]</span></p>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<p><span class="math inline">\(\dfrac{-2 + 4i}{2} + \dfrac{3 - 4i}{5} = (-1 + 2i) + \left(\dfrac{3}{5} - \dfrac{4}{5}i\right) = -\dfrac{2}{5} + \dfrac{6}{5}i\)</span></p>
+</div>
+</details>
+</div>
+</section>
+</section>
+<section id="sec-complex-quadratics" class="level2">
+<h2 class="anchored" data-anchor-id="sec-complex-quadratics">3. Quadratic Equations with Complex Solutions</h2>
+<p>By using the definition of our imaginary unit <span class="math inline">\(i^2 = -1\)</span>, we can now find the square roots of negative numbers. This allows us to find complex solutions for any quadratic equation <span class="math inline">\(ax^2 + bx + c = 0\)</span> when the discriminant is negative (<span class="math inline">\(\Delta &lt; 0\)</span>).</p>
+<section id="square-roots-of-negative-numbers" class="level3">
+<h3 class="anchored" data-anchor-id="square-roots-of-negative-numbers">Square Roots of Negative Numbers</h3>
+<p>When finding the square root of a negative real number, separate the negative factor to write the expression as a purely imaginary number:</p>
+<div class="block-theorem">
+<p><strong>Square Roots of Negative Numbers</strong> <span class="math display">\[
+\text{For any positive real number } k \in \mathbb{R}^+: \quad \sqrt{-k} = \sqrt{k \cdot (-1)} = \sqrt{k} \cdot \sqrt{-1} = i\sqrt{k}
+\]</span></p>
+</div>
+<div class="block-example">
+<p><strong>Example 1: Simplifying Square Roots of Negative Numbers</strong></p>
+<p>Simplify each expression completely:</p>
+<div class="grid-3">
+<ol type="1">
+<li><span class="math inline">\(\sqrt{-9}\)</span></li>
+<li><span class="math inline">\(\sqrt{-12}\)</span></li>
+<li><span class="math inline">\(\sqrt{-7}\)</span></li>
+</ol>
+</div>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p>We separate the imaginary unit <span class="math inline">\(i = \sqrt{-1}\)</span> and simplify the remaining positive surds:</p>
+<ol type="1">
+<li><span class="math inline">\(\sqrt{-9} = \sqrt{9} \cdot \sqrt{-1} = \mathbf{3i}\)</span></li>
+<li><span class="math inline">\(\sqrt{-12} = \sqrt{12} \cdot \sqrt{-1} = \sqrt{4 \cdot 3} \cdot i = \mathbf{2i\sqrt{3}}\)</span></li>
+<li><span class="math inline">\(\sqrt{-7} = \sqrt{7} \cdot \sqrt{-1} = \mathbf{i\sqrt{7}}\)</span></li>
+</ol>
+</div>
+</div>
+</section>
+<section id="solving-quadratic-equations" class="level3">
+<h3 class="anchored" data-anchor-id="solving-quadratic-equations">Solving Quadratic Equations</h3>
+<p>When the discriminant <span class="math inline">\(\Delta = b^2 - 4ac\)</span> is negative (<span class="math inline">\(\Delta &lt; 0\)</span>), the standard quadratic formula can be used with complex numbers to find two non-real solutions:</p>
+<div class="block-theorem">
+<p><strong>The Quadratic Formula with Complex Numbers</strong> <span class="math display">\[
+x = \frac{-b \pm \sqrt{\Delta}}{2a} = \frac{-b \pm \sqrt{-|\Delta|}}{2a} = \frac{-b \pm i\sqrt{|\Delta|}}{2a}
+\]</span></p>
+</div>
+<div class="block-theorem">
+<p><strong>The Conjugate Root Theorem</strong></p>
+<p>If a quadratic equation has entirely real coefficients (<span class="math inline">\(a, b, c \in \mathbb{R}\)</span>), then its non-real complex solutions must always occur in pairs as <strong>complex conjugates</strong>. That is, if <span class="math inline">\(z = \alpha + \beta i\)</span> is a solution to the equation, then its conjugate <span class="math inline">\(\bar{z} = \alpha - \beta i\)</span> is automatically a solution as well.</p>
+</div>
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px;">
+    CONJUGATE ROOT REFLECTION SYMMETRY: z = α + βi AND z̄ = α − βi
+  </div>
+  <svg viewbox="-65 -105 255 200" width="100%" style="max-width: 390px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="c1-s3-grid" width="28" height="28" patternunits="userSpaceOnUse">
+        <path d="M 28 0 L 0 0 0 28" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"></path>
+      </pattern>
+      <marker id="c1-s3-arrow-red" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"></path>
+      </marker>
+    </defs>
+    <!-- Scale: sx = 28px, sy = 28px -->
+    <rect x="-36" y="-84" width="180" height="168" fill="url(#c1-s3-grid)"></rect>
+
+    <!-- Real and Imaginary Axes -->
+    <line x1="-36" y1="0" x2="148" y2="0" stroke="#64748b" stroke-width="1.3"></line>
+    <text x="154" y="4" fill="#10b981" font-size="10.5" font-weight="bold">Re</text>
+
+    <line x1="0" y1="-84" x2="0" y2="84" stroke="#64748b" stroke-width="1.3"></line>
+    <text x="0" y="-90" fill="#a855f7" font-size="10.5" font-weight="bold" text-anchor="middle">Im</text>
+
+    <!-- Dashed projection lines for R1 = (68, -62) and R2 = (68, 62) -->
+    <line x1="68" y1="-62" x2="68" y2="62" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"></line>
+    <line x1="0" y1="-62" x2="68" y2="-62" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"></line>
+    <line x1="0" y1="62" x2="68" y2="62" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"></line>
+
+    <!-- Curved Reflection Sweep Path -->
+    <path d="M 52 -48 A 66 66 0 0 0 52 48" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,3" marker-start="url(#c1-s3-arrow-red)" marker-end="url(#c1-s3-arrow-red)"></path>
+    <text x="27" y="-8" fill="#ef4444" font-size="9" font-weight="bold" text-anchor="end">Reflection</text>
+
+    <!-- Axis Ticks -->
+    <text x="74" y="13" fill="#94a3b8" font-size="10" font-weight="bold">α</text>
+    <text x="-8" y="-58" fill="#94a3b8" font-size="10" text-anchor="end">β</text>
+    <text x="-8" y="66" fill="#94a3b8" font-size="10" text-anchor="end">−β</text>
+
+    <!-- Root Points & Labels -->
+    <circle cx="68" cy="-62" r="4.5" fill="#06b6d4" stroke="#090d16" stroke-width="1.4"></circle>
+    <text x="76" y="-65" fill="#06b6d4" font-size="10" font-weight="bold">z = α + βi</text>
+
+    <circle cx="68" cy="62" r="4.5" fill="#a855f7" stroke="#090d16" stroke-width="1.4"></circle>
+    <text x="76" y="68" fill="#a855f7" font-size="10" font-weight="bold">z̄ = α − βi</text>
+  </svg>
+</div>
+<div class="block-example">
+<p><strong>Example 2: Quadratic Equation with Integer Complex Roots</strong></p>
+<p>Find all real or complex solutions for the quadratic equation: <span class="math display">\[
+x^2 - 4x + 13 = 0
+\]</span></p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Calculate the discriminant</strong><br>
+We calculate the discriminant using <span class="math inline">\(a = 1\)</span>, <span class="math inline">\(b = -4\)</span>, and <span class="math inline">\(c = 13\)</span>: <span class="math display">\[
+\Delta = b^2 - 4ac = (-4)^2 - 4(1)(13) = 16 - 52 = -36
+\]</span></p>
+<p><strong>Step 2: Apply the quadratic formula and simplify</strong><br>
+Because the discriminant is negative (<span class="math inline">\(\Delta &lt; 0\)</span>), we use our square root rules to find the complex conjugate solutions: <span class="math display">\[
+x = \frac{-(-4) \pm \sqrt{-36}}{2(1)} = \frac{4 \pm 6i}{2}
+\]</span> Dividing each term by the denominator gives our final solutions: <span class="math display">\[
+\mathcal{S} = \big\{ 2 + 3i, \quad 2 - 3i \big\}
+\]</span></p>
+</div>
+</div>
+<div class="block-example">
+<p><strong>Example 3: Quadratic Equation with Fractional Complex Roots</strong></p>
+<p>Find the solution set for the following equation: <span class="math display">\[
+2x^2 + 3x + 4 = 0
+\]</span></p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Calculate the discriminant</strong><br>
+We calculate the discriminant using the values <span class="math inline">\(a = 2\)</span>, <span class="math inline">\(b = 3\)</span>, and <span class="math inline">\(c = 4\)</span>: <span class="math display">\[
+\Delta = b^2 - 4ac = 3^2 - 4(2)(4) = 9 - 32 = -23
+\]</span></p>
+<p><strong>Step 2: Apply the quadratic formula and write in standard form</strong><br>
+Because the discriminant is negative (<span class="math inline">\(\Delta &lt; 0\)</span>), we use the imaginary unit to write our solutions and split the complex conjugate pair into separate standard form terms: <span class="math display">\[
+x = \frac{-3 \pm \sqrt{-23}}{2(2)} = \frac{-3 \pm i\sqrt{23}}{4} \implies \mathcal{S} = \left\{ -\frac{3}{4} + \frac{\sqrt{23}}{4}i, \quad -\frac{3}{4} - \frac{\sqrt{23}}{4}i \right\}
+\]</span></p>
+</div>
+</div>
+</section>
+<section id="practice-2" class="level3">
+<h3 class="anchored" data-anchor-id="practice-2">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Simplifying Negative Square Roots</strong></p>
+<p>Simplify each negative square root into standard purely imaginary form (<span class="math inline">\(i\sqrt{k}\)</span>):</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(\sqrt{-36}\)</span></li>
+<li><span class="math inline">\(\sqrt{-20}\)</span></li>
+<li><span class="math inline">\(\sqrt{-11}\)</span></li>
+<li><span class="math inline">\(-\sqrt{-50}\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(6i\)</span></li>
+<li><span class="math inline">\(2i\sqrt{5}\)</span></li>
+<li><span class="math inline">\(i\sqrt{11}\)</span></li>
+<li><span class="math inline">\(-5i\sqrt{2}\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Purely Imaginary Quadratic Equations</strong></p>
+<p>Solve each equation by isolating <span class="math inline">\(x^2\)</span> directly and finding the square roots:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(x^2 + 25 = 0\)</span></li>
+<li><span class="math inline">\(x^2 + 18 = 0\)</span></li>
+<li><span class="math inline">\(3x^2 + 12 = 0\)</span></li>
+<li><span class="math inline">\(2x^2 + 9 = 0\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\mathcal{S} = \{5i, -5i\}\)</span></li>
+<li><span class="math inline">\(\mathcal{S} = \{3i\sqrt{2}, -3i\sqrt{2}\}\)</span></li>
+<li><span class="math inline">\(\mathcal{S} = \{2i, -2i\}\)</span></li>
+<li><span class="math inline">\(\mathcal{S} = \left\{\dfrac{3\sqrt{2}}{2}i, -\dfrac{3\sqrt{2}}{2}i\right\}\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: General Quadratic Equations in <span class="math inline">\(\mathbb{C}\)</span></strong></p>
+<p>Solve each quadratic equation completely using the quadratic formula, writing all complex conjugate solutions in standard Cartesian form <span class="math inline">\(a + bi\)</span>:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(x^2 - 6x + 10 = 0\)</span></li>
+<li><span class="math inline">\(x^2 + 2x + 5 = 0\)</span></li>
+<li><span class="math inline">\(x^2 - 2x + 7 = 0\)</span></li>
+<li><span class="math inline">\(2x^2 - 2x + 1 = 0\)</span></li>
+<li><span class="math inline">\(3x^2 + 4x + 2 = 0\)</span></li>
+<li><span class="math inline">\(4x^2 + 4x + 5 = 0\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\mathcal{S} = \{3 + i, \; 3 - i\}\)</span></li>
+<li><span class="math inline">\(\mathcal{S} = \{-1 + 2i, \; -1 - 2i\}\)</span></li>
+<li><span class="math inline">\(\mathcal{S} = \{1 + i\sqrt{6}, \; 1 - i\sqrt{6}\}\)</span></li>
+<li><span class="math inline">\(\mathcal{S} = \left\{\dfrac{1}{2} + \dfrac{1}{2}i, \; \dfrac{1}{2} - \dfrac{1}{2}i\right\}\)</span></li>
+<li><span class="math inline">\(\mathcal{S} = \left\{-\dfrac{2}{3} + \dfrac{\sqrt{2}}{3}i, \; -\dfrac{2}{3} - \dfrac{\sqrt{2}}{3}i\right\}\)</span></li>
+<li><span class="math inline">\(\mathcal{S} = \left\{-\dfrac{1}{2} + i, \; -\dfrac{1}{2} - i\right\}\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: [Advanced Challenge] Constructing Equations from Conjugate Roots</strong></p>
+<p>Using the Conjugate Root Theorem, work backward to determine the standard quadratic equation <span class="math inline">\(ax^2 + bx + c = 0\)</span> (with real integer coefficients) whose complex solutions include <span class="math inline">\(z_1 = 3 - 2i\)</span>.</p>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<p><span class="math inline">\(x^2 - 6x + 13 = 0\)</span></p>
+</div>
+</details>
+</div>
+</section>
+</section>
+<section id="sec-sequences-foundations" class="level2">
+<h2 class="anchored" data-anchor-id="sec-sequences-foundations">4. Introduction to Number Sequences</h2>
+<p>In many real-world patterns and financial calculations, numbers follow a predictable step-by-step order rather than changing continuously. A <strong>sequence</strong> provides a mathematical way to list, describe, and predict these ordered numbers.</p>
+<section id="defining-a-sequence" class="level3">
+<h3 class="anchored" data-anchor-id="defining-a-sequence">Defining a Sequence</h3>
+<p>A <strong>number sequence</strong> is an ordered list of real numbers where each entry is assigned a specific position called its <strong>index</strong>:</p>
+<div class="block-definition">
+<p><strong>The Definition of a Sequence</strong></p>
+<p>A sequence <span class="math inline">\((u_n)\)</span> is a function whose domain is the set of natural numbers <span class="math inline">\(\mathbb{N}\)</span> (or a subset <span class="math inline">\(\{n \in \mathbb{N} \mid n \geq n_0\}\)</span>) and whose values are real numbers: <span class="math display">\[
+u : \mathbb{N} \to \mathbb{R}, \quad n \mapsto u(n) = u_n
+\]</span></p>
+<ul>
+<li><strong>Terms:</strong> The individual numbers <span class="math inline">\(u_0, u_1, u_2, u_3, \dots\)</span> in the ordered list.</li>
+<li><strong>Index (or Rank):</strong> The subscript <span class="math inline">\(n\)</span>, indicating the term’s position in the sequence.</li>
+<li><strong>General Term:</strong> The formula or expression <span class="math inline">\(u_n\)</span> representing the <span class="math inline">\(n\text{th}\)</span> entry.</li>
+</ul>
+</div>
+</section>
+<section id="two-ways-to-define-a-sequence" class="level3">
+<h3 class="anchored" data-anchor-id="two-ways-to-define-a-sequence">Two Ways to Define a Sequence</h3>
+<p>Just like functions can be written in different forms, sequences are defined using one of two main formulas:</p>
+<section id="explicit-formula-closed-form" class="level4">
+<h4 class="anchored" data-anchor-id="explicit-formula-closed-form">1. Explicit Formula (Closed-Form)</h4>
+<p>An <strong>explicit formula</strong> expresses the general term <span class="math inline">\(u_n\)</span> directly as a function of its index <span class="math inline">\(n\)</span>:</p>
+<div class="block-definition">
+<p><strong>Explicit Formula</strong> <span class="math display">\[
+u_n = f(n)
+\]</span></p>
+</div>
+<p>With an explicit formula, you can calculate <strong>any</strong> term immediately without knowing the terms before it. For example, to find the <span class="math inline">\(100\text{th}\)</span> term <span class="math inline">\(u_{100}\)</span>, you simply substitute <span class="math inline">\(n = 100\)</span> into the formula.</p>
+</section>
+<section id="recursive-formula" class="level4">
+<h4 class="anchored" data-anchor-id="recursive-formula">2. Recursive Formula</h4>
+<p>A <strong>recursive formula</strong> defines each new term by applying a rule to one or more previous terms in the list:</p>
+<div class="block-definition">
+<p><strong>Recursive Formula</strong> <span class="math display">\[
+\begin{cases}
+u_{n_0} = a &amp; \text{(Initial starting term)} \\
+u_{n+1} = f(u_n) &amp; \text{(Step-by-step recurrence rule)}
+\end{cases}
+\]</span></p>
+</div>
+<div class="block-preview">
+<p><strong>🧭 Comparing Explicit vs.&nbsp;Recursive Formulas</strong></p>
+<ul>
+<li><strong>Explicit Formula (<span class="math inline">\(u_n = f(n)\)</span>):</strong> Fast for jumping straight to a distant term like <span class="math inline">\(u_{50}\)</span> or <span class="math inline">\(u_{100}\)</span> in a single calculation.</li>
+<li><strong>Recursive Formula (<span class="math inline">\(u_{n+1} = f(u_n)\)</span>):</strong> Natural for modeling step-by-step processes (such as compound interest or population growth), but requires computing every preceding term one by one to reach <span class="math inline">\(u_{100}\)</span>.</li>
+</ul>
+</div>
+<div class="block-example">
+<p><strong>Example 1: Calculating Terms from an Explicit Formula</strong></p>
+<p>Consider the sequence <span class="math inline">\((u_n)\)</span> defined explicitly for all <span class="math inline">\(n \in \mathbb{N}\)</span> by <span class="math inline">\(u_n = 3n^2 - 2n + 1\)</span>. Find the first three terms (<span class="math inline">\(u_0, u_1, u_2\)</span>) and the tenth term (<span class="math inline">\(u_{10}\)</span>).</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p>We substitute each index value <span class="math inline">\(n\)</span> directly into the formula <span class="math inline">\(u_n = 3n^2 - 2n + 1\)</span>:</p>
+<ul>
+<li><span class="math inline">\(u_0 = 3(0)^2 - 2(0) + 1 = \mathbf{1}\)</span></li>
+<li><span class="math inline">\(u_1 = 3(1)^2 - 2(1) + 1 = 3 - 2 + 1 = \mathbf{2}\)</span></li>
+<li><span class="math inline">\(u_2 = 3(2)^2 - 2(2) + 1 = 12 - 4 + 1 = \mathbf{9}\)</span></li>
+<li><span class="math inline">\(u_{10} = 3(10)^2 - 2(10) + 1 = 300 - 20 + 1 = \mathbf{281}\)</span></li>
+</ul>
+</div>
+</div>
+<div class="block-example">
+<p><strong>Example 2: Generating Terms from a Recursive Formula</strong></p>
+<p>A sequence <span class="math inline">\((v_n)\)</span> is defined recursively for all <span class="math inline">\(n \in \mathbb{N}\)</span> by:</p>
+<p><span class="math display">\[
+\begin{cases}
+v_0 = 4 \\
+v_{n+1} = 2v_n - 3
+\end{cases}
+\]</span> Calculate the terms <span class="math inline">\(v_1\)</span>, <span class="math inline">\(v_2\)</span>, <span class="math inline">\(v_3\)</span>, and <span class="math inline">\(v_4\)</span>.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p>We apply the recurrence rule step by step, feeding each result into the next calculation:</p>
+<ul>
+<li><strong>For <span class="math inline">\(n = 0\)</span>:</strong> <span class="math inline">\(v_1 = 2v_0 - 3 = 2(4) - 3 = \mathbf{5}\)</span></li>
+<li><strong>For <span class="math inline">\(n = 1\)</span>:</strong> <span class="math inline">\(v_2 = 2v_1 - 3 = 2(5) - 3 = \mathbf{7}\)</span></li>
+<li><strong>For <span class="math inline">\(n = 2\)</span>:</strong> <span class="math inline">\(v_3 = 2v_2 - 3 = 2(7) - 3 = \mathbf{11}\)</span></li>
+<li><strong>For <span class="math inline">\(n = 3\)</span>:</strong> <span class="math inline">\(v_4 = 2v_3 - 3 = 2(11) - 3 = \mathbf{19}\)</span></li>
+</ul>
+</div>
+</div>
+</section>
+</section>
+<section id="graphical-representation-of-a-sequence" class="level3">
+<h3 class="anchored" data-anchor-id="graphical-representation-of-a-sequence">Graphical Representation of a Sequence</h3>
+<p>Because a sequence is a function defined only for whole-number indices <span class="math inline">\(n \in \mathbb{N}\)</span>, its graph consists of <strong>isolated points</strong> <span class="math inline">\((n, u_n)\)</span> in the Cartesian plane—never a continuous connected curve:</p>
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px;">
+    DISCRETE SEQUENCE GRAPH: uₙ = (2n + 1) / n (ISOLATED POINTS FOR n ≥ 1)
+  </div>
+  <svg viewbox="-45 -115 265 155" width="100%" style="max-width: 400px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="c1-s4-grid" width="32" height="28" patternunits="userSpaceOnUse">
+        <path d="M 32 0 L 0 0 0 28" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"></path>
+      </pattern>
+    </defs>
+    <!-- Scale: sx = 32px per n-unit (-0.4 to 6.2), sy = 28px per u_n-unit (-0.4 to 3.6) -->
+    <rect x="-12" y="-100" width="208" height="118" fill="url(#c1-s4-grid)"></rect>
+
+    <!-- Axes -->
+    <line x1="-12" y1="0" x2="196" y2="0" stroke="#64748b" stroke-width="1.3"></line>
+    <text x="202" y="4" fill="#94a3b8" font-size="10.5" font-weight="bold">n</text>
+
+    <line x1="0" y1="-100" x2="0" y2="18" stroke="#64748b" stroke-width="1.3"></line>
+    <text x="0" y="-106" fill="#94a3b8" font-size="10.5" font-weight="bold" text-anchor="middle">uₙ</text>
+
+    <!-- Dashed Horizontal Reference Line at y = 2 (y = -56) -->
+    <line x1="0" y1="-56" x2="192" y2="-56" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="5,4"></line>
+    <text x="190" y="-42" fill="#ef4444" font-size="9" font-weight="bold" text-anchor="end">Approaches y = 2</text>
+
+    <!-- X-Axis Ticks -->
+    <text x="32" y="13" fill="#94a3b8" font-size="9.5" text-anchor="middle">1</text>
+    <text x="64" y="13" fill="#94a3b8" font-size="9.5" text-anchor="middle">2</text>
+    <text x="96" y="13" fill="#94a3b8" font-size="9.5" text-anchor="middle">3</text>
+    <text x="128" y="13" fill="#94a3b8" font-size="9.5" text-anchor="middle">4</text>
+    <text x="160" y="13" fill="#94a3b8" font-size="9.5" text-anchor="middle">5</text>
+
+    <!-- Y-Axis Ticks -->
+    <text x="-7" y="-25" fill="#94a3b8" font-size="9.5" text-anchor="end">1</text>
+    <text x="-7" y="-53" fill="#ef4444" font-size="9.5" font-weight="bold" text-anchor="end">2</text>
+    <text x="-7" y="-81" fill="#94a3b8" font-size="9.5" text-anchor="end">3</text>
+
+    <!-- Vertical projection lines & Isolated Points for n=1..5 -->
+    <!-- (1, 3) -> (32, -84) -->
+    <line x1="32" y1="0" x2="32" y2="-84" stroke="#06b6d4" stroke-width="1.1" stroke-dasharray="3,3"></line>
+    <circle cx="32" cy="-84" r="4.3" fill="#06b6d4" stroke="#090d16" stroke-width="1.3"></circle>
+    <text x="39" y="-86" fill="#06b6d4" font-size="9" font-weight="bold">(1, 3)</text>
+
+    <!-- (2, 2.5) -> (64, -70) -->
+    <line x1="64" y1="0" x2="64" y2="-70" stroke="#06b6d4" stroke-width="1.1" stroke-dasharray="3,3"></line>
+    <circle cx="64" cy="-70" r="4.3" fill="#06b6d4" stroke="#090d16" stroke-width="1.3"></circle>
+    <text x="68" y="-75" fill="#06b6d4" font-size="8.5" font-weight="bold">(2, 2.5)</text>
+
+    <!-- (3, 2.33) -> (96, -65.3) -->
+    <line x1="96" y1="0" x2="96" y2="-65.3" stroke="#06b6d4" stroke-width="1.1" stroke-dasharray="3,3"></line>
+    <circle cx="96" cy="-65.3" r="4.3" fill="#06b6d4" stroke="#090d16" stroke-width="1.3"></circle>
+
+    <!-- (4, 2.25) -> (128, -63) -->
+    <line x1="128" y1="0" x2="128" y2="-63" stroke="#06b6d4" stroke-width="1.1" stroke-dasharray="3,3"></line>
+    <circle cx="128" cy="-63" r="4.3" fill="#06b6d4" stroke="#090d16" stroke-width="1.3"></circle>
+
+    <!-- (5, 2.2) -> (160, -61.6) -->
+    <line x1="160" y1="0" x2="160" y2="-61.6" stroke="#06b6d4" stroke-width="1.1" stroke-dasharray="3,3"></line>
+    <circle cx="160" cy="-61.6" r="4.3" fill="#06b6d4" stroke="#090d16" stroke-width="1.3"></circle>
+    <text x="160" y="-68" fill="#06b6d4" font-size="8.5" font-weight="bold" text-anchor="middle">(5, 2.2)</text>
+  </svg>
+</div>
+<div class="block-example">
+<p><strong>Example 3: Finding an Explicit Formula from a Pattern</strong></p>
+<p>Find a possible explicit formula <span class="math inline">\(u_n\)</span> (for <span class="math inline">\(n \geq 1\)</span>) that generates each given list of numbers:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(2, \; 4, \; 6, \; 8, \; 10, \dots\)</span></li>
+<li><span class="math inline">\(1, \; 4, \; 9, \; 16, \; 25, \dots\)</span></li>
+<li><span class="math inline">\(-1, \; 1, \; -1, \; 1, \; -1, \dots\)</span></li>
+</ol>
+</div>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p>We compare each term’s value to its position index <span class="math inline">\(n \in \{1, 2, 3, 4, 5, \dots\}\)</span>:</p>
+<ol type="1">
+<li>Each term is double its index: <span class="math inline">\(u_n = \mathbf{2n}\)</span></li>
+<li>Each term is the square of its index: <span class="math inline">\(u_n = \mathbf{n^2}\)</span></li>
+<li>The signs alternate starting with negative at <span class="math inline">\(n = 1\)</span>: <span class="math inline">\(u_n = \mathbf{(-1)^n}\)</span></li>
+</ol>
+</div>
+</div>
+</section>
+<section id="practice-3" class="level3">
+<h3 class="anchored" data-anchor-id="practice-3">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Evaluating Terms from Explicit Formulas</strong></p>
+<p>For each explicitly defined sequence (<span class="math inline">\(n \in \mathbb{N}\)</span>), calculate the first three terms (<span class="math inline">\(u_0, u_1, u_2\)</span>) as well as the twentieth term (<span class="math inline">\(u_{20}\)</span>):</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(u_n = 5n - 3\)</span></li>
+<li><span class="math inline">\(u_n = \dfrac{n + 1}{n + 2}\)</span></li>
+<li><span class="math inline">\(u_n = (-1)^n \cdot (2n + 1)\)</span></li>
+<li><span class="math inline">\(u_n = 2^n - 1\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(u_0 = -3, \; u_1 = 2, \; u_2 = 7, \; u_{20} = 97\)</span></li>
+<li><span class="math inline">\(u_0 = \dfrac{1}{2}, \; u_1 = \dfrac{2}{3}, \; u_2 = \dfrac{3}{4}, \; u_{20} = \dfrac{21}{22}\)</span></li>
+<li><span class="math inline">\(u_0 = 1, \; u_1 = -3, \; u_2 = 5, \; u_{20} = 41\)</span></li>
+<li><span class="math inline">\(u_0 = 0, \; u_1 = 1, \; u_2 = 3, \; u_{20} = 1\,048\,575\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Generating Terms from Recursive Formulas</strong></p>
+<p>Calculate the next four terms (<span class="math inline">\(u_1, u_2, u_3, u_4\)</span>) for each recursively defined sequence:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(\begin{cases} u_0 = 3 \\ u_{n+1} = u_n + 6 \end{cases}\)</span></li>
+<li><span class="math inline">\(\begin{cases} u_0 = 100 \\ u_{n+1} = \dfrac{1}{2} u_n \end{cases}\)</span></li>
+<li><span class="math inline">\(\begin{cases} u_0 = 2 \\ u_{n+1} = 3u_n - 1 \end{cases}\)</span></li>
+<li><span class="math inline">\(\begin{cases} u_0 = 1 \\ u_{n+1} = (u_n)^2 + 1 \end{cases}\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(9, \; 15, \; 21, \; 27\)</span></li>
+<li><span class="math inline">\(50, \; 25, \; 12.5, \; 6.25\)</span></li>
+<li><span class="math inline">\(5, \; 14, \; 41, \; 122\)</span></li>
+<li><span class="math inline">\(2, \; 5, \; 26, \; 677\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Discovering Explicit Formulas</strong></p>
+<p>Determine a possible explicit formula <span class="math inline">\(u_n\)</span> (for <span class="math inline">\(n \geq 1\)</span>) that matches each given number pattern:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(1, \; 3, \; 5, \; 7, \; 9, \dots\)</span></li>
+<li><span class="math inline">\(3, \; 9, \; 27, \; 81, \; 243, \dots\)</span></li>
+<li><span class="math inline">\(\dfrac{1}{2}, \; \dfrac{2}{3}, \; \dfrac{3}{4}, \; \dfrac{4}{5}, \; \dfrac{5}{6}, \dots\)</span></li>
+<li><span class="math inline">\(1, \; -\dfrac{1}{2}, \; \dfrac{1}{3}, \; -\dfrac{1}{4}, \; \dfrac{1}{5}, \dots\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(u_n = 2n - 1\)</span></li>
+<li><span class="math inline">\(u_n = 3^n\)</span></li>
+<li><span class="math inline">\(u_n = \dfrac{n}{n + 1}\)</span></li>
+<li><span class="math inline">\(u_n = \dfrac{(-1)^{n+1}}{n}\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: [Advanced Challenge] Converting Recursive to Explicit</strong></p>
+<p>Consider the sequence <span class="math inline">\((a_n)\)</span> defined recursively by: <span class="math display">\[
+\begin{cases}
+a_0 = 5 \\
+a_{n+1} = a_n + 4
+\end{cases}
+\]</span></p>
+<ol type="1">
+<li>Compute the first five terms <span class="math inline">\(a_0, a_1, a_2, a_3, a_4\)</span>.</li>
+<li>Deduce an explicit formula for <span class="math inline">\(a_n\)</span> in terms of <span class="math inline">\(n\)</span>, and use it to calculate <span class="math inline">\(a_{250}\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(a_0 = 5, \; a_1 = 9, \; a_2 = 13, \; a_3 = 17, \; a_4 = 21\)</span><br>
+</li>
+<li><span class="math inline">\(a_n = 5 + 4n \implies a_{250} = 5 + 4(250) = 1005\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+</section>
+</section>
+<section id="sec-sequences-behaviours" class="level2">
+<h2 class="anchored" data-anchor-id="sec-sequences-behaviours">5. Behaviours of Sequences</h2>
+<p>Beyond calculating individual terms, we study how the values of a sequence behave as the position increases. We determine whether the terms move steadily in a single direction, stay trapped within specific limits, or change in more complicated ways.</p>
+<section id="sequence-monotonicity" class="level3">
+<h3 class="anchored" data-anchor-id="sequence-monotonicity">Sequence Monotonicity</h3>
+<p>A sequence <span class="math inline">\((u_n)\)</span> is called <strong>monotonic</strong> if its terms move in a single direction without changing course. To prove the monotonicity of a sequence algebraically, we look at whether the difference between consecutive terms is positive or negative for all <span class="math inline">\(n \in \mathbb{N}\)</span>:</p>
+<div class="block-theorem">
+<p><strong>Testing for Monotonicity</strong></p>
+<ul>
+<li>If <span class="math inline">\(u_{n+1} - u_n \geq 0\)</span> for all <span class="math inline">\(n\)</span>, the sequence is <strong>increasing</strong> <em>(strictly increasing if <span class="math inline">\(&gt; 0\)</span>)</em>.</li>
+<li>If <span class="math inline">\(u_{n+1} - u_n \leq 0\)</span> for all <span class="math inline">\(n\)</span>, the sequence is <strong>decreasing</strong> <em>(strictly decreasing if <span class="math inline">\(&lt; 0\)</span>)</em>.</li>
+</ul>
+</div>
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px;">
+    VISUALIZING MONOTONICITY: STEP-BY-STEP DIRECTION OF TERMS
+  </div>
+  <svg viewbox="0 0 440 145" width="100%" style="max-width: 520px; font-family: sans-serif; overflow: visible;">
+    <!-- LEFT PANEL: STRICTLY INCREASING -->
+    <g transform="translate(15, 10)">
+      <text x="90" y="8" fill="#10b981" font-size="9.5" font-weight="bold" text-anchor="middle">STRICTLY INCREASING (uₙ₊₁ − uₙ &gt; 0)</text>
+      <line x1="15" y1="108" x2="180" y2="108" stroke="#64748b" stroke-width="1.2"></line>
+      <text x="185" y="111" fill="#94a3b8" font-size="9" font-weight="bold">n</text>
+      <line x1="15" y1="20" x2="15" y2="112" stroke="#64748b" stroke-width="1.2"></line>
+      <text x="15" y="15" fill="#94a3b8" font-size="9" font-weight="bold" text-anchor="middle">uₙ</text>
+
+      <!-- Step-up dashed guides -->
+      <polyline points="35,92 65,92 65,76 95,76 95,60 125,60 125,44 155,44 155,30" fill="none" stroke="rgba(16, 185, 129, 0.45)" stroke-width="1.3" stroke-dasharray="3,2"></polyline>
+      <text x="80" y="90" fill="#10b981" font-size="8" font-weight="bold">+Δu &gt; 0</text>
+
+      <!-- Points -->
+      <circle cx="35" cy="92" r="4" fill="#10b981" stroke="#090d16" stroke-width="1.2"></circle>
+      <circle cx="65" cy="76" r="4" fill="#10b981" stroke="#090d16" stroke-width="1.2"></circle>
+      <circle cx="95" cy="60" r="4" fill="#10b981" stroke="#090d16" stroke-width="1.2"></circle>
+      <circle cx="125" cy="44" r="4" fill="#10b981" stroke="#090d16" stroke-width="1.2"></circle>
+      <circle cx="155" cy="30" r="4" fill="#10b981" stroke="#090d16" stroke-width="1.2"></circle>
+
+      <text x="35" y="120" fill="#94a3b8" font-size="8.5" text-anchor="middle">1</text>
+      <text x="65" y="120" fill="#94a3b8" font-size="8.5" text-anchor="middle">2</text>
+      <text x="95" y="120" fill="#94a3b8" font-size="8.5" text-anchor="middle">3</text>
+      <text x="125" y="120" fill="#94a3b8" font-size="8.5" text-anchor="middle">4</text>
+      <text x="155" y="120" fill="#94a3b8" font-size="8.5" text-anchor="middle">5</text>
+    </g>
+
+    <!-- RIGHT PANEL: STRICTLY DECREASING -->
+    <g transform="translate(230, 10)">
+      <text x="90" y="8" fill="#ef4444" font-size="9.5" font-weight="bold" text-anchor="middle">STRICTLY DECREASING (uₙ₊₁ − uₙ &lt; 0)</text>
+      <line x1="15" y1="108" x2="180" y2="108" stroke="#64748b" stroke-width="1.2"></line>
+      <text x="185" y="111" fill="#94a3b8" font-size="9" font-weight="bold">n</text>
+      <line x1="15" y1="20" x2="15" y2="112" stroke="#64748b" stroke-width="1.2"></line>
+      <text x="15" y="15" fill="#94a3b8" font-size="9" font-weight="bold" text-anchor="middle">uₙ</text>
+
+      <!-- Step-down dashed guides -->
+      <polyline points="35,28 65,28 65,48 95,48 95,66 125,66 125,82 155,82 155,95" fill="none" stroke="rgba(239, 68, 68, 0.45)" stroke-width="1.3" stroke-dasharray="3,2"></polyline>
+      <text x="72" y="39" fill="#ef4444" font-size="8" font-weight="bold">−Δu &lt; 0</text>
+
+      <!-- Points -->
+      <circle cx="35" cy="28" r="4" fill="#ef4444" stroke="#090d16" stroke-width="1.2"></circle>
+      <circle cx="65" cy="48" r="4" fill="#ef4444" stroke="#090d16" stroke-width="1.2"></circle>
+      <circle cx="95" cy="66" r="4" fill="#ef4444" stroke="#090d16" stroke-width="1.2"></circle>
+      <circle cx="125" cy="82" r="4" fill="#ef4444" stroke="#090d16" stroke-width="1.2"></circle>
+      <circle cx="155" cy="95" r="4" fill="#ef4444" stroke="#090d16" stroke-width="1.2"></circle>
+
+      <text x="35" y="120" fill="#94a3b8" font-size="8.5" text-anchor="middle">1</text>
+      <text x="65" y="120" fill="#94a3b8" font-size="8.5" text-anchor="middle">2</text>
+      <text x="95" y="120" fill="#94a3b8" font-size="8.5" text-anchor="middle">3</text>
+      <text x="125" y="120" fill="#94a3b8" font-size="8.5" text-anchor="middle">4</text>
+      <text x="155" y="120" fill="#94a3b8" font-size="8.5" text-anchor="middle">5</text>
+    </g>
+  </svg>
+</div>
+<div class="block-example">
+<p><strong>Example 1: Proving Monotonicity Algebraically</strong></p>
+<p>Prove algebraically that the sequence <span class="math inline">\(u_n = \dfrac{n}{n+1}\)</span> is increasing for all <span class="math inline">\(n \geq 1\)</span>.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Set up the difference between consecutive terms</strong><br>
+We write the algebraic difference by replacing <span class="math inline">\(n\)</span> with <span class="math inline">\(n+1\)</span> for the first term: <span class="math display">\[
+u_{n+1} - u_n = \frac{n+1}{(n+1)+1} - \frac{n}{n+1} = \frac{n+1}{n+2} - \frac{n}{n+1}
+\]</span></p>
+<p><strong>Step 2: Find a common denominator and expand the fractions</strong><br>
+We combine the algebraic fractions using a common denominator:</p>
+<p><span class="math display">\[
+u_{n+1} - u_n = \frac{(n+1)(n+1) - n(n+2)}{(n+2)(n+1)} = \frac{(n^2 + 2n + 1) - (n^2 + 2n)}{(n+2)(n+1)}
+\]</span> We simplify the numerator to find our final single fraction: <span class="math display">\[
+u_{n+1} - u_n = \frac{1}{(n+2)(n+1)}
+\]</span></p>
+<p><strong>Step 3: Determine if the result is positive or negative</strong><br>
+Because the position number satisfies <span class="math inline">\(n \geq 1\)</span>, the denominator is always positive. The resulting fraction is always greater than zero: <span class="math display">\[
+\frac{1}{(n+2)(n+1)} &gt; 0 \implies u_{n+1} - u_n &gt; 0 \quad (\textbf{Strictly Increasing})
+\]</span></p>
+</div>
+</div>
+</section>
+<section id="sequence-boundedness" class="level3">
+<h3 class="anchored" data-anchor-id="sequence-boundedness">Sequence Boundedness</h3>
+<p>We analyse whether a sequence is restricted by mathematical barriers called bounds. A sequence that is bounded both above and below is simply called <strong>bounded</strong>:</p>
+<div class="block-theorem">
+<p><strong>Testing for Bounds</strong></p>
+<ul>
+<li><strong>Bounded Above (<span class="math inline">\(M\)</span>):</strong> <span class="math inline">\(u_n \leq M\)</span> for all terms.<br>
+<em>Algebraic Proof:</em> Show that <span class="math inline">\(M - u_n \geq 0\)</span>.</li>
+<li><strong>Bounded Below (<span class="math inline">\(m\)</span>):</strong> <span class="math inline">\(u_n \geq m\)</span> for all terms.<br>
+<em>Algebraic Proof:</em> Show that <span class="math inline">\(u_n - m \geq 0\)</span>.</li>
+</ul>
+</div>
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px;">
+    VISUALIZING BOUNDEDNESS: TRAPPED BETWEEN FLOOR m AND CEILING M
+  </div>
+  <svg viewbox="-35 -115 310 145" width="100%" style="max-width: 450px; font-family: sans-serif; overflow: visible;">
+    <!-- Shaded Safe Corridor [m, M] -->
+    <rect x="0" y="-88" width="235" height="66" fill="rgba(6, 182, 212, 0.08)"></rect>
+
+    <!-- Axes -->
+    <line x1="-8" y1="0" x2="245" y2="0" stroke="#64748b" stroke-width="1.3"></line>
+    <text x="251" y="4" fill="#94a3b8" font-size="10" font-weight="bold">n</text>
+    <line x1="0" y1="-102" x2="0" y2="14" stroke="#64748b" stroke-width="1.3"></line>
+    <text x="0" y="-107" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">uₙ</text>
+
+    <!-- Upper Bound M (Ceiling) -->
+    <line x1="0" y1="-88" x2="238" y2="-88" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="5,3"></line>
+    <text x="-8" y="-85" fill="#ef4444" font-size="10" font-weight="bold" text-anchor="end">M</text>
+    <text x="236" y="-93" fill="#ef4444" font-size="8.8" font-weight="bold" text-anchor="end">Upper Bound (Ceiling): uₙ ≤ M</text>
+
+    <!-- Lower Bound m (Floor) -->
+    <line x1="0" y1="-22" x2="238" y2="-22" stroke="#10b981" stroke-width="1.8" stroke-dasharray="5,3"></line>
+    <text x="-8" y="-19" fill="#10b981" font-size="10" font-weight="bold" text-anchor="end">m</text>
+    <text x="236" y="-11" fill="#10b981" font-size="8.8" font-weight="bold" text-anchor="end">Lower Bound (Floor): uₙ ≥ m</text>
+
+    <!-- Sequence Terms Trapped Inside Corridor -->
+    <circle cx="28" cy="-22" r="4.2" fill="#06b6d4" stroke="#090d16" stroke-width="1.2"></circle>
+    <circle cx="62" cy="-76" r="4.2" fill="#06b6d4" stroke="#090d16" stroke-width="1.2"></circle>
+    <circle cx="96" cy="-38" r="4.2" fill="#06b6d4" stroke="#090d16" stroke-width="1.2"></circle>
+    <circle cx="130" cy="-68" r="4.2" fill="#06b6d4" stroke="#090d16" stroke-width="1.2"></circle>
+    <circle cx="164" cy="-46" r="4.2" fill="#06b6d4" stroke="#090d16" stroke-width="1.2"></circle>
+    <circle cx="198" cy="-60" r="4.2" fill="#06b6d4" stroke="#090d16" stroke-width="1.2"></circle>
+    <circle cx="228" cy="-52" r="4.2" fill="#06b6d4" stroke="#090d16" stroke-width="1.2"></circle>
+
+    <text x="125" y="-51" fill="#06b6d4" font-size="8.5" font-weight="bold" text-anchor="middle">All terms stay inside m ≤ uₙ ≤ M</text>
+  </svg>
+</div>
+<div class="block-example">
+<p><strong>Example 2: Proving an Upper Bound</strong></p>
+<p>Show that <span class="math inline">\(M = 3\)</span> is an upper bound for the sequence <span class="math inline">\(u_n = \dfrac{3n}{n+1}\)</span> for all <span class="math inline">\(n \in \mathbb{N}\)</span>.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p>We evaluate the difference <span class="math inline">\(M - u_n\)</span> and verify it is positive:</p>
+<p><span class="math display">\[
+3 - u_n = 3 - \frac{3n}{n+1} = \frac{3(n+1) - 3n}{n+1} = \frac{3n + 3 - 3n}{n+1} = \frac{3}{n+1}
+\]</span> Since <span class="math inline">\(n \in \mathbb{N}\)</span>, the denominator <span class="math inline">\(n + 1 &gt; 0\)</span>, meaning <span class="math inline">\(\dfrac{3}{n+1} &gt; 0\)</span>. Thus, <span class="math inline">\(3 - u_n &gt; 0 \implies u_n &lt; 3\)</span>. The value <span class="math inline">\(M = 3\)</span> is a valid upper bound.</p>
+</div>
+</div>
+</section>
+<section id="famous-examples-of-sequences" class="level3">
+<h3 class="anchored" data-anchor-id="famous-examples-of-sequences">Famous Examples of Sequences</h3>
+<section id="the-fibonacci-sequence" class="level4">
+<h4 class="anchored" data-anchor-id="the-fibonacci-sequence">The Fibonacci Sequence</h4>
+<p>The Fibonacci sequence is a classic example of a recursive relation where each new term is found by adding the two terms immediately before it:</p>
+<p><span class="math display">\[
+F_1 = 1, \quad F_2 = 1 \qquad \text{and} \qquad F_n = F_{n-1} + F_{n-2} \quad \text{for } n \geq 3
+\]</span> This recursive rule produces the following list of numbers: <span class="math display">\[
+\mathcal{T} = \{1, \; 1, \; 2, \; 3, \; 5, \; 8, \; 13, \; 21, \; \dots\}
+\]</span></p>
+</section>
+<section id="the-collatz-conjecture-3n1-problem" class="level4">
+<h4 class="anchored" data-anchor-id="the-collatz-conjecture-3n1-problem">The Collatz Conjecture (<span class="math inline">\(3n+1\)</span> Problem)</h4>
+<p>The Collatz sequence is a sequence defined by a step-by-step recursive rule that changes depending on whether the current term is even or odd:</p>
+<p><span class="math display">\[
+a_{n+1} =
+\begin{cases}
+\dfrac{a_n}{2} &amp; \text{if } a_n \text{ is even} \\
+3a_n + 1 &amp; \text{if } a_n \text{ is odd}
+\end{cases}
+\]</span> Starting with an initial value of <span class="math inline">\(a_1 = 6\)</span> produces the following sequence of numbers before falling into a repeating cycle: <span class="math display">\[
+\mathcal{T} = \{6, \; 3, \; 10, \; 5, \; 16, \; 8, \; \mathbf{4}, \; \mathbf{2}, \; \mathbf{1}, \; \mathbf{4}, \; \mathbf{2}, \; \mathbf{1}, \; \dots\}
+\]</span></p>
+</section>
+</section>
+<section id="practice-4" class="level3">
+<h3 class="anchored" data-anchor-id="practice-4">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Algebraic Monotonicity Analysis</strong></p>
+<p>Determine whether each sequence is strictly increasing, strictly decreasing, or neither by evaluating the difference <span class="math inline">\(u_{n+1} - u_n\)</span> for all <span class="math inline">\(n \in \mathbb{N}\)</span>:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(u_n = 3n - 5\)</span></li>
+<li><span class="math inline">\(u_n = \dfrac{2n - 1}{n + 1}\)</span></li>
+<li><span class="math inline">\(u_n = \dfrac{4}{n + 2}\)</span></li>
+<li><span class="math inline">\(u_n = n^2 - 4n + 3\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(u_{n+1} - u_n = 3 &gt; 0 \implies \textbf{Strictly Increasing}\)</span></li>
+<li><span class="math inline">\(u_{n+1} - u_n = \dfrac{3}{(n+2)(n+1)} &gt; 0 \implies \textbf{Strictly Increasing}\)</span></li>
+<li><span class="math inline">\(u_{n+1} - u_n = \dfrac{-4}{(n+3)(n+2)} &lt; 0 \implies \textbf{Strictly Decreasing}\)</span></li>
+<li><span class="math inline">\(u_{n+1} - u_n = 2n - 3 \implies \textbf{Neither}\)</span> (decreases for <span class="math inline">\(n=0,1\)</span>, then increases for <span class="math inline">\(n \geq 2\)</span>)</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Graphical Boundedness and Monotonicity</strong></p>
+<p>Consider the sequence defined for <span class="math inline">\(n \geq 1\)</span> by <span class="math inline">\(v_n = 4 - \dfrac{6}{n}\)</span>.</p>
+<ol type="1">
+<li>Calculate the first five terms <span class="math inline">\(v_1, v_2, v_3, v_4, v_5\)</span> and plot the isolated points <span class="math inline">\((n, v_n)\)</span>.</li>
+<li>From your graph, state whether <span class="math inline">\((v_n)\)</span> is increasing or decreasing, and identify a lower bound <span class="math inline">\(m\)</span> and an upper bound <span class="math inline">\(M\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(v_1 = -2, \; v_2 = 1, \; v_3 = 2, \; v_4 = 2.5, \; v_5 = 2.8\)</span><br>
+</li>
+<li><strong>Strictly Increasing</strong>; bounded below by <span class="math inline">\(m = -2\)</span> and bounded above by <span class="math inline">\(M = 4\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Proving Upper and Lower Bounds</strong></p>
+<p>Prove algebraically that each sequence <span class="math inline">\((u_n)\)</span> is bounded between the given constants <span class="math inline">\(m\)</span> and <span class="math inline">\(M\)</span> for all <span class="math inline">\(n \in \mathbb{N}\)</span>:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(u_n = \dfrac{5n}{n + 2} \quad (m = 0, \; M = 5)\)</span></li>
+<li><span class="math inline">\(u_n = \dfrac{2n + 7}{n + 1} \quad (m = 2, \; M = 7)\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(u_n - 0 = \dfrac{5n}{n+2} \geq 0\)</span> and <span class="math inline">\(5 - u_n = \dfrac{10}{n+2} &gt; 0 \implies 0 \leq u_n &lt; 5\)</span></li>
+<li><span class="math inline">\(u_n - 2 = \dfrac{5}{n+1} &gt; 0\)</span> and <span class="math inline">\(7 - u_n = \dfrac{5n}{n+1} \geq 0 \implies 2 &lt; u_n \leq 7\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: Exploring Famous Recursive Sequences</strong></p>
+<ol type="1">
+<li><strong>Fibonacci Sequence:</strong> Starting from <span class="math inline">\(F_1 = 1\)</span> and <span class="math inline">\(F_2 = 1\)</span>, calculate <span class="math inline">\(F_9\)</span>, <span class="math inline">\(F_{10}\)</span>, and <span class="math inline">\(F_{11}\)</span>.</li>
+<li><strong>Collatz Conjecture:</strong> Starting with <span class="math inline">\(a_1 = 7\)</span>, write down every term of the Collatz sequence until it reaches the cycle <span class="math inline">\(4, 2, 1\)</span>. How many steps does it take to reach <span class="math inline">\(1\)</span>?</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(F_9 = 34, \; F_{10} = 55, \; F_{11} = 89\)</span><br>
+</li>
+<li><span class="math inline">\(\{7, \; 22, \; 11, \; 34, \; 17, \; 52, \; 26, \; 13, \; 40, \; 20, \; 10, \; 5, \; 16, \; 8, \; 4, \; 2, \; 1\}\)</span> (<strong>16 steps</strong> from <span class="math inline">\(a_1 = 7\)</span> to <span class="math inline">\(a_{17} = 1\)</span>)</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: [Advanced Challenge] Non-Monotonic &amp; Bounded Oscillating Sequence</strong></p>
+<p>Consider the sequence <span class="math inline">\(w_n = \dfrac{(-1)^n}{n + 1}\)</span> for all <span class="math inline">\(n \in \mathbb{N}\)</span>.</p>
+<ol type="1">
+<li>Compute the first five terms <span class="math inline">\(w_0, w_1, w_2, w_3, w_4\)</span>.</li>
+<li>Explain why <span class="math inline">\((w_n)\)</span> is <strong>neither</strong> increasing <strong>nor</strong> decreasing.</li>
+<li>Prove that <span class="math inline">\((w_n)\)</span> is bounded between <span class="math inline">\(m = -\dfrac{1}{2}\)</span> and <span class="math inline">\(M = 1\)</span> for all <span class="math inline">\(n \in \mathbb{N}\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(w_0 = 1, \; w_1 = -\dfrac{1}{2}, \; w_2 = \dfrac{1}{3}, \; w_3 = -\dfrac{1}{4}, \; w_4 = \dfrac{1}{5}\)</span><br>
+</li>
+<li>Terms alternate signs (<span class="math inline">\(w_1 - w_0 = -\frac{3}{2} &lt; 0\)</span>, while <span class="math inline">\(w_2 - w_1 = +\frac{5}{6} &gt; 0\)</span>), so <span class="math inline">\(w_{n+1} - w_n\)</span> does not keep a constant sign.<br>
+</li>
+<li>For even <span class="math inline">\(n \geq 0\)</span>: <span class="math inline">\(0 &lt; w_n = \frac{1}{n+1} \leq \frac{1}{1} = 1\)</span>. For odd <span class="math inline">\(n \geq 1\)</span>: <span class="math inline">\(-\frac{1}{2} = -\frac{1}{1+1} \leq w_n = -\frac{1}{n+1} &lt; 0\)</span>. Hence <span class="math inline">\(-\frac{1}{2} \leq w_n \leq 1\)</span> for all <span class="math inline">\(n \in \mathbb{N}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+</section>
+</section>
+<section id="sec-sequences-limits-growth" class="level2">
+<h2 class="anchored" data-anchor-id="sec-sequences-limits-growth">6. Convergence, Divergence, and Classical Growth Models</h2>
+<p>Once we know how a sequence behaves over its first few terms, the next natural question is: <strong>what happens in the long run as <span class="math inline">\(n\)</span> grows infinitely large (<span class="math inline">\(n \to +\infty\)</span>)?</strong> Does the sequence settle down toward a single target number, or does it grow without bound or oscillate forever?</p>
+<section id="long-term-behaviour-convergence-and-divergence" class="level3">
+<h3 class="anchored" data-anchor-id="long-term-behaviour-convergence-and-divergence">Long-Term Behaviour: Convergence and Divergence</h3>
+<p>To describe the long-term destiny of a sequence <span class="math inline">\((u_n)\)</span>, we examine its limit as <span class="math inline">\(n \to +\infty\)</span>:</p>
+<div class="block-definition">
+<p><strong>Convergence and Divergence</strong></p>
+<ul>
+<li><strong>Convergent Sequence:</strong> A sequence <span class="math inline">\((u_n)\)</span> is <strong>convergent</strong> if its terms approach a unique finite real number <span class="math inline">\(L \in \mathbb{R}\)</span> as <span class="math inline">\(n\)</span> grows arbitrarily large: <span class="math display">\[\lim_{n \to +\infty} u_n = L\]</span> The number <span class="math inline">\(L\)</span> is called the <strong>limit</strong> of the sequence.</li>
+<li><strong>Divergent Sequence:</strong> Any sequence that does <strong>not</strong> converge to a finite real number is called <strong>divergent</strong>. This happens in two ways:
+<ul>
+<li><strong>Divergence to Infinity:</strong> The terms grow without bound toward <span class="math inline">\(+\infty\)</span> or <span class="math inline">\(-\infty\)</span> (for example, <span class="math inline">\(u_n = n^2 \to +\infty\)</span>).</li>
+<li><strong>Oscillation (No Limit):</strong> The terms bounce back and forth without ever settling on a single value (for example, <span class="math inline">\(u_n = (-1)^n\)</span>).</li>
+</ul></li>
+</ul>
+</div>
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px;">
+    VISUALIZING LONG-TERM DESTINY: CONVERGENCE VS. DIVERGENCE
+  </div>
+  <svg viewbox="0 0 440 148" width="100%" style="max-width: 520px; font-family: sans-serif; overflow: visible;">
+    <!-- LEFT PANEL: CONVERGENT -->
+    <g transform="translate(15, 10)">
+      <text x="90" y="8" fill="#10b981" font-size="9.5" font-weight="bold" text-anchor="middle">CONVERGENT (lim uₙ = L)</text>
+      <line x1="15" y1="110" x2="180" y2="110" stroke="#64748b" stroke-width="1.2"></line>
+      <text x="185" y="113" fill="#94a3b8" font-size="9" font-weight="bold">n</text>
+      <line x1="15" y1="18" x2="15" y2="114" stroke="#64748b" stroke-width="1.2"></line>
+
+      <!-- Target Limit Line L -->
+      <line x1="15" y1="56" x2="178" y2="56" stroke="#10b981" stroke-width="1.6" stroke-dasharray="4,3"></line>
+      <text x="9" y="59" fill="#10b981" font-size="9.5" font-weight="bold" text-anchor="end">L</text>
+
+      <!-- Converging Points -->
+      <circle cx="30" cy="24" r="3.8" fill="#06b6d4" stroke="#090d16" stroke-width="1.1"></circle>
+      <circle cx="52" cy="82" r="3.8" fill="#06b6d4" stroke="#090d16" stroke-width="1.1"></circle>
+      <circle cx="74" cy="40" r="3.8" fill="#06b6d4" stroke="#090d16" stroke-width="1.1"></circle>
+      <circle cx="96" cy="67" r="3.8" fill="#06b6d4" stroke="#090d16" stroke-width="1.1"></circle>
+      <circle cx="118" cy="49" r="3.8" fill="#06b6d4" stroke="#090d16" stroke-width="1.1"></circle>
+      <circle cx="140" cy="60" r="3.8" fill="#06b6d4" stroke="#090d16" stroke-width="1.1"></circle>
+      <circle cx="162" cy="54" r="3.8" fill="#06b6d4" stroke="#090d16" stroke-width="1.1"></circle>
+      <text x="102" y="98" fill="#10b981" font-size="8.2" font-weight="bold" text-anchor="middle">Settles toward finite limit L</text>
+    </g>
+
+    <!-- RIGHT PANEL: DIVERGENT -->
+    <g transform="translate(230, 10)">
+      <text x="90" y="8" fill="#ef4444" font-size="9.5" font-weight="bold" text-anchor="middle">DIVERGENT (Escapes to +∞)</text>
+      <line x1="15" y1="110" x2="180" y2="110" stroke="#64748b" stroke-width="1.2"></line>
+      <text x="185" y="113" fill="#94a3b8" font-size="9" font-weight="bold">n</text>
+      <line x1="15" y1="18" x2="15" y2="114" stroke="#64748b" stroke-width="1.2"></line>
+
+      <!-- Diverging Points -->
+      <circle cx="30" cy="100" r="3.8" fill="#ef4444" stroke="#090d16" stroke-width="1.1"></circle>
+      <circle cx="55" cy="91" r="3.8" fill="#ef4444" stroke="#090d16" stroke-width="1.1"></circle>
+      <circle cx="80" cy="78" r="3.8" fill="#ef4444" stroke="#090d16" stroke-width="1.1"></circle>
+      <circle cx="105" cy="61" r="3.8" fill="#ef4444" stroke="#090d16" stroke-width="1.1"></circle>
+      <circle cx="130" cy="40" r="3.8" fill="#ef4444" stroke="#090d16" stroke-width="1.1"></circle>
+      <circle cx="155" cy="18" r="3.8" fill="#ef4444" stroke="#090d16" stroke-width="1.1"></circle>
+      <text x="115" y="96" fill="#ef4444" font-size="8.2" font-weight="bold" text-anchor="middle">Grows without bound</text>
+    </g>
+  </svg>
+</div>
+<div class="block-example">
+<p><strong>Example 1: Testing Convergence and Divergence</strong></p>
+<p>Determine whether each sequence converges (and find its limit <span class="math inline">\(L\)</span>) or diverges:</p>
+<div class="grid-3">
+<ol type="1">
+<li><span class="math inline">\(u_n = 5 + \dfrac{2}{n}\)</span></li>
+<li><span class="math inline">\(v_n = 3n - 4\)</span></li>
+<li><span class="math inline">\(w_n = (-1)^n \cdot 2\)</span></li>
+</ol>
+</div>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<ol type="1">
+<li>As <span class="math inline">\(n \to +\infty\)</span>, the fraction <span class="math inline">\(\dfrac{2}{n} \to 0\)</span>, so <span class="math inline">\(\lim_{n \to +\infty} u_n = 5 + 0 = \mathbf{5}\)</span>. The sequence <strong>converges</strong> to <span class="math inline">\(L = 5\)</span>.</li>
+<li>As <span class="math inline">\(n \to +\infty\)</span>, <span class="math inline">\(3n - 4 \to +\infty\)</span>. Because it grows without bound, <span class="math inline">\((v_n)\)</span> <strong>diverges</strong> to <span class="math inline">\(+\infty\)</span>.</li>
+<li>The terms alternate endlessly between <span class="math inline">\(2\)</span> and <span class="math inline">\(-2\)</span> without approaching a single number, so <span class="math inline">\((w_n)\)</span> <strong>diverges</strong> by oscillation.</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="two-classical-sequence-models" class="level3">
+<h3 class="anchored" data-anchor-id="two-classical-sequence-models">Two Classical Sequence Models</h3>
+<p>Two fundamental types of sequences appear throughout algebra, finance, and science: <strong>arithmetic sequences</strong> (constant addition) and <strong>geometric sequences</strong> (constant multiplication).</p>
+<section id="arithmetic-sequences-linear-growth" class="level4">
+<h4 class="anchored" data-anchor-id="arithmetic-sequences-linear-growth">1. Arithmetic Sequences (Linear Growth)</h4>
+<p>An <strong>arithmetic sequence</strong> increases or decreases by adding a constant number <span class="math inline">\(d\)</span> (called the <strong>common difference</strong>) at every step:</p>
+<div class="block-theorem">
+<p><strong>Arithmetic Sequence Formulas</strong></p>
+<ul>
+<li><strong>Recursive Formula:</strong> <span class="math inline">\(u_{n+1} = u_n + d\)</span></li>
+<li><strong>Explicit Formula (starting at <span class="math inline">\(u_0\)</span>):</strong> <span class="math inline">\(u_n = u_0 + n \cdot d\)</span></li>
+<li><strong>Explicit Formula (starting at <span class="math inline">\(u_1\)</span>):</strong> <span class="math inline">\(u_n = u_1 + (n - 1) \cdot d\)</span></li>
+<li><strong>Sum of the First <span class="math inline">\(N\)</span> Terms:</strong> <span class="math display">\[S_N = \frac{\text{Number of Terms} \times (\text{First Term} + \text{Last Term})}{2}\]</span></li>
+</ul>
+</div>
+</section>
+<section id="geometric-sequences-exponential-growth-decay" class="level4">
+<h4 class="anchored" data-anchor-id="geometric-sequences-exponential-growth-decay">2. Geometric Sequences (Exponential Growth &amp; Decay)</h4>
+<p>A <strong>geometric sequence</strong> grows or shrinks by multiplying by a constant factor <span class="math inline">\(q\)</span> (called the <strong>common ratio</strong>) at every step:</p>
+<div class="block-theorem">
+<p><strong>Geometric Sequence Formulas</strong></p>
+<ul>
+<li><strong>Recursive Formula:</strong> <span class="math inline">\(u_{n+1} = u_n \cdot q\)</span></li>
+<li><strong>Explicit Formula (starting at <span class="math inline">\(u_0\)</span>):</strong> <span class="math inline">\(u_n = u_0 \cdot q^n\)</span></li>
+<li><strong>Explicit Formula (starting at <span class="math inline">\(u_1\)</span>):</strong> <span class="math inline">\(u_n = u_1 \cdot q^{n-1}\)</span></li>
+<li><strong>Sum of the First <span class="math inline">\(N\)</span> Terms (<span class="math inline">\(q \neq 1\)</span>):</strong> <span class="math display">\[S_N = \text{First Term} \times \frac{1 - q^N}{1 - q}\]</span></li>
+<li><strong>Long-Term Limit Behaviour (<span class="math inline">\(u_0 &gt; 0\)</span>):</strong>
+<ul>
+<li>If <span class="math inline">\(q &gt; 1\)</span>: <span class="math inline">\(u_n \to +\infty\)</span> (<strong>Diverges</strong> by exponential growth).</li>
+<li>If <span class="math inline">\(-1 &lt; q &lt; 1\)</span>: <span class="math inline">\(u_n \to 0\)</span> (<strong>Converges</strong> to <span class="math inline">\(0\)</span> by exponential decay).</li>
+<li>If <span class="math inline">\(q \leq -1\)</span>: <strong>Diverges</strong> by alternating oscillation.</li>
+</ul></li>
+</ul>
+</div>
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px; text-align: center;">
+    COMPARING GROWTH MODELS: ARITHMETIC (+d) VS. GEOMETRIC (×q)
+  </div>
+  <svg viewbox="-26 -116 315 148" width="100%" style="max-width: 460px; font-family: sans-serif; overflow: visible;">
+    <!-- Axes -->
+    <line x1="-6" y1="0" x2="225" y2="0" stroke="#64748b" stroke-width="1.3"></line>
+    <text x="231" y="4" fill="#94a3b8" font-size="10" font-weight="bold">n</text>
+    <line x1="0" y1="-102" x2="0" y2="12" stroke="#64748b" stroke-width="1.3"></line>
+    <text x="0" y="-106" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">uₙ</text>
+
+    <!-- X-Axis Step Ticks -->
+    <text x="25" y="13" fill="#64748b" font-size="8.5" text-anchor="middle">1</text>
+    <text x="70" y="13" fill="#64748b" font-size="8.5" text-anchor="middle">2</text>
+    <text x="115" y="13" fill="#64748b" font-size="8.5" text-anchor="middle">3</text>
+    <text x="160" y="13" fill="#64748b" font-size="8.5" text-anchor="middle">4</text>
+    <text x="205" y="13" fill="#64748b" font-size="8.5" text-anchor="middle">5</text>
+
+    <!-- Guide Curves -->
+    <line x1="25" y1="-16" x2="205" y2="-61" stroke="rgba(6, 182, 212, 0.35)" stroke-width="1.5" stroke-dasharray="4,3"></line>
+    <polyline points="25,-16 70,-25 115,-39 160,-61 205,-95" fill="none" stroke="rgba(168, 85, 247, 0.45)" stroke-width="1.6" stroke-dasharray="4,3"></polyline>
+
+    <!-- Arithmetic Points (Linear: +11.25px per step) -->
+    <circle cx="25" cy="-16" r="4.2" fill="#06b6d4" stroke="#090d16" stroke-width="1.2"></circle>
+    <circle cx="70" cy="-27.25" r="4" fill="#06b6d4" stroke="#090d16" stroke-width="1.2"></circle>
+    <circle cx="115" cy="-38.5" r="4" fill="#06b6d4" stroke="#090d16" stroke-width="1.2"></circle>
+    <circle cx="160" cy="-49.75" r="4" fill="#06b6d4" stroke="#090d16" stroke-width="1.2"></circle>
+    <circle cx="205" cy="-61" r="4" fill="#06b6d4" stroke="#090d16" stroke-width="1.2"></circle>
+    <text x="213" y="-58" fill="#06b6d4" font-size="9" font-weight="bold">Arithmetic (+d)</text>
+
+    <!-- Geometric Points (Exact ×1.56 ratio: -16, -25, -39, -61, -95) -->
+    <circle cx="25" cy="-16" r="2.3" fill="#a855f7"></circle>
+    <circle cx="70" cy="-25" r="4" fill="#a855f7" stroke="#090d16" stroke-width="1.2"></circle>
+    <circle cx="115" cy="-39" r="4" fill="#a855f7" stroke="#090d16" stroke-width="1.2"></circle>
+    <circle cx="160" cy="-61" r="4" fill="#a855f7" stroke="#090d16" stroke-width="1.2"></circle>
+    <circle cx="205" cy="-95" r="4" fill="#a855f7" stroke="#090d16" stroke-width="1.2"></circle>
+    <text x="195" y="-101" fill="#a855f7" font-size="9" font-weight="bold" text-anchor="end">Geometric (×q)</text>
+  </svg>
+</div>
+<div class="block-example">
+<p><strong>Example 2: Arithmetic and Geometric Explicit Formulas</strong></p>
+<ol type="1">
+<li><strong>Arithmetic:</strong> An arithmetic sequence starts at <span class="math inline">\(u_0 = 7\)</span> with common difference <span class="math inline">\(d = 3\)</span>. Find <span class="math inline">\(u_{15}\)</span> and the sum of the first <span class="math inline">\(16\)</span> terms (<span class="math inline">\(u_0\)</span> through <span class="math inline">\(u_{15}\)</span>).</li>
+<li><strong>Geometric:</strong> A geometric sequence starts at <span class="math inline">\(v_0 = 80\)</span> with common ratio <span class="math inline">\(q = \dfrac{1}{2}\)</span>. Find <span class="math inline">\(v_4\)</span>, the sum of the first <span class="math inline">\(5\)</span> terms (<span class="math inline">\(v_0\)</span> through <span class="math inline">\(v_4\)</span>), and <span class="math inline">\(\lim_{n \to +\infty} v_n\)</span>.</li>
+</ol>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<ol type="1">
+<li><strong>Arithmetic Sequence:</strong> <span class="math display">\[u_{15} = u_0 + 15d = 7 + 15(3) = 7 + 45 = \mathbf{52}\]</span> <span class="math display">\[S_{16} = \frac{16 \times (u_0 + u_{15})}{2} = \frac{16 \times (7 + 52)}{2} = 8 \times 59 = \mathbf{472}\]</span></li>
+<li><strong>Geometric Sequence:</strong> <span class="math display">\[v_4 = v_0 \cdot q^4 = 80 \cdot \left(\frac{1}{2}\right)^4 = \frac{80}{16} = \mathbf{5}\]</span> <span class="math display">\[S_5 = 80 \cdot \frac{1 - (0.5)^5}{1 - 0.5} = 80 \cdot \frac{1 - 0.03125}{0.5} = 160 \times 0.96875 = \mathbf{155}\]</span> Because <span class="math inline">\(-1 &lt; q = 0.5 &lt; 1\)</span>, the sequence <strong>converges</strong> with <span class="math inline">\(\lim_{n \to +\infty} v_n = \mathbf{0}\)</span>.</li>
+</ol>
+</div>
+</div>
+<div class="block-example">
+<p><strong>Example 3: Comparing Linear vs.&nbsp;Exponential Growth</strong></p>
+<p>Two savings plans start with an initial deposit of <span class="math inline">\(€1\,000\)</span> at <span class="math inline">\(n = 0\)</span>:</p>
+<ul>
+<li><strong>Plan A (Arithmetic):</strong> Adds a fixed <span class="math inline">\(€150\)</span> every year (<span class="math inline">\(u_n = 1000 + 150n\)</span>).</li>
+<li><strong>Plan B (Geometric):</strong> Earns <span class="math inline">\(8\%\)</span> compound interest every year (<span class="math inline">\(v_n = 1000 \cdot 1.08^n\)</span>).</li>
+</ul>
+<p>Compare both plans after <span class="math inline">\(5\)</span> years (<span class="math inline">\(n = 5\)</span>) and after <span class="math inline">\(20\)</span> years (<span class="math inline">\(n = 20\)</span>).</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<ul>
+<li><strong>After <span class="math inline">\(5\)</span> years (<span class="math inline">\(n = 5\)</span>):</strong>
+<ul>
+<li><strong>Plan A:</strong> <span class="math inline">\(u_5 = 1000 + 150(5) = \mathbf{€1\,750}\)</span></li>
+<li><strong>Plan B:</strong> <span class="math inline">\(v_5 = 1000 \cdot (1.08)^5 \approx \mathbf{€1\,469.33}\)</span><br>
+<em>(In the short term, linear addition is ahead.)</em></li>
+</ul></li>
+<li><strong>After <span class="math inline">\(20\)</span> years (<span class="math inline">\(n = 20\)</span>):</strong>
+<ul>
+<li><strong>Plan A:</strong> <span class="math inline">\(u_{20} = 1000 + 150(20) = \mathbf{€4\,000}\)</span></li>
+<li><strong>Plan B:</strong> <span class="math inline">\(v_{20} = 1000 \cdot (1.08)^{20} \approx \mathbf{€4\,660.96}\)</span><br>
+<em>(Over the long term, exponential growth overtakes linear growth rapidly.)</em></li>
+</ul></li>
+</ul>
+</div>
+</div>
+</section>
+</section>
+<section id="practice-5" class="level3">
+<h3 class="anchored" data-anchor-id="practice-5">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Determining Convergence and Divergence</strong></p>
+<p>State whether each sequence converges (and give its exact finite limit <span class="math inline">\(L\)</span>) or diverges as <span class="math inline">\(n \to +\infty\)</span>:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(u_n = 8 - \dfrac{5}{n}\)</span></li>
+<li><span class="math inline">\(v_n = \dfrac{4n + 1}{n}\)</span></li>
+<li><span class="math inline">\(a_n = 2n^2 - 7\)</span></li>
+<li><span class="math inline">\(b_n = 3 + (-1)^n\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><strong>Converges</strong> to <span class="math inline">\(L = 8\)</span></li>
+<li><strong>Converges</strong> to <span class="math inline">\(L = 4\)</span> (since <span class="math inline">\(\frac{4n+1}{n} = 4 + \frac{1}{n}\)</span>)</li>
+<li><strong>Diverges</strong> to <span class="math inline">\(+\infty\)</span></li>
+<li><strong>Diverges</strong> by oscillation (alternates between <span class="math inline">\(4\)</span> and <span class="math inline">\(2\)</span>)</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Arithmetic Sequences and Sums</strong></p>
+<ol type="1">
+<li>An arithmetic sequence has first term <span class="math inline">\(u_0 = 12\)</span> and common difference <span class="math inline">\(d = -4\)</span>. Find <span class="math inline">\(u_{10}\)</span> and the sum <span class="math inline">\(S_{11} = u_0 + u_1 + \dots + u_{10}\)</span>.</li>
+<li>An arithmetic sequence satisfies <span class="math inline">\(u_1 = 5\)</span> and <span class="math inline">\(u_6 = 30\)</span>. Find the common difference <span class="math inline">\(d\)</span>, the explicit formula for <span class="math inline">\(u_n\)</span>, and the sum of the first <span class="math inline">\(20\)</span> terms (<span class="math inline">\(u_1\)</span> through <span class="math inline">\(u_{20}\)</span>).</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(u_{10} = 12 + 10(-4) = -28\)</span>, and <span class="math inline">\(S_{11} = \dfrac{11 \times (12 - 28)}{2} = -88\)</span><br>
+</li>
+<li><span class="math inline">\(d = \dfrac{30 - 5}{6 - 1} = 5\)</span>, <span class="math inline">\(u_n = 5 + 5(n - 1) = 5n\)</span>, <span class="math inline">\(u_{20} = 100 \implies S_{20} = \dfrac{20 \times (5 + 100)}{2} = 1050\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Geometric Sequences, Sums, and Limits</strong></p>
+<ol type="1">
+<li>A geometric sequence has <span class="math inline">\(v_0 = 6\)</span> and common ratio <span class="math inline">\(q = 3\)</span>. Calculate <span class="math inline">\(v_5\)</span> and the sum of the first <span class="math inline">\(6\)</span> terms (<span class="math inline">\(v_0\)</span> through <span class="math inline">\(v_5\)</span>).</li>
+<li>A geometric sequence has <span class="math inline">\(w_0 = 243\)</span> and common ratio <span class="math inline">\(q = \dfrac{1}{3}\)</span>. Find <span class="math inline">\(w_4\)</span>, the sum of the first <span class="math inline">\(5\)</span> terms (<span class="math inline">\(w_0\)</span> through <span class="math inline">\(w_4\)</span>), and <span class="math inline">\(\lim_{n \to +\infty} w_n\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(v_5 = 6 \cdot 3^5 = 1458\)</span>, and <span class="math inline">\(S_6 = 6 \cdot \dfrac{1 - 3^6}{1 - 3} = 2184\)</span><br>
+</li>
+<li><span class="math inline">\(w_4 = 243 \cdot \left(\dfrac{1}{3}\right)^4 = 3\)</span>, <span class="math inline">\(S_5 = 243 \cdot \dfrac{1 - (1/3)^5}{1 - 1/3} = 363\)</span>, and <span class="math inline">\(\lim_{n \to +\infty} w_n = 0\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: Identifying Growth Models</strong></p>
+<p>For each sequence below, determine whether it is <strong>arithmetic</strong>, <strong>geometric</strong>, or <strong>neither</strong>, and write its explicit formula for <span class="math inline">\(u_n\)</span> (<span class="math inline">\(n \geq 0\)</span>):</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(4, \; 9, \; 14, \; 19, \; 24, \dots\)</span></li>
+<li><span class="math inline">\(5, \; -10, \; 20, \; -40, \; 80, \dots\)</span></li>
+<li><span class="math inline">\(100, \; 90, \; 81, \; 72.9, \; 65.61, \dots\)</span></li>
+<li><span class="math inline">\(1, \; 2, \; 4, \; 7, \; 11, \dots\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><strong>Arithmetic</strong> (<span class="math inline">\(d = 5\)</span>): <span class="math inline">\(u_n = 4 + 5n\)</span></li>
+<li><strong>Geometric</strong> (<span class="math inline">\(q = -2\)</span>): <span class="math inline">\(u_n = 5 \cdot (-2)^n\)</span></li>
+<li><strong>Geometric</strong> (<span class="math inline">\(q = 0.9\)</span>): <span class="math inline">\(u_n = 100 \cdot (0.9)^n\)</span></li>
+<li><strong>Neither</strong> (differences increase by <span class="math inline">\(+1, +2, +3, +4\)</span>): <span class="math inline">\(u_n = 1 + \dfrac{n(n+1)}{2}\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: [Advanced Challenge] Real-World Depreciation &amp; Infinite Horizon</strong></p>
+<p>A laboratory buys a precision laser microscope for <span class="math inline">\(€24\,000\)</span>. Each year, the equipment loses <span class="math inline">\(15\%\)</span> of its value from the previous year.</p>
+<ol type="1">
+<li>Write the explicit geometric formula for the microscope’s value <span class="math inline">\(V_n\)</span> after <span class="math inline">\(n\)</span> years (<span class="math inline">\(n \geq 0\)</span>).</li>
+<li>Calculate its value after <span class="math inline">\(6\)</span> years (rounded to the nearest euro).</li>
+<li>Does the sequence <span class="math inline">\((V_n)\)</span> converge or diverge as <span class="math inline">\(n \to +\infty\)</span>? Interpret your mathematical limit in the context of the equipment’s value.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li>Losing <span class="math inline">\(15\%\)</span> leaves <span class="math inline">\(85\%\)</span> each year (<span class="math inline">\(q = 0.85\)</span>): <span class="math inline">\(V_n = 24\,000 \cdot (0.85)^n\)</span><br>
+</li>
+<li><span class="math inline">\(V_6 = 24\,000 \cdot (0.85)^6 \approx €9\,052\)</span><br>
+</li>
+<li>Since <span class="math inline">\(-1 &lt; q = 0.85 &lt; 1\)</span>, <span class="math inline">\((V_n)\)</span> <strong>converges</strong> to <span class="math inline">\(\lim_{n \to +\infty} V_n = €0\)</span> (over many years, the resale value approaches zero).</li>
+</ol>
+</div>
+</details>
+</div>
+</section>
+</section>
+<section id="sec-sequences-sandwich-recursive" class="level2">
+<h2 class="anchored" data-anchor-id="sec-sequences-sandwich-recursive">7. The Squeeze Theorem and Recursive Sequences</h2>
+<p>We conclude our study of sequences by looking at more advanced methods for finding limits. When a sequence bounces back and forth in a pattern that cannot be simplified easily, we can find its limit by trapping it between two simpler sequences. We will also see how recursive formulas can approach a single constant value.</p>
+<section id="the-squeeze-theorem-sandwich-theorem" class="level3">
+<h3 class="anchored" data-anchor-id="the-squeeze-theorem-sandwich-theorem">The Squeeze Theorem (Sandwich Theorem)</h3>
+<p>When a sequence contains an oscillating part (such as <span class="math inline">\(\sin(n)\)</span> or <span class="math inline">\((-1)^n\)</span>), its values bounce back and forth, making it difficult to calculate the limit directly. If we can trap our sequence completely between two simpler sequences that approach the exact same limit <span class="math inline">\(L\)</span>, then our middle sequence is forced to approach that same limit as well:</p>
+<div class="block-theorem">
+<p><strong>The Squeeze Theorem</strong></p>
+<p>If <span class="math inline">\(v_n \leq u_n \leq w_n\)</span> is true for all terms after a certain point <span class="math inline">\(n \geq N\)</span>, and:</p>
+<p><span class="math display">\[\lim_{n \to +\infty} v_n = L \qquad \text{and} \qquad \lim_{n \to +\infty} w_n = L\]</span> Then the sequence in the middle has the exact same limit: <span class="math display">\[\lim_{n \to +\infty} u_n = L\]</span></p>
+</div>
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px;">
+    VISUALIZING THE SQUEEZE THEOREM: TRAPPING AN OSCILLATING SEQUENCE
+  </div>
+  <svg viewbox="0 0 440 165" width="100%" style="max-width: 520px; font-family: sans-serif; overflow: visible;">
+    <!-- Axes -->
+    <line x1="35" y1="82" x2="405" y2="82" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4,3"></line>
+    <text x="27" y="85" fill="#10b981" font-size="10" font-weight="bold" text-anchor="end">L</text>
+    <text x="412" y="85" fill="#94a3b8" font-size="9.5" font-weight="bold">n</text>
+    <line x1="35" y1="16" x2="35" y2="148" stroke="#64748b" stroke-width="1.2"></line>
+
+    <!-- Shaded Squeeze Envelope -->
+    <path d="M 48 22 Q 160 55, 395 79 L 395 85 Q 160 109, 48 142 Z" fill="rgba(59, 130, 246, 0.08)" stroke="none"></path>
+
+    <!-- Upper Bound w_n -->
+    <path d="M 48 22 Q 160 55, 395 79" fill="none" stroke="#3b82f6" stroke-width="1.8" stroke-dasharray="4,3"></path>
+    <text x="145" y="34" fill="#3b82f6" font-size="9" font-weight="bold">Upper bound wₙ → L</text>
+
+    <!-- Lower Bound v_n -->
+    <path d="M 48 142 Q 160 109, 395 85" fill="none" stroke="#a855f7" stroke-width="1.8" stroke-dasharray="4,3"></path>
+    <text x="145" y="136" fill="#a855f7" font-size="9" font-weight="bold">Lower bound vₙ → L</text>
+
+    <!-- Trapped Oscillating Sequence u_n -->
+    <polyline points="55,34 85,122 115,49 145,108 175,62 205,98 235,70 265,91 295,75 325,87 355,79 385,84" fill="none" stroke="rgba(6, 182, 212, 0.45)" stroke-width="1.3"></polyline>
+    <circle cx="55" cy="34" r="3.6" fill="#06b6d4" stroke="#090d16" stroke-width="1.1"></circle>
+    <circle cx="85" cy="122" r="3.6" fill="#06b6d4" stroke="#090d16" stroke-width="1.1"></circle>
+    <circle cx="115" cy="49" r="3.6" fill="#06b6d4" stroke="#090d16" stroke-width="1.1"></circle>
+    <circle cx="145" cy="108" r="3.6" fill="#06b6d4" stroke="#090d16" stroke-width="1.1"></circle>
+    <circle cx="175" cy="62" r="3.6" fill="#06b6d4" stroke="#090d16" stroke-width="1.1"></circle>
+    <circle cx="205" cy="98" r="3.6" fill="#06b6d4" stroke="#090d16" stroke-width="1.1"></circle>
+    <circle cx="235" cy="70" r="3.6" fill="#06b6d4" stroke="#090d16" stroke-width="1.1"></circle>
+    <circle cx="265" cy="91" r="3.6" fill="#06b6d4" stroke="#090d16" stroke-width="1.1"></circle>
+    <circle cx="295" cy="75" r="3.6" fill="#06b6d4" stroke="#090d16" stroke-width="1.1"></circle>
+    <circle cx="325" cy="87" r="3.6" fill="#06b6d4" stroke="#090d16" stroke-width="1.1"></circle>
+    <circle cx="355" cy="79" r="3.6" fill="#06b6d4" stroke="#090d16" stroke-width="1.1"></circle>
+    <circle cx="385" cy="84" r="3.6" fill="#06b6d4" stroke="#090d16" stroke-width="1.1"></circle>
+
+    <text x="330" y="62" fill="#06b6d4" font-size="9" font-weight="bold" text-anchor="middle">Trapped uₙ → L</text>
+  </svg>
+</div>
+<div class="block-example">
+<p><strong>Example 1: Finding a Limit with the Squeeze Theorem</strong></p>
+<p>Find the limit as <span class="math inline">\(n\)</span> approaches infinity for the given sequence: <span class="math display">\[u_n = \frac{\cos(n)}{n^2 + 3}\]</span></p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<ol type="1">
+<li><strong>Find the upper and lower limits of the oscillating part:</strong><br>
+The standard cosine function always stays between <span class="math inline">\(-1\)</span> and <span class="math inline">\(1\)</span>: <span class="math display">\[-1 \leq \cos(n) \leq 1\]</span></li>
+<li><strong>Build the inequality for the entire fraction:</strong><br>
+Because the denominator is always positive (<span class="math inline">\(n^2 + 3 &gt; 0\)</span>) for all <span class="math inline">\(n \in \mathbb{N}\)</span>, we can divide each part of the inequality by this expression without changing the direction of the signs: <span class="math display">\[\frac{-1}{n^2 + 3} \leq \frac{\cos(n)}{n^2 + 3} \leq \frac{1}{n^2 + 3}\]</span></li>
+<li><strong>Calculate the limits of the outer sequences:</strong><br>
+We find the individual limits of our lower and upper sequences as <span class="math inline">\(n \to +\infty\)</span>: <span class="math display">\[\lim_{n \to +\infty} \left( \frac{-1}{n^2 + 3} \right) = \mathbf{0} \qquad \text{and} \qquad \lim_{n \to +\infty} \left( \frac{1}{n^2 + 3} \right) = \mathbf{0}\]</span> Because both outer sequences approach the exact same number, the middle sequence is trapped, proving that: <span class="math display">\[\lim_{n \to +\infty} \frac{\cos(n)}{n^2 + 3} = \mathbf{0}\]</span></li>
+</ol>
+</div>
+</div>
+</section>
+<section id="limits-of-recursive-sequences" class="level3">
+<h3 class="anchored" data-anchor-id="limits-of-recursive-sequences">Limits of Recursive Sequences</h3>
+<p>When a recursive sequence <span class="math inline">\(u_{n+1} = f(u_n)\)</span> is known to be convergent, its terms approach a single fixed number <span class="math inline">\(L\)</span> as <span class="math inline">\(n\)</span> goes to infinity. At infinity, the difference between consecutive terms disappears, meaning that <span class="math display">\[\lim\limits_{n \to +\infty} u_{n+1} = \lim\limits_{n \to +\infty} u_n = L\]</span></p>
+<p>We can find this final number by substituting <span class="math inline">\(L\)</span> directly into the recursive formula, turning it into a standard equation:</p>
+<div class="block-theorem">
+<p><strong>The Limit Rule for Convergent Recursive Sequences</strong></p>
+<p>If <span class="math inline">\(u_{n+1} = f(u_n)\)</span> converges to a finite limit <span class="math inline">\(L\)</span> (with <span class="math inline">\(f\)</span> continuous at <span class="math inline">\(L\)</span>), then: <span class="math display">\[\lim_{n \to +\infty} u_n = L \implies L = f(L)\]</span></p>
+</div>
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px;">
+    RECURSIVE CONVERGENCE: APPROACHING A FIXED POINT L = f(L)
+  </div>
+  <svg viewbox="0 0 440 155" width="100%" style="max-width: 520px; font-family: sans-serif; overflow: visible;">
+    <!-- Axes -->
+    <line x1="35" y1="130" x2="405" y2="130" stroke="#64748b" stroke-width="1.2"></line>
+    <text x="412" y="133" fill="#94a3b8" font-size="9.5" font-weight="bold">n</text>
+    <line x1="35" y1="18" x2="35" y2="134" stroke="#64748b" stroke-width="1.2"></line>
+    <text x="35" y="12" fill="#94a3b8" font-size="9.5" font-weight="bold" text-anchor="middle">uₙ</text>
+
+    <!-- Target Limit L = 4 -->
+    <line x1="35" y1="36" x2="400" y2="36" stroke="#10b981" stroke-width="1.6" stroke-dasharray="4,3"></line>
+    <text x="27" y="39" fill="#10b981" font-size="9.5" font-weight="bold" text-anchor="end">L = 4</text>
+
+    <!-- Rejected Root L = -2 indicator -->
+    <line x1="35" y1="145" x2="400" y2="145" stroke="#ef4444" stroke-width="1.1" stroke-dasharray="2,3"></line>
+    <text x="27" y="148" fill="#ef4444" font-size="8.5" font-weight="bold" text-anchor="end">L = -2</text>
+    <text x="398" y="142" fill="#ef4444" font-size="8" font-weight="bold" text-anchor="end">Rejected (uₙ ≥ 0)</text>
+
+    <!-- Step Trajectory for u_{n+1} = sqrt(2u_n + 8), u_1 = 0 -->
+    <polyline points="55,130 120,63.5 185,44.4 250,38.8 315,37.0 380,36.3" fill="none" stroke="rgba(6, 182, 212, 0.45)" stroke-width="1.5" stroke-dasharray="3,2"></polyline>
+
+    <circle cx="55" cy="130" r="4" fill="#06b6d4" stroke="#090d16" stroke-width="1.1"></circle>
+    <text x="55" y="121" fill="#94a3b8" font-size="8.2" text-anchor="middle">u₁ = 0</text>
+
+    <circle cx="120" cy="63.5" r="4" fill="#06b6d4" stroke="#090d16" stroke-width="1.1"></circle>
+    <text x="120" y="54" fill="#94a3b8" font-size="8.2" text-anchor="middle">u₂ ≈ 2.83</text>
+
+    <circle cx="185" cy="44.4" r="4" fill="#06b6d4" stroke="#090d16" stroke-width="1.1"></circle>
+    <text x="188" y="28" fill="#94a3b8" font-size="8.2" text-anchor="middle">u₃ ≈ 3.69</text>
+
+    <circle cx="250" cy="38.8" r="4" fill="#06b6d4" stroke="#090d16" stroke-width="1.1"></circle>
+    <circle cx="315" cy="37.0" r="4" fill="#06b6d4" stroke="#090d16" stroke-width="1.1"></circle>
+    <circle cx="380" cy="36.3" r="4" fill="#06b6d4" stroke="#090d16" stroke-width="1.1"></circle>
+    <text x="330" y="26" fill="#10b981" font-size="8.5" font-weight="bold" text-anchor="middle">Settles smoothly at L = 4</text>
+  </svg>
+</div>
+<div class="block-example">
+<p><strong>Example 2: Calculating the Limit of a Recursive Sequence</strong></p>
+<p>A sequence is defined recursively by the starting term <span class="math inline">\(u_1 = 0\)</span> and the formula <span class="math inline">\(u_{n+1} = \sqrt{2u_n + 8}\)</span>. Assuming the sequence is bounded and convergent, calculate the exact value of its limit <span class="math inline">\(L\)</span>.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<ol type="1">
+<li><strong>Set up the limit equation:</strong><br>
+Because the sequence approaches a single constant value at infinity, we replace both <span class="math inline">\(u_{n+1}\)</span> and <span class="math inline">\(u_n\)</span> with the limit value <span class="math inline">\(L\)</span>: <span class="math display">\[L = \sqrt{2L + 8}\]</span></li>
+<li><strong>Solve the quadratic equation:</strong><br>
+We remove the square root by squaring both sides of the equation and rearranging the terms into standard quadratic form: <span class="math display">\[L^2 = 2L + 8 \implies L^2 - 2L - 8 = 0\]</span> Factoring the quadratic equation gives our potential answers: <span class="math display">\[(L - 4)(L + 2) = 0 \implies L_1 = 4, \quad L_2 = -2\]</span></li>
+<li><strong>Check the starting values to choose the correct root:</strong><br>
+Because our sequence starts with <span class="math inline">\(u_1 = 0\)</span> and uses square roots, all following terms must be positive (<span class="math inline">\(u_n &gt; 0\)</span> for <span class="math inline">\(n \geq 2\)</span>). A negative limit is impossible, which means we must reject <span class="math inline">\(L = -2\)</span>: <span class="math display">\[L \geq 0 \implies L = \mathbf{4}\]</span></li>
+</ol>
+</div>
+</div>
+</section>
+<section id="practice-6" class="level3">
+<h3 class="anchored" data-anchor-id="practice-6">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Using the Squeeze Theorem</strong></p>
+<p>Use the Squeeze Theorem by setting up lower and upper inequalities to find the exact limit as <span class="math inline">\(n\)</span> approaches infinity (<span class="math inline">\(\lim\limits_{n \to +\infty} u_n\)</span>) for each sequence:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(u_n = \dfrac{\sin(n)}{n}\)</span></li>
+<li><span class="math inline">\(u_n = \dfrac{(-1)^n}{2n^2 + 1}\)</span></li>
+<li><span class="math inline">\(u_n = \dfrac{3 + \cos(n^2)}{n + 5}\)</span></li>
+<li><span class="math inline">\(u_n = \dfrac{(-1)^n \cdot \sin(n)}{3n + 4}\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(-\dfrac{1}{n} \leq \dfrac{\sin(n)}{n} \leq \dfrac{1}{n} \implies 0\)</span></li>
+<li><span class="math inline">\(-\dfrac{1}{2n^2+1} \leq \dfrac{(-1)^n}{2n^2+1} \leq \dfrac{1}{2n^2+1} \implies 0\)</span></li>
+<li><span class="math inline">\(\dfrac{2}{n+5} \leq \dfrac{3 + \cos(n^2)}{n+5} \leq \dfrac{4}{n+5} \implies 0\)</span></li>
+<li><span class="math inline">\(-\dfrac{1}{3n+4} \leq \dfrac{(-1)^n \cdot \sin(n)}{3n+4} \leq \dfrac{1}{3n+4} \implies 0\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Limits of Recursive Sequences</strong></p>
+<p>Assuming each recursive sequence converges, find its exact limit <span class="math inline">\(L\)</span> by solving the limit equation and removing any invalid answers:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(u_1 = 3 \quad \text{and} \quad u_{n+1} = \sqrt{5u_n + 14}\)</span></li>
+<li><span class="math inline">\(u_1 = 5 \quad \text{and} \quad u_{n+1} = \dfrac{1}{2}u_n + 3\)</span></li>
+<li><span class="math inline">\(u_1 = 2 \quad \text{and} \quad u_{n+1} = \sqrt{6 + u_n}\)</span></li>
+<li><span class="math inline">\(u_1 = 4 \quad \text{and} \quad u_{n+1} = \dfrac{u_n}{2} + \dfrac{2}{u_n}\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(L^2 - 5L - 14 = 0 \implies L = 7\)</span> <em>(reject <span class="math inline">\(-2\)</span> since <span class="math inline">\(u_n &gt; 0\)</span>)</em></li>
+<li><span class="math inline">\(L = \dfrac{1}{2}L + 3 \implies L = 6\)</span></li>
+<li><span class="math inline">\(L^2 - L - 6 = 0 \implies L = 3\)</span> <em>(reject <span class="math inline">\(-2\)</span> since <span class="math inline">\(u_n &gt; 0\)</span>)</em></li>
+<li><span class="math inline">\(L = \dfrac{L}{2} + \dfrac{2}{L} \implies L^2 = 4 \implies L = 2\)</span> <em>(reject <span class="math inline">\(-2\)</span> since <span class="math inline">\(u_n &gt; 0\)</span>)</em></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: [Advanced Challenge] Factorials vs.&nbsp;Exponentials</strong></p>
+<p>A sequence is defined by the following formula: <span class="math display">\[u_n = \frac{n! + 3^n}{(n+1)!}\]</span></p>
+<ol type="1">
+<li>Separate the formula into two separate fractions, and use the factorial property <span class="math inline">\((n+1)! = (n+1) \cdot n!\)</span> to simplify the terms.</li>
+<li>Find the individual limits for both parts as <span class="math inline">\(n \to +\infty\)</span> to calculate the final limit of the sequence.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(u_n = \dfrac{n!}{(n+1)!} + \dfrac{3^n}{(n+1)!} = \dfrac{1}{n+1} + \dfrac{3^n}{(n+1)!}\)</span><br>
+</li>
+<li><span class="math inline">\(\lim\limits_{n \to +\infty} \dfrac{1}{n+1} = 0\)</span> and <span class="math inline">\(\lim\limits_{n \to +\infty} \dfrac{3^n}{(n+1)!} = 0\)</span> <em>(for <span class="math inline">\(n \geq 3\)</span>, <span class="math inline">\(0 &lt; \frac{3^n}{(n+1)!} \leq \frac{9}{2} \cdot \frac{3}{n+1} \to 0\)</span> by the Squeeze Theorem)</em> <span class="math inline">\(\implies \lim\limits_{n \to +\infty} u_n = 0\)</span></li>
+</ol>
+</div>
+</details>
+</div>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

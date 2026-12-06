@@ -1,3 +1,368 @@
-## 1. Introduction to Functions, Domain and Range {#sec-analysis-functions}
+## 1. Introduction to Complex Numbers and Cartesian Form {#sec-complex-foundations}
 
-We begin our calculus module by studying the basic properties of functions. A function $f$ is a mathematical rule that links each element $x$ from a starting set, called the <span class="kw-inline">Domain</span> ($\mathcal{D}_f$), to exactly one element $y$ inside a final set, called the <span class="kw-inline">Range</span> ($\mathcal{R}_f$). This is represented as:
+The system of real numbers $(\mathbb{R})$ cannot find the square root of a negative number, leaving equations like $x^2 + 1 = 0$ with no real solutions. To solve this problem, we extend the real numbers into a new set called **Complex Numbers** ($\mathbb{C}$) by defining the imaginary unit $i$, which satisfies the following definition:
+
+::: {.block-definition}
+**The Imaginary Unit Definition**
+$$
+i = \sqrt{-1} \qquad \text{or} \qquad i^2 = -1
+$$
+:::
+
+This extension includes all our previous types of numbers in a clear nested order:
+$$
+\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R} \subset \mathbb{C}
+$$
+
+### The Cartesian Form
+
+Every complex number $z \in \mathbb{C}$ can be written in **Cartesian form** (or standard form) as a combination of a real part and an imaginary part:
+
+::: {.block-definition}
+**The Definition of Cartesian Form**
+$$
+\mathbb{C} = \big\{ z = a + bi \;\big|\; a, b \in \mathbb{R} \big\}
+$$
+
+* **Real Part:** $a = \operatorname{Re}(z)$ is the real component of $z$.
+* **Imaginary Part:** $b = \operatorname{Im}(z)$ is the imaginary component of $z$.
+* **Purely Imaginary Number:** When $\operatorname{Re}(z) = 0$ and $\operatorname{Im}(z) \neq 0$ (e.g., $z = 4i$).
+* **Real Number:** When $\operatorname{Im}(z) = 0$ (e.g., $z = -5$).
+:::
+
+```{=html}
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px;">
+    ANATOMY OF A COMPLEX NUMBER: z = a + bi
+  </div>
+  <svg viewBox="-170 -95 340 165" width="100%" style="max-width: 440px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="c1-s1-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+        <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+      </pattern>
+    </defs>
+    <rect x="-144" y="-76" width="288" height="128" fill="url(#c1-s1-grid)" />
+
+    <!-- Axes -->
+    <line x1="-144" y1="24" x2="144" y2="24" stroke="#64748b" stroke-width="1.3"/>
+    <text x="150" y="28" fill="#10b981" font-size="10" font-weight="bold">Re(z)</text>
+
+    <line x1="-48" y1="-76" x2="-48" y2="52" stroke="#64748b" stroke-width="1.3"/>
+    <text x="-48" y="-82" fill="#a855f7" font-size="10" font-weight="bold" text-anchor="middle">Im(z)</text>
+
+    <!-- Dashed projection lines for z = a + bi at (72, -48) -->
+    <line x1="72" y1="-48" x2="72" y2="24" stroke="#10b981" stroke-width="1.6" stroke-dasharray="4,3"/>
+    <line x1="-48" y1="-48" x2="72" y2="-48" stroke="#a855f7" stroke-width="1.6" stroke-dasharray="4,3"/>
+
+    <!-- Origin to z vector -->
+    <line x1="-48" y1="24" x2="72" y2="-48" stroke="#06b6d4" stroke-width="2.4"/>
+
+    <!-- Component Labels -->
+    <text x="72" y="39" fill="#10b981" font-size="10.5" font-weight="bold" text-anchor="middle">a = Re(z)</text>
+    <text x="-56" y="-44" fill="#a855f7" font-size="10.5" font-weight="bold" text-anchor="end">b = Im(z)</text>
+
+    <!-- Point z = a + bi -->
+    <circle cx="72" cy="-48" r="5" fill="#06b6d4" stroke="#090d16" stroke-width="1.5"/>
+    <text x="82" y="-52" fill="#06b6d4" font-size="11" font-weight="bold">z = a + bi</text>
+  </svg>
+</div>
+```
+
+::: {.block-attention}
+**🚨 Common Trap: The Imaginary Part is a Real Number**
+
+When finding the imaginary part $\operatorname{Im}(z)$ of a complex number like $z = 3 + 5i$, the answer is just the real number **$5$**, **not $5i$**. Including the letter $i$ in your answer is a common mistake that will cause errors in your later calculations.
+:::
+
+::: {.block-example}
+**Example 1: Identifying Real and Imaginary Parts**
+
+Find the real and imaginary parts for each of the given complex numbers:
+
+::: {.grid-2}
+1. $z = 3 + 5i$
+2. $z = -2i$
+3. $z = \sqrt{2}$
+:::
+
+::: {.block-solution}
+**Solution Steps:**
+
+1. $\operatorname{Re}(z) = \mathbf{3} \qquad \text{and} \qquad \operatorname{Im}(z) = \mathbf{5}$
+2. $\operatorname{Re}(z) = \mathbf{0} \qquad \text{and} \qquad \operatorname{Im}(z) = \mathbf{-2} \quad (\text{Purely Imaginary})$
+3. $\operatorname{Re}(z) = \mathbf{\sqrt{2}} \quad \text{and} \qquad \operatorname{Im}(z) = \mathbf{0} \quad (\text{Real Number})$
+:::
+:::
+
+### Operations with Complex Numbers
+
+Arithmetic operations with complex numbers follow the standard rules of basic algebra (such as expanding brackets and collecting like terms), using the core fact that $i^2 = -1$.
+
+
+#### Addition and Subtraction
+
+To add or subtract complex numbers, group and combine the real parts together and the imaginary parts together:
+
+::: {.block-theorem}
+**Adding and Subtracting Complex Numbers**
+$$
+(a + bi) \pm (c + di) = (a \pm c) + (b \pm d)i
+$$
+:::
+
+::: {.block-example}
+**Example 2: Adding and Subtracting Complex Numbers**
+
+Simplify each expression completely:
+
+::: {.grid-2}
+1. $(3 + 8i) + (5 - 6i)$
+2. $(5 - 4i) - (3 + 9i)$
+:::
+
+::: {.block-solution}
+**Solution Steps:**
+
+We expand the expressions by collecting the real terms and imaginary terms separately:
+
+1. $(3 + 8i) + (5 - 6i) = (3 + 5) + (8 - 6)i = \mathbf{8 + 2i}$
+2. $(5 - 4i) - (3 + 9i) = (5 - 3) + (-4 - 9)i = \mathbf{2 - 13i}$
+:::
+:::
+
+#### Cyclic Powers of $i$
+
+Because $i^2 = -1$, higher integer powers of $i$ repeat in a clean cycle of four every time you multiply by $i$ (a $90^\circ$ counter-clockwise rotation):
+$$
+i^1 = i, \qquad i^2 = -1, \qquad i^3 = i^2 \cdot i = -i, \qquad i^4 = (i^2)^2 = (-1)^2 = 1
+$$
+
+To simplify any higher power $i^n$, divide the exponent $n$ by $4$ and keep only the remainder $r \in \{0, 1, 2, 3\}$ (since $i^4 = 1$, every multiple of $4$ cancels out: $i^{4k + r} = i^r$).
+
+```{=html}
+<!-- 🔄 INTERACTIVE CYCLIC POWERS OF i EXPLORER -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    🔄 INTERACTIVE LAB: CYCLIC POWERS OF i (90° ROTATION CYCLE)
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 540px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Slide the exponent <strong style="color: var(--neon-amber);">n</strong> to rotate around the unit circle in <strong style="color: var(--neon-cyan);">90° counter-clockwise steps</strong> and see how dividing <strong style="color: var(--neon-amber);">n</strong> by 4 leaves remainder <strong style="color: var(--neon-green);">r</strong>.
+  </div>
+
+  <!-- Preset Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px;">
+    <button class="c1-s1-ibtn" data-n="1" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">n = 1 (i)</button>
+    <button class="c1-s1-ibtn" data-n="2" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">n = 2 (−1)</button>
+    <button class="c1-s1-ibtn" data-n="3" style="background: #1e293b; color: #f59e0b; border: 1px solid #f59e0b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">n = 3 (−i)</button>
+    <button class="c1-s1-ibtn" data-n="4" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">n = 4 (1)</button>
+  </div>
+
+  <!-- Slider & Readout Badges -->
+  <div style="width: 100%; max-width: 460px; margin: 0 auto 10px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="c1-s1-nout" class="readout-badge" style="color: var(--neon-amber);">Exponent n = 1</span>
+      <span id="c1-s1-divout" class="readout-badge" style="color: var(--neon-cyan);">1 = 4(0) + 1</span>
+      <span id="c1-s1-valout" class="readout-badge" style="color: var(--neon-green);">i¹ = i</span>
+    </div>
+    <input id="c1-s1-islider" class="slider-control" type="range" min="0" max="25" step="1" value="1" />
+  </div>
+
+  <!-- Interactive Unit Circle SVG -->
+  <svg id="c1-s1-isvg" viewBox="-135 -100 270 200" width="100%" style="max-width: 340px; font-family: sans-serif; overflow: visible;"></svg>
+
+  <!-- Live Breakdown Footer -->
+  <div id="c1-s1-istatus" style="margin-top: 8px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 1.5em;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("c1-s1-islider");
+  const nOut = document.getElementById("c1-s1-nout");
+  const divOut = document.getElementById("c1-s1-divout");
+  const valOut = document.getElementById("c1-s1-valout");
+  const svg = document.getElementById("c1-s1-isvg");
+  const statusEl = document.getElementById("c1-s1-istatus");
+  const btns = document.querySelectorAll(".c1-s1-ibtn");
+
+  const states = [
+    { r: 0, label: "1",   baseLabel: "i⁰ = i⁴ = 1", cx: 58,  cy: 0,   color: "#10b981", angle: 0 },
+    { r: 1, label: "i",   baseLabel: "i¹ = i",      cx: 0,   cy: -58, color: "#06b6d4", angle: 90 },
+    { r: 2, label: "−1",  baseLabel: "i² = −1",     cx: -58, cy: 0,   color: "#a855f7", angle: 180 },
+    { r: 3, label: "−i",  baseLabel: "i³ = −i",     cx: 0,   cy: 58,  color: "#f59e0b", angle: 270 }
+  ];
+
+  function renderCycle() {
+    const n = parseInt(slider.value, 10);
+    const k = Math.floor(n / 4);
+    const r = n % 4;
+    const st = states[r];
+
+    nOut.textContent = `Exponent n = ${n}`;
+    divOut.textContent = `${n} = 4(${k}) + ${r}`;
+    valOut.style.color = st.color;
+    valOut.textContent = `i^${n} = ${st.label}`;
+
+    statusEl.style.color = st.color;
+    statusEl.textContent = k === 0
+      ? `✅ Base rotation (${st.angle}°): ${st.baseLabel}`
+      : `✅ ${k} full 360° turn${k > 1 ? "s" : ""} (i⁴ = 1) + remainder r = ${r} → i^${n} = i^${r} = ${st.label}`;
+
+    const nodesHtml = states.map(s => {
+      const active = s.r === r;
+      const rad = active ? 7 : 4.2;
+      const opacity = active ? "1" : "0.45";
+      let tx = s.cx, ty = s.cy, anchor = "middle";
+      if (s.r === 0) { tx = 74; ty = 4; anchor = "start"; }
+      if (s.r === 1) { tx = 0; ty = -75; anchor = "middle"; }
+      if (s.r === 2) { tx = -74; ty = 4; anchor = "end"; }
+      if (s.r === 3) { tx = 0; ty = 83; anchor = "middle"; }
+
+      return `
+        <circle cx="${s.cx}" cy="${s.cy}" r="${rad}" fill="${s.color}" fill-opacity="${opacity}" stroke="#090d16" stroke-width="1.5"/>
+        ${active ? `<circle cx="\${s.cx}" cy="\({s.cy}" r="11" fill="none" stroke="\){s.color}" stroke-width="1.4" stroke-dasharray="3,2"/>` : ""}
+        <text x="${tx}" y="${ty}" fill="${s.color}" fill-opacity="${active ? "1" : "0.55"}" font-size="${active ? "11" : "9.5"}" font-weight="bold" text-anchor="${anchor}">${s.baseLabel}</text>
+      `;
+    }).join("");
+
+    svg.innerHTML = `
+      <circle cx="0" cy="0" r="58" fill="none" stroke="rgba(6, 182, 212, 0.25)" stroke-width="1.6" stroke-dasharray="4,3"/>
+      <line x1="-70" y1="0" x2="70" y2="0" stroke="#64748b" stroke-width="1.1"/>
+      <line x1="0" y1="-70" x2="0" y2="70" stroke="#64748b" stroke-width="1.1"/>
+
+      <!-- Active Vector from Origin -->
+      <line x1="0" y1="0" x2="${st.cx}" y2="${st.cy}" stroke="${st.color}" stroke-width="2.8" stroke-linecap="round"/>
+
+      ${nodesHtml}
+
+      <!-- Center Badge -->
+      <rect x="-26" y="-9" width="52" height="18" rx="4" fill="#0f172a" stroke="#334155" stroke-width="0.8"/>
+      <text x="0" y="3.5" fill="#e2e8f0" font-size="9" font-weight="bold" text-anchor="middle">i^${n} = ${st.label}</text>
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      slider.value = btn.getAttribute("data-n");
+      renderCycle();
+    });
+  });
+
+  slider.addEventListener("input", renderCycle);
+  renderCycle();
+})();
+</script>
+```
+
+
+
+#### Multiplication
+
+Multiplication is performed by expanding the brackets using the distributive method and then substituting $i^2 = -1$ to write the final answer in Cartesian form:
+
+::: {.block-theorem}
+**Multiplying Complex Numbers**
+$$
+(a + bi) \cdot (c + di) = (ac - bd) + (ad + bc)i
+$$
+:::
+
+::: {.block-example}
+**Example 3: Multiplying Two Complex Numbers**
+
+Find the product of the complex numbers $z_1 = 2 - 8i$ and $z_2 = -2 - 3i$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+We expand the multiplication by distributing the terms across the brackets, then evaluate $i^2 = -1$ and combine like terms to finish in standard form:
+$$
+\begin{aligned}
+(2 - 8i) \cdot (-2 - 3i) &= 2(-2) + 2(-3i) + (-8i)(-2) + (-8i)(-3i) \\
+&= -4 - 6i + 16i + 24i^2 \\
+&= -4 + 10i + 24(-1) \\
+&= -4 - 24 + 10i = \mathbf{-28 + 10i}
+\end{aligned}
+$$
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Addition and Subtraction in Cartesian Form**
+
+Simplify each expression completely, writing your final answer in standard Cartesian form $a + bi$:
+
+::: {.grid-2}
+1. $(4 - 2i) + (5 - i)$
+2. $(6 - 5i) - (3 - 4i)$
+3. $(-12 + 7i) + (4 - 7i)$
+4. $\left(\dfrac{1}{2} - 3i\right) - \left(\dfrac{3}{2} - 5i\right)$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $9 - 3i$
+2. $3 - i$
+3. $-8$
+4. $-1 + 2i$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Expanding Products of Complex Numbers**
+
+Expand the brackets completely, using the fact that $i^2 = -1$:
+
+::: {.grid-2}
+1. $(-3 + 2i) \cdot (-1 + i)$
+2. $(3 - i) \cdot (4 - 2i)$
+3. $(5 + 2i) \cdot (5 - 2i)$
+4. $(-1 - i) \cdot (-1 + i)$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $1 - 5i$
+2. $10 - 10i$
+3. $29$
+4. $2$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Cyclic Powers of $i$**
+
+Find the exact value of each power of $i$, simplifying your answer to one of the values $\{i, -i, 1, -1\}$:
+
+::: {.grid-2}
+1. $i^3$
+2. $i^4$
+3. $i^{15}$
+4. $i^{42}$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $-i$
+2. $1$
+3. $-i$
+4. $-1$
+:::
+</details>
+:::
+

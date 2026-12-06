@@ -1,0 +1,296 @@
+## 4. Introduction to Number Sequences {#sec-sequences-foundations}
+
+In many real-world patterns and financial calculations, numbers follow a predictable step-by-step order rather than changing continuously. A **sequence** provides a mathematical way to list, describe, and predict these ordered numbers.
+
+### Defining a Sequence
+
+A **number sequence** is an ordered list of real numbers where each entry is assigned a specific position called its **index**:
+
+::: {.block-definition}
+**The Definition of a Sequence**
+
+A sequence $(u_n)$ is a function whose domain is the set of natural numbers $\mathbb{N}$ (or a subset $\{n \in \mathbb{N} \mid n \geq n_0\}$) and whose values are real numbers:
+$$
+u : \mathbb{N} \to \mathbb{R}, \quad n \mapsto u(n) = u_n
+$$
+
+* **Terms:** The individual numbers $u_0, u_1, u_2, u_3, \dots$ in the ordered list.
+* **Index (or Rank):** The subscript $n$, indicating the term's position in the sequence.
+* **General Term:** The formula or expression $u_n$ representing the $n\text{th}$ entry.
+:::
+
+### Two Ways to Define a Sequence
+
+Just like functions can be written in different forms, sequences are defined using one of two main formulas:
+
+#### 1. Explicit Formula (Closed-Form)
+
+An **explicit formula** expresses the general term $u_n$ directly as a function of its index $n$:
+
+::: {.block-definition}
+**Explicit Formula**
+$$
+u_n = f(n)
+$$
+:::
+
+With an explicit formula, you can calculate **any** term immediately without knowing the terms before it. For example, to find the $100\text{th}$ term $u_{100}$, you simply substitute $n = 100$ into the formula.
+
+#### 2. Recursive Formula
+
+A **recursive formula** defines each new term by applying a rule to one or more previous terms in the list:
+
+::: {.block-definition}
+**Recursive Formula**
+$$
+\begin{cases}
+u_{n_0} = a & \text{(Initial starting term)} \\
+u_{n+1} = f(u_n) & \text{(Step-by-step recurrence rule)}
+\end{cases}
+$$
+:::
+
+::: {.block-preview}
+**🧭 Comparing Explicit vs. Recursive Formulas**
+
+* **Explicit Formula ($u_n = f(n)$):** Fast for jumping straight to a distant term like $u_{50}$ or $u_{100}$ in a single calculation.
+* **Recursive Formula ($u_{n+1} = f(u_n)$):** Natural for modeling step-by-step processes (such as compound interest or population growth), but requires computing every preceding term one by one to reach $u_{100}$.
+:::
+
+::: {.block-example}
+**Example 1: Calculating Terms from an Explicit Formula**
+
+Consider the sequence $(u_n)$ defined explicitly for all $n \in \mathbb{N}$ by $u_n = 3n^2 - 2n + 1$. Find the first three terms ($u_0, u_1, u_2$) and the tenth term ($u_{10}$).
+
+::: {.block-solution}
+**Solution Steps:**
+
+We substitute each index value $n$ directly into the formula $u_n = 3n^2 - 2n + 1$:
+
+* $u_0 = 3(0)^2 - 2(0) + 1 = \mathbf{1}$
+* $u_1 = 3(1)^2 - 2(1) + 1 = 3 - 2 + 1 = \mathbf{2}$
+* $u_2 = 3(2)^2 - 2(2) + 1 = 12 - 4 + 1 = \mathbf{9}$
+* $u_{10} = 3(10)^2 - 2(10) + 1 = 300 - 20 + 1 = \mathbf{281}$
+:::
+:::
+
+::: {.block-example}
+**Example 2: Generating Terms from a Recursive Formula**
+
+A sequence $(v_n)$ is defined recursively for all $n \in \mathbb{N}$ by:
+
+$$
+\begin{cases}
+v_0 = 4 \\
+v_{n+1} = 2v_n - 3
+\end{cases}
+$$
+Calculate the terms $v_1$, $v_2$, $v_3$, and $v_4$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+We apply the recurrence rule step by step, feeding each result into the next calculation:
+
+* **For $n = 0$:** $v_1 = 2v_0 - 3 = 2(4) - 3 = \mathbf{5}$
+* **For $n = 1$:** $v_2 = 2v_1 - 3 = 2(5) - 3 = \mathbf{7}$
+* **For $n = 2$:** $v_3 = 2v_2 - 3 = 2(7) - 3 = \mathbf{11}$
+* **For $n = 3$:** $v_4 = 2v_3 - 3 = 2(11) - 3 = \mathbf{19}$
+:::
+:::
+
+### Graphical Representation of a Sequence
+
+Because a sequence is a function defined only for whole-number indices $n \in \mathbb{N}$, its graph consists of **isolated points** $(n, u_n)$ in the Cartesian plane—never a continuous connected curve:
+
+```{=html}
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px;">
+    DISCRETE SEQUENCE GRAPH: uₙ = (2n + 1) / n (ISOLATED POINTS FOR n ≥ 1)
+  </div>
+  <svg viewBox="-45 -115 265 155" width="100%" style="max-width: 400px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="c1-s4-grid" width="32" height="28" patternUnits="userSpaceOnUse">
+        <path d="M 32 0 L 0 0 0 28" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+      </pattern>
+    </defs>
+    <!-- Scale: sx = 32px per n-unit (-0.4 to 6.2), sy = 28px per u_n-unit (-0.4 to 3.6) -->
+    <rect x="-12" y="-100" width="208" height="118" fill="url(#c1-s4-grid)" />
+
+    <!-- Axes -->
+    <line x1="-12" y1="0" x2="196" y2="0" stroke="#64748b" stroke-width="1.3"/>
+    <text x="202" y="4" fill="#94a3b8" font-size="10.5" font-weight="bold">n</text>
+
+    <line x1="0" y1="-100" x2="0" y2="18" stroke="#64748b" stroke-width="1.3"/>
+    <text x="0" y="-106" fill="#94a3b8" font-size="10.5" font-weight="bold" text-anchor="middle">uₙ</text>
+
+    <!-- Dashed Horizontal Reference Line at y = 2 (y = -56) -->
+    <line x1="0" y1="-56" x2="192" y2="-56" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="5,4"/>
+    <text x="190" y="-42" fill="#ef4444" font-size="9" font-weight="bold" text-anchor="end">Approaches y = 2</text>
+
+    <!-- X-Axis Ticks -->
+    <text x="32" y="13" fill="#94a3b8" font-size="9.5" text-anchor="middle">1</text>
+    <text x="64" y="13" fill="#94a3b8" font-size="9.5" text-anchor="middle">2</text>
+    <text x="96" y="13" fill="#94a3b8" font-size="9.5" text-anchor="middle">3</text>
+    <text x="128" y="13" fill="#94a3b8" font-size="9.5" text-anchor="middle">4</text>
+    <text x="160" y="13" fill="#94a3b8" font-size="9.5" text-anchor="middle">5</text>
+
+    <!-- Y-Axis Ticks -->
+    <text x="-7" y="-25" fill="#94a3b8" font-size="9.5" text-anchor="end">1</text>
+    <text x="-7" y="-53" fill="#ef4444" font-size="9.5" font-weight="bold" text-anchor="end">2</text>
+    <text x="-7" y="-81" fill="#94a3b8" font-size="9.5" text-anchor="end">3</text>
+
+    <!-- Vertical projection lines & Isolated Points for n=1..5 -->
+    <!-- (1, 3) -> (32, -84) -->
+    <line x1="32" y1="0" x2="32" y2="-84" stroke="#06b6d4" stroke-width="1.1" stroke-dasharray="3,3"/>
+    <circle cx="32" cy="-84" r="4.3" fill="#06b6d4" stroke="#090d16" stroke-width="1.3"/>
+    <text x="39" y="-86" fill="#06b6d4" font-size="9" font-weight="bold">(1, 3)</text>
+
+    <!-- (2, 2.5) -> (64, -70) -->
+    <line x1="64" y1="0" x2="64" y2="-70" stroke="#06b6d4" stroke-width="1.1" stroke-dasharray="3,3"/>
+    <circle cx="64" cy="-70" r="4.3" fill="#06b6d4" stroke="#090d16" stroke-width="1.3"/>
+    <text x="68" y="-75" fill="#06b6d4" font-size="8.5" font-weight="bold">(2, 2.5)</text>
+
+    <!-- (3, 2.33) -> (96, -65.3) -->
+    <line x1="96" y1="0" x2="96" y2="-65.3" stroke="#06b6d4" stroke-width="1.1" stroke-dasharray="3,3"/>
+    <circle cx="96" cy="-65.3" r="4.3" fill="#06b6d4" stroke="#090d16" stroke-width="1.3"/>
+
+    <!-- (4, 2.25) -> (128, -63) -->
+    <line x1="128" y1="0" x2="128" y2="-63" stroke="#06b6d4" stroke-width="1.1" stroke-dasharray="3,3"/>
+    <circle cx="128" cy="-63" r="4.3" fill="#06b6d4" stroke="#090d16" stroke-width="1.3"/>
+
+    <!-- (5, 2.2) -> (160, -61.6) -->
+    <line x1="160" y1="0" x2="160" y2="-61.6" stroke="#06b6d4" stroke-width="1.1" stroke-dasharray="3,3"/>
+    <circle cx="160" cy="-61.6" r="4.3" fill="#06b6d4" stroke="#090d16" stroke-width="1.3"/>
+    <text x="160" y="-68" fill="#06b6d4" font-size="8.5" font-weight="bold" text-anchor="middle">(5, 2.2)</text>
+  </svg>
+</div>
+```
+
+::: {.block-example}
+**Example 3: Finding an Explicit Formula from a Pattern**
+
+Find a possible explicit formula $u_n$ (for $n \geq 1$) that generates each given list of numbers:
+
+::: {.grid-2}
+1. $2, \; 4, \; 6, \; 8, \; 10, \dots$
+2. $1, \; 4, \; 9, \; 16, \; 25, \dots$
+3. $-1, \; 1, \; -1, \; 1, \; -1, \dots$
+:::
+
+::: {.block-solution}
+**Solution Steps:**
+
+We compare each term's value to its position index $n \in \{1, 2, 3, 4, 5, \dots\}$:
+
+1. Each term is double its index: $u_n = \mathbf{2n}$
+2. Each term is the square of its index: $u_n = \mathbf{n^2}$
+3. The signs alternate starting with negative at $n = 1$: $u_n = \mathbf{(-1)^n}$
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Evaluating Terms from Explicit Formulas**
+
+For each explicitly defined sequence ($n \in \mathbb{N}$), calculate the first three terms ($u_0, u_1, u_2$) as well as the twentieth term ($u_{20}$):
+
+::: {.grid-2}
+1. $u_n = 5n - 3$
+2. $u_n = \dfrac{n + 1}{n + 2}$
+3. $u_n = (-1)^n \cdot (2n + 1)$
+4. $u_n = 2^n - 1$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $u_0 = -3, \; u_1 = 2, \; u_2 = 7, \; u_{20} = 97$
+2. $u_0 = \dfrac{1}{2}, \; u_1 = \dfrac{2}{3}, \; u_2 = \dfrac{3}{4}, \; u_{20} = \dfrac{21}{22}$
+3. $u_0 = 1, \; u_1 = -3, \; u_2 = 5, \; u_{20} = 41$
+4. $u_0 = 0, \; u_1 = 1, \; u_2 = 3, \; u_{20} = 1\,048\,575$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Generating Terms from Recursive Formulas**
+
+Calculate the next four terms ($u_1, u_2, u_3, u_4$) for each recursively defined sequence:
+
+::: {.grid-2}
+1. $\begin{cases} u_0 = 3 \\ u_{n+1} = u_n + 6 \end{cases}$
+2. $\begin{cases} u_0 = 100 \\ u_{n+1} = \dfrac{1}{2} u_n \end{cases}$
+3. $\begin{cases} u_0 = 2 \\ u_{n+1} = 3u_n - 1 \end{cases}$
+4. $\begin{cases} u_0 = 1 \\ u_{n+1} = (u_n)^2 + 1 \end{cases}$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $9, \; 15, \; 21, \; 27$
+2. $50, \; 25, \; 12.5, \; 6.25$
+3. $5, \; 14, \; 41, \; 122$
+4. $2, \; 5, \; 26, \; 677$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Discovering Explicit Formulas**
+
+Determine a possible explicit formula $u_n$ (for $n \geq 1$) that matches each given number pattern:
+
+::: {.grid-2}
+1. $1, \; 3, \; 5, \; 7, \; 9, \dots$
+2. $3, \; 9, \; 27, \; 81, \; 243, \dots$
+3. $\dfrac{1}{2}, \; \dfrac{2}{3}, \; \dfrac{3}{4}, \; \dfrac{4}{5}, \; \dfrac{5}{6}, \dots$
+4. $1, \; -\dfrac{1}{2}, \; \dfrac{1}{3}, \; -\dfrac{1}{4}, \; \dfrac{1}{5}, \dots$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $u_n = 2n - 1$
+2. $u_n = 3^n$
+3. $u_n = \dfrac{n}{n + 1}$
+4. $u_n = \dfrac{(-1)^{n+1}}{n}$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Converting Recursive to Explicit**
+
+Consider the sequence $(a_n)$ defined recursively by:
+$$
+\begin{cases}
+a_0 = 5 \\
+a_{n+1} = a_n + 4
+\end{cases}
+$$
+
+1. Compute the first five terms $a_0, a_1, a_2, a_3, a_4$.
+2. Deduce an explicit formula for $a_n$ in terms of $n$, and use it to calculate $a_{250}$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $a_0 = 5, \; a_1 = 9, \; a_2 = 13, \; a_3 = 17, \; a_4 = 21$  
+2. $a_n = 5 + 4n \implies a_{250} = 5 + 4(250) = 1005$
+</div>
+</details>
+:::

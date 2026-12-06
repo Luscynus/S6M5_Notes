@@ -29,7 +29,7 @@ Forgetting the cross-multiplied terms ($u'v + uv'$) is a major algebraic error t
 ```{=html}
 <!-- 📐 INTERACTIVE PRODUCT SPACE GROWTH LAB -->
 <div class="visual-wrapper">
-  <div style="color: var(--text-main); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px;">
     📐 INTERACTIVE DISCOVERY: WHY (u · v)' ≠ u' · v'
   </div>
   <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; text-align: center;">

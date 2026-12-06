@@ -13,12 +13,6 @@
 {{< include sections/s10_CurveAsymptotes.qmd >}}
 {{< include sections/s11_GraphicalDeriv.qmd >}}
 
-
-
-
-
-
-
 ==> 1_Algebra/2_Analysis_Foundation/sections/s10_CurveAsymptotes.qmd <==
 ## 10. Curve Sketching and Asymptotes {#sec-analysis-curve-sketching}
 
@@ -49,7 +43,7 @@ Never assume every value that makes the denominator equal to zero creates a vert
 ```{=html}
 <!-- 📈 INTERACTIVE ASYMPTOTE & END-BEHAVIOR EXPLORER -->
 <div class="visual-wrapper">
-  <div style="color: var(--text-main); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px;">
     📈 INTERACTIVE LAB: VERTICAL &amp; HORIZONTAL ASYMPTOTES
   </div>
   <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; text-align: center;">
@@ -500,7 +494,7 @@ When handed a raw derivative graph $f'(x)$, follow this two-step visual protocol
 ```{=html}
 <!-- 📊 INTERACTIVE GRAPHICAL SYNTHESIS LAB: f'(x) -> f(x) -->
 <div class="visual-wrapper">
-  <div style="color: var(--text-main); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px;">
     📊 INTERACTIVE LAB: TRANSLATING f'(x) INTO f(x)
   </div>
   <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; text-align: center;">
@@ -574,7 +568,7 @@ When handed a raw derivative graph $f'(x)$, follow this two-step visual protocol
     // Left Panel: Derivative f'(x) (center x=0 at px=95, y=0 at py=155, sx=34, sy=26)
     const lx0 = 95, ly0 = 155, lsx = 34, lsy = 26;
     let dPath = "";
-    for (let t = -1.6; t <= 3.6; t += 0.05) {
+    for (let t = -1.45; t <= 3.45; t += 0.05) {
       const px = (lx0 + t * lsx).toFixed(1);
       const py = (ly0 - df(t) * lsy).toFixed(1);
       dPath += (dPath === "" ? `M ${px} ${py}` : ` L ${px} ${py}`);
@@ -676,7 +670,6 @@ The graph below shows the derivative function $y = f'(x)$ of an unknown parent f
     <!-- Axes -->
     <line x1="-84" y1="0" x2="84" y2="0" stroke="#64748b" stroke-width="1.5"/>
     <line x1="0" y1="-62" x2="0" y2="128" stroke="#64748b" stroke-width="1.5"/>
-    <text x="78" y="14" fill="#94a3b8" font-size="10.5" font-weight="bold">x</text>
     <text x="-12" y="-52" fill="#06b6d4" font-size="10.5" font-weight="bold" text-anchor="end">y = f'(x)</text>
 
     <!-- Ticks -->
@@ -992,7 +985,7 @@ $$
 ```{=html}
 <!-- 🗺️ NATIVE OFFLINE GEOMETRY ENGINE WORKSPACE (MATCHED TO PARABOLA STYLE) -->
 <div class="visual-wrapper" style="padding: 18px; margin: 15px 0;">
-    <div style="color: var(--text-main); font-weight: 600; font-size: 0.9rem; margin-bottom: 12px; letter-spacing: 0.5px;">📐 GRAPHICAL DIAGRAM: TRACKING BOUNDARIES</div>
+    <div style="color: var(--text-main); font-weight: 600; font-size: 0.88rem; margin-bottom: 12px; letter-spacing: 0.5px;">📐 GRAPHICAL DIAGRAM: TRACKING BOUNDARIES</div>
     
     <!-- Cleaned up: Removed the inline background color override from the SVG tag -->
     <svg viewBox="-160 -140 320 270" width="100%" style="max-width: 420px; font-family: sans-serif; overflow: visible;">
@@ -1213,12 +1206,14 @@ $$
 :::
 
 ```{=html}
-<div class="visual-wrapper">
-  <span class="visual-title">Interactive Number Line Domain Sketchpad</span>
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px;">
+    INTERACTIVE NUMBER LINE DOMAIN SKETCHPAD
+  </div>
   <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem;">
-    <button id="btn-left" style="background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer;">Endpoint at x = -2: Closed [●]</button>
-    <button id="btn-hole" style="background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer;">Break at x = 1: Open Hole (○)</button>
-    <button id="btn-check" style="background: #10b981; color: #090d16; font-weight: 700; border: none; padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer;">Check Domain</button>
+    <button id="btn-left" style="background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem;">Endpoint at x = -2: Closed [●]</button>
+    <button id="btn-hole" style="background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem;">Break at x = 1: Open Hole (○)</button>
+    <button id="btn-check" style="background: #10b981; color: #090d16; font-weight: 700; border: none; padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem;">Check Domain</button>
   </div>
   <div id="nl-feedback" style="margin-bottom: 0.5rem; font-size: 0.9rem; font-weight: 600;"></div>
   <svg id="nl-svg" width="100%" height="90" viewBox="-4 -1 9 2" style="background: #090d16; border: 1px solid #334155; border-radius: 6px;"></svg>
@@ -1320,7 +1315,7 @@ The valid domain $\mathcal{D}_{f \circ g}$ cannot always be found just by lookin
 ```{=html}
 <!-- ⚙️ INTERACTIVE TWO-STAGE FUNCTION MACHINE CHAIN -->
 <div class="visual-wrapper">
-  <div style="color: var(--text-main); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px;">
     ⚙️ INTERACTIVE CHAIN: TEST THE COMPOSITE DOMAIN TRAP
   </div>
   <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; text-align: center;">
@@ -1514,7 +1509,7 @@ Never find the domain of $f^{-1}(x)$ just by looking at your final simplified fo
 
 ```{=html}
 <div class="visual-wrapper">
-  <div style="color: var(--text-main); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px;">
     🪞 INTERACTIVE MIRROR: SYMMETRY ACROSS y = x
   </div>
   <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; text-align: center;">
@@ -1900,7 +1895,7 @@ Mastering parity unlocks major algebraic shortcuts later in integral calculus wh
 ```{=html}
 <!-- 📐 INTERACTIVE PARITY & SYMMETRY EXPLORER -->
 <div class="visual-wrapper">
-  <div style="color: var(--text-main); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px;">
     📐 INTERACTIVE SYMMETRY LAB: TEST f(−x) VS. f(x)
   </div>
   <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; text-align: center;">
@@ -2044,6 +2039,7 @@ Mastering parity unlocks major algebraic shortcuts later in integral calculus wh
 ### Polynomial Decomposition (Factoring)
 
 A <span class="kw-inline">polynomial</span> of degree $n$ is a mathematical expression written in standard decreasing power order:
+
 $$
 P(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_1 x + a_0 \qquad (a_n \neq 0)
 $$
@@ -2323,12 +2319,17 @@ Plugging $x = c$ directly into a limit often produces an undefined expression ca
 ```{=html}
 <!-- 🔍 INTERACTIVE REMOVABLE HOLE EXPLORER -->
 <div class="visual-wrapper">
-  <div style="color: var(--text-main); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px;">
     🔍 INTERACTIVE HOLE LAB: APPROACHING x = 2 WITHOUT TOUCHING IT
   </div>
-  <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; text-align: center;">
-    Slide <strong style="color: var(--neon-amber);">x</strong> toward <strong style="color: var(--neon-blue);">c = 2</strong> on $f(x) = \dfrac{x^2 - 4}{x - 2}$. Notice how $f(x)$ approaches <strong style="color: var(--neon-green);">L = 4</strong> even though $f(2)$ is undefined ($\frac{0}{0}$)!
-  </div>
+<div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; text-align: center;">
+  Slide <strong style="color: var(--neon-amber);">x</strong> toward 
+  <strong style="color: var(--neon-blue);">c = 2</strong> on 
+  \(f(x) = \dfrac{x^2 - 4}{x - 2}\). Notice how \(f(x)\) approaches 
+  <strong style="color: var(--neon-green);">L = 4</strong> even though 
+  \(f(2)\) is undefined (\(\frac{0}{0}\))!
+</div>
+
 
   <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px;">
     <button class="s4-hole-btn" data-x="1.5" style="background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 5px 10px; border-radius: 6px; font-weight: 600; font-size: 0.78rem; cursor: pointer;">x = 1.5</button>
@@ -2466,7 +2467,7 @@ A function $f(x)$ is <span class="kw-inline">continuous</span> at a point $x = c
 ```{=html}
 <!-- 📈 PIECEWISE BOUNDARY VISUALIZER -->
 <div class="visual-wrapper">
-  <div style="color: var(--text-main); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px;">
     📈 PIECEWISE BOUNDARY VISUALIZER: CLOSING A JUMP DISCONTINUITY
   </div>
   <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; text-align: center;">
@@ -2774,8 +2775,8 @@ Use the graph of $y = f(x)$ below to determine each limit and function value (or
     <!-- Axes -->
     <line x1="-105" y1="0" x2="240" y2="0" stroke="#64748b" stroke-width="1.5"/>
     <line x1="0" y1="-175" x2="0" y2="50" stroke="#64748b" stroke-width="1.5"/>
-    <text x="234" y="15" fill="#94a3b8" font-size="11" font-weight="bold">x</text>
-    <text x="-12" y="-165" fill="#94a3b8" font-size="11" font-weight="bold">y</text>
+    <text x="234" y="15" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+    <text x="-12" y="-165" fill="#94a3b8" font-size="10" font-weight="bold">y</text>
 
     <!-- X-Axis Ticks (-2 to 5) -->
     <text x="-90" y="15" fill="#94a3b8" font-size="10" text-anchor="middle">−2</text>
@@ -2870,7 +2871,7 @@ If we lock our anchor point at $t = 1$ and try to find the skier's exact speed *
 ```{=html}
 <!-- 🎿 INTERACTIVE SECANT-TO-TANGENT LAB -->
 <div class="visual-wrapper">
-  <div style="color: var(--text-main); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px;">
     🎿 INTERACTIVE LAB: SHRINKING THE GAP (h → 0) ON f(t) = t²
   </div>
   <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; text-align: center;">
@@ -3032,17 +3033,18 @@ y - f(c) = f'(c)(x - c)
 $$
 :::
 
+::: {.block-preview}
 **3-Step Recipe to Write $y = mx + p$:**
 
 1. **Find the Anchor Height $y_0$:** Plug $x = c$ into the original function to get $y_0 = f(c)$.
 2. **Find the Instantaneous Slope $m$:** Compute the derivative at $x = c$ to get $m = f'(c)$.
 3. **Substitute & Simplify:** Plug $(c, y_0)$ and $m$ into $y - y_0 = m(x - c)$, expand the brackets, and isolate $y$ to get $y = mx + p$.
-
+:::
 
 ```{=html}
 <!-- 📐 INTERACTIVE TANGENT LINE EXPLORER -->
 <div class="visual-wrapper">
-  <div style="color: var(--text-main); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px;">
     📐 INTERACTIVE TANGENT LAB: SLIDING ALONG f(x) = 0.25x²
   </div>
   <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; text-align: center;">
@@ -3377,7 +3379,7 @@ Instead of calculating the limit definition separately for every individual poin
 ```{=html}
 <!-- 📈 INTERACTIVE PARENT CURVE VS. DERIVATIVE FUNCTION EXPLORER -->
 <div class="visual-wrapper">
-  <div style="color: var(--text-main); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px;">
     📈 INTERACTIVE LAB: HOW f(x) GENERATES ITS DERIVATIVE GRAPH f'(x)
   </div>
   <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; text-align: center;">
@@ -3773,7 +3775,7 @@ Forgetting the cross-multiplied terms ($u'v + uv'$) is a major algebraic error t
 ```{=html}
 <!-- 📐 INTERACTIVE PRODUCT SPACE GROWTH LAB -->
 <div class="visual-wrapper">
-  <div style="color: var(--text-main); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px;">
     📐 INTERACTIVE DISCOVERY: WHY (u · v)' ≠ u' · v'
   </div>
   <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; text-align: center;">
@@ -4396,7 +4398,7 @@ To classify a stationary point $x = c$ where $f'(c) = 0$, test the sign of $f'(x
 ```{=html}
 <!-- 📈 INTERACTIVE STATIONARY & INFLECTION EXPLORER -->
 <div class="visual-wrapper">
-  <div style="color: var(--text-main); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px;">
     📈 INTERACTIVE LAB: PEAKS, VALLEYS &amp; CONCAVITY ON f(x) = ⅓x³ − x
   </div>
   <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; text-align: center;">

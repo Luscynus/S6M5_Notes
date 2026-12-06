@@ -37,7 +37,7 @@ To classify a stationary point $x = c$ where $f'(c) = 0$, test the sign of $f'(x
 ```{=html}
 <!-- 📈 INTERACTIVE STATIONARY & INFLECTION EXPLORER -->
 <div class="visual-wrapper">
-  <div style="color: var(--text-main); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px;">
     📈 INTERACTIVE LAB: PEAKS, VALLEYS &amp; CONCAVITY ON f(x) = ⅓x³ − x
   </div>
   <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; text-align: center;">

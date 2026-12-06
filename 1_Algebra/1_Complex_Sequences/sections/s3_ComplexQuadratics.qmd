@@ -1,0 +1,257 @@
+## 3. Quadratic Equations with Complex Solutions {#sec-complex-quadratics}
+
+By using the definition of our imaginary unit $i^2 = -1$, we can now find the square roots of negative numbers. This allows us to find complex solutions for any quadratic equation $ax^2 + bx + c = 0$ when the discriminant is negative ($\Delta < 0$).
+
+### Square Roots of Negative Numbers
+
+When finding the square root of a negative real number, separate the negative factor to write the expression as a purely imaginary number:
+
+::: {.block-theorem}
+**Square Roots of Negative Numbers**
+$$
+\text{For any positive real number } k \in \mathbb{R}^+: \quad \sqrt{-k} = \sqrt{k \cdot (-1)} = \sqrt{k} \cdot \sqrt{-1} = i\sqrt{k}
+$$
+:::
+
+::: {.block-example}
+**Example 1: Simplifying Square Roots of Negative Numbers**
+
+Simplify each expression completely:
+
+::: {.grid-3}
+1. $\sqrt{-9}$
+2. $\sqrt{-12}$
+3. $\sqrt{-7}$
+:::
+
+::: {.block-solution}
+**Solution Steps:**
+
+We separate the imaginary unit $i = \sqrt{-1}$ and simplify the remaining positive surds:
+
+1. $\sqrt{-9} = \sqrt{9} \cdot \sqrt{-1} = \mathbf{3i}$
+2. $\sqrt{-12} = \sqrt{12} \cdot \sqrt{-1} = \sqrt{4 \cdot 3} \cdot i = \mathbf{2i\sqrt{3}}$
+3. $\sqrt{-7} = \sqrt{7} \cdot \sqrt{-1} = \mathbf{i\sqrt{7}}$
+:::
+:::
+
+### Solving Quadratic Equations
+
+When the discriminant $\Delta = b^2 - 4ac$ is negative ($\Delta < 0$), the standard quadratic formula can be used with complex numbers to find two non-real solutions:
+
+::: {.block-theorem}
+**The Quadratic Formula with Complex Numbers**
+$$
+x = \frac{-b \pm \sqrt{\Delta}}{2a} = \frac{-b \pm \sqrt{-|\Delta|}}{2a} = \frac{-b \pm i\sqrt{|\Delta|}}{2a}
+$$
+:::
+
+::: {.block-theorem}
+**The Conjugate Root Theorem**
+
+If a quadratic equation has entirely real coefficients ($a, b, c \in \mathbb{R}$), then its non-real complex solutions must always occur in pairs as **complex conjugates**. That is, if $z = \alpha + \beta i$ is a solution to the equation, then its conjugate $\bar{z} = \alpha - \beta i$ is automatically a solution as well.
+:::
+
+```{=html}
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px;">
+    CONJUGATE ROOT REFLECTION SYMMETRY: z = α + βi AND z̄ = α − βi
+  </div>
+  <svg viewBox="-65 -105 255 200" width="100%" style="max-width: 390px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="c1-s3-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+        <path d="M 28 0 L 0 0 0 28" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+      </pattern>
+      <marker id="c1-s3-arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+      </marker>
+    </defs>
+    <!-- Scale: sx = 28px, sy = 28px -->
+    <rect x="-36" y="-84" width="180" height="168" fill="url(#c1-s3-grid)" />
+
+    <!-- Real and Imaginary Axes -->
+    <line x1="-36" y1="0" x2="148" y2="0" stroke="#64748b" stroke-width="1.3"/>
+    <text x="154" y="4" fill="#10b981" font-size="10.5" font-weight="bold">Re</text>
+
+    <line x1="0" y1="-84" x2="0" y2="84" stroke="#64748b" stroke-width="1.3"/>
+    <text x="0" y="-90" fill="#a855f7" font-size="10.5" font-weight="bold" text-anchor="middle">Im</text>
+
+    <!-- Dashed projection lines for R1 = (68, -62) and R2 = (68, 62) -->
+    <line x1="68" y1="-62" x2="68" y2="62" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <line x1="0" y1="-62" x2="68" y2="-62" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <line x1="0" y1="62" x2="68" y2="62" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+    <!-- Curved Reflection Sweep Path -->
+    <path d="M 52 -48 A 66 66 0 0 0 52 48" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,3"
+          marker-start="url(#c1-s3-arrow-red)" marker-end="url(#c1-s3-arrow-red)"/>
+    <text x="27" y="-8" fill="#ef4444" font-size="9" font-weight="bold" text-anchor="end">Reflection</text>
+
+    <!-- Axis Ticks -->
+    <text x="74" y="13" fill="#94a3b8" font-size="10" font-weight="bold">α</text>
+    <text x="-8" y="-58" fill="#94a3b8" font-size="10" text-anchor="end">β</text>
+    <text x="-8" y="66" fill="#94a3b8" font-size="10" text-anchor="end">−β</text>
+
+    <!-- Root Points & Labels -->
+    <circle cx="68" cy="-62" r="4.5" fill="#06b6d4" stroke="#090d16" stroke-width="1.4"/>
+    <text x="76" y="-65" fill="#06b6d4" font-size="10" font-weight="bold">z = α + βi</text>
+
+    <circle cx="68" cy="62" r="4.5" fill="#a855f7" stroke="#090d16" stroke-width="1.4"/>
+    <text x="76" y="68" fill="#a855f7" font-size="10" font-weight="bold">z̄ = α − βi</text>
+  </svg>
+</div>
+```
+
+::: {.block-example}
+**Example 2: Quadratic Equation with Integer Complex Roots**
+
+Find all real or complex solutions for the quadratic equation:
+$$
+x^2 - 4x + 13 = 0
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Calculate the discriminant**  
+We calculate the discriminant using $a = 1$, $b = -4$, and $c = 13$:
+$$
+\Delta = b^2 - 4ac = (-4)^2 - 4(1)(13) = 16 - 52 = -36
+$$
+
+**Step 2: Apply the quadratic formula and simplify**  
+Because the discriminant is negative ($\Delta < 0$), we use our square root rules to find the complex conjugate solutions:
+$$
+x = \frac{-(-4) \pm \sqrt{-36}}{2(1)} = \frac{4 \pm 6i}{2}
+$$
+Dividing each term by the denominator gives our final solutions:
+$$
+\mathcal{S} = \big\{ 2 + 3i, \quad 2 - 3i \big\}
+$$
+:::
+:::
+
+::: {.block-example}
+**Example 3: Quadratic Equation with Fractional Complex Roots**
+
+Find the solution set for the following equation:
+$$
+2x^2 + 3x + 4 = 0
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Calculate the discriminant**  
+We calculate the discriminant using the values $a = 2$, $b = 3$, and $c = 4$:
+$$
+\Delta = b^2 - 4ac = 3^2 - 4(2)(4) = 9 - 32 = -23
+$$
+
+**Step 2: Apply the quadratic formula and write in standard form**  
+Because the discriminant is negative ($\Delta < 0$), we use the imaginary unit to write our solutions and split the complex conjugate pair into separate standard form terms:
+$$
+x = \frac{-3 \pm \sqrt{-23}}{2(2)} = \frac{-3 \pm i\sqrt{23}}{4} \implies \mathcal{S} = \left\{ -\frac{3}{4} + \frac{\sqrt{23}}{4}i, \quad -\frac{3}{4} - \frac{\sqrt{23}}{4}i \right\}
+$$
+:::
+:::
+
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Simplifying Negative Square Roots**
+
+Simplify each negative square root into standard purely imaginary form ($i\sqrt{k}$):
+
+::: {.grid-2}
+1. $\sqrt{-36}$
+2. $\sqrt{-20}$
+3. $\sqrt{-11}$
+4. $-\sqrt{-50}$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $6i$
+2. $2i\sqrt{5}$
+3. $i\sqrt{11}$
+4. $-5i\sqrt{2}$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Purely Imaginary Quadratic Equations**
+
+Solve each equation by isolating $x^2$ directly and finding the square roots:
+
+::: {.grid-2}
+1. $x^2 + 25 = 0$
+2. $x^2 + 18 = 0$
+3. $3x^2 + 12 = 0$
+4. $2x^2 + 9 = 0$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $\mathcal{S} = \{5i, -5i\}$
+2. $\mathcal{S} = \{3i\sqrt{2}, -3i\sqrt{2}\}$
+3. $\mathcal{S} = \{2i, -2i\}$
+4. $\mathcal{S} = \left\{\dfrac{3\sqrt{2}}{2}i, -\dfrac{3\sqrt{2}}{2}i\right\}$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: General Quadratic Equations in $\mathbb{C}$**
+
+Solve each quadratic equation completely using the quadratic formula, writing all complex conjugate solutions in standard Cartesian form $a + bi$:
+
+::: {.grid-2}
+1. $x^2 - 6x + 10 = 0$
+2. $x^2 + 2x + 5 = 0$
+3. $x^2 - 2x + 7 = 0$
+4. $2x^2 - 2x + 1 = 0$
+5. $3x^2 + 4x + 2 = 0$
+6. $4x^2 + 4x + 5 = 0$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $\mathcal{S} = \{3 + i, \; 3 - i\}$
+2. $\mathcal{S} = \{-1 + 2i, \; -1 - 2i\}$
+3. $\mathcal{S} = \{1 + i\sqrt{6}, \; 1 - i\sqrt{6}\}$
+4. $\mathcal{S} = \left\{\dfrac{1}{2} + \dfrac{1}{2}i, \; \dfrac{1}{2} - \dfrac{1}{2}i\right\}$
+5. $\mathcal{S} = \left\{-\dfrac{2}{3} + \dfrac{\sqrt{2}}{3}i, \; -\dfrac{2}{3} - \dfrac{\sqrt{2}}{3}i\right\}$
+6. $\mathcal{S} = \left\{-\dfrac{1}{2} + i, \; -\dfrac{1}{2} - i\right\}$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Constructing Equations from Conjugate Roots**
+
+Using the Conjugate Root Theorem, work backward to determine the standard quadratic equation $ax^2 + bx + c = 0$ (with real integer coefficients) whose complex solutions include $z_1 = 3 - 2i$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+$x^2 - 6x + 13 = 0$
+</div>
+</details>
+:::

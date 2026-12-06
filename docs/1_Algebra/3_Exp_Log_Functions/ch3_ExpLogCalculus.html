@@ -36,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
-<link href="../../2_Geometry/ch1_GeometryIntro.html" rel="next">
+<link href="../../2_Geometry/1_Vectors/ch1_Vectors.html" rel="next">
 <link href="../../1_Algebra/2_Analysis_Foundation/ch2_Analysis.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -187,7 +187,7 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../2_Geometry/ch1_GeometryIntro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Geometry Introduction</span></a>
+  <a href="../../2_Geometry/1_Vectors/ch1_Vectors.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Vectors</span></a>
   </div>
 </li>
       </ul>
@@ -270,7 +270,7 @@ window.Quarto = {
 </div>
 <!-- 📈 INTERACTIVE EXPONENTIAL EQUATION SOLVER: e^x = k -->
 <div class="visual-wrapper">
-  <div style="color: var(--text-main); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px;">
     📈 INTERACTIVE LAB: WHY eˣ = k ONLY HAS A SOLUTION WHEN k &gt; 0
   </div>
   <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 560px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
@@ -289,7 +289,7 @@ window.Quarto = {
       <span id="s1-exp-k" class="readout-badge" style="color: var(--neon-amber);">Target k = 3.00</span>
       <span id="s1-exp-sol" class="readout-badge" style="color: var(--neon-green);">Solution: x = ln(3.00) ≈ 1.10</span>
     </div>
-    <input id="s1-exp-slider" class="slider-control" type="range" min="-2.0" max="6.0" step="0.1" value="3.0">
+    <input id="s1-exp-slider" class="slider-control" type="range" min="-2.0" max="6.0" step="0.01" value="3.0">
   </div>
 
   <svg id="s1-exp-svg" viewbox="-120 -175 260 235" width="100%" style="max-width: 380px; font-family: sans-serif; overflow: visible;"></svg>
@@ -317,9 +317,9 @@ window.Quarto = {
       solOut.style.color = "#ef4444";
       solOut.textContent = "No Real Solution (∅)";
       statusEl.style.color = "#ef4444";
-      statusEl.textContent = k === 0
-        ? "🚨 y = 0 is the horizontal asymptote: eˣ approaches 0 as x → −∞ but never touches it!"
-        : `🚨 No intersection: eˣ > 0 everywhere, so eˣ = ${k.toFixed(2)} has zero real solutions.`;
+statusEl.textContent = Math.abs(k) < 0.001
+  ? "🚨 y = 0 is the horizontal asymptote: eˣ approaches 0 as x → −∞ but never touches it!"
+  : `🚨 No intersection: eˣ > 0 everywhere, so eˣ = ${k.toFixed(2)} has zero real solutions.`;
     } else {
       const xSol = Math.log(k);
       const px = (xSol * sx).toFixed(1);
@@ -651,7 +651,7 @@ For any positive base <span class="math inline">\(b &gt; 0\)</span> (<span class
 <p>Condensing logarithms (such as turning <span class="math inline">\(\ln(x + 2) + \ln(x - 1)\)</span> into <span class="math inline">\(\ln\big((x + 2)(x - 1)\big)\)</span>) can quietly widen the algebraic domain and introduce fake solutions. <strong>Every numerical answer must be substituted back into the original equation</strong>—if it makes any original logarithm zero or negative, reject it immediately.</p>
 </div>
 <div class="visual-wrapper">
-  <div style="color: var(--text-main); font-weight: 700; font-size: 0.92rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px;">
     MIRROR SYMMETRY OF INVERSE FUNCTIONS: y = eˣ AND y = ln(x)
   </div>
   <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 540px; margin: 0 auto 10px auto; text-align: center; line-height: 1.4;">
@@ -1231,7 +1231,7 @@ Your final answer is the overlap where <strong>both</strong> the domain conditio
 </ul>
 </div>
 <div class="visual-wrapper">
-  <div style="color: var(--text-main); font-weight: 700; font-size: 0.92rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px;">
     WHY ln(x) &lt; 1 STOPS AT THE VERTICAL ASYMPTOTE x = 0
   </div>
   <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 10px auto; text-align: center; line-height: 1.4;">
@@ -2074,7 +2074,7 @@ The growth hierarchy <span class="math inline">\(e^x \gg x^n\)</span> applies as
 </div>
 <!-- 🚀 INTERACTIVE LAB: GROWTH HIERARCHY RACE (e^x vs x^2 vs ln(x)) -->
 <div class="visual-wrapper">
-  <div style="color: var(--text-main); font-weight: 700; font-size: 0.94rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px;">
     🚀 INTERACTIVE LAB: THE GROWTH HIERARCHY RACE AS x → +∞
   </div>
   <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 560px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
@@ -2406,7 +2406,7 @@ The curve dives or climbs unboundedly along the boundary—confirming a <strong>
 <p>Because the natural logarithm <span class="math inline">\(\ln(x)\)</span> only accepts strictly positive inputs (<span class="math inline">\(\mathcal{D} = (0, +\infty)\)</span>), writing <span class="math inline">\(\lim_{x \to 0} x \ln(x)\)</span> without the plus sign (<span class="math inline">\(0^+\)</span>) is a major domain error. The left-hand limit (<span class="math inline">\(x \to 0^-\)</span>) <strong>does not exist</strong> because <span class="math inline">\(\ln(x)\)</span> is completely undefined for <span class="math inline">\(x \le 0\)</span>.</p>
 </div>
 <div class="visual-wrapper">
-  <div style="color: var(--text-main); font-weight: 700; font-size: 0.92rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px;">
     ONE-SIDED APPROACH AT ZERO: f(x) = xᵖ · ln(x) AS x → 0⁺
   </div>
   <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 10px auto; text-align: center; line-height: 1.4;">
@@ -4178,8 +4178,8 @@ Check Final Answers
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../../2_Geometry/ch1_GeometryIntro.html" class="pagination-link" aria-label="Geometry Introduction">
-        <span class="nav-page-text"><span class="chapter-title">Geometry Introduction</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../../2_Geometry/1_Vectors/ch1_Vectors.html" class="pagination-link" aria-label="Vectors">
+        <span class="nav-page-text"><span class="chapter-title">Vectors</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

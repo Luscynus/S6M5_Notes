@@ -36,7 +36,7 @@ Because the natural logarithm $\ln(x)$ only accepts strictly positive inputs ($\
 
 ```{=html}
 <div class="visual-wrapper">
-  <div style="color: var(--text-main); font-weight: 700; font-size: 0.92rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px;">
     ONE-SIDED APPROACH AT ZERO: f(x) = xᵖ · ln(x) AS x → 0⁺
   </div>
   <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 10px auto; text-align: center; line-height: 1.4;">

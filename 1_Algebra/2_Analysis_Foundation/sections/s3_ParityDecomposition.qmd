@@ -38,7 +38,7 @@ Mastering parity unlocks major algebraic shortcuts later in integral calculus wh
 ```{=html}
 <!-- 📐 INTERACTIVE PARITY & SYMMETRY EXPLORER -->
 <div class="visual-wrapper">
-  <div style="color: var(--text-main); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; letter-spacing: 0.4px;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px;">
     📐 INTERACTIVE SYMMETRY LAB: TEST f(−x) VS. f(x)
   </div>
   <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; text-align: center;">
@@ -182,6 +182,7 @@ Mastering parity unlocks major algebraic shortcuts later in integral calculus wh
 ### Polynomial Decomposition (Factoring)
 
 A <span class="kw-inline">polynomial</span> of degree $n$ is a mathematical expression written in standard decreasing power order:
+
 $$
 P(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_1 x + a_0 \qquad (a_n \neq 0)
 $$

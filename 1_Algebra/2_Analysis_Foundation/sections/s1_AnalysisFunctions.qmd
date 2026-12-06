@@ -8,7 +8,7 @@ $$
 ```{=html}
 <!-- 🗺️ NATIVE OFFLINE GEOMETRY ENGINE WORKSPACE (MATCHED TO PARABOLA STYLE) -->
 <div class="visual-wrapper" style="padding: 18px; margin: 15px 0;">
-    <div style="color: var(--text-main); font-weight: 600; font-size: 0.9rem; margin-bottom: 12px; letter-spacing: 0.5px;">📐 GRAPHICAL DIAGRAM: TRACKING BOUNDARIES</div>
+    <div style="color: var(--text-main); font-weight: 600; font-size: 0.88rem; margin-bottom: 12px; letter-spacing: 0.5px;">📐 GRAPHICAL DIAGRAM: TRACKING BOUNDARIES</div>
     
     <!-- Cleaned up: Removed the inline background color override from the SVG tag -->
     <svg viewBox="-160 -140 320 270" width="100%" style="max-width: 420px; font-family: sans-serif; overflow: visible;">
@@ -229,12 +229,14 @@ $$
 :::
 
 ```{=html}
-<div class="visual-wrapper">
-  <span class="visual-title">Interactive Number Line Domain Sketchpad</span>
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px;">
+    INTERACTIVE NUMBER LINE DOMAIN SKETCHPAD
+  </div>
   <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem;">
-    <button id="btn-left" style="background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer;">Endpoint at x = -2: Closed [●]</button>
-    <button id="btn-hole" style="background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer;">Break at x = 1: Open Hole (○)</button>
-    <button id="btn-check" style="background: #10b981; color: #090d16; font-weight: 700; border: none; padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer;">Check Domain</button>
+    <button id="btn-left" style="background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem;">Endpoint at x = -2: Closed [●]</button>
+    <button id="btn-hole" style="background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem;">Break at x = 1: Open Hole (○)</button>
+    <button id="btn-check" style="background: #10b981; color: #090d16; font-weight: 700; border: none; padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem;">Check Domain</button>
   </div>
   <div id="nl-feedback" style="margin-bottom: 0.5rem; font-size: 0.9rem; font-weight: 600;"></div>
   <svg id="nl-svg" width="100%" height="90" viewBox="-4 -1 9 2" style="background: #090d16; border: 1px solid #334155; border-radius: 6px;"></svg>
