@@ -1,0 +1,362 @@
+## 1. Discrete Random Variables and Probability Distributions {#sec-stoch-variables-pmf}
+
+We begin our next unit on probability by moving from lists of outcomes to numerical functions. Previously, random outcomes were written as lists of words or geometric regions. By matching each outcome $\omega \in \Omega$ directly with a real number, we create a **Random Variable**, allowing us to model random events with equations, tables, and probability bar charts.
+
+### What is a Random Variable?
+
+A random variable is not an unknown algebra letter to solve for—it is a rule that assigns a specific real number to every outcome in a probability experiment:
+
+::: {.block-theorem}
+**Discrete Random Variable ($X$) & Probability Distribution Laws**
+
+* **Random Variable ($X$):** A function matching each outcome $\omega$ from the sample space $\Omega$ to a unique real number $x$:
+  $$
+  X: \Omega \longrightarrow \mathbb{R}
+  $$
+  A random variable is **discrete** if its set of possible values $X(\Omega) = \{x_1, x_2, \dots, x_n\}$ is finite or can be counted in a sequence.
+* **Probability Mass Function ($p(x) = \mathbb{P}(X = x)$):** Every valid discrete probability distribution must satisfy two laws:
+  1. **Probability Bounds:** $0 \leq \mathbb{P}(X = x) \leq 1$ for every value $x$.
+  2. **Total Probability Rule:** The sum of all probabilities across the entire range equals exactly $1$:
+     $$
+     \sum_{\text{all } x} \mathbb{P}(X = x) = 1
+     $$
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: Capital $X$ vs. Lowercase $x$**
+
+Always distinguish between uppercase and lowercase notation:
+
+* **Capital $X$** denotes the **random variable itself** (the rule of the experiment, e.g., *"the number of Heads"*).
+* **Lowercase $x$** denotes a **specific numerical value** that $X$ can take (e.g., $x = 2$).
+
+Always write $\mathbb{P}(X = 2)$ or $\mathbb{P}(X > 1)$—never write $\mathbb{P}(2 = X)$ or mix up the two symbols.
+:::
+
+```{=html}
+<!-- 📊 INTERACTIVE DISCRETE PMF & NORMALIZATION LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    📊 INTERACTIVE LAB: PROBABILITY MASS FUNCTION (PMF) &amp; TOTAL PROBABILITY
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Switch distributions or slide the unscaled weight <strong style="color: var(--neon-amber);">w₂</strong> for <strong style="color: var(--neon-cyan);">X = 2</strong> to see how normalizing by the total sum guarantees <strong style="color: var(--neon-green);">∑ ℙ(X = x) = 1</strong>.
+  </div>
+
+  <!-- Preset Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px;">
+    <button class="u2-s1-btn" data-w2="2" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Uniform (1, 1, 1, 1)</button>
+    <button class="u2-s1-btn" data-w2="4" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Peaked at X = 2 (1, 4, 1, 1)</button>
+    <button class="u2-s1-btn" data-w2="0" style="background: #1e293b; color: #f59e0b; border: 1px solid #f59e0b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Zero at X = 2 (1, 0, 1, 1)</button>
+  </div>
+
+  <!-- Slider & Readout Badges -->
+  <div style="width: 100%; max-width: 500px; margin: 0 auto 8px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="u2-s1-wout" class="readout-badge" style="color: var(--neon-amber);">Weight w₂ = 4 · Sum = 7</span>
+      <span id="u2-s1-p2out" class="readout-badge" style="color: var(--neon-cyan);">ℙ(X = 2) = 4/7 ≈ 0.57</span>
+      <span class="readout-badge" style="color: var(--neon-green);">∑ ℙ(X = x) = 1.00</span>
+    </div>
+    <input id="u2-s1-slider" class="slider-control" type="range" min="0" max="7" step="1" value="4" />
+  </div>
+
+  <!-- Interactive PMF Bar Chart SVG -->
+  <svg id="u2-s1-svg" viewBox="0 0 330 115" width="100%" style="max-width: 440px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="u2-s1-status" style="margin-top: 6px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 2.2em;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("u2-s1-slider");
+  const wOut = document.getElementById("u2-s1-wout");
+  const p2Out = document.getElementById("u2-s1-p2out");
+  const svg = document.getElementById("u2-s1-svg");
+  const statusEl = document.getElementById("u2-s1-status");
+  const btns = document.querySelectorAll(".u2-s1-btn");
+
+  function renderPMF() {
+    const w2 = parseInt(slider.value, 10);
+    const weights = [1, w2, 1, 1];
+    const total = weights.reduce((a, b) => a + b, 0);
+    const probs = weights.map(w => w / total);
+
+    wOut.textContent = `Weight w₂ = ${w2} · Total = ${total}`;
+    p2Out.textContent = `ℙ(X = 2) = ${w2}/${total} = ${probs[1].toFixed(2)}`;
+
+    statusEl.style.color = "#10b981";
+    statusEl.textContent = `✅ Normalizing by k = 1/${total} yields [${probs.map(p => p.toFixed(2)).join(" + ")}] = 1.00.`;
+
+    const baseLine = 92;
+    const maxH = 68;
+    const barW = 42;
+    const gap = 24;
+    const startX = (330 - (4 * barW + 3 * gap)) / 2;
+
+    let html = `
+      <line x1="24" y1="${baseLine}" x2="306" y2="${baseLine}" stroke="#64748b" stroke-width="1.3"/>
+    `;
+
+    probs.forEach((p, idx) => {
+      const h = p * maxH;
+      const x = startX + idx * (barW + gap);
+      const y = baseLine - h;
+      const isTarget = idx === 1;
+      const col = isTarget ? "#a855f7" : "#06b6d4";
+
+      html += `
+        <rect x="${x}" y="${y.toFixed(1)}" width="${barW}" height="${Math.max(1, h).toFixed(1)}" rx="4" fill="${col}" fill-opacity="0.3" stroke="${col}" stroke-width="1.6"/>
+        <text x="${x + barW / 2}" y="${(y - 5).toFixed(1)}" fill="${col}" font-size="9.5" font-weight="bold" text-anchor="middle">${weights[idx]}/${total}</text>
+        <text x="${x + barW / 2}" y="${baseLine + 14}" fill="#e2e8f0" font-size="9.5" font-weight="bold" text-anchor="middle">x = ${idx + 1}</text>
+      `;
+    });
+
+    svg.innerHTML = html;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      slider.value = btn.getAttribute("data-w2");
+      renderPMF();
+    });
+  });
+
+  slider.addEventListener("input", renderPMF);
+  renderPMF();
+})();
+</script>
+```
+
+::: {.block-example}
+**Example 1: Mapping Coin Tosses to a Discrete Random Variable**
+
+A game consists of tossing two fair coins one after the other. Let the random variable $X$ represent the total number of Heads obtained across the two tosses:
+
+a) List the numerical value assigned by $X$ to each outcome in the sample space $\Omega$.
+b) Create the probability distribution table for the random variable $X$.
+c) Verify that the sum of all probabilities in the table equals $1$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Part (a): Map each outcome $\omega \in \Omega$ to a real number**  
+Count the number of Heads for each of the four equally likely outcomes:
+
+$$
+X\big((T, T)\big) = \mathbf{0}, \qquad X\big((H, T)\big) = \mathbf{1}, \qquad X\big((T, H)\big) = \mathbf{1}, \qquad X\big((H, H)\big) = \mathbf{2}
+$$
+The set of possible values is $X(\Omega) = \{0, 1, 2\}$.
+
+**Part (b): Construct the probability distribution table**  
+Each individual outcome has probability $\frac{1}{4}$. Grouping matching values gives:
+
+| $x$ | $0$ | $1$ | $2$ |
+| :--- | :---: | :---: | :---: |
+| **$\mathbb{P}(X = x)$** | $\dfrac{1}{4} = 0.25$ | $\dfrac{2}{4} = 0.50$ | $\dfrac{1}{4} = 0.25$ |
+
+**Part (c): Verify the Total Probability Rule**  
+$$
+\sum_{x=0}^{2} \mathbb{P}(X = x) = \mathbb{P}(X = 0) + \mathbb{P}(X = 1) + \mathbb{P}(X = 2) = 0.25 + 0.50 + 0.25 = \mathbf{1.0}
+$$
+Because the sum equals $1$ and all entries lie between $0$ and $1$, the distribution is valid.
+:::
+:::
+
+### Finding Unknown Values in a Probability Distribution
+
+Exam questions frequently embed an unknown constant (such as $k$ or $c$) inside a probability distribution formula or table. Setting the sum of all probabilities equal to $1$ produces an algebraic equation that isolates the unknown constant:
+
+::: {.block-example}
+**Example 2: Solving for an Unknown Normalization Constant $k$**
+
+A random variable $Y$ takes values in the range $Y(\Omega) = \{1, 2, 3, 4\}$ with probability distribution formula:
+$$
+\mathbb{P}(Y = y) = k \cdot y^2
+$$
+Find the exact value of $k$, and calculate the probability that $Y$ takes a value strictly greater than $2$ ($\mathbb{P}(Y > 2)$).
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Express each individual probability in terms of $k$**  
+Substitute $y \in \{1, 2, 3, 4\}$ into $\mathbb{P}(Y = y) = k \cdot y^2$:
+$$
+\mathbb{P}(Y = 1) = k, \qquad \mathbb{P}(Y = 2) = 4k, \qquad \mathbb{P}(Y = 3) = 9k, \qquad \mathbb{P}(Y = 4) = 16k
+$$
+
+**Step 2: Apply the Total Probability Rule to solve for $k$**  
+$$
+\sum_{y=1}^{4} \mathbb{P}(Y = y) = 1 \implies k + 4k + 9k + 16k = 1 \implies 30k = 1 \implies \mathbf{k = \frac{1}{30}}
+$$
+
+**Step 3: Calculate $\mathbb{P}(Y > 2)$**  
+Sum the probabilities for all values strictly greater than $2$ ($y = 3$ and $y = 4$):
+$$
+\mathbb{P}(Y > 2) = \mathbb{P}(Y = 3) + \mathbb{P}(Y = 4) = 9k + 16k = 25k = 25 \cdot \left(\frac{1}{30}\right) = \mathbf{\frac{5}{6}}
+$$
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Drawing Balls Without Replacement**
+
+A bag contains $4$ white balls and $2$ black balls. A student chooses three balls completely at random without replacement. Let the random variable $X$ represent the total number of black balls selected:
+
+1. Use a tree diagram or combinations to determine the set of possible values $X(\Omega)$.
+2. Construct the complete probability distribution table for $X$.
+3. Calculate the probability that the student chooses at least one black ball ($\mathbb{P}(X \geq 1)$).
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.88rem;">
+1. Since there are only $2$ black balls total, $X(\Omega) = \mathbf{\{0, 1, 2\}}$.
+2. Total ways to choose $3$ balls from $6$: $\binom{6}{3} = 20$.
+   * $\mathbb{P}(X = 0) = \dfrac{\binom{4}{3}\binom{2}{0}}{20} = \dfrac{4}{20} = \mathbf{\dfrac{1}{5}}$
+   * $\mathbb{P}(X = 1) = \dfrac{\binom{4}{2}\binom{2}{1}}{20} = \dfrac{12}{20} = \mathbf{\dfrac{3}{5}}$
+   * $\mathbb{P}(X = 2) = \dfrac{\binom{4}{1}\binom{2}{2}}{20} = \dfrac{4}{20} = \mathbf{\dfrac{1}{5}}$
+3. $\mathbb{P}(X \geq 1) = 1 - \mathbb{P}(X = 0) = 1 - \dfrac{1}{5} = \mathbf{\dfrac{4}{5}}$ ($0.80$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Positive Difference of Two Dice**
+
+A fair six-sided die is rolled twice in a row. Let the random variable $Y$ represent the absolute (positive) difference between the two scores:
+
+1. State the complete set of possible values $Y(\Omega)$.
+2. Count the matching pairs out of the $36$ equally likely outcomes to build the probability distribution table for $Y$.
+3. Calculate the exact probability that the difference between the two dice is strictly less than $3$ ($\mathbb{P}(Y < 3)$).
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $Y(\Omega) = \mathbf{\{0, 1, 2, 3, 4, 5\}}$.
+2. Counts out of $36$: $y = 0 \to \frac{6}{36}$, $y = 1 \to \frac{10}{36}$, $y = 2 \to \frac{8}{36}$, $y = 3 \to \frac{6}{36}$, $y = 4 \to \frac{4}{36}$, $y = 5 \to \frac{2}{36}$.
+3. $\mathbb{P}(Y < 3) = \mathbb{P}(Y = 0) + \mathbb{P}(Y = 1) + \mathbb{P}(Y = 2) = \dfrac{6 + 10 + 8}{36} = \dfrac{24}{36} = \mathbf{\dfrac{2}{3}}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Solving a Quadratic Normalization Equation**
+
+A random variable $X$ has its probabilities spread over the range $X(\Omega) = \{0, 1, 2, 3, 4, 5\}$ matching the distribution table below:
+
+| $x$ | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **$\mathbb{P}(X = x)$** | $c$ | $2c$ | $2c$ | $3c$ | $c^2$ | $2c^2$ |
+
+1. Use the Total Probability Rule to write down a standard quadratic equation for the unknown constant $c$.
+2. Solve the quadratic equation, explain why negative roots must be rejected, and state the single valid value for $c$.
+3. Calculate the interval probability $\mathbb{P}(1 \leq X \leq 3.5)$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $c + 2c + 2c + 3c + c^2 + 2c^2 = 1 \implies \mathbf{3c^2 + 8c - 1 = 0}$.
+2. Using the quadratic formula: $c = \dfrac{-8 \pm \sqrt{64 - 4(3)(-1)}}{6} = \dfrac{-8 \pm \sqrt{76}}{6} = \dfrac{-4 \pm \sqrt{19}}{3}$. Because probabilities cannot be negative ($\mathbb{P}(X = 0) = c \geq 0$), we reject $\frac{-4 - \sqrt{19}}{3} < 0$, leaving $\mathbf{c = \dfrac{-4 + \sqrt{19}}{3}}$ ($\approx 0.1196$).
+3. $\mathbb{P}(1 \leq X \leq 3.5) = \mathbb{P}(X = 1) + \mathbb{P}(X = 2) + \mathbb{P}(X = 3) = 2c + 2c + 3c = 7c = \mathbf{\dfrac{7(\sqrt{19} - 4)}{3}}$ ($\approx 0.837$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Countably Infinite Geometric Distribution Proof**
+
+A random variable $Z$ has a distribution rule given across all positive integers $n \in \{1, 2, 3, 4, \dots\}$ by the formula:
+$$
+\mathbb{P}(Z = n) = \left(\frac{1}{2}\right)^n
+$$
+Prove line by line that this rule satisfies the Total Probability Rule, meaning all probabilities sum to exactly $1$.  
+*(Hint: Write out the sum as an infinite geometric series and apply $S_{\infty} = \dfrac{a}{1 - r}$ for $|r| < 1$.)*
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+Expanding the sum gives an infinite geometric series with first term $a = \frac{1}{2}$ and common ratio $r = \frac{1}{2}$:
+$$
+\sum_{n=1}^{\infty} \mathbb{P}(Z = n) = \frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \frac{1}{16} + \dots = \frac{a}{1 - r} = \frac{1/2}{1 - 1/2} = \frac{1/2}{1/2} = \mathbf{1}
+$$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: [Advanced Challenge] Reading a PMF Bar Chart**
+
+A computer network records the number of connection dropouts occurring during an experiment. Let $X$ be the random variable representing the number of dropouts, as shown on the probability bar chart below:
+
+1. Read the individual probabilities directly from the vertical heights on the bar chart to build the complete probability distribution table for $X$.
+2. Calculate the exact probability that the network experiences between $1$ and $3$ dropouts inclusive ($\mathbb{P}(1 \leq X \leq 3)$).
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 12px; letter-spacing: 0.4px; text-align: center;">
+    DISCRETE PROBABILITY DISTRIBUTION OF NETWORK DROPOUTS (X)
+  </div>
+  <svg viewBox="-25 -15 270 140" width="100%" style="max-width: 370px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;">
+    <!-- Horizontal Grid Lines (0.1 to 0.4 at 22px per 0.1) -->
+    <line x1="0" y1="-22" x2="215" y2="-22" stroke="rgba(148, 163, 184, 0.16)" stroke-width="0.8" stroke-dasharray="3,3" transform="translate(15, 100)"/>
+    <line x1="0" y1="-44" x2="215" y2="-44" stroke="rgba(148, 163, 184, 0.16)" stroke-width="0.8" stroke-dasharray="3,3" transform="translate(15, 100)"/>
+    <line x1="0" y1="-66" x2="215" y2="-66" stroke="rgba(148, 163, 184, 0.16)" stroke-width="0.8" stroke-dasharray="3,3" transform="translate(15, 100)"/>
+    <line x1="0" y1="-88" x2="215" y2="-88" stroke="rgba(148, 163, 184, 0.16)" stroke-width="0.8" stroke-dasharray="3,3" transform="translate(15, 100)"/>
+
+    <!-- Axes -->
+    <line x1="12" y1="100" x2="235" y2="100" stroke="#64748b" stroke-width="1.3"/>
+    <text x="240" y="103.5" fill="#94a3b8" font-size="9.5" font-weight="bold">x</text>
+    <line x1="15" y1="4" x2="15" y2="104" stroke="#64748b" stroke-width="1.3"/>
+    <text x="15" y="-2" fill="#94a3b8" font-size="9.5" font-weight="bold" text-anchor="middle">p(x)</text>
+
+    <!-- Y-Axis Labels -->
+    <text x="9" y="81" fill="#94a3b8" font-size="8.5" text-anchor="end">0.1</text>
+    <text x="9" y="59" fill="#94a3b8" font-size="8.5" text-anchor="end">0.2</text>
+    <text x="9" y="37" fill="#94a3b8" font-size="8.5" text-anchor="end">0.3</text>
+    <text x="9" y="15" fill="#94a3b8" font-size="8.5" text-anchor="end">0.4</text>
+
+    <!-- Bars: x=0 (0.1 -> 22px), x=1 (0.3 -> 66px), x=2 (0.4 -> 88px), x=3 (0.2 -> 44px) -->
+    <rect x="34" y="78" width="26" height="22" rx="3" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.5"/>
+    <text x="47" y="113" fill="#e2e8f0" font-size="9" font-weight="bold" text-anchor="middle">0</text>
+
+    <rect x="82" y="34" width="26" height="66" rx="3" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.5"/>
+    <text x="95" y="113" fill="#e2e8f0" font-size="9" font-weight="bold" text-anchor="middle">1</text>
+
+    <rect x="130" y="12" width="26" height="88" rx="3" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.5"/>
+    <text x="143" y="113" fill="#e2e8f0" font-size="9" font-weight="bold" text-anchor="middle">2</text>
+
+    <rect x="178" y="56" width="26" height="44" rx="3" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.5"/>
+    <text x="191" y="113" fill="#e2e8f0" font-size="9" font-weight="bold" text-anchor="middle">3</text>
+  </svg>
+</div>
+```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. **Distribution Table** *(check sum: $0.1 + 0.3 + 0.4 + 0.2 = 1.0$)*:
+
+   | $x$ | $0$ | $1$ | $2$ | $3$ |
+   | :--- | :---: | :---: | :---: | :---: |
+   | **$\mathbb{P}(X = x)$** | $0.1$ | $0.3$ | $0.4$ | $0.2$ |
+
+2. $\mathbb{P}(1 \leq X \leq 3) = \mathbb{P}(X = 1) + \mathbb{P}(X = 2) + \mathbb{P}(X = 3) = 0.3 + 0.4 + 0.2 = \mathbf{0.9}$ *(or $1 - \mathbb{P}(X = 0) = 1 - 0.1 = 0.9$)*.
+</div>
+</details>
+:::

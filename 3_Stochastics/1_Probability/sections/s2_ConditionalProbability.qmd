@@ -1,0 +1,368 @@
+## 2. Conditional Probability, Venn Diagrams & Two-Way Tables {#sec-stoch-conditional-landscapes}
+
+We extend our probability skills by moving from unconditional sample space fractions to restricted conditions. In many real-world scenarios, the probability of an event shifts once new information or constraints are known. To organize and solve these multi-part problems systematically during exams, we structure raw data into **Venn Diagrams** and **Two-Way Tables**, linking overlaps directly to formal conditional equations.
+
+### The Addition Rule & Finding Intersections
+
+When calculating the probability of a union ($\mathbb{P}(A \cup B)$, meaning event $A$ **OR** event $B$ occurs), you cannot simply add $\mathbb{P}(A) + \mathbb{P}(B)$. Because shared outcomes inside the overlap are counted twice, you must subtract the intersection once—and rearranging that rule lets you solve for unknown intersections:
+
+::: {.block-theorem}
+**The General Addition Rule & Intersection Formula**
+
+* **Addition Rule for Unions:**
+  $$
+  \mathbb{P}(A \cup B) = \mathbb{P}(A) + \mathbb{P}(B) - \mathbb{P}(A \cap B)
+  $$
+* **Rearranged Intersection Formula:**
+  $$
+  \mathbb{P}(A \cap B) = \mathbb{P}(A) + \mathbb{P}(B) - \mathbb{P}(A \cup B)
+  $$
+:::
+
+::: {.block-example}
+**Example 1: Finding an Unknown Intersection Probability**
+
+A local consumer survey shows that $70\%$ of households subscribe to streaming service $A$ ($\mathbb{P}(A) = 0.70$) and $50\%$ subscribe to service $B$ ($\mathbb{P}(B) = 0.50$). If $90\%$ of households subscribe to at least one of these services ($\mathbb{P}(A \cup B) = 0.90$), calculate the exact probability that a randomly chosen home subscribes to both platforms.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Substitute known probabilities into the rearranged intersection formula**  
+$$
+\mathbb{P}(A \cap B) = \mathbb{P}(A) + \mathbb{P}(B) - \mathbb{P}(A \cup B)
+$$
+$$
+\mathbb{P}(A \cap B) = 0.70 + 0.50 - 0.90 = 1.20 - 0.90 = \mathbf{0.30}
+$$
+Exactly **$30\%$** of households subscribe to both streaming platforms simultaneously.
+:::
+:::
+
+### The Definition of Conditional Probability
+
+Conditional probability measures the likelihood of an event $A$ occurring **given** the certainty that another event $B$ has already happened. This known condition shrinks our sample space from the entire universe $\Omega$ down exclusively to the outcomes inside $B$:
+
+::: {.block-theorem}
+**The Conditional Probability Formula**
+
+For any two events $A$ and $B$ with $\mathbb{P}(B) > 0$, the conditional probability of $A$ given $B$ is:
+$$
+\mathbb{P}(A \mid B) = \frac{\mathbb{P}(A \cap B)}{\mathbb{P}(B)} = \frac{|A \cap B|}{|B|}
+$$
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: The Order of Conditions Matters ($\mathbb{P}(A \mid B) \neq \mathbb{P}(B \mid A)$)**
+
+The vertical bar notation $\mathbb{P}(A \mid B)$ is **not symmetric**. $\mathbb{P}(A \mid B)$ restricts the denominator to the given condition **$B$**, whereas $\mathbb{P}(B \mid A)$ restricts the denominator to **$A$**. Even though both share the exact same numerator $\mathbb{P}(A \cap B)$, dividing by different denominators produces completely different probabilities.
+:::
+
+```{=html}
+<!-- 🔍 INTERACTIVE CONDITIONAL SAMPLE-SPACE NARROWING LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    🔍 INTERACTIVE LAB: HOW GIVEN CONDITIONS SHRINK THE SAMPLE SPACE
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Compare <strong style="color: var(--neon-cyan);">ℙ(A | B)</strong> vs. <strong style="color: #a855f7;">ℙ(B | A)</strong> on a sample space of <strong style="color: var(--neon-amber);">|Ω| = 30</strong> (<strong style="color: var(--neon-cyan);">|A| = 12</strong>, <strong style="color: #a855f7;">|B| = 15</strong>, overlap <strong style="color: var(--neon-green);">|A ∩ B| = 6</strong>) to see why swapping the given condition changes the denominator.
+  </div>
+
+  <!-- Condition Toggle Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px;">
+    <button class="s2-st-btn" data-mode="uncond" style="background: #1e293b; color: #94a3b8; border: 1px solid #64748b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Unconditional: ℙ(A ∩ B)</button>
+    <button class="s2-st-btn" data-mode="AgivenB" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Given B: ℙ(A | B)</button>
+    <button class="s2-st-btn" data-mode="BgivenA" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Given A: ℙ(B | A)</button>
+  </div>
+
+  <!-- Live Readout Badges -->
+  <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 8px; flex-wrap: wrap;">
+    <span id="s2-st-denout" class="readout-badge" style="color: var(--neon-amber);">Denominator: |B| = 15</span>
+    <span id="s2-st-numout" class="readout-badge" style="color: var(--neon-green);">Numerator: |A ∩ B| = 6</span>
+    <span id="s2-st-resout" class="readout-badge" style="color: var(--neon-cyan);">ℙ(A | B) = 6/15 = 0.40</span>
+  </div>
+
+  <!-- Interactive Venn SVG -->
+  <svg id="s2-st-svg" viewBox="-15 -10 290 170" width="100%" style="max-width: 380px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="s2-st-status" style="margin-top: 8px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 2.3em;"></div>
+</div>
+
+<script>
+(function() {
+  const denOut = document.getElementById("s2-st-denout");
+  const numOut = document.getElementById("s2-st-numout");
+  const resOut = document.getElementById("s2-st-resout");
+  const svg = document.getElementById("s2-st-svg");
+  const statusEl = document.getElementById("s2-st-status");
+  const btns = document.querySelectorAll(".s2-st-btn");
+
+  // Only A = 6, A & B = 6, Only B = 9, Neither = 9 => |Omega| = 30
+  const modes = {
+    uncond: {
+      den: "Denominator: |Ω| = 30",
+      num: "Numerator: |A ∩ B| = 6",
+      res: "ℙ(A ∩ B) = 6/30 = 0.20",
+      color: "#94a3b8",
+      focus: "omega",
+      msg: "🌐 No condition given: we compare the 6 shared outcomes against the full universe |Ω| = 30 (20%)."
+    },
+    AgivenB: {
+      den: "Given B: |B| = 15",
+      num: "Overlap: |A ∩ B| = 6",
+      res: "ℙ(A | B) = 6/15 = 0.40",
+      color: "#06b6d4",
+      focus: "B",
+      msg: "✅ Given B occurred: ignore everything outside circle B! Inside B's 15 outcomes, 6 are in A → 6/15 = 40%."
+    },
+    BgivenA: {
+      den: "Given A: |A| = 12",
+      num: "Overlap: |A ∩ B| = 6",
+      res: "ℙ(B | A) = 6/12 = 0.50",
+      color: "#a855f7",
+      focus: "A",
+      msg: "✅ Given A occurred: ignore everything outside circle A! Inside A's 12 outcomes, 6 are in B → 6/12 = 50%."
+    }
+  };
+
+  function renderCond(mKey) {
+    const m = modes[mKey];
+    denOut.textContent = m.den;
+    numOut.textContent = m.num;
+    resOut.style.color = m.color;
+    resOut.textContent = m.res;
+    statusEl.style.color = m.color;
+    statusEl.textContent = m.msg;
+
+    const opOmega = m.focus === "omega" ? "0.8" : "0.22";
+    const opA = m.focus === "B" ? "0.22" : "1";
+    const opB = m.focus === "A" ? "0.22" : "1";
+
+    svg.innerHTML = `
+      <defs>
+        <clipPath id="s2-st-clipA"><circle cx="102" cy="80" r="52"/></clipPath>
+      </defs>
+
+      <!-- Universe Rectangle -->
+      <rect x="10" y="8" width="240" height="140" rx="8" fill="rgba(15, 23, 42, 0.75)" stroke="#64748b" stroke-width="1.3" opacity="${opOmega}"/>
+      <text x="240" y="24" fill="#94a3b8" font-size="10.5" font-weight="bold" text-anchor="end" opacity="${opOmega}">Ω (30)</text>
+
+      <!-- Circle A -->
+      <circle cx="102" cy="80" r="52" fill="rgba(6, 182, 212, ${m.focus === "A" ? "0.22" : "0.07"})" stroke="#06b6d4" stroke-width="${m.focus === "A" ? "2.6" : "1.8"}" opacity="${opA}"/>
+      <text x="58" y="34" fill="#06b6d4" font-size="10.5" font-weight="bold" opacity="${opA}">A (12)</text>
+
+      <!-- Circle B -->
+      <circle cx="158" cy="80" r="52" fill="rgba(168, 85, 247, ${m.focus === "B" ? "0.22" : "0.07"})" stroke="#a855f7" stroke-width="${m.focus === "B" ? "2.6" : "1.8"}" opacity="${opB}"/>
+      <text x="202" y="34" fill="#a855f7" font-size="10.5" font-weight="bold" text-anchor="end" opacity="${opB}">B (15)</text>
+
+      <!-- Intersection Highlight -->
+      <g clip-path="url(#s2-st-clipA)">
+        <circle cx="158" cy="80" r="52" fill="rgba(16, 185, 129, 0.32)"/>
+      </g>
+
+      <!-- Counts -->
+      <text x="80" y="84" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle" opacity="${opA}">6</text>
+      <text x="130" y="84" fill="#10b981" font-size="11.5" font-weight="bold" text-anchor="middle">6</text>
+      <text x="180" y="84" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle" opacity="${opB}">9</text>
+      <text x="26" y="136" fill="#94a3b8" font-size="10.5" font-weight="bold" opacity="${opOmega}">9</text>
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => renderCond(btn.getAttribute("data-mode")));
+  });
+
+  renderCond("AgivenB");
+})();
+</script>
+```
+
+::: {.block-example}
+**Example 2: Conditional Probability from Survey Data**
+
+In a group of $25$ advanced mathematics students, a survey shows that $15$ students use Python ($P$) and $17$ students use LaTeX ($L$). Exactly $9$ students use both platforms at the same time, while $2$ students use neither.
+
+Calculate the exact probability that a randomly selected student uses LaTeX given that they are already known to use Python.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Find the intersection and given-condition probabilities**  
+Extract the sample space size and the counts for $P$ and $P \cap L$:
+$$
+|\Omega| = 25 \implies \mathbb{P}(P) = \frac{15}{25} = 0.6 \qquad \text{and} \qquad |P \cap L| = 9 \implies \mathbb{P}(P \cap L) = \frac{9}{25} = 0.36
+$$
+
+**Step 2: Apply the conditional probability formula**  
+Treat Python ($P$) as the restricted condition in the denominator:
+$$
+\mathbb{P}(L \mid P) = \frac{\mathbb{P}(L \cap P)}{\mathbb{P}(P)} = \frac{9/25}{15/25} = \frac{9}{15} = \frac{3}{5} = \mathbf{0.6}
+$$
+There is a **$60\%$** probability that a Python-using student also uses LaTeX.
+:::
+:::
+
+### Organising Data using Two-Way Tables
+
+When an experiment tracks two categories with multiple choices, Venn diagrams can quickly become cluttered. For these problems, we organize the counts into a cross-referenced **Two-Way Table**, where the horizontal rows show one characteristic and the vertical columns show the other.
+
+::: {.block-example}
+**Example 3: Balancing and Reading a Two-Way Table**
+
+A scientific conference classifies its $100$ attending delegates across two variables: their research track (Physics, Chemistry, or Computing) and their region (Europe or Asia). The raw data is recorded as follows:
+
+* $40$ delegates are from Europe, and $15$ of them specialize in Computing.
+* $35$ total delegates specialize in Physics, with $20$ from Asia.
+* $20$ total delegates specialize in Chemistry.
+
+Complete the Two-Way Table, and find the exact probability that a randomly chosen Asian delegate specializes in Computing.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Construct and balance the Two-Way Table**  
+Enter the given counts and subtract across rows and columns against the grand total of $100$ delegates:
+
+| Region | Physics | Chemistry | Computing | Total |
+| :--- | :---: | :---: | :---: | :---: |
+| **Europe** | $15$ | $10$ | $15$ | **$40$** |
+| **Asia** | $20$ | $10$ | $30$ | **$60$** |
+| **Total** | **$35$** | **$20$** | **$45$** | **$100$** |
+
+**Step 2: Restrict the sample space to the given condition**  
+The question asks for the probability *given* that the delegate is from Asia, narrowing our denominator to:
+$$
+|\text{Asia}| = 60
+$$
+
+**Step 3: Calculate the conditional probability**  
+Divide the shared cell $|\text{Computing} \cap \text{Asia}| = 30$ by the restricted row total:
+$$
+\mathbb{P}(\text{Computing} \mid \text{Asia}) = \frac{|\text{Computing} \cap \text{Asia}|}{|\text{Asia}|} = \frac{30}{60} = \mathbf{0.5}
+$$
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Using the Addition Rule & Conditional Formula**
+
+Use the intersection formula $\mathbb{P}(A \cap B) = \mathbb{P}(A) + \mathbb{P}(B) - \mathbb{P}(A \cup B)$ and conditional probability rules to solve each problem:
+
+1. Given $\mathbb{P}(A) = 0.55$, $\mathbb{P}(B) = 0.40$, and $\mathbb{P}(A \cup B) = 0.75$, calculate the exact intersection $\mathbb{P}(A \cap B)$ and the conditional probability $\mathbb{P}(B \mid A)$.
+2. Given $\mathbb{P}(X) = 0.60$, $\mathbb{P}(Y \mid X) = 0.50$, and $\mathbb{P}(X \cup Y) = 0.80$, calculate the shared intersection $\mathbb{P}(X \cap Y)$ first, and then find $\mathbb{P}(Y)$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbb{P}(A \cap B) = 0.55 + 0.40 - 0.75 = \mathbf{0.20}$, and $\mathbb{P}(B \mid A) = \dfrac{0.20}{0.55} = \mathbf{\dfrac{4}{11}}$ ($\approx 0.364$).
+2. $\mathbb{P}(X \cap Y) = \mathbb{P}(Y \mid X) \cdot \mathbb{P}(X) = 0.50 \times 0.60 = \mathbf{0.30}$, so $\mathbb{P}(Y) = \mathbb{P}(X \cup Y) + \mathbb{P}(X \cap Y) - \mathbb{P}(X) = 0.80 + 0.30 - 0.60 = \mathbf{0.50}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Triple-Set Venn Diagram & Inclusion–Exclusion**
+
+A group of $40$ students is tracked across their enrolment in three science subjects: Physics ($P$), Chemistry ($C$), and Biology ($B$). A registration check reveals the following data:
+
+* Every student in the group is enrolled in at least one subject ($|P \cup C \cup B| = 40$).
+* Total enrolments: $|P| = 24$, $|C| = 19$, and $|B| = 22$.
+* Pairwise intersections: $|P \cap C| = 11$, $|P \cap B| = 9$, and $|C \cap B| = 8$.
+
+1. Let $x = |P \cap C \cap B|$ represent the unknown number of students taking all three subjects. Write down the triple-set inclusion–exclusion formula for $|P \cup C \cup B|$.
+2. Substitute your known values into the equation and solve for $x$.
+3. Determine the exact count for all $7$ individual regions of the $3$-circle Venn diagram.
+4. Calculate the conditional probability that a randomly chosen student is taking Biology, given that they are already enrolled in Chemistry.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $|P \cup C \cup B| = |P| + |C| + |B| - |P \cap C| - |P \cap B| - |C \cap B| + |P \cap C \cap B|$.
+2. $40 = 24 + 19 + 22 - 11 - 9 - 8 + x \implies 40 = 37 + x \implies \mathbf{x = 3}$.
+3. **Center ($P \cap C \cap B$):** $3$; **Pairwise only:** $P \cap C \text{ only} = 8$, $P \cap B \text{ only} = 6$, $C \cap B \text{ only} = 5$; **Single subject only:** $P \text{ only} = 7$, $C \text{ only} = 3$, $B \text{ only} = 8$ *(sum $= 3 + 8 + 6 + 5 + 7 + 3 + 8 = 40$)*.
+4. $\mathbb{P}(B \mid C) = \dfrac{|B \cap C|}{|C|} = \mathbf{\dfrac{8}{19}}$ ($\approx 0.421$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Balancing a Wildlife Two-Way Table**
+
+A wildlife station tracks a total of $50$ woodland mammals classified by two variables: their species (Deer, Fox, or Badger) and their health classification (Healthy or Under Observation). Complete the following table and calculate the requested conditional probabilities:
+
+| Species | Healthy | Under Observation | Total |
+| :--- | :---: | :---: | :---: |
+| **Deer** | $18$ | $4$ | *?* |
+| **Fox** | *?* | $6$ | $15$ |
+| **Badger** | $10$ | *?* | *?* |
+| **Total** | *?* | $13$ | **$50$** |
+
+1. Fill in the missing numbers by balancing the row and column totals against the grand total of $50$.
+2. Find the probability that a mammal chosen at random is a Badger, given that it is currently under observation.
+3. Find the probability that a mammal chosen at random is healthy, given that it is either a Deer or a Fox.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. **Completed Table:** Deer Total $= \mathbf{22}$; Fox Healthy $= \mathbf{9}$; Badger Under Observation $= 13 - (4 + 6) = \mathbf{3}$; Badger Total $= 10 + 3 = \mathbf{13}$; Healthy Total $= 18 + 9 + 10 = \mathbf{37}$.
+2. $\mathbb{P}(\text{Badger} \mid \text{Under Observation}) = \mathbf{\dfrac{3}{13}}$ ($\approx 0.231$).
+3. Out of $22 + 15 = 37$ Deer and Foxes total, $18 + 9 = 27$ are healthy $\implies \mathbb{P}(\text{Healthy} \mid \text{Deer or Fox}) = \mathbf{\dfrac{27}{37}}$ ($\approx 0.730$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Language School Overlap**
+
+In a group of $30$ language school applicants, $18$ choose to study French ($F$), $15$ choose to study German ($G$), and $4$ study neither subject. Find the exact probability that a randomly selected applicant:
+
+1. Studies both French and German.
+2. Studies German, given that they already study French.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Since $4$ study neither, $|F \cup G| = 30 - 4 = 26$. Thus $|F \cap G| = 18 + 15 - 26 = 7 \implies \mathbb{P}(F \cap G) = \mathbf{\dfrac{7}{30}}$.
+2. $\mathbb{P}(G \mid F) = \dfrac{|F \cap G|}{|F|} = \dfrac{7}{18} \implies \mathbf{\dfrac{7}{18}}$ ($\approx 0.389$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Testing Condition Symmetry in an Animal Shelter**
+
+An animal shelter classifies its recently adopted pets across two variables—species type and age group—in the table below:
+
+| Species | Young | Adult |
+| :--- | :---: | :---: |
+| **Dog** | $5$ | $2$ |
+| **Cat** | $7$ | $1$ |
+| **Rabbit** | $2$ | $3$ |
+
+1. Calculate the conditional probability that a randomly chosen adopted pet is **Young**, given that it is known to be a **Rabbit**: $\mathbb{P}(\text{Young} \mid \text{Rabbit})$.
+2. Calculate the conditional probability that an adopted pet is a **Rabbit**, given that it belongs to the **Young** age group: $\mathbb{P}(\text{Rabbit} \mid \text{Young})$. Compare this result with part (a) to explain why the order of conditions matters.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Total Rabbits $= 2 + 3 = 5$, of which $2$ are Young $\implies \mathbb{P}(\text{Young} \mid \text{Rabbit}) = \mathbf{\dfrac{2}{5}} = \mathbf{0.40}$.
+2. Total Young pets $= 5 + 7 + 2 = 14$, of which $2$ are Rabbits $\implies \mathbb{P}(\text{Rabbit} \mid \text{Young}) = \dfrac{2}{14} = \mathbf{\dfrac{1}{7}}$ ($\approx 0.143$). Although both share the exact same numerator ($2$ young rabbits), changing the given condition changes the denominator ($5$ rabbits vs. $14$ young pets), proving $\mathbb{P}(A \mid B) \neq \mathbb{P}(B \mid A)$.
+</div>
+</details>
+:::

@@ -1,0 +1,352 @@
+## 5. Independence & Probabilistic Proofs {#sec-stoch-independence-proofs}
+
+We complete our probability module by establishing the mathematical rules for independent events. While conditional probability measures how the likelihood of an event shifts given a new condition, **independence** describes two events that have zero influence on one another. Under exam conditions, there are three equivalent equations you can use to prove or disprove independence across any dataset.
+
+### Testing for Independence
+
+Two events $A$ and $B$ are mathematically independent if and only if the occurrence of one does not alter the probability of the other:
+
+::: {.block-theorem}
+**Three Equivalent Tests for Independence**
+
+Events $A$ and $B$ (with $\mathbb{P}(A) > 0$ and $\mathbb{P}(B) > 0$) are **independent** if and only if any one of the following equations holds:
+$$
+\begin{cases}
+\mathbb{P}(A \cap B) = \mathbb{P}(A) \cdot \mathbb{P}(B) & \text{(Multiplication Rule)} \\
+\mathbb{P}(A \mid B) = \mathbb{P}(A) & \text{(Conditional Test 1)} \\
+\mathbb{P}(B \mid A) = \mathbb{P}(B) & \text{(Conditional Test 2)}
+\end{cases}
+$$
+If any single equation holds, all three are guaranteed to hold; if any single equation fails, the events are **dependent**.
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: Mutually Exclusive ($\mathbb{P}(A \cap B) = 0$) $\neq$ Independent**
+
+Students frequently confuse **mutually exclusive** events with **independent** events—they are actually opposites. If two non-zero events cannot happen together ($\mathbb{P}(A \cap B) = 0$), knowing that $A$ occurred forces $\mathbb{P}(B \mid A) = 0 \neq \mathbb{P}(B)$. Mutually exclusive events with $\mathbb{P}(A), \mathbb{P}(B) > 0$ are **always strongly dependent**.
+:::
+
+```{=html}
+<!-- ⚖️ INTERACTIVE INDEPENDENCE & OVERLAP TESTER -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    ⚖️ INTERACTIVE LAB: TESTING INDEPENDENCE BY VARYING OVERLAP
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Fix <strong style="color: var(--neon-cyan);">|A| = 20</strong> and <strong style="color: #a855f7;">|B| = 25</strong> out of <strong style="color: var(--neon-amber);">|Ω| = 50</strong> (so <strong style="color: var(--neon-cyan);">ℙ(A)·ℙ(B) = 0.40 × 0.50 = 0.20</strong>). Slide the overlap <strong style="color: var(--neon-green);">|A ∩ B|</strong> to see when <strong style="color: var(--neon-green);">ℙ(A ∩ B) = 0.20</strong> (10 outcomes) locks in independence.
+  </div>
+
+  <!-- Preset Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px;">
+    <button class="s5-st-btn" data-ov="0" style="background: #1e293b; color: #ef4444; border: 1px solid #ef4444; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">0 Overlap (Mutually Exclusive)</button>
+    <button class="s5-st-btn" data-ov="10" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">10 Overlap (Independent!)</button>
+    <button class="s5-st-btn" data-ov="18" style="background: #1e293b; color: #f59e0b; border: 1px solid #f59e0b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">18 Overlap (Positively Dependent)</button>
+  </div>
+
+  <!-- Slider & Readout Badges -->
+  <div style="width: 100%; max-width: 500px; margin: 0 auto 8px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="s5-st-actout" class="readout-badge" style="color: var(--neon-green);">Actual ℙ(A ∩ B) = 10/50 = 0.20</span>
+      <span class="readout-badge" style="color: var(--neon-cyan);">Product ℙ(A)·ℙ(B) = 0.20</span>
+      <span id="s5-st-condout" class="readout-badge" style="color: #a855f7;">ℙ(A | B) = 10/25 = 0.40</span>
+    </div>
+    <input id="s5-st-slider" class="slider-control" type="range" min="0" max="20" step="1" value="10" />
+  </div>
+
+  <!-- Interactive Venn SVG -->
+  <svg id="s5-st-svg" viewBox="-15 -10 290 165" width="100%" style="max-width: 380px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="s5-st-status" style="margin-top: 8px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 2.3em;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("s5-st-slider");
+  const actOut = document.getElementById("s5-st-actout");
+  const condOut = document.getElementById("s5-st-condout");
+  const svg = document.getElementById("s5-st-svg");
+  const statusEl = document.getElementById("s5-st-status");
+  const btns = document.querySelectorAll(".s5-st-btn");
+
+  const tot = 50, nA = 20, nB = 25;
+
+  function renderInd() {
+    const ov = parseInt(slider.value, 10);
+    const onlyA = nA - ov;
+    const onlyB = nB - ov;
+    const neither = tot - (onlyA + ov + onlyB);
+    const pInter = ov / tot;
+    const pAgivenB = ov / nB;
+    const isInd = ov === 10;
+
+    actOut.textContent = `Actual ℙ(A ∩ B) = ${ov}/50 = ${pInter.toFixed(2)}`;
+    condOut.textContent = `ℙ(A | B) = ${ov}/25 = ${pAgivenB.toFixed(2)}`;
+
+    if (isInd) {
+      actOut.style.color = "#10b981";
+      statusEl.style.color = "#10b981";
+      statusEl.textContent = "✅ INDEPENDENT: ℙ(A ∩ B) = 0.20 equals ℙ(A)·ℙ(B) = 0.20, and ℙ(A | B) = 0.40 = ℙ(A)!";
+    } else if (ov === 0) {
+      actOut.style.color = "#ef4444";
+      statusEl.style.color = "#ef4444";
+      statusEl.textContent = "🚨 MUTUALLY EXCLUSIVE (0 overlap): ℙ(A ∩ B) = 0 ≠ 0.20, and ℙ(A | B) = 0 → Strongly Dependent!";
+    } else {
+      actOut.style.color = "#f59e0b";
+      statusEl.style.color = "#f59e0b";
+      statusEl.textContent = `⚠️ DEPENDENT: Actual overlap ${pInter.toFixed(2)} ≠ 0.20 (knowing B shifts ℙ(A | B) from 0.40 to ${pAgivenB.toFixed(2)}).`;
+    }
+
+    const shift = ov === 0 ? 24 : 0;
+    const cxA = 104 - shift;
+    const cxB = 156 + shift;
+    const col = isInd ? "#10b981" : (ov === 0 ? "#ef4444" : "#f59e0b");
+
+    svg.innerHTML = `
+      <defs>
+        <clipPath id="s5-st-clipA"><circle cx="${cxA}" cy="82" r="48"/></clipPath>
+      </defs>
+
+      <!-- Outer Universe Rectangle -->
+      <rect x="4" y="6" width="252" height="146" rx="8" fill="rgba(15, 23, 42, 0.75)" stroke="#64748b" stroke-width="1.3"/>
+      <text x="246" y="143" fill="#94a3b8" font-size="10.5" font-weight="bold" text-anchor="end">Ω (50)</text>
+
+      <!-- Circle A & Top-Left Shoulder Label -->
+      <circle cx="${cxA}" cy="82" r="48" fill="rgba(6, 182, 212, 0.08)" stroke="#06b6d4" stroke-width="2"/>
+      <text x="${cxA - 36}" y="27" fill="#06b6d4" font-size="10.5" font-weight="bold" text-anchor="middle">A (20)</text>
+
+      <!-- Circle B & Top-Right Shoulder Label -->
+      <circle cx="${cxB}" cy="82" r="48" fill="rgba(168, 85, 247, 0.08)" stroke="#a855f7" stroke-width="2"/>
+      <text x="${cxB + 36}" y="27" fill="#a855f7" font-size="10.5" font-weight="bold" text-anchor="middle">B (25)</text>
+
+      <!-- Overlap Shading & Count -->
+      ${ov > 0 ? `
+        <g clip-path="url(#s5-st-clipA)">
+          <circle cx="${cxB}" cy="82" r="48" fill="${col}" fill-opacity="0.26"/>
+        </g>
+        <text x="130" y="86" fill="${col}" font-size="11.5" font-weight="bold" text-anchor="middle">${ov}</text>
+      ` : ""}
+
+      <!-- Region Counts -->
+      <text x="${ov === 0 ? cxA : cxA - 18}" y="86" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">${onlyA}</text>
+      <text x="${ov === 0 ? cxB : cxB + 18}" y="86" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">${onlyB}</text>
+      <text x="16" y="143" fill="#94a3b8" font-size="10.5" font-weight="bold">${neither}</text>
+    `;
+  }
+
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      slider.value = btn.getAttribute("data-ov");
+      renderInd();
+    });
+  });
+
+  slider.addEventListener("input", renderInd);
+  renderInd();
+})();
+</script>
+```
+
+::: {.block-example}
+**Example 1: Proving Independence in a Deck of Cards**
+
+A standard card is drawn at random from a fair deck of $52$ cards. Let $A$ be the event *"drawing an Ace"* and $S$ be the event *"drawing a Spade"*. Use conditional probability to determine whether events $A$ and $S$ are independent.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Find the individual and intersection probabilities**  
+Count the matching cards out of the $52$-card deck:
+
+$$
+|A| = 4 \implies \mathbb{P}(A) = \frac{4}{52} = \frac{1}{13} \qquad \text{and} \qquad |S| = 13 \implies \mathbb{P}(S) = \frac{13}{52} = \frac{1}{4}
+$$
+The intersection $A \cap S$ consists of the single card that is both an Ace and a Spade (the Ace of Spades):
+$$
+
+|A \cap S| = 1 \implies \mathbb{P}(A \cap S) = \frac{1}{52}
+$$
+
+**Step 2: Calculate the conditional probability $\mathbb{P}(A \mid S)$**  
+Restrict the sample space to Spades ($S$) to test whether the chance of drawing an Ace changes:
+$$
+\mathbb{P}(A \mid S) = \frac{\mathbb{P}(A \cap S)}{\mathbb{P}(S)} = \frac{1/52}{13/52} = \frac{1}{13}
+$$
+
+**Step 3: Compare $\mathbb{P}(A \mid S)$ against $\mathbb{P}(A)$**  
+$$
+\mathbb{P}(A \mid S) = \frac{1}{13} \qquad \text{and} \qquad \mathbb{P}(A) = \frac{1}{13} \implies \mathbf{\mathbb{P}(A \mid S) = \mathbb{P}(A)}
+$$
+Because knowing the card is a Spade does not change the probability of drawing an Ace, events $A$ and $S$ are **independent**.
+:::
+:::
+
+::: {.block-example}
+**Example 2: Proving Dependence via the Multiplication Rule**
+
+A scanner maps faults across a batch of microchips. The probability of a surface crack is $\mathbb{P}(C) = 0.3$, while the probability of an internal voltage leak is $\mathbb{P}(V) = 0.2$. The intersection probability of a chip carrying both errors simultaneously is $\mathbb{P}(C \cap V) = 0.08$.
+
+Use the multiplication rule to prove that these manufacturing defects are dependent.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Multiply the individual probabilities**  
+Compute $\mathbb{P}(C) \cdot \mathbb{P}(V)$ as if the two faults had no effect on each other:
+$$
+\mathbb{P}(C) \cdot \mathbb{P}(V) = (0.3) \cdot (0.2) = \mathbf{0.06}
+$$
+
+**Step 2: Compare the product against the observed intersection $\mathbb{P}(C \cap V)$**  
+$$
+\mathbb{P}(C \cap V) = 0.08 \qquad \text{and} \qquad \mathbb{P}(C) \cdot \mathbb{P}(V) = 0.06 \implies \mathbf{0.08 \neq 0.06}
+$$
+Because $\mathbb{P}(C \cap V) \neq \mathbb{P}(C) \cdot \mathbb{P}(V)$, the multiplication test fails—proving that the defects are **dependent**.
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Direct Algebraic Independence Tests**
+
+Test each dataset algebraically by choosing the most appropriate equation from the independence tests:
+
+1. Given $\mathbb{P}(A) = 0.35$, $\mathbb{P}(B) = 0.60$, and $\mathbb{P}(A \cap B) = 0.21$, determine whether $A$ and $B$ are independent.
+2. Given $\mathbb{P}(X) = 0.40$ and $\mathbb{P}(X \mid Y) = 0.45$, prove whether events $X$ and $Y$ are independent or dependent.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbb{P}(A) \cdot \mathbb{P}(B) = 0.35 \times 0.60 = 0.21 = \mathbb{P}(A \cap B) \implies$ **Independent**.
+2. $\mathbb{P}(X \mid Y) = 0.45 \neq 0.40 = \mathbb{P}(X) \implies$ **Dependent** (knowing $Y$ increases the probability of $X$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Verifying Independence Using Both Conditional Directions**
+
+A dataset tracks properties of printed cards. Let $M$ be the event that a card is marked ($\mathbb{P}(M) = 0.25$) and $C$ be the event that a card is coloured ($\mathbb{P}(C) = 0.40$), with intersection probability $\mathbb{P}(M \cap C) = 0.10$:
+
+1. Calculate the exact conditional probability $\mathbb{P}(M \mid C)$ and compare it with $\mathbb{P}(M)$ to test whether the events are independent.
+2. Calculate the reversed conditional probability $\mathbb{P}(C \mid M)$ and compare it with $\mathbb{P}(C)$ as a secondary confirmation.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbb{P}(M \mid C) = \dfrac{0.10}{0.40} = \mathbf{0.25} = \mathbb{P}(M) \implies$ **Independent**.
+2. $\mathbb{P}(C \mid M) = \dfrac{0.10}{0.25} = \mathbf{0.40} = \mathbb{P}(C) \implies$ **Confirmed Independent**.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Proof That Mutually Exclusive Events Are Dependent**
+
+Let $A$ and $B$ be two non-zero, mutually exclusive events inside a sample space, meaning $\mathbb{P}(A) > 0$, $\mathbb{P}(B) > 0$, and $\mathbb{P}(A \cap B) = 0$:
+
+1. Write down a line-by-line algebraic proof using the multiplication rule to show that $A$ and $B$ can never be independent.
+2. Use the conditional probability formula to explain why knowing that event $A$ happened gives you complete certainty about whether event $B$ can happen.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Because $\mathbb{P}(A) > 0$ and $\mathbb{P}(B) > 0$, their product is strictly positive ($\mathbb{P}(A) \cdot \mathbb{P}(B) > 0$). However, since $A$ and $B$ are mutually exclusive, $\mathbb{P}(A \cap B) = 0$. Therefore $\mathbb{P}(A \cap B) \neq \mathbb{P}(A) \cdot \mathbb{P}(B)$, proving they are **dependent**.
+2. $\mathbb{P}(B \mid A) = \dfrac{\mathbb{P}(B \cap A)}{\mathbb{P}(A)} = \dfrac{0}{\mathbb{P}(A)} = \mathbf{0} \neq \mathbb{P}(B)$. Knowing $A$ occurred guarantees with $100\%$ certainty that $B$ did **not** occur.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Algebraic Proof of Complement Independence**
+
+Prove algebraically that if two events $A$ and $B$ are independent ($\mathbb{P}(A \cap B) = \mathbb{P}(A) \cdot \mathbb{P}(B)$), then their complements are also guaranteed to be independent, meaning:
+$$
+\mathbb{P}(A' \cap B') = \mathbb{P}(A') \cdot \mathbb{P}(B')
+$$
+*(Hint: By De Morgan's Law, $A' \cap B' = (A \cup B)'$, so write $\mathbb{P}(A' \cap B') = 1 - \mathbb{P}(A \cup B)$ and expand using the addition rule.)*
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+$$
+\begin{aligned}
+\mathbb{P}(A' \cap B') &= 1 - \mathbb{P}(A \cup B) \\
+&= 1 - \big[\mathbb{P}(A) + \mathbb{P}(B) - \mathbb{P}(A \cap B)\big] \\
+&= 1 - \mathbb{P}(A) - \mathbb{P}(B) + \mathbb{P}(A)\mathbb{P}(B) \quad (\text{using independence}) \\
+&= \big(1 - \mathbb{P}(A)\big)\big(1 - \mathbb{P}(B)\big) = \mathbf{\mathbb{P}(A') \cdot \mathbb{P}(B')}
+\end{aligned}
+$$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Testing Batch Defect Independence from a Venn Diagram**
+
+A sample batch of components distributes its defects across a sample space $\Omega$ tracking surface corrosion ($C$) and mechanical stress ($S$), shown on the diagram below:
+
+1. Calculate the total sample space size $|\Omega|$ and the individual probabilities $\mathbb{P}(C)$ and $\mathbb{P}(S)$ from the region counts shown on the diagram.
+2. Choose any formula from your independence tests to prove that surface corrosion and mechanical stress are completely independent defects across this batch.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 10px; letter-spacing: 0.4px; text-align: center;">
+    BATCH DEFECT DISTRIBUTION: CORROSION (C) VS. STRESS (S)
+  </div>
+  <svg viewBox="-10 -10 280 175" width="100%" style="max-width: 360px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <clipPath id="s5-st-ex5-clipC">
+        <circle cx="102" cy="80" r="52"/>
+      </clipPath>
+    </defs>
+
+    <!-- Outer Sample Space Rectangle -->
+    <rect x="10" y="8" width="240" height="144" rx="8" fill="rgba(15, 23, 42, 0.7)" stroke="#64748b" stroke-width="1.4"/>
+    <text x="240" y="24" fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="end">Ω</text>
+
+    <!-- Intersection Highlight -->
+    <g clip-path="url(#s5-st-ex5-clipC)">
+      <circle cx="158" cy="80" r="52" fill="rgba(16, 185, 129, 0.16)"/>
+    </g>
+
+    <!-- Event Circles C and S -->
+    <circle cx="102" cy="80" r="52" fill="rgba(6, 182, 212, 0.07)" stroke="#06b6d4" stroke-width="2"/>
+    <text x="56" y="34" fill="#06b6d4" font-size="11" font-weight="bold">C</text>
+
+    <circle cx="158" cy="80" r="52" fill="rgba(168, 85, 247, 0.07)" stroke="#a855f7" stroke-width="2"/>
+    <text x="204" y="34" fill="#a855f7" font-size="11" font-weight="bold" text-anchor="end">S</text>
+
+    <!-- Region Counts -->
+    <text x="80" y="84" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">28</text>
+    <text x="130" y="84" fill="#10b981" font-size="11" font-weight="bold" text-anchor="middle">12</text>
+    <text x="180" y="84" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">18</text>
+    <text x="26" y="138" fill="#94a3b8" font-size="10.5" font-weight="bold">42</text>
+  </svg>
+</div>
+```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $|\Omega| = 28 + 12 + 18 + 42 = \mathbf{100}$, so $\mathbb{P}(C) = \dfrac{28 + 12}{100} = \mathbf{0.40}$ and $\mathbb{P}(S) = \dfrac{12 + 18}{100} = \mathbf{0.30}$.
+2. Using the multiplication rule: $\mathbb{P}(C) \cdot \mathbb{P}(S) = 0.40 \times 0.30 = \mathbf{0.12}$, which equals the observed intersection probability $\mathbb{P}(C \cap S) = \dfrac{12}{100} = \mathbf{0.12}$. Thus $C$ and $S$ are **independent**.
+</div>
+</details>
+:::

@@ -7,7 +7,3 @@
 {{< include sections/s5_SeqBehaviours.qmd >}}
 {{< include sections/s6_SeqLimitGrowth.qmd >}}
 {{< include sections/s7_SeqSandwich.qmd >}}
-
-
-
-

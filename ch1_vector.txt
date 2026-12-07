@@ -1,0 +1,3238 @@
+==> 2_Geometry/1_Vectors/ch1_Vectors.qmd <==
+# Vectors
+
+{{< include sections/s1_2DVectors.qmd >}}
+{{< include sections/s2_DotProduct.qmd >}}
+{{< include sections/s3_VectorAngles.qmd >}}
+{{< include sections/s4_PointLineDistance.qmd >}}
+{{< include sections/s5_VelocityVectors.qmd >}}
+{{< include sections/s6_CircleFoundation.qmd >}}
+{{< include sections/s7_CircleIntersections.qmd >}}
+{{< include sections/s8_Synthesis.qmd >}}
+
+
+
+
+
+
+
+==> 2_Geometry/1_Vectors/sections/s1_2DVectors.qmd <==
+## 1. Introduction to 2D Vectors and Lines {#sec-geom-2d-vectors}
+
+We begin our study of coordinate geometry by learning the rules of vectors. By using coordinates to describe positions and movements across the two-dimensional plane $\mathbb{R}^2$, we gain an algebraic toolset for analyzing lines and geometric shapes. In this section, we explore how vectors combine under addition and scalar multiplication, and how they define straight lines in three equivalent forms.
+
+### Vector Notation and Basic Operations
+
+A vector $\vec{v}$ in the two-dimensional plane $\mathbb{R}^2$ represents a displacement (a change in position), written as an ordered pair of coordinates $(x, y)$ either horizontally as a row or vertically as a column:
+
+::: {.block-definition}
+**The Column Form of a Vector**
+$$
+\vec{v} = (x, \; y) \iff \vec{v} = \begin{pmatrix} x \\ y \end{pmatrix}
+$$
+:::
+
+Geometrically, every vector has both a **length** (called its **magnitude**) and a **direction**. When a vector starts at point $A(x_1, y_1)$ and ends at point $B(x_2, y_2)$, its components measure the horizontal and vertical steps needed to travel from $A$ to $B$:
+
+::: {.block-theorem}
+**Basic Rules for 2D Vectors**
+
+* **Vector Between Two Points:** $\vec{AB} = \begin{pmatrix} x_2 - x_1 \\ y_2 - y_1 \end{pmatrix}$
+* **Length of a Vector (Magnitude):** $\|\vec{v}\| = \sqrt{x^2 + y^2}$
+* **Adding Two Vectors:** $\vec{v} + \vec{u} = \begin{pmatrix} x_1 + x_2 \\ y_1 + y_2 \end{pmatrix}$
+* **Multiplying a Vector by a Scalar ($k \in \mathbb{R}$):** $k \cdot \vec{v} = \begin{pmatrix} k \cdot x \\ k \cdot y \end{pmatrix}$
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: Always Subtract "End Minus Start"**
+
+When computing the displacement vector $\vec{AB}$ from $A$ to $B$, you **must** subtract the coordinates of the starting point $A$ from the ending point $B$:
+
+$$
+\vec{AB} = B - A = \begin{pmatrix} x_B - x_A \\ y_B - y_A \end{pmatrix}
+$$
+Reversing the order gives $\vec{BA} = -\vec{AB}$, which has the exact same length but points in the **opposite direction**.
+:::
+
+::: {.block-example}
+**Example 1: Computing Components and Magnitude**
+
+Given two points $A(1, \; 5)$ and $B(3, \; 2)$ in the plane, find the components of the vector $\vec{AB}$ and calculate its exact length.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Calculate the horizontal and vertical components**  
+Subtract the coordinates of the starting point $A(1, 5)$ from the ending point $B(3, 2)$:
+$$
+\vec{AB} = \begin{pmatrix} x_2 - x_1 \\ y_2 - y_1 \end{pmatrix} = \begin{pmatrix} 3 - 1 \\ 2 - 5 \end{pmatrix} = \mathbf{\begin{pmatrix} 2 \\ -3 \end{pmatrix}}
+$$
+
+**Step 2: Calculate the exact magnitude**  
+Substitute the components into the vector length formula:
+$$
+\|\vec{AB}\| = \sqrt{(2)^2 + (-3)^2} = \sqrt{4 + 9} = \mathbf{\sqrt{13}}
+$$
+:::
+:::
+
+### The Three Forms of a Line Equation
+
+Using vectors, a straight line is uniquely determined by a **fixed starting point** $P(x_0, y_0)$ and a **direction vector** $\vec{v} = \begin{pmatrix} x_1 \\ y_1 \end{pmatrix}$ showing its orientation. By varying a real parameter $\lambda \in \mathbb{R}$, we slide forward and backward along the line to reach every point $(x, y)$ on it:
+
+::: {.block-theorem}
+**Three Equivalent Forms of a Line Equation**
+
+For a straight line passing through $P(x_0, y_0)$ parallel to $\vec{v} = \begin{pmatrix} x_1 \\ y_1 \end{pmatrix}$:
+
+1. **Vector Equation:** $\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} x_0 \\ y_0 \end{pmatrix} + \lambda \begin{pmatrix} x_1 \\ y_1 \end{pmatrix}$
+2. **Parametric Equations:** $\begin{cases} x = x_0 + \lambda x_1 \\ y = y_0 + \lambda y_1 \end{cases}$
+3. **Cartesian Equation** *(when $x_1 \neq 0$ and $y_1 \neq 0$)*: $\dfrac{x - x_0}{x_1} = \dfrac{y - y_0}{y_1}$
+:::
+
+```{=html}
+<!-- 📐 INTERACTIVE VECTOR LINE GENERATOR -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    📐 INTERACTIVE LAB: TRACING A LINE WITH PARAMETER λ
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Slide <strong style="color: var(--neon-amber);">λ</strong> in <strong style="color: var(--neon-cyan);">(x, y) = (1, 1) + λ(2, 1)</strong> to see how scaling the direction vector <strong style="color: #a855f7;">v⃗ = (2, 1)</strong> generates every point along the line.
+  </div>
+
+  <!-- Preset Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px;">
+    <button class="g1-s1-btn" data-l="-1.5" style="background: #1e293b; color: #94a3b8; border: 1px solid #64748b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">λ = −1.5 (Reverse)</button>
+    <button class="g1-s1-btn" data-l="0" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">λ = 0 (Anchor P)</button>
+    <button class="g1-s1-btn" data-l="1" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">λ = 1 (+1 v⃗)</button>
+    <button class="g1-s1-btn" data-l="2" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">λ = 2 (+2 v⃗)</button>
+  </div>
+
+  <!-- Slider & Readout Badges -->
+  <div style="width: 100%; max-width: 480px; margin: 0 auto 10px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="g1-s1-lout" class="readout-badge" style="color: var(--neon-amber);">λ = 1.0</span>
+      <span id="g1-s1-stepout" class="readout-badge" style="color: #a855f7;">λv⃗ = (2.0, 1.0)</span>
+      <span id="g1-s1-ptout" class="readout-badge" style="color: var(--neon-cyan);">Point M = (3.0, 2.0)</span>
+    </div>
+    <input id="g1-s1-slider" class="slider-control" type="range" min="-2.0" max="2.5" step="0.5" value="1.0" />
+  </div>
+
+  <!-- Interactive Coordinate Grid SVG -->
+  <svg id="g1-s1-svg" viewBox="-100 -105 260 175" width="100%" style="max-width: 410px; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="g1-s1-status" style="margin-top: 8px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 1.5em;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("g1-s1-slider");
+  const lOut = document.getElementById("g1-s1-lout");
+  const stepOut = document.getElementById("g1-s1-stepout");
+  const ptOut = document.getElementById("g1-s1-ptout");
+  const svg = document.getElementById("g1-s1-svg");
+  const statusEl = document.getElementById("g1-s1-status");
+  const btns = document.querySelectorAll(".g1-s1-btn");
+
+  const s = 22;
+  const x0 = 1, y0 = 1, vx = 2, vy = 1;
+
+  function fmt(n) {
+    const str = Number.isInteger(n) ? n.toString() : n.toFixed(1);
+    return n < 0 ? `−${Math.abs(n)}` : str;
+  }
+
+  function renderLine() {
+    const lam = parseFloat(slider.value);
+    const sx = lam * vx;
+    const sy = lam * vy;
+    const mx = x0 + sx;
+    const my = y0 + sy;
+
+    lOut.textContent = `λ = ${fmt(lam)}`;
+    stepOut.textContent = `λv⃗ = (${fmt(sx)}, ${fmt(sy)})`;
+    ptOut.textContent = `M = (${fmt(mx)}, ${fmt(my)})`;
+
+    if (Math.abs(lam) < 0.01) {
+      statusEl.style.color = "#10b981";
+      statusEl.textContent = "✅ At λ = 0, no step is added: M lands directly on the anchor point P(1, 1).";
+    } else if (lam > 0) {
+      statusEl.style.color = "#06b6d4";
+      statusEl.textContent = `✅ Forward step: P(1, 1) + ${fmt(lam)}·(2, 1) = (${fmt(mx)}, ${fmt(my)}) along the direction of v⃗.`;
+    } else {
+      statusEl.style.color = "#f59e0b";
+      statusEl.textContent = `✅ Reverse step (λ < 0): moves opposite to v⃗ to reach (${fmt(mx)}, ${fmt(my)}).`;
+    }
+
+    const px0 = x0 * s, py0 = -y0 * s;
+    const pmx = mx * s, pmy = -my * s;
+    const mLabelY = Math.abs(lam) < 0.01 ? pmy - 11 : pmy - 10;
+
+    svg.innerHTML = `
+      <defs>
+        <pattern id="g1-s1-grid" width="22" height="22" patternUnits="userSpaceOnUse">
+          <path d="M 22 0 L 0 0 0 22" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+        </pattern>
+        <marker id="g1-s1-arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7"/>
+        </marker>
+        <marker id="g1-s1-arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+        </marker>
+      </defs>
+
+      <!-- Grid -->
+      <rect x="-77" y="-88" width="220" height="132" fill="url(#g1-s1-grid)" />
+
+      <!-- Axes -->
+      <line x1="-82" y1="0" x2="148" y2="0" stroke="#64748b" stroke-width="1.3"/>
+      <text x="153" y="4" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+      <line x1="0" y1="-92" x2="0" y2="48" stroke="#64748b" stroke-width="1.3"/>
+      <text x="0" y="-97" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">y</text>
+
+      <!-- Axis Ticks -->
+      <text x="-44" y="12" fill="#64748b" font-size="8.5" text-anchor="middle">−2</text>
+      <text x="44" y="12" fill="#64748b" font-size="8.5" text-anchor="middle">2</text>
+      <text x="88" y="12" fill="#64748b" font-size="8.5" text-anchor="middle">4</text>
+      <text x="132" y="12" fill="#64748b" font-size="8.5" text-anchor="middle">6</text>
+      <text x="-6" y="-41" fill="#64748b" font-size="8.5" text-anchor="end">2</text>
+      <text x="-6" y="-85" fill="#64748b" font-size="8.5" text-anchor="end">4</text>
+
+      <!-- Infinite Line Trace -->
+      <line x1="${-3.5 * s}" y1="${1.25 * s}" x2="${6.5 * s}" y2="${-3.75 * s}" stroke="rgba(6, 182, 212, 0.35)" stroke-width="1.6" stroke-dasharray="5,3"/>
+
+      <!-- Position Vector OP -->
+      <line x1="0" y1="0" x2="${px0}" y2="${py0}" stroke="#10b981" stroke-width="1.6" stroke-dasharray="3,2" marker-end="url(#g1-s1-arr-g)"/>
+
+      <!-- Scaled Direction Vector lambda * v from P to M -->
+      ${Math.abs(lam) > 0.01 ? `<line x1="${px0}" y1="${py0}" x2="${pmx}" y2="${pmy}" stroke="#a855f7" stroke-width="2.6" marker-end="url(#g1-s1-arr-p)"/>` : ""}
+
+      <!-- Anchor Point P -->
+      <circle cx="${px0}" cy="${py0}" r="4.5" fill="#10b981" stroke="#090d16" stroke-width="1.4"/>
+      <text x="${px0 + 8}" y="${py0 + 13}" fill="#10b981" font-size="9.5" font-weight="bold" text-anchor="start">P(1, 1)</text>
+
+      <!-- Generated Point M -->
+      <circle cx="${pmx}" cy="${pmy}" r="5" fill="#06b6d4" stroke="#090d16" stroke-width="1.5"/>
+      <text x="${pmx}" y="${mLabelY}" fill="#06b6d4" font-size="9.5" font-weight="bold" text-anchor="middle">M(${fmt(mx)}, ${fmt(my)})</text>
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      slider.value = btn.getAttribute("data-l");
+      renderLine();
+    });
+  });
+
+  slider.addEventListener("input", renderLine);
+  renderLine();
+})();
+</script>
+
+```
+
+::: {.block-example}
+**Example 2: Finding All Three Forms of a Line Equation**
+
+Find all three forms of the equation representing the straight line passing through the points $A(1, \; 5)$ and $B(3, \; 2)$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Choose an anchor point and find the direction vector**  
+Use $A(1, \; 5)$ as the starting point. From Example 1, the direction vector along the line is $\vec{v} = \vec{AB} = \begin{pmatrix} 2 \\ -3 \end{pmatrix}$.
+
+**Step 2: Write the Vector and Parametric equations**  
+Substitute $P = \begin{pmatrix} 1 \\ 5 \end{pmatrix}$ and $\vec{v} = \begin{pmatrix} 2 \\ -3 \end{pmatrix}$ directly into the line formulas:
+$$
+\text{Vector Equation:} \quad \mathbf{\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 1 \\ 5 \end{pmatrix} + \lambda \begin{pmatrix} 2 \\ -3 \end{pmatrix}}
+$$
+$$
+\text{Parametric Equations:} \quad \mathbf{\begin{cases} x = 1 + 2\lambda \\ y = 5 - 3\lambda \end{cases}}
+$$
+
+**Step 3: Eliminate $\lambda$ to find the Cartesian equation**  
+Solve both parametric equations for $\lambda$ and set them equal:
+$$
+\lambda = \frac{x - 1}{2} = \frac{y - 5}{-3} \implies \mathbf{\frac{x - 1}{2} = \frac{y - 5}{-3}}
+$$
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Computing Vector Magnitudes**
+
+Calculate the exact length (magnitude) $\|\vec{v}\|$ for each two-dimensional vector:
+
+::: {.grid-2}
+1. $\vec{v} = \begin{pmatrix} 3 \\ 4 \end{pmatrix}$
+2. $\vec{v} = \begin{pmatrix} 12 \\ -5 \end{pmatrix}$
+3. $\vec{v} = \begin{pmatrix} 8 \\ -6 \end{pmatrix}$
+4. $\vec{v} = \begin{pmatrix} -8 \\ -15 \end{pmatrix}$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $\|\vec{v}\| = \sqrt{3^2 + 4^2} = 5$
+2. $\|\vec{v}\| = \sqrt{12^2 + (-5)^2} = 13$
+3. $\|\vec{v}\| = \sqrt{8^2 + (-6)^2} = 10$
+4. $\|\vec{v}\| = \sqrt{(-8)^2 + (-15)^2} = 17$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Line Equation from a Point and Direction Vector**
+
+Find the **Vector Equation**, the **Parametric Equations**, and the **Cartesian Equation** for the straight line passing through $P(2, \; 3)$ parallel to $\vec{v} = \begin{pmatrix} 5 \\ 1 \end{pmatrix}$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+* **Vector:** $\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 2 \\ 3 \end{pmatrix} + \lambda \begin{pmatrix} 5 \\ 1 \end{pmatrix}$
+* **Parametric:** $\begin{cases} x = 2 + 5\lambda \\ y = 3 + \lambda \end{cases}$
+* **Cartesian:** $\dfrac{x - 2}{5} = y - 3$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Line Equations Through Two Points**
+
+Find the direction vector $\vec{v} = \vec{AB}$ to determine all three forms of the line equation passing through each pair of points *(using $A$ as the starting point)*:
+
+::: {.grid-2}
+1. $A(-1, \; -2) \text{ and } B(4, \; 2)$
+2. $A(1, \; 5) \text{ and } B(3, \; 1)$
+3. $A(7, \; -2) \text{ and } B(-1, \; 3)$
+4. $A(4, \; -1) \text{ and } B(8, \; 2)$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\vec{v} = \begin{pmatrix} 5 \\ 4 \end{pmatrix} \implies \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -1 \\ -2 \end{pmatrix} + \lambda\begin{pmatrix} 5 \\ 4 \end{pmatrix}, \quad \begin{cases} x = -1 + 5\lambda \\ y = -2 + 4\lambda \end{cases}, \quad \dfrac{x + 1}{5} = \dfrac{y + 2}{4}$
+2. $\vec{v} = \begin{pmatrix} 2 \\ -4 \end{pmatrix} \implies \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 1 \\ 5 \end{pmatrix} + \lambda\begin{pmatrix} 2 \\ -4 \end{pmatrix}, \quad \begin{cases} x = 1 + 2\lambda \\ y = 5 - 4\lambda \end{cases}, \quad \dfrac{x - 1}{2} = \dfrac{y - 5}{-4}$
+3. $\vec{v} = \begin{pmatrix} -8 \\ 5 \end{pmatrix} \implies \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 7 \\ -2 \end{pmatrix} + \lambda\begin{pmatrix} -8 \\ 5 \end{pmatrix}, \quad \begin{cases} x = 7 - 8\lambda \\ y = -2 + 5\lambda \end{cases}, \quad \dfrac{x - 7}{-8} = \dfrac{y + 2}{5}$
+4. $\vec{v} = \begin{pmatrix} 4 \\ 3 \end{pmatrix} \implies \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 4 \\ -1 \end{pmatrix} + \lambda\begin{pmatrix} 4 \\ 3 \end{pmatrix}, \quad \begin{cases} x = 4 + 4\lambda \\ y = -1 + 3\lambda \end{cases}, \quad \dfrac{x - 4}{4} = \dfrac{y + 1}{3}$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Converting Between Equivalent Forms**
+
+Convert each line equation into its other two equivalent forms:
+
+::: {.grid-2}
+1. $\ell : \dfrac{x - 3}{2} = y + 5$
+2. $r : \begin{cases} x = 1 - 3\lambda \\ y = 2 \end{cases}$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. **Vector:** $\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 3 \\ -5 \end{pmatrix} + \lambda\begin{pmatrix} 2 \\ 1 \end{pmatrix}$; **Parametric:** $\begin{cases} x = 3 + 2\lambda \\ y = -5 + \lambda \end{cases}$
+2. **Vector:** $\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 1 \\ 2 \end{pmatrix} + \lambda\begin{pmatrix} -3 \\ 0 \end{pmatrix}$; **Cartesian:** $y = 2$ *(horizontal line; $y_1 = 0$ so no fraction for $y$)*
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Testing Point Membership**
+
+Determine whether the specified point lies on the given line by checking if a single value of $\lambda$ satisfies both parametric equations:
+
+1. Test whether $P(3, \; 5)$ lies on $r : \begin{cases} x = -5 + 2\lambda \\ y = 6 - \lambda \end{cases}$
+2. Test whether $Q(-2, \; 12)$ lies on $s : \begin{cases} x = 2 + 4\lambda \\ y = 5 - 7\lambda \end{cases}$
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. **No:** $x = 3 \implies \lambda = 4$, whereas $y = 5 \implies \lambda = 1$ ($4 \neq 1$, so $P \notin r$).
+2. **Yes:** Both equations yield $\lambda = -1$ ($2 + 4(-1) = -2$ and $5 - 7(-1) = 12$, so $Q \in s$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 6: [Advanced Challenge] Reading a Line from a Graph**
+
+A straight line $\ell$ with parameter $\lambda \in \mathbb{R}$ is shown on the grid below:
+
+1. Read the starting anchor point coordinates and the direction column vector directly from the graph.
+2. Write the Cartesian equation of the line, and calculate the coordinates of three points on $\ell$ corresponding to $\lambda = 0, 1, 2$.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px; text-align: center;">
+    LINE ℓ WITH STARTING POINT AND DIRECTION VECTOR
+  </div>
+  <svg viewBox="-45 -45 215 175" width="100%" style="max-width: 350px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="g1-s1-ex6-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+        <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(6, 182, 212, 0.22)" stroke-width="0.8"/>
+      </pattern>
+      <marker id="g1-s1-ex6-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+      </marker>
+    </defs>
+
+    <!-- Grid: x in [-1..5.5] (-24..132), y in [-4.5..1.5] (-36..108) -->
+    <rect x="-24" y="-36" width="156" height="144" fill="url(#g1-s1-ex6-grid)" />
+
+    <!-- Axes -->
+    <line x1="-28" y1="0" x2="136" y2="0" stroke="#64748b" stroke-width="1.3"/>
+    <text x="142" y="4" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+    <line x1="0" y1="-40" x2="0" y2="112" stroke="#64748b" stroke-width="1.3"/>
+    <text x="0" y="-45" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">y</text>
+
+    <!-- X Ticks -->
+    <text x="24" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">1</text>
+    <text x="48" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">2</text>
+    <text x="72" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">3</text>
+    <text x="96" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">4</text>
+    <text x="120" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">5</text>
+
+    <!-- Y Ticks -->
+    <text x="-6" y="-21" fill="#94a3b8" font-size="8.5" text-anchor="end">1</text>
+    <text x="-6" y="27" fill="#94a3b8" font-size="8.5" text-anchor="end">−1</text>
+    <text x="-6" y="51" fill="#94a3b8" font-size="8.5" text-anchor="end">−2</text>
+    <text x="-6" y="75" fill="#94a3b8" font-size="8.5" text-anchor="end">−3</text>
+    <text x="-6" y="99" fill="#94a3b8" font-size="8.5" text-anchor="end">−4</text>
+
+    <!-- Line l -->
+    <line x1="54" y1="-36" x2="125" y2="106" stroke="#06b6d4" stroke-width="2.2" stroke-dasharray="5,3"/>
+    <text x="64" y="-22" fill="#06b6d4" font-size="9.5" font-weight="bold">Line ℓ</text>
+
+    <!-- Direction Vector Arrow (Unlabeled so student reads it from grid) -->
+    <line x1="120" y1="96" x2="96" y2="48" stroke="#f59e0b" stroke-width="2.4" marker-end="url(#g1-s1-ex6-arr)"/>
+    <text x="95" y="76" fill="#f59e0b" font-size="9.5" font-weight="bold" text-anchor="end">v⃗</text>
+
+    <!-- Anchor Point Dot (Unlabeled so student reads coordinates from grid) -->
+    <circle cx="120" cy="96" r="4.8" fill="#ef4444" stroke="#090d16" stroke-width="1.4"/>
+    <text x="127" y="99" fill="#ef4444" font-size="9.5" font-weight="bold">P₀</text>
+  </svg>
+</div>
+```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Starting point $P_0(5, \; -4)$ and direction vector $\vec{v} = \begin{pmatrix} -1 \\ 2 \end{pmatrix}$.
+2. **Cartesian Equation:** $\dfrac{x - 5}{-1} = \dfrac{y + 4}{2}$ *(or $2x + y = 6$)*; points: $\lambda = 0 \to (5, -4)$, $\lambda = 1 \to (4, -2)$, $\lambda = 2 \to (3, 0)$.
+</div>
+</details>
+:::
+
+==> 2_Geometry/1_Vectors/sections/s2_DotProduct.qmd <==
+## 2. The Dot Product and Line Relationships {#sec-geom-dot-product}
+
+We expand our vector toolkit by introducing a multiplication rule called the **dot product** (or **scalar product**). Unlike vector addition or scalar multiplication—which produce a new vector—the dot product combines two vectors to output a **single real number**. That single number gives us an immediate algebraic test to check whether two lines are parallel or meet at a right angle ($90^\circ$).
+
+### Calculating the Dot Product
+
+The dot product of two vectors $\vec{v}$ and $\vec{u}$ multiplies their corresponding coordinates and adds the results together:
+
+::: {.block-theorem}
+**The Dot Product Formula & Self-Product Property**
+
+For any two vectors $\vec{v} = \begin{pmatrix} x_1 \\ y_1 \end{pmatrix}$ and $\vec{u} = \begin{pmatrix} x_2 \\ y_2 \end{pmatrix}$:
+$$
+\vec{v} \cdot \vec{u} = \begin{pmatrix} x_1 \\ y_1 \end{pmatrix} \cdot \begin{pmatrix} x_2 \\ y_2 \end{pmatrix} = x_1 \cdot x_2 + y_1 \cdot y_2
+$$
+
+* **Connection to Magnitude:** Multiplying a vector by itself gives the square of its length:
+  $$
+  \vec{v} \cdot \vec{v} = x^2 + y^2 = \|\vec{v}\|^2 \geq 0
+  $$
+  *(with $\vec{v} \cdot \vec{v} = 0$ if and only if $\vec{v} = \vec{0}$).*
+:::
+
+
+::: {.block-attention}
+**🚨 Common Trap: Always Output a Single Number (Scalar), Never a Vector**
+
+The dot product turns two vectors into **one single number**. Do **not** leave the answer as a coordinate pair like $(x_1x_2, \; y_1y_2)$—always add the two products together into a single scalar value $x_1x_2 + y_1y_2$.
+:::
+
+::: {.block-example}
+**Example 1: Computing a Dot Product**
+
+Calculate the exact dot product $\vec{v} \cdot \vec{u}$ for the two vectors:
+$$
+\vec{v} = \begin{pmatrix} -3 \\ 2 \end{pmatrix} \qquad \text{and} \qquad \vec{u} = \begin{pmatrix} 4 \\ 5 \end{pmatrix}
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Multiply corresponding components**  
+Multiply the horizontal components together and the vertical components together:
+$$
+x_1 \cdot x_2 = (-3) \cdot (4) = -12 \qquad \text{and} \qquad y_1 \cdot y_2 = (2) \cdot (5) = 10
+$$
+
+**Step 2: Add the products into a single scalar**  
+$$
+\vec{v} \cdot \vec{u} = -12 + 10 = \mathbf{-2}
+$$
+:::
+:::
+
+### Parallel and Perpendicular Lines
+
+Determining the relative position of two lines in the plane reduces entirely to comparing their **direction vectors** $\vec{v}_r$ and $\vec{v}_s$:
+
+::: {.block-theorem}
+**Geometric Relationships via Direction Vectors**
+
+* **Parallel Lines ($r \parallel s$):** Two lines run in the same (or exact opposite) direction if and only if one direction vector is a non-zero scalar multiple of the other:
+  $$
+  \vec{v}_r = k \cdot \vec{v}_s \quad (k \in \mathbb{R} \setminus \{0\})
+  $$
+* **Perpendicular Lines ($r \perp s$):** Two lines meet at a right angle ($90^\circ$) if and only if the dot product of their direction vectors is zero:
+  $$
+  \vec{v}_r \perp \vec{v}_s \iff \vec{v}_r \cdot \vec{v}_s = 0
+  $$
+:::
+
+::: {.block-preview}
+**💡 Pro-Tip: The Instant $90^\circ$ "Swap & Flip" Trick**
+
+Need a vector perpendicular to $\vec{v} = \begin{pmatrix} a \\ b \end{pmatrix}$? **Swap the two coordinates and flip one sign**:
+
+$$
+\vec{u} = \begin{pmatrix} -b \\ a \end{pmatrix} \quad \text{or} \quad \begin{pmatrix} b \\ -a \end{pmatrix}
+$$
+Checking the dot product proves it immediately: $a(-b) + b(a) = -ab + ab = 0$!
+:::
+
+```{=html}
+<!-- 📐 INTERACTIVE DOT PRODUCT & ORTHOGONALITY LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    📐 INTERACTIVE LAB: DOT PRODUCT &amp; PERPENDICULARITY TEST
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Fix <strong style="color: var(--neon-cyan);">v⃗ = (2, 1)</strong> and vary <strong style="color: #a855f7;">u⃗ = (x₂, y₂)</strong> to see when <strong style="color: var(--neon-amber);">v⃗ · u⃗ = 0</strong> locks the two vectors into a <strong style="color: var(--neon-green);">90° right angle</strong>.
+  </div>
+
+  <!-- Preset Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px;">
+    <button class="g1-s2-btn" data-x="2" data-y="3" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Acute (v⃗·u⃗ &gt; 0)</button>
+    <button class="g1-s2-btn" data-x="-1" data-y="2" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">90° Swap &amp; Flip (−1, 2)</button>
+    <button class="g1-s2-btn" data-x="1" data-y="-2" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">90° Opposite (1, −2)</button>
+    <button class="g1-s2-btn" data-x="-3" data-y="1" style="background: #1e293b; color: #f59e0b; border: 1px solid #f59e0b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Obtuse (v⃗·u⃗ &lt; 0)</button>
+  </div>
+
+  <!-- Dual Sliders & Readout Badges -->
+  <div style="width: 100%; max-width: 480px; margin: 0 auto 10px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 8px; flex-wrap: wrap;">
+      <span class="readout-badge" style="color: var(--neon-cyan);">v⃗ = (2, 1)</span>
+      <span id="g1-s2-uout" class="readout-badge" style="color: #a855f7;">u⃗ = (−1, 2)</span>
+      <span id="g1-s2-dotout" class="readout-badge" style="color: var(--neon-green);">v⃗ · u⃗ = 0</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+      <div>
+        <div style="display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--text-muted); margin-bottom: 3px;">
+          <span>Component <strong style="color: #a855f7;">x₂</strong></span>
+          <span id="g1-s2-xlbl" style="color: #a855f7; font-weight: 700;">−1</span>
+        </div>
+        <input id="g1-s2-xslider" class="slider-control" type="range" min="-3" max="3" step="1" value="-1" />
+      </div>
+      <div>
+        <div style="display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--text-muted); margin-bottom: 3px;">
+          <span>Component <strong style="color: #a855f7;">y₂</strong></span>
+          <span id="g1-s2-ylbl" style="color: #a855f7; font-weight: 700;">2</span>
+        </div>
+        <input id="g1-s2-yslider" class="slider-control" type="range" min="-3" max="3" step="1" value="2" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Vector Plane SVG -->
+  <svg id="g1-s2-svg" viewBox="-115 -105 230 210" width="100%" style="max-width: 340px; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="g1-s2-status" style="margin-top: 8px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 1.5em;"></div>
+</div>
+
+<script>
+(function() {
+  const xSlider = document.getElementById("g1-s2-xslider");
+  const ySlider = document.getElementById("g1-s2-yslider");
+  const xLbl = document.getElementById("g1-s2-xlbl");
+  const yLbl = document.getElementById("g1-s2-ylbl");
+  const uOut = document.getElementById("g1-s2-uout");
+  const dotOut = document.getElementById("g1-s2-dotout");
+  const svg = document.getElementById("g1-s2-svg");
+  const statusEl = document.getElementById("g1-s2-status");
+  const btns = document.querySelectorAll(".g1-s2-btn");
+
+  const s = 26;
+  const vx = 2, vy = 1;
+
+  function fmt(n) {
+    return n < 0 ? `−${Math.abs(n)}` : `${n}`;
+  }
+
+  function renderDot() {
+    const ux = parseInt(xSlider.value, 10);
+    const uy = parseInt(ySlider.value, 10);
+    const dot = vx * ux + vy * uy;
+
+    xLbl.textContent = fmt(ux);
+    yLbl.textContent = fmt(uy);
+    uOut.textContent = `u⃗ = (${fmt(ux)}, ${fmt(uy)})`;
+    dotOut.textContent = `v⃗ · u⃗ = ${fmt(dot)}`;
+
+    const isZeroVec = ux === 0 && uy === 0;
+    const isPerp = !isZeroVec && dot === 0;
+
+    if (isZeroVec) {
+      dotOut.style.color = "#94a3b8";
+      statusEl.style.color = "#94a3b8";
+      statusEl.textContent = "⚪ Zero vector u⃗ = (0, 0): dot product is 0, but direction is undefined.";
+    } else if (isPerp) {
+      dotOut.style.color = "#10b981";
+      statusEl.style.color = "#10b981";
+      statusEl.textContent = `✅ Perpendicular (90°): 2(${fmt(ux)}) + 1(${fmt(uy)}) = 0!`;
+    } else if (dot > 0) {
+      dotOut.style.color = "#06b6d4";
+      statusEl.style.color = "#06b6d4";
+      statusEl.textContent = `📐 Acute angle (< 90°): v⃗ · u⃗ = 2(${fmt(ux)}) + 1(${fmt(uy)}) = ${fmt(dot)} > 0.`;
+    } else {
+      dotOut.style.color = "#f59e0b";
+      statusEl.style.color = "#f59e0b";
+      statusEl.textContent = `📐 Obtuse angle (> 90°): v⃗ · u⃗ = 2(${fmt(ux)}) + 1(${fmt(uy)}) = ${fmt(dot)} < 0.`;
+    }
+
+    const pvx = vx * s, pvy = -vy * s;
+    const pux = ux * s, puy = -uy * s;
+
+    // Right-angle marker box when perpendicular
+    let perpBox = "";
+    if (isPerp) {
+      const lenV = Math.hypot(pvx, pvy);
+      const lenU = Math.hypot(pux, puy);
+      const sz = 11;
+      const uvx = (pvx / lenV) * sz, uvy = (pvy / lenV) * sz;
+      const uux = (pux / lenU) * sz, uuy = (puy / lenU) * sz;
+      perpBox = `<polyline points="${uvx.toFixed(1)},${uvy.toFixed(1)} ${(uvx + uux).toFixed(1)},${(uvy + uuy).toFixed(1)} ${uux.toFixed(1)},${uuy.toFixed(1)}" fill="none" stroke="#10b981" stroke-width="1.6"/>`;
+    }
+
+    const uAnchor = ux >= 0 ? "start" : "end";
+    const uDx = ux >= 0 ? 7 : -7;
+    const uDy = uy >= 0 ? -6 : 12;
+
+    svg.innerHTML = `
+      <defs>
+        <pattern id="g1-s2-grid" width="26" height="26" patternUnits="userSpaceOnUse" x="-78" y="-78">
+          <path d="M 26 0 L 0 0 0 26" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+        </pattern>
+        <marker id="g1-s2-ac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#06b6d4"/>
+        </marker>
+        <marker id="g1-s2-ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7"/>
+        </marker>
+      </defs>
+
+      <rect x="-78" y="-78" width="156" height="156" fill="url(#g1-s2-grid)" />
+      <line x1="-84" y1="0" x2="86" y2="0" stroke="#64748b" stroke-width="1.2"/>
+      <text x="91" y="4" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+      <line x1="0" y1="-84" x2="0" y2="86" stroke="#64748b" stroke-width="1.2"/>
+      <text x="0" y="-89" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">y</text>
+
+      ${perpBox}
+
+      <!-- Fixed Vector v = (2, 1) -->
+      <line x1="0" y1="0" x2="${pvx}" y2="${pvy}" stroke="#06b6d4" stroke-width="2.5" marker-end="url(#g1-s2-ac)"/>
+      <text x="${pvx + 7}" y="${pvy - 5}" fill="#06b6d4" font-size="9.5" font-weight="bold">v⃗(2, 1)</text>
+
+      <!-- Adjustable Vector u -->
+      ${!isZeroVec ? `
+        <line x1="0" y1="0" x2="${pux}" y2="${puy}" stroke="#a855f7" stroke-width="2.5" marker-end="url(#g1-s2-ap)"/>
+        <text x="${pux + uDx}" y="${puy + uDy}" fill="#a855f7" font-size="9.5" font-weight="bold" text-anchor="${uAnchor}">u⃗(${fmt(ux)}, ${fmt(uy)})</text>
+      ` : `<circle cx="0" cy="0" r="4.5" fill="#a855f7"/>`}
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      xSlider.value = btn.getAttribute("data-x");
+      ySlider.value = btn.getAttribute("data-y");
+      renderDot();
+    });
+  });
+
+  xSlider.addEventListener("input", renderDot);
+  ySlider.addEventListener("input", renderDot);
+  renderDot();
+})();
+</script>
+```
+
+::: {.block-example}
+**Example 2: Proving Two Lines Are Perpendicular**
+
+Prove that the two lines given below cross each other at a right angle ($90^\circ$):
+$$
+r : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 4 \\ -2 \end{pmatrix} + \lambda \begin{pmatrix} -3 \\ 6 \end{pmatrix} \qquad \text{and} \qquad s : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 2 \\ 5 \end{pmatrix} + \kappa \begin{pmatrix} 8 \\ 4 \end{pmatrix}
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Extract the direction vectors of both lines**  
+Read the vectors multiplied by the parameters $\lambda$ and $\kappa$:
+$$
+\vec{v}_r = \begin{pmatrix} -3 \\ 6 \end{pmatrix} \qquad \text{and} \qquad \vec{v}_s = \begin{pmatrix} 8 \\ 4 \end{pmatrix}
+$$
+
+**Step 2: Compute their dot product**  
+$$
+\vec{v}_r \cdot \vec{v}_s = (-3) \cdot (8) + (6) \cdot (4) = -24 + 24 = \mathbf{0}
+$$
+Because $\vec{v}_r \cdot \vec{v}_s = 0$, the two lines are proven to be **perpendicular** ($r \perp s$).
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Computing Dot Products**
+
+Calculate the exact dot product $\vec{v} \cdot \vec{u}$ for each pair of vectors:
+
+::: {.grid-2}
+1. $\vec{v} = \begin{pmatrix} 1 \\ 3 \end{pmatrix} \text{ and } \vec{u} = \begin{pmatrix} -5 \\ -4 \end{pmatrix}$
+2. $\vec{v} = \begin{pmatrix} -2 \\ 7 \end{pmatrix} \text{ and } \vec{u} = \begin{pmatrix} 3 \\ 1 \end{pmatrix}$
+3. $\vec{v} = \begin{pmatrix} 6 \\ -1 \end{pmatrix} \text{ and } \vec{u} = \begin{pmatrix} 2 \\ 12 \end{pmatrix}$
+4. $\vec{v} = \begin{pmatrix} 0 \\ 5 \end{pmatrix} \text{ and } \vec{u} = \begin{pmatrix} -4 \\ 0 \end{pmatrix}$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $1(-5) + 3(-4) = -17$
+2. $(-2)(3) + 7(1) = 1$
+3. $6(2) + (-1)(12) = 0$
+4. $0(-4) + 5(0) = 0$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Testing for Parallel Lines**
+
+Check the direction vectors to determine whether the given pairs of lines are parallel ($\parallel$):
+
+1. $r : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 6 \\ -5 \end{pmatrix} + \lambda \begin{pmatrix} 2 \\ 7 \end{pmatrix} \quad \text{and} \quad s : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 7 \\ 4 \end{pmatrix} + \kappa \begin{pmatrix} -6 \\ -21 \end{pmatrix}$
+2. $r : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 1 \\ 4 \end{pmatrix} + \lambda \begin{pmatrix} 2 \\ 5 \end{pmatrix} \quad \text{and} \quad s : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 7 \\ 1 \end{pmatrix} + \kappa \begin{pmatrix} 6 \\ 12 \end{pmatrix}$
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. **Yes ($r \parallel s$):** $\vec{v}_s = \begin{pmatrix} -6 \\ -21 \end{pmatrix} = -3 \cdot \begin{pmatrix} 2 \\ 7 \end{pmatrix} = -3\vec{v}_r$.
+2. **No ($r \nparallel s$):** $\frac{6}{2} = 3$ while $\frac{12}{5} = 2.4 \neq 3$, so no single scalar $k$ relates the two vectors.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Proving Perpendicularity**
+
+Calculate the dot product $\vec{v}_r \cdot \vec{v}_s$ to determine whether the given lines meet at a right angle ($\perp$):
+
+1. $r : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -10 \\ 22 \end{pmatrix} + \lambda \begin{pmatrix} 5 \\ 12 \end{pmatrix} \quad \text{and} \quad s : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -3.4 \\ 1.6 \end{pmatrix} + \kappa \begin{pmatrix} -6 \\ 3 \end{pmatrix}$
+2. $r : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 4 \\ -2 \end{pmatrix} + \lambda \begin{pmatrix} -3 \\ 6 \end{pmatrix} \quad \text{and} \quad s : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 2 \\ 5 \end{pmatrix} + \kappa \begin{pmatrix} 8 \\ 4 \end{pmatrix}$
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. **No:** $\vec{v}_r \cdot \vec{v}_s = 5(-6) + 12(3) = -30 + 36 = 6 \neq 0$.
+2. **Yes ($r \perp s$):** $\vec{v}_r \cdot \vec{v}_s = (-3)(8) + 6(4) = -24 + 24 = 0$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Constructing Parallel and Perpendicular Lines**
+
+Consider the line given by:
+$$
+r : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -5 \\ 7 \end{pmatrix} + \lambda \begin{pmatrix} 2 \\ 1 \end{pmatrix}
+$$
+
+1. Find the Vector Equation of a new line $\ell_1$ passing through $P(-1, \; 4)$ and parallel ($\parallel$) to $r$.
+2. Find the Vector Equation of a second line $\ell_2$ passing through $P(-1, \; 4)$ and perpendicular ($\perp$) to $r$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\ell_1 : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -1 \\ 4 \end{pmatrix} + \lambda \begin{pmatrix} 2 \\ 1 \end{pmatrix}$
+2. $\ell_2 : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -1 \\ 4 \end{pmatrix} + \kappa \begin{pmatrix} -1 \\ 2 \end{pmatrix}$ *(or any non-zero multiple of $\begin{pmatrix} -1 \\ 2 \end{pmatrix}$)*
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Algebraic Proofs of Vector Properties**
+
+Write out complete algebraic proofs to verify the vector rules below:
+
+1. Prove that if two vectors are perpendicular ($\vec{v} \perp \vec{u}$), then $\vec{v}$ remains perpendicular to any scalar multiple of $\vec{u}$, meaning $\vec{v} \perp (k \cdot \vec{u})$ for all $k \in \mathbb{R}$.
+2. Prove the identity $\vec{v} \cdot \vec{v} = \|\vec{v}\|^2$ for any vector $\vec{v} = \begin{pmatrix} x \\ y \end{pmatrix}$, and explain why $\vec{v} \cdot \vec{v}$ can never be negative.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Let $\vec{v} = \begin{pmatrix} x_1 \\ y_1 \end{pmatrix}$ and $\vec{u} = \begin{pmatrix} x_2 \\ y_2 \end{pmatrix}$ with $\vec{v} \cdot \vec{u} = x_1x_2 + y_1y_2 = 0$. Then:
+   $$\vec{v} \cdot (k\vec{u}) = x_1(kx_2) + y_1(ky_2) = k(x_1x_2 + y_1y_2) = k(0) = 0 \implies \vec{v} \perp (k\vec{u})$$
+2. $\vec{v} \cdot \vec{v} = x \cdot x + y \cdot y = x^2 + y^2 = \left(\sqrt{x^2 + y^2}\right)^2 = \|\vec{v}\|^2$. <br> Since $x^2 \ge 0$ and $y^2 \ge 0$ for all $x, y \in \mathbb{R}$, their sum is always $\ge 0$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 6: [Advanced Challenge] Constructing and Verifying a Perpendicular Line**
+
+A straight line $s$ passes through the point $P(8, \; 2)$ and is perpendicular ($\perp$) to the given line:
+$$
+r : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 1 \\ 4 \end{pmatrix} + \lambda \begin{pmatrix} 2 \\ 5 \end{pmatrix}
+$$
+
+1. Find a perpendicular direction vector $\vec{v}_s$ satisfying $\vec{v}_r \cdot \vec{v}_s = 0$, and write down the complete Vector Equation for line $s$.
+2. Verify your equation by checking the path of line $s$ and its $90^\circ$ intersection with line $r$ on the grid below.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px; text-align: center;">
+    PERPENDICULAR LINE s THROUGH P(8, 2)
+  </div>
+  <svg viewBox="-35 -125 225 165" width="100%" style="max-width: 380px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="g1-s2-ex6-grid" width="18" height="18" patternUnits="userSpaceOnUse">
+        <path d="M 18 0 L 0 0 0 18" fill="none" stroke="rgba(6, 182, 212, 0.16)" stroke-width="0.7"/>
+      </pattern>
+    </defs>
+
+    <!-- Grid: x in [-1..9] (-18..162), y in [-1..6] (-108..18) -->
+    <rect x="-18" y="-108" width="180" height="126" fill="url(#g1-s2-ex6-grid)" />
+
+    <!-- Axes -->
+    <line x1="-22" y1="0" x2="168" y2="0" stroke="#64748b" stroke-width="1.2"/>
+    <text x="174" y="4" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+    <line x1="0" y1="-112" x2="0" y2="22" stroke="#64748b" stroke-width="1.2"/>
+    <text x="0" y="-117" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">y</text>
+
+    <!-- X Ticks (2, 4, 6, 8) -->
+    <text x="36" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">2</text>
+    <text x="72" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">4</text>
+    <text x="108" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">6</text>
+    <text x="144" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">8</text>
+
+    <!-- Y Ticks (2, 4, 6) -->
+    <text x="-6" y="-33" fill="#94a3b8" font-size="8.5" text-anchor="end">2</text>
+    <text x="-6" y="-69" fill="#94a3b8" font-size="8.5" text-anchor="end">4</text>
+    <text x="-6" y="-105" fill="#94a3b8" font-size="8.5" text-anchor="end">6</text>
+
+    <!-- Line r: y = 2.5x + 1.5 from x = -1 (-18, 18) to x = 1.8 (32.4, -108) -->
+    <line x1="-18" y1="18" x2="32.4" y2="-108" stroke="#a855f7" stroke-width="2.1"/>
+    <text x="38" y="-98" fill="#a855f7" font-size="9.5" font-weight="bold">Line r</text>
+
+    <!-- Line s: y = -0.4x + 5.2 from x = -1 (-18, -100.8) to x = 9 (162, -28.8) -->
+    <line x1="-18" y1="-100.8" x2="162" y2="-28.8" stroke="#06b6d4" stroke-width="2.1" stroke-dasharray="5,3"/>
+    <text x="115" y="-58" fill="#06b6d4" font-size="9.5" font-weight="bold">Line s</text>
+
+    <!-- Right-Angle Marker at Intersection (1.28, 4.69) -> (22.96, -84.41) -->
+    <g transform="translate(22.96, -84.41) rotate(-68.2)">
+      <polyline points="0,8 8,8 8,0" fill="none" stroke="#10b981" stroke-width="1.4"/>
+    </g>
+    <circle cx="22.96" cy="-84.41" r="3.6" fill="#10b981"/>
+
+    <!-- Anchor Point P(8, 2) -> (144, -36) -->
+    <circle cx="144" cy="-36" r="4.5" fill="#ef4444" stroke="#090d16" stroke-width="1.4"/>
+    <text x="148" y="-23" fill="#ef4444" font-size="9" font-weight="bold" text-anchor="middle">P(8, 2)</text>
+  </svg>
+</div>
+```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Using the Swap &amp; Flip rule on $\vec{v}_r = \begin{pmatrix} 2 \\ 5 \end{pmatrix}$ gives $\vec{v}_s = \begin{pmatrix} -5 \\ 2 \end{pmatrix}$ *(or $\begin{pmatrix} 5 \\ -2 \end{pmatrix}$)*, giving:
+   $$s : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 8 \\ 2 \end{pmatrix} + \kappa \begin{pmatrix} -5 \\ 2 \end{pmatrix}$$
+2. At $\kappa = 1$, $s$ passes through $(3, 4)$; at $\kappa = 1.6$, it reaches $(0, 5.2)$, matching the dashed cyan line $s$ crossing $r$ at $90^\circ$.
+</div>
+</details>
+:::
+
+==> 2_Geometry/1_Vectors/sections/s3_VectorAngles.qmd <==
+## 3. Angles Between Lines and Intersection Points {#sec-geom-intersections-angles}
+
+We complete our introductory section on vectors by learning how to find where straight lines cross and the exact angle between them. When two lines intersect at a non-right angle, we combine their direction vectors using the dot product to compute the acute angle between them. To find the exact coordinates of their intersection point, we equate their parametric equations and solve a system of two simultaneous equations.
+
+### Formula for the Angle Between Two Vectors
+
+The geometric form of the dot product links two vectors directly to their magnitudes and the cosine of the angle $\theta$ between them:
+
+$$
+\vec{v} \cdot \vec{u} = \|\vec{v}\| \cdot \|\vec{u}\| \cdot \cos(\theta)
+$$
+Rearranging for $\cos(\theta)$ and wrapping the numerator in absolute value bars yields the standard formula for the **acute angle** ($0^\circ \leq \theta \leq 90^\circ$) between two intersecting lines:
+
+::: {.block-theorem}
+**The Formula for the Acute Angle Between Two Lines**
+
+For two lines with direction vectors $\vec{v} = \begin{pmatrix} x_1 \\ y_1 \end{pmatrix}$ and $\vec{u} = \begin{pmatrix} x_2 \\ y_2 \end{pmatrix}$, the acute angle $\theta \in [0^\circ, 90^\circ]$ between them satisfies:
+$$
+\cos(\theta) = \frac{|\vec{v} \cdot \vec{u}|}{\|\vec{v}\| \cdot \|\vec{u}\|} = \frac{|x_1x_2 + y_1y_2|}{\sqrt{x_1^2 + y_1^2} \cdot \sqrt{x_2^2 + y_2^2}}
+$$
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: Always Keep the Absolute Value Bars $|\vec{v} \cdot \vec{u}|$**
+
+Two crossing lines form two pairs of vertical angles—one **acute** ($\theta \le 90^\circ$) and one **obtuse** ($180^\circ - \theta$). Depending on which way the direction vectors point, $\vec{v} \cdot \vec{u}$ can be negative, which would return the obtuse angle. Taking $|\vec{v} \cdot \vec{u}| > 0$ guarantees you always get the **acute** angle required in exams.
+:::
+
+::: {.block-example}
+**Example 1: Finding the Exact Acute Angle Between Two Vectors**
+
+Calculate the exact acute angle $\theta$ between the two lines given by the direction vectors:
+$$
+\vec{v} = \begin{pmatrix} 3 \\ 1 \end{pmatrix} \qquad \text{and} \qquad \vec{u} = \begin{pmatrix} 2 \\ 4 \end{pmatrix}
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Compute the absolute value of the dot product**  
+$$
+
+|\vec{v} \cdot \vec{u}| = |(3) \cdot (2) + (1) \cdot (4)| = |6 + 4| = \mathbf{10}
+$$
+
+**Step 2: Calculate the magnitudes of both vectors**  
+
+$$
+\|\vec{v}\| = \sqrt{3^2 + 1^2} = \mathbf{\sqrt{10}} \qquad \text{and} \qquad \|\vec{u}\| = \sqrt{2^2 + 4^2} = \sqrt{20} = \mathbf{2\sqrt{5}}
+$$
+
+**Step 3: Substitute into the angle formula and solve for $\theta$**  
+$$
+\cos(\theta) = \frac{10}{\sqrt{10} \cdot \sqrt{20}} = \frac{10}{\sqrt{200}} = \frac{10}{10\sqrt{2}} = \frac{1}{\sqrt{2}} = \mathbf{\frac{\sqrt{2}}{2}}
+$$
+Taking the inverse cosine gives the exact angle in degrees and radians:
+$$
+\theta = \arccos\left(\frac{\sqrt{2}}{2}\right) = \mathbf{45^\circ} \quad \left(\mathbf{\frac{\pi}{4} \text{ rad}}\right)
+$$
+:::
+:::
+
+```{=html}
+<!-- 📐 INTERACTIVE ACUTE ANGLE BETWEEN LINES LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    📐 INTERACTIVE LAB: WHY ABSOLUTE VALUES GIVE THE ACUTE ANGLE
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Rotate the direction vector <strong style="color: #a855f7;">u⃗</strong> of line <strong style="color: #a855f7;">s</strong> against horizontal line <strong style="color: var(--neon-cyan);">r (v⃗ = (1, 0))</strong> to see how <strong style="color: var(--neon-green);">|v⃗ · u⃗|</strong> always selects the acute angle <strong style="color: var(--neon-green);">θ ≤ 90°</strong>.
+  </div>
+
+  <!-- Preset Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px;">
+    <button class="g1-s3-btn" data-ang="30" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">30° (v⃗·u⃗ &gt; 0)</button>
+    <button class="g1-s3-btn" data-ang="60" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">60° (v⃗·u⃗ &gt; 0)</button>
+    <button class="g1-s3-btn" data-ang="120" style="background: #1e293b; color: #f59e0b; border: 1px solid #f59e0b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">120° Vector → 60° Line</button>
+    <button class="g1-s3-btn" data-ang="150" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">150° Vector → 30° Line</button>
+  </div>
+
+  <!-- Slider & Readout Badges -->
+  <div style="width: 100%; max-width: 490px; margin: 0 auto 10px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="g1-s3-vecout" class="readout-badge" style="color: #a855f7;">Vector Angle: 120°</span>
+      <span id="g1-s3-dotout" class="readout-badge" style="color: var(--neon-amber);">v⃗ · u⃗ = −0.50</span>
+      <span id="g1-s3-angout" class="readout-badge" style="color: var(--neon-green);">Acute Line θ = 60°</span>
+    </div>
+    <input id="g1-s3-slider" class="slider-control" type="range" min="10" max="170" step="5" value="120" />
+  </div>
+
+  <!-- Interactive Crossing Lines SVG -->
+  <svg id="g1-s3-svg" viewBox="-120 -85 240 170" width="100%" style="max-width: 350px; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="g1-s3-status" style="margin-top: 8px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 2.3em;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("g1-s3-slider");
+  const vecOut = document.getElementById("g1-s3-vecout");
+  const dotOut = document.getElementById("g1-s3-dotout");
+  const angOut = document.getElementById("g1-s3-angout");
+  const svg = document.getElementById("g1-s3-svg");
+  const statusEl = document.getElementById("g1-s3-status");
+  const btns = document.querySelectorAll(".g1-s3-btn");
+
+  function renderAngle() {
+    const phi = parseInt(slider.value, 10);
+    const rad = (phi * Math.PI) / 180;
+    const ux = Math.cos(rad);
+    const uy = Math.sin(rad);
+    const acute = phi <= 90 ? phi : 180 - phi;
+
+    vecOut.textContent = `Vector Angle: ${phi}°`;
+    dotOut.textContent = `v⃗ · u⃗ = ${ux >= 0 ? "" : "−"}${Math.abs(ux).toFixed(2)}`;
+    angOut.textContent = `Acute Line θ = ${acute}°`;
+
+    if (phi === 90) {
+      dotOut.style.color = "#10b981";
+      statusEl.style.color = "#10b981";
+      statusEl.textContent = "✅ Orthogonal (90°): v⃗ · u⃗ = 0, so both angles equal 90°.";
+    } else if (phi < 90) {
+      dotOut.style.color = "#06b6d4";
+      statusEl.style.color = "#06b6d4";
+      statusEl.textContent = `✅ Acute vector orientation (v⃗ · u⃗ > 0): vector angle and acute line angle match at θ = ${acute}°.`;
+    } else {
+      dotOut.style.color = "#f59e0b";
+      statusEl.style.color = "#10b981";
+      statusEl.textContent = `✅ Obtuse vector orientation (${phi}°): v⃗ · u⃗ < 0, so taking |v⃗ · u⃗| flips to the acute angle θ = 180° − ${phi}° = ${acute}°!`;
+    }
+
+    const rLine = 95;
+    const lx = rLine * ux;
+    const ly = -rLine * uy;
+
+    const rVec = 58;
+    const vxPx = rVec * ux;
+    const vyPx = -rVec * uy;
+
+    // Acute arc from 0° to acute° (if phi <= 90) or from (180 - acute)° to 180° (if phi > 90)
+    const arcR = 26;
+    let arcPath = "";
+    let lblX = 36, lblY = -10;
+    if (phi <= 90) {
+      const ax = (arcR * Math.cos(rad)).toFixed(1);
+      const ay = (-arcR * Math.sin(rad)).toFixed(1);
+      arcPath = `M ${arcR} 0 A ${arcR} ${arcR} 0 0 0 ${ax} ${ay}`;
+      const mid = rad / 2;
+      lblX = ((arcR + 14) * Math.cos(mid)).toFixed(1);
+      lblY = (-(arcR + 14) * Math.sin(mid) + 3).toFixed(1);
+    } else {
+      const ax = (arcR * Math.cos(rad)).toFixed(1);
+      const ay = (-arcR * Math.sin(rad)).toFixed(1);
+      arcPath = `M ${ax} ${ay} A ${arcR} ${arcR} 0 0 0 ${-arcR} 0`;
+      const mid = (rad + Math.PI) / 2;
+      lblX = ((arcR + 15) * Math.cos(mid)).toFixed(1);
+      lblY = (-(arcR + 15) * Math.sin(mid) + 3).toFixed(1);
+    }
+
+    svg.innerHTML = `
+      <defs>
+        <marker id="g1-s3-ac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#06b6d4"/>
+        </marker>
+        <marker id="g1-s3-ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7"/>
+        </marker>
+      </defs>
+
+      <!-- Full Infinite Lines r and s -->
+      <line x1="-100" y1="0" x2="100" y2="0" stroke="rgba(6, 182, 212, 0.35)" stroke-width="1.6" stroke-dasharray="4,3"/>
+      <line x1="${(-lx).toFixed(1)}" y1="${(-ly).toFixed(1)}" x2="${lx.toFixed(1)}" y2="${ly.toFixed(1)}" stroke="rgba(168, 85, 247, 0.35)" stroke-width="1.6" stroke-dasharray="4,3"/>
+
+      <!-- Acute Angle Highlight Arc -->
+      <path d="${arcPath}" fill="none" stroke="#10b981" stroke-width="2"/>
+      <text x="${lblX}" y="${lblY}" fill="#10b981" font-size="9.5" font-weight="bold" text-anchor="middle">θ = ${acute}°</text>
+
+      <!-- Direction Vector v on Line r -->
+      <line x1="0" y1="0" x2="${rVec}" y2="0" stroke="#06b6d4" stroke-width="2.6" marker-end="url(#g1-s3-ac)"/>
+      <text x="${rVec + 6}" y="13" fill="#06b6d4" font-size="9.5" font-weight="bold">v⃗</text>
+
+      <!-- Direction Vector u on Line s -->
+      <line x1="0" y1="0" x2="${vxPx.toFixed(1)}" y2="${vyPx.toFixed(1)}" stroke="#a855f7" stroke-width="2.6" marker-end="url(#g1-s3-ap)"/>
+      <text x="${(vxPx * 1.16).toFixed(1)}" y="${(vyPx * 1.16).toFixed(1)}" fill="#a855f7" font-size="9.5" font-weight="bold" text-anchor="middle">u⃗</text>
+
+      <!-- Intersection Center -->
+      <circle cx="0" cy="0" r="3.8" fill="#ef4444" stroke="#090d16" stroke-width="1.2"/>
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      slider.value = btn.getAttribute("data-ang");
+      renderAngle();
+    });
+  });
+
+  slider.addEventListener("input", renderAngle);
+  renderAngle();
+})();
+</script>
+```
+
+### Finding the Coordinates of an Intersection Point
+
+To find the exact coordinates of the point $I(x, y)$ where two straight lines cross, we set their parametric equations equal to each other. This produces a system of two simultaneous linear equations in the two line parameters $\lambda$ and $\kappa$:
+
+::: {.block-example}
+**Example 2: Solving for an Intersection Point**
+
+Find the exact coordinates of the intersection point $I(x, y)$ for the two crossing lines:
+$$
+r : \begin{cases} x = 1 + 2\lambda \\ y = 5 - 3\lambda \end{cases} \qquad \text{and} \qquad s : \begin{cases} x = 5 + \kappa \\ y = -1 + 2\kappa \end{cases}
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Equate the $x$- and $y$-parametric equations**  
+Because $I(x, y)$ lies on both lines simultaneously, its coordinates must match for a single pair $(\lambda, \kappa)$:
+$$
+\begin{cases}
+1 + 2\lambda = 5 + \kappa & \implies \mathbf{2\lambda - \kappa = 4} \\
+5 - 3\lambda = -1 + 2\kappa & \implies \mathbf{-3\lambda - 2\kappa = -6}
+\end{cases}
+$$
+
+**Step 2: Solve the simultaneous system for $\lambda$ and $\kappa$**  
+Isolate $\kappa = 2\lambda - 4$ from the first equation and substitute into the second:
+
+$$
+-3\lambda - 2(2\lambda - 4) = -6 \implies -7\lambda + 8 = -6 \implies -7\lambda = -14 \implies \mathbf{\lambda = 2}
+$$
+Substituting back gives $\kappa = 2(2) - 4 = \mathbf{0}$.
+
+**Step 3: Substitute back into the parametric equations to find $I(x, y)$**  
+Using $\lambda = 2$ in line $r$:
+
+$$
+x_I = 1 + 2(2) = \mathbf{5} \qquad \text{and} \qquad y_I = 5 - 3(2) = \mathbf{-1}
+$$
+*(Quick check with $\kappa = 0$ in line $s$: $x_I = 5 + 0 = 5$ and $y_I = -1 + 0 = -1$.)* Thus, the lines cross at $\mathbf{I(5, \; -1)}$.
+
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Exact Acute Angle Between Vectors**
+
+Use the angle formula to find the exact acute angle $\theta$ (in degrees and radians) between each pair of vectors:
+
+::: {.grid-2}
+1. $\vec{v} = \begin{pmatrix} 1 \\ 0 \end{pmatrix} \text{ and } \vec{u} = \begin{pmatrix} 1 \\ \sqrt{3} \end{pmatrix}$
+2. $\vec{v} = \begin{pmatrix} 0 \\ 4 \end{pmatrix} \text{ and } \vec{u} = \begin{pmatrix} -3 \\ 3 \end{pmatrix}$
+3. $\vec{v} = \begin{pmatrix} 2 \\ 2 \end{pmatrix} \text{ and } \vec{u} = \begin{pmatrix} 0 \\ -5 \end{pmatrix}$
+4. $\vec{v} = \begin{pmatrix} -1 \\ 3 \end{pmatrix} \text{ and } \vec{u} = \begin{pmatrix} 2 \\ 1 \end{pmatrix}$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $\cos(\theta) = \dfrac{1}{1 \cdot 2} = \dfrac{1}{2} \implies 60^\circ \; (\frac{\pi}{3}\text{ rad})$
+2. $\cos(\theta) = \dfrac{12}{4 \cdot 3\sqrt{2}} = \dfrac{\sqrt{2}}{2} \implies 45^\circ \; (\frac{\pi}{4}\text{ rad})$
+3. $\cos(\theta) = \dfrac{|-10|}{2\sqrt{2} \cdot 5} = \dfrac{\sqrt{2}}{2} \implies 45^\circ \; (\frac{\pi}{4}\text{ rad})$
+4. $\cos(\theta) = \dfrac{|-2 + 3|}{\sqrt{10} \cdot \sqrt{5}} = \dfrac{1}{5\sqrt{2}} = \dfrac{\sqrt{2}}{10} \implies \arccos\left(\dfrac{\sqrt{2}}{10}\right) \approx 81.9^\circ$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Approximate Acute Angle Between Lines**
+
+Extract the direction vectors of both lines and calculate the acute angle $\theta$ rounded to the nearest tenth of a degree:
+
+1. $r : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 1 \\ 5 \end{pmatrix} + \lambda \begin{pmatrix} 4 \\ 2 \end{pmatrix} \quad \text{and} \quad s : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -3 \\ 0 \end{pmatrix} + \kappa \begin{pmatrix} 1 \\ 3 \end{pmatrix}$
+2. $r : \begin{cases} x = 2 - \lambda \\ y = 4 + 3\lambda \end{cases} \quad \text{and} \quad s : \begin{cases} x = 5 + 2\kappa \\ y = -1 + \kappa \end{cases}$
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\cos(\theta) = \dfrac{|4(1) + 2(3)|}{\sqrt{20} \cdot \sqrt{10}} = \dfrac{10}{10\sqrt{2}} = \dfrac{\sqrt{2}}{2} \implies 45.0^\circ$ *(exact)*
+2. $\vec{v}_r = \begin{pmatrix} -1 \\ 3 \end{pmatrix}, \; \vec{v}_s = \begin{pmatrix} 2 \\ 1 \end{pmatrix} \implies \cos(\theta) = \dfrac{|-2 + 3|}{\sqrt{10} \cdot \sqrt{5}} = \dfrac{1}{\sqrt{50}} \implies 81.9^\circ$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Solving Parametric Systems for Intersection Points**
+
+Set the parametric equations equal to form a simultaneous system, solve for $\lambda$ and $\kappa$, and find the exact intersection point $I(x, y)$:
+
+1. $r : \begin{cases} x = 2 + 3\lambda \\ y = 1 - \lambda \end{cases} \quad \text{and} \quad s : \begin{cases} x = -1 + \kappa \\ y = 4 + 2\kappa \end{cases}$
+2. $r : \begin{cases} x = \lambda \\ y = 3 - 2\lambda \end{cases} \quad \text{and} \quad s : \begin{cases} x = 4 - 3\kappa \\ y = -1 + \kappa \end{cases}$
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\lambda = -1, \; \kappa = 0 \implies I(-1, \; 4)$
+2. $\lambda = 1, \; \kappa = 1 \implies I(1, \; 1)$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Intersections from Cartesian Equations**
+
+Convert each Cartesian equation into parametric form (or rearrange directly) to find the exact coordinates of the shared intersection point:
+
+1. $\ell_1 : \dfrac{x - 1}{2} = y - 3 \quad \text{and} \quad \ell_2 : x + 2 = \dfrac{y - 1}{-2}$
+2. $\ell_1 : x - 4 = \dfrac{y + 2}{3} \quad \text{and} \quad \ell_2 : \dfrac{x + 1}{2} = \dfrac{y - 5}{-1}$
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\ell_1 : y = \frac{1}{2}x + \frac{5}{2}$ and $\ell_2 : y = -2x - 3 \implies I\!\left(-\dfrac{11}{5}, \; \dfrac{7}{5}\right)$ *(or $(-2.2, \; 1.4)$)*
+2. $\ell_1 : y = 3x - 14$ and $\ell_2 : y = -\frac{1}{2}x + \frac{9}{2} \implies I\!\left(\dfrac{37}{7}, \; \dfrac{13}{7}\right)$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: [Advanced Challenge] Parallel vs. Orthogonal Line Systems**
+
+Consider the line given by:
+$$
+r : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 3 \\ 1 \end{pmatrix} + \lambda \begin{pmatrix} 1 \\ 2 \end{pmatrix}
+$$
+
+1. Prove that a second line $s : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -1 \\ 5 \end{pmatrix} + \kappa \begin{pmatrix} -2 \\ -4 \end{pmatrix}$ is parallel ($\parallel$) to line $r$, and state how many intersection points exist between $r$ and $s$.
+2. A third line $t$ crosses line $r$ at a right angle ($\perp$) at the point where $\lambda = 0$. Find the Vector Equation of line $t$ and state the exact coordinates of this intersection point.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\vec{v}_s = \begin{pmatrix} -2 \\ -4 \end{pmatrix} = -2\begin{pmatrix} 1 \\ 2 \end{pmatrix} = -2\vec{v}_r \implies r \parallel s$. Testing $(-1, 5)$ in $r$ gives $\lambda = -4 \implies y = 1 + 2(-4) = -7 \neq 5$, so the lines are **distinct parallel lines** with **0 intersection points**.
+2. At $\lambda = 0$, the intersection point on $r$ is $I(3, \; 1)$. Using the Swap &amp; Flip rule on $\vec{v}_r = \begin{pmatrix} 1 \\ 2 \end{pmatrix}$ gives $\vec{v}_t = \begin{pmatrix} -2 \\ 1 \end{pmatrix}$, so:
+   $$t : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 3 \\ 1 \end{pmatrix} + \mu \begin{pmatrix} -2 \\ 1 \end{pmatrix}$$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 6: [Advanced Challenge] Intersection & Acute Angle Verification**
+
+Two straight lines given by:
+
+$$
+r : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 0 \\ 2 \end{pmatrix} + \lambda \begin{pmatrix} 3 \\ -1 \end{pmatrix} \qquad \text{and} \qquad s : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 4 \\ 4 \end{pmatrix} + \kappa \begin{pmatrix} -1 \\ -2 \end{pmatrix}
+$$
+cross each other on the coordinate grid below:
+
+1. Set up and solve simultaneous equations to prove that $r$ and $s$ intersect at $I(3, \; 1)$.
+2. Calculate the exact value of $\cos(\theta)$ for the acute angle $\theta$ between their direction vectors, and verify that $\theta$ matches the acute angle marked on the graph.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px; text-align: center;">
+    INTERSECTION OF LINES r AND s WITH ACUTE ANGLE θ
+  </div>
+  <svg viewBox="-35 -125 205 165" width="100%" style="max-width: 350px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="g1-s3-ex6-grid" width="22" height="22" patternUnits="userSpaceOnUse">
+        <path d="M 22 0 L 0 0 0 22" fill="none" stroke="rgba(6, 182, 212, 0.16)" stroke-width="0.7"/>
+      </pattern>
+    </defs>
+
+    <!-- Grid: x in [-1..6] (-22..132), y in [-1..5] (-110..22) -->
+    <rect x="-22" y="-110" width="154" height="132" fill="url(#g1-s3-ex6-grid)" />
+
+    <!-- Axes -->
+    <line x1="-26" y1="0" x2="138" y2="0" stroke="#64748b" stroke-width="1.2"/>
+    <text x="143" y="4" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+    <line x1="0" y1="-114" x2="0" y2="26" stroke="#64748b" stroke-width="1.2"/>
+    <text x="0" y="-119" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">y</text>
+
+    <!-- X Ticks (2, 4, 6) -->
+    <text x="44" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">2</text>
+    <text x="88" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">4</text>
+    <text x="132" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">6</text>
+
+    <!-- Y Ticks (2, 4) -->
+    <text x="-8" y="-41" fill="#94a3b8" font-size="8.5" text-anchor="end">2</text>
+    <text x="-8" y="-85" fill="#94a3b8" font-size="8.5" text-anchor="end">4</text>
+
+    <!-- Line r: y = -1/3 x + 2 -->
+    <line x1="-22" y1="-51.3" x2="132" y2="0" stroke="#06b6d4" stroke-width="2.1"/>
+    <text x="136" y="-6" fill="#06b6d4" font-size="9.5" font-weight="bold" text-anchor="start">Line r</text>
+
+    <!-- Line s: y = 2x - 5 (passes through (3,1) and (5,5)) -->
+    <line x1="44" y1="22" x2="110" y2="-110" stroke="#a855f7" stroke-width="2.1"/>
+    <text x="115" y="-98" fill="#a855f7" font-size="9.5" font-weight="bold">Line s</text>
+
+    <!-- Acute Angle Arc at I(3, 1) -> (66, -22) -->
+    <path d="M 73.2 -36.3 A 16 16 0 0 1 81.2 -16.9" fill="none" stroke="#10b981" stroke-width="1.6"/>
+    <text x="85" y="-25" fill="#10b981" font-size="9.5" font-weight="bold">θ</text>
+
+    <!-- Intersection Point I(3, 1) -> (66, -22) -->
+    <circle cx="66" cy="-22" r="4.2" fill="#ef4444" stroke="#090d16" stroke-width="1.4"/>
+    <text x="60" y="-15" fill="#ef4444" font-size="9" font-weight="bold" text-anchor="end">I(3, 1)</text>
+
+  </svg>
+</div>
+```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Equating coordinates gives $\begin{cases} 3\lambda = 4 - \kappa \\ 2 - \lambda = 4 - 2\kappa \end{cases} \implies \lambda = 1, \; \kappa = 1 \implies I(3, \; 1)$.
+2. $\cos(\theta) = \dfrac{|3(-1) + (-1)(-2)|}{\sqrt{10} \cdot \sqrt{5}} = \dfrac{|-3 + 2|}{\sqrt{50}} = \dfrac{1}{5\sqrt{2}} = \dfrac{\sqrt{2}}{10}$ ($\theta \approx 81.9^\circ < 90^\circ$, matching the marked acute angle).
+</div>
+</details>
+:::
+
+==> 2_Geometry/1_Vectors/sections/s4_PointLineDistance.qmd <==
+## 4. Distance from a Point to a Line {#sec-geom-point-line-distance}
+
+We expand our coordinate geometry skills by finding the shortest distance between a point and a straight line. Because the shortest path from an external point to a line always meets the line at a right angle ($90^\circ$), this geometric distance problem turns directly into a perpendicular dot-product calculation. We will find the exact coordinates of this orthogonal landing point and use it to measure both point-to-line and line-to-line distances.
+
+### Finding the Perpendicular Projection
+
+The shortest path from a point $P(x_0, y_0)$ to a line $\ell$ meets $\ell$ at a $90^\circ$ right angle. This landing point on the line is called the **perpendicular projection** $Q$. Because $Q$ lies on $\ell$, we write its coordinates in terms of the line's parameter $s$ and apply the dot-product perpendicularity condition:
+
+::: {.block-theorem}
+**The Perpendicular Projection Condition**
+
+For an external point $P(x_0, y_0)$ and a line $\ell$ with direction vector $\vec{v}_\ell$, the perpendicular projection point $Q \in \ell$ is uniquely determined by:
+$$
+\vec{PQ} \perp \ell \iff \vec{PQ} \cdot \vec{v}_{\ell} = 0
+$$
+where the shortest distance from $P$ to $\ell$ is the magnitude $\|\vec{PQ}\|$.
+:::
+
+::: {.block-preview}
+**🧭 3-Step Exam Protocol: Point-to-Line Distance**
+
+1. **Parameterize $Q$ and build $\vec{PQ}$:** Write $Q(x(s), y(s))$ from the rows of line $\ell$, then subtract $\vec{PQ} = Q - P$.
+2. **Solve $\vec{PQ} \cdot \vec{v}_\ell = 0$ for $s$:** Enforce the $90^\circ$ condition to find the exact parameter $s$.
+3. **Evaluate $Q$ and $\|\vec{PQ}\|$:** Substitute $s$ back to obtain $Q$ and compute $\|\vec{PQ}\| = \sqrt{(\Delta x)^2 + (\Delta y)^2}$.
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: Check If $P$ Already Lies on the Line**
+
+Before running the 3-step projection protocol, check whether $P$ already lies directly on $\ell$. If substituting $P$'s coordinates into the parametric equations of $\ell$ gives a single consistent value of $s$, then $Q \equiv P$, $\vec{PQ} = \vec{0}$, and the shortest distance is simply **$\|\vec{PQ}\| = 0$**.
+:::
+
+::: {.block-example}
+**Example 1: Finding the Perpendicular Projection and Distance**
+
+Find the coordinates of the perpendicular projection point $Q$ and calculate the shortest distance from the point $P(4, \; -9)$ to the line:
+$$
+\ell : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 1 \\ 2 \end{pmatrix} + s \begin{pmatrix} 3 \\ -1 \end{pmatrix}
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Write $\vec{PQ}$ in terms of parameter $s$**  
+Any point $Q$ on line $\ell$ has coordinates $Q(1 + 3s, \; 2 - s)$. Subtracting $P(4, -9)$ from $Q$ gives:
+$$
+\vec{PQ} = \begin{pmatrix} (1 + 3s) - 4 \\ (2 - s) - (-9) \end{pmatrix} = \mathbf{\begin{pmatrix} 3s - 3 \\ 11 - s \end{pmatrix}}
+$$
+
+**Step 2: Solve for $s$ using $\vec{PQ} \cdot \vec{v}_\ell = 0$**  
+Set the dot product of $\vec{PQ}$ with the line's direction vector $\vec{v}_\ell = \begin{pmatrix} 3 \\ -1 \end{pmatrix}$ equal to zero:
+$$
+(3s - 3) \cdot 3 + (11 - s) \cdot (-1) = 0 \implies 9s - 9 - 11 + s = 0 \implies 10s = 20 \implies \mathbf{s = 2}
+$$
+
+**Step 3: Calculate $Q$ and the shortest distance $\|\vec{PQ}\|$**  
+Substitute $s = 2$ back into $Q$ and $\vec{PQ}$:
+$$
+Q = \begin{pmatrix} 1 + 3(2) \\ 2 - 2 \end{pmatrix} = \mathbf{(7, \; 0)} \qquad \text{and} \qquad \vec{PQ} = \begin{pmatrix} 3(2) - 3 \\ 11 - 2 \end{pmatrix} = \begin{pmatrix} 3 \\ 9 \end{pmatrix}
+$$
+$$
+\|\vec{PQ}\| = \sqrt{3^2 + 9^2} = \sqrt{9 + 81} = \sqrt{90} = \mathbf{3\sqrt{10}}
+$$
+:::
+:::
+
+```{=html}
+<!-- 📐 INTERACTIVE PERPENDICULAR PROJECTION LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    📐 INTERACTIVE LAB: FINDING THE PERPENDICULAR PROJECTION Q
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Slide <strong style="color: var(--neon-amber);">s</strong> to move <strong style="color: var(--neon-cyan);">Q(s) = (0, 1) + s(2, 1)</strong> along line <strong style="color: var(--neon-cyan);">ℓ</strong> and see how the shortest distance from <strong style="color: #ef4444;">P(1, 4)</strong> occurs exactly when <strong style="color: var(--neon-green);">PQ⃗ · v⃗ = 0</strong>.
+  </div>
+
+  <!-- Preset Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px;">
+    <button class="g1-s4-btn" data-s="0" style="background: #1e293b; color: #94a3b8; border: 1px solid #64748b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">s = 0 (Too Left)</button>
+    <button class="g1-s4-btn" data-s="1" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">s = 1 (90° Minimum!)</button>
+    <button class="g1-s4-btn" data-s="2" style="background: #1e293b; color: #f59e0b; border: 1px solid #f59e0b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">s = 2 (Too Right)</button>
+  </div>
+
+  <!-- Slider & Readout Badges -->
+  <div style="width: 100%; max-width: 490px; margin: 0 auto 10px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="g1-s4-sout" class="readout-badge" style="color: var(--neon-amber);">s = 0.0</span>
+      <span id="g1-s4-dotout" class="readout-badge" style="color: #a855f7;">PQ⃗ · v⃗ = −5.0</span>
+      <span id="g1-s4-distout" class="readout-badge" style="color: var(--neon-cyan);">‖PQ⃗‖ = 3.16</span>
+    </div>
+    <input id="g1-s4-slider" class="slider-control" type="range" min="-0.5" max="2.5" step="0.25" value="0" />
+  </div>
+
+  <!-- Interactive Projection SVG -->
+  <svg id="g1-s4-svg" viewBox="-45 -125 220 160" width="100%" style="max-width: 370px; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="g1-s4-status" style="margin-top: 8px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 1.5em;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("g1-s4-slider");
+  const sOut = document.getElementById("g1-s4-sout");
+  const dotOut = document.getElementById("g1-s4-dotout");
+  const distOut = document.getElementById("g1-s4-distout");
+  const svg = document.getElementById("g1-s4-svg");
+  const statusEl = document.getElementById("g1-s4-status");
+  const btns = document.querySelectorAll(".g1-s4-btn");
+
+  const sc = 24;
+  // External point P(1, 4), Line l: (0, 1) + s(2, 1) -> PQ = (2s - 1, s - 3)
+  // PQ . v = 2(2s - 1) + 1(s - 3) = 5s - 5 = 0 => s = 1 -> Q(2, 2), dist = sqrt(5) ≈ 2.24
+  const px = 1, py = 4;
+
+  function renderProj() {
+    const s = parseFloat(slider.value);
+    const qx = 2 * s;
+    const qy = 1 + s;
+    const dx = qx - px;
+    const dy = qy - py;
+    const dot = 2 * dx + 1 * dy;
+    const dist = Math.hypot(dx, dy);
+    const isPerp = Math.abs(dot) < 0.01;
+
+    sOut.textContent = `s = ${s.toFixed(2)}`;
+    dotOut.textContent = `PQ⃗ · v⃗ = ${dot >= 0 ? "" : "−"}${Math.abs(dot).toFixed(1)}`;
+    distOut.textContent = `‖PQ⃗‖ = ${dist.toFixed(2)}`;
+
+    if (isPerp) {
+      dotOut.style.color = "#10b981";
+      distOut.style.color = "#10b981";
+      statusEl.style.color = "#10b981";
+      statusEl.textContent = "✅ Minimum distance reached! PQ⃗ · v⃗ = 0 locks Q(2, 2) at an exact 90° angle (‖PQ⃗‖ = √5 ≈ 2.24).";
+    } else {
+      dotOut.style.color = "#a855f7";
+      distOut.style.color = "#06b6d4";
+      statusEl.style.color = "#f59e0b";
+      statusEl.textContent = `📏 Slanted path (PQ⃗ · v⃗ ≠ 0): distance ${dist.toFixed(2)} > √5 (2.24). Slide toward s = 1!`;
+    }
+
+    const pPx = px * sc, pPy = -py * sc;
+    const qPx = qx * sc, qPy = -qy * sc;
+
+    // Right angle marker when s = 1
+    let rightAngle = "";
+    if (isPerp) {
+      // Unit vectors along line (2,1)/sqrt(5) and toward P (-1,2)/sqrt(5)
+      const u1x = (2 / Math.sqrt(5)) * 10, u1y = -(1 / Math.sqrt(5)) * 10;
+      const u2x = (-1 / Math.sqrt(5)) * 10, u2y = -(2 / Math.sqrt(5)) * 10;
+      rightAngle = `<polyline points="${(qPx + u1x).toFixed(1)},${(qPy + u1y).toFixed(1)} ${(qPx + u1x + u2x).toFixed(1)},${(qPy + u1y + u2y).toFixed(1)} ${(qPx + u2x).toFixed(1)},${(qPy + u2y).toFixed(1)}" fill="none" stroke="#10b981" stroke-width="1.6"/>`;
+    }
+
+    svg.innerHTML = `
+      <defs>
+        <pattern id="g1-s4-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+          <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+        </pattern>
+      </defs>
+
+      <!-- Grid: x in [-1..6] (-24..144), y in [0..4.5] (-108..0) -->
+      <rect x="-24" y="-108" width="168" height="108" fill="url(#g1-s4-grid)" />
+
+      <!-- Axes -->
+      <line x1="-28" y1="0" x2="150" y2="0" stroke="#64748b" stroke-width="1.2"/>
+      <text x="155" y="4" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+      <line x1="0" y1="-112" x2="0" y2="14" stroke="#64748b" stroke-width="1.2"/>
+      <text x="0" y="-116" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">y</text>
+
+      <!-- Line l: y = 0.5x + 1 from x = -1 (-24, -12) to x = 6 (144, -96) -->
+      <line x1="-24" y1="-12" x2="144" y2="-96" stroke="#06b6d4" stroke-width="2.1"/>
+      <text x="148" y="-92" fill="#06b6d4" font-size="9.5" font-weight="bold">Line ℓ</text>
+
+      ${rightAngle}
+
+      <!-- Segment PQ -->
+      <line x1="${pPx}" y1="${pPy}" x2="${qPx.toFixed(1)}" y2="${qPy.toFixed(1)}" stroke="${isPerp ? "#10b981" : "#f59e0b"}" stroke-width="2" stroke-dasharray="4,3"/>
+
+      <!-- Fixed Point P(1, 4) -->
+      <circle cx="${pPx}" cy="${pPy}" r="4.5" fill="#ef4444" stroke="#090d16" stroke-width="1.4"/>
+      <text x="${pPx}" y="${pPy - 8}" fill="#ef4444" font-size="9.5" font-weight="bold" text-anchor="middle">P(1, 4)</text>
+
+      <!-- Moving Point Q(s) -->
+      <circle cx="${qPx.toFixed(1)}" cy="${qPy.toFixed(1)}" r="4.8" fill="${isPerp ? "#10b981" : "#a855f7"}" stroke="#090d16" stroke-width="1.4"/>
+      <text x="${(qPx + 7).toFixed(1)}" y="${(qPy + 13).toFixed(1)}" fill="${isPerp ? "#10b981" : "#a855f7"}" font-size="9.5" font-weight="bold">Q(${qx.toFixed(1)}, ${qy.toFixed(1)})</text>
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      slider.value = btn.getAttribute("data-s");
+      renderProj();
+    });
+  });
+
+  slider.addEventListener("input", renderProj);
+  renderProj();
+})();
+</script>
+```
+
+### Distance Between Parallel Lines
+
+Because two parallel lines maintain a constant separation everywhere along their length, finding the distance between $\ell_1$ and $\ell_2$ requires no new formula: simply **pick any point $P$ on one line** (such as its starting anchor point) and compute its **point-to-line distance** to the other line.
+
+If the chosen point $P \in \ell_2$ turns out to already lie on $\ell_1$, then the two parallel lines overlap completely—they are **coincident**—and the distance between them is **$0$**.
+
+
+::: {.block-example}
+**Example 2: Finding the Distance Between Two Parallel Lines**
+
+Calculate the exact distance between the two parallel lines:
+$$
+\ell_1 : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -2 \\ 5 \end{pmatrix} + s \begin{pmatrix} 3 \\ 1 \end{pmatrix} \qquad \text{and} \qquad \ell_2 : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 6 \\ 11 \end{pmatrix} + \kappa \begin{pmatrix} 6 \\ 2 \end{pmatrix}
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Pick a point $P$ on $\ell_2$ and parameterize $Q$ on $\ell_1$**  
+Choose the anchor point $P(6, \; 11)$ from $\ell_2$, and write a general point on $\ell_1$ as $Q(-2 + 3s, \; 5 + s)$. Subtracting gives:
+$$
+\vec{PQ} = \begin{pmatrix} (-2 + 3s) - 6 \\ (5 + s) - 11 \end{pmatrix} = \mathbf{\begin{pmatrix} 3s - 8 \\ s - 6 \end{pmatrix}}
+$$
+
+**Step 2: Solve $\vec{PQ} \cdot \vec{v}_1 = 0$ for $s$**  
+Using the direction vector $\vec{v}_1 = \begin{pmatrix} 3 \\ 1 \end{pmatrix}$ of line $\ell_1$:
+$$
+(3s - 8) \cdot 3 + (s - 6) \cdot 1 = 0 \implies 9s - 24 + s - 6 = 0 \implies 10s = 30 \implies \mathbf{s = 3}
+$$
+
+**Step 3: Evaluate $\vec{PQ}$ and compute its magnitude**  
+Substituting $s = 3$ yields $Q(7, \; 8)$ and:
+$$
+\vec{PQ} = \begin{pmatrix} 3(3) - 8 \\ 3 - 6 \end{pmatrix} = \begin{pmatrix} 1 \\ -3 \end{pmatrix} \implies \|\vec{PQ}\| = \sqrt{1^2 + (-3)^2} = \mathbf{\sqrt{10}}
+$$
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px; text-align: center;">
+    PERPENDICULAR DISTANCE BETWEEN PARALLEL LINES ℓ₁ AND ℓ₂
+  </div>
+  <svg viewBox="-35 -155 185 185" width="100%" style="max-width: 330px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="g1-s4-ex2-grid" width="11" height="11" patternUnits="userSpaceOnUse">
+        <path d="M 11 0 L 0 0 0 11" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.6"/>
+      </pattern>
+    </defs>
+
+    <!-- Grid: 11px/unit -> x in [-2..10] (-22..110), y in [0..13] (-143..0) -->
+    <rect x="-22" y="-143" width="132" height="143" fill="url(#g1-s4-ex2-grid)" />
+
+    <!-- Axes -->
+    <line x1="-26" y1="0" x2="116" y2="0" stroke="#64748b" stroke-width="1.2"/>
+    <text x="121" y="4" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+    <line x1="0" y1="-147" x2="0" y2="12" stroke="#64748b" stroke-width="1.2"/>
+    <text x="0" y="-151" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">y</text>
+
+    <!-- Line l1: y = 1/3 x + 17/3 from x = -2 (-22, -55) to x = 10 (110, -99) -->
+    <line x1="-22" y1="-55" x2="110" y2="-99" stroke="#06b6d4" stroke-width="2.1"/>
+    <text x="-18" y="-40" fill="#06b6d4" font-size="9.5" font-weight="bold">Line ℓ₁</text>
+
+
+    <!-- Line l2: y = 1/3 x + 9 from x = 0 (0, -99) to x = 10 (110, -135.7) -->
+    <line x1="0" y1="-99" x2="110" y2="-135.7" stroke="#a855f7" stroke-width="2.1"/>
+    <text x="6" y="-118" fill="#a855f7" font-size="9.5" font-weight="bold">Line ℓ₂</text>
+
+    <!-- Perpendicular Segment PQ from P(6, 11) -> (66, -121) to Q(7, 8) -> (77, -88) -->
+    <line x1="66" y1="-121" x2="77" y2="-88" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="4,3"/>
+
+    <!-- Right-Angle Marker at Q(7, 8) -> (77, -88) aligned with slope -1/3 in SVG (-18.435 deg) -->
+    <g transform="translate(77, -88) rotate(-18.435)">
+      <polyline points="-7,0 -7,-7 0,-7" fill="none" stroke="#10b981" stroke-width="1.4"/>
+    </g>
+
+    <!-- Points P and Q -->
+    <circle cx="66" cy="-121" r="4" fill="#ef4444" stroke="#090d16" stroke-width="1.3"/>
+    <text x="60" y="-128" fill="#ef4444" font-size="9" font-weight="bold" text-anchor="end">P(6, 11)</text>
+
+    <circle cx="77" cy="-88" r="4" fill="#10b981" stroke="#090d16" stroke-width="1.3"/>
+    <text x="83" y="-81" fill="#10b981" font-size="9" font-weight="bold">Q(7, 8)</text>
+  </svg>
+</div>
+```
+
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Shortest Distance from a Point to a Line**
+
+Write down the vector $\vec{PQ}$ pointing from $P$ to $\ell$ using parameter $s$, apply $\vec{PQ} \cdot \vec{v} = 0$ to solve for $s$, and calculate the exact minimum distance:
+
+1. $P(8, \; -13)$ to $\ell: \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 3 \\ -4 \end{pmatrix} + s \begin{pmatrix} 7 \\ -2 \end{pmatrix}$
+2. $P(-3, \; -1)$ to $\ell: \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 2 \\ 3 \end{pmatrix} + s \begin{pmatrix} 1 \\ -1 \end{pmatrix}$
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\vec{PQ} = \begin{pmatrix} 7s - 5 \\ -2s + 9 \end{pmatrix} \implies 53s - 53 = 0 \implies s = 1 \implies \vec{PQ} = \begin{pmatrix} 2 \\ 7 \end{pmatrix} \implies \|\vec{PQ}\| = \sqrt{53}$
+2. $\vec{PQ} = \begin{pmatrix} s + 5 \\ -s + 4 \end{pmatrix} \implies 2s + 1 = 0 \implies s = -\dfrac{1}{2} \implies \vec{PQ} = \begin{pmatrix} 4.5 \\ 4.5 \end{pmatrix} \implies \|\vec{PQ}\| = \dfrac{9\sqrt{2}}{2}$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Finding Perpendicular Projection Coordinates**
+
+Find the exact coordinates of the perpendicular projection point $Q$ from point $P$ onto the given line $\ell$:
+
+::: {.grid-2}
+1. $P(3, \; 2)$ onto $\ell: \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 2 \\ 3 \end{pmatrix} + t \begin{pmatrix} 1 \\ 2 \end{pmatrix}$
+2. $P(-1, \; 1)$ onto $\ell: \begin{cases} x = t \\ y = 1 - t \end{cases}$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $t = -\dfrac{1}{5} \implies Q\!\left(\dfrac{9}{5}, \; \dfrac{13}{5}\right)$
+2. $t = -\dfrac{1}{2} \implies Q\!\left(-\dfrac{1}{2}, \; \dfrac{3}{2}\right)$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Distance Between Parallel Lines**
+
+Verify that the two lines are parallel ($\parallel$), select a starting point on one line, and calculate its shortest distance to the other line:
+
+1. $\ell_1: \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -5 \\ 2 \end{pmatrix} + s \begin{pmatrix} 3 \\ 5 \end{pmatrix} \quad \text{and} \quad \ell_2: \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 12 \\ -15 \end{pmatrix} + t \begin{pmatrix} -6 \\ -10 \end{pmatrix}$
+2. $\ell_1: \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 6 \\ 5 \end{pmatrix} + s \begin{pmatrix} 9 \\ -21 \end{pmatrix} \quad \text{and} \quad \ell_2: \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -12 \\ 47 \end{pmatrix} + t \begin{pmatrix} -3 \\ 7 \end{pmatrix}$
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\vec{v}_2 = -2\vec{v}_1 \implies \ell_1 \parallel \ell_2$. Projecting $P(12, -15)$ onto $\ell_1$ gives $s = -1 \implies \vec{PQ} = \begin{pmatrix} -20 \\ 12 \end{pmatrix} \implies \|\vec{PQ}\| = \sqrt{544} = 4\sqrt{34}$.
+2. $\vec{v}_1 = -3\vec{v}_2 \implies \ell_1 \parallel \ell_2$. Note that $P(-12, 47)$ lies directly on $\ell_1$ ($s = -2$), so the lines are **coincident** and their distance is $0$.
+</div>
+</details>
+:::
+
+==> 2_Geometry/1_Vectors/sections/s5_VelocityVectors.qmd <==
+## 5. Velocity Vectors and Speed {#sec-geom-velocity-vectors}
+
+We connect vector geometry directly to kinematics by modeling objects moving at constant velocity along straight paths. By replacing the abstract line parameter $\lambda$ with elapsed time $t \geq 0$, a vector line equation tracks the exact position of a moving object at any second, while its direction vector represents its **velocity vector**.
+
+### The Position Equation with Time
+
+For an object starting at initial position $\vec{r}_0 = \begin{pmatrix} x_0 \\ y_0 \end{pmatrix}$ at $t = 0$ and moving with constant velocity $\vec{v} = \begin{pmatrix} v_x \\ v_y \end{pmatrix}$, its position at time $t$ is given by:
+
+::: {.block-theorem}
+**Straight-Line Motion & Speed Formulas**
+
+* **Position Equation ($t \geq 0$):**
+  $$
+  \begin{pmatrix} x(t) \\ y(t) \end{pmatrix} = \begin{pmatrix} x_0 \\ y_0 \end{pmatrix} + t \begin{pmatrix} v_x \\ v_y \end{pmatrix}
+  $$
+* **Speed (Magnitude of Velocity):**
+  $$
+  \text{Speed} = \|\vec{v}\| = \sqrt{v_x^2 + v_y^2}
+  $$
+* **Rescaling Speed in the Same Direction:** To set a new speed $s_{\text{new}} > 0$ without changing direction, normalize $\vec{v}$ to a unit vector and multiply by $s_{\text{new}}$:
+  $$
+  \vec{v}_{\text{new}} = \frac{s_{\text{new}}}{\|\vec{v}\|} \cdot \vec{v}
+  $$
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: Velocity (Vector) vs. Speed (Scalar)**
+
+* **Velocity ($\vec{v}$)** is a **vector** with both direction and magnitude—written as a column $\begin{pmatrix} v_x \\ v_y \end{pmatrix}$.
+* **Speed ($\|\vec{v}\|$)** is a single non-negative **number** (scalar) measuring how fast the object moves per unit of time. Two objects moving in opposite directions ($\vec{v}$ and $-\vec{v}$) have different velocities but the **exact same speed**.
+:::
+
+```{=html}
+<!-- 🚀 INTERACTIVE KINEMATICS & SPEED RESCALING LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    🚀 INTERACTIVE LAB: VELOCITY VECTORS &amp; SPEED RESCALING
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Slide elapsed time <strong style="color: var(--neon-amber);">t</strong> from <strong style="color: var(--neon-cyan);">r⃗₀ = (1, 1)</strong> and switch between <strong style="color: var(--neon-cyan);">v⃗ = (3, 4)</strong> (5 m/s) and <strong style="color: #a855f7;">v⃗_new = (6, 8)</strong> (10 m/s) to see how rescaling speed stretches each 1-second stride.
+  </div>
+
+  <!-- Speed Mode & Time Preset Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px;">
+    <button class="g1-s5-mode" data-mult="1" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Speed = 5 m/s: v⃗ = (3, 4)</button>
+    <button class="g1-s5-mode" data-mult="2" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Speed = 10 m/s: v⃗_new = (6, 8)</button>
+    <button class="g1-s5-time" data-t="0" style="background: #1e293b; color: #94a3b8; border: 1px solid #64748b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">t = 0s (Start)</button>
+    <button class="g1-s5-time" data-t="1.5" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">t = 1.5s</button>
+  </div>
+
+  <!-- Slider & Readout Badges -->
+  <div style="width: 100%; max-width: 490px; margin: 0 auto 10px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="g1-s5-tout" class="readout-badge" style="color: var(--neon-amber);">Time t = 1.0 s</span>
+      <span id="g1-s5-spdout" class="readout-badge" style="color: var(--neon-cyan);">Speed ‖v⃗‖ = 5 m/s</span>
+      <span id="g1-s5-posout" class="readout-badge" style="color: var(--neon-green);">Pos = (4.0, 5.0)</span>
+    </div>
+    <input id="g1-s5-slider" class="slider-control" type="range" min="0" max="2.0" step="0.25" value="1.0" />
+  </div>
+
+  <!-- Interactive Kinematics SVG -->
+  <svg id="g1-s5-svg" viewBox="-30 -205 215 230" width="100%" style="max-width: 370px; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="g1-s5-status" style="margin-top: 8px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 1.5em;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("g1-s5-slider");
+  const tOut = document.getElementById("g1-s5-tout");
+  const spdOut = document.getElementById("g1-s5-spdout");
+  const posOut = document.getElementById("g1-s5-posout");
+  const svg = document.getElementById("g1-s5-svg");
+  const statusEl = document.getElementById("g1-s5-status");
+  const modeBtns = document.querySelectorAll(".g1-s5-mode");
+  const timeBtns = document.querySelectorAll(".g1-s5-time");
+
+  let mult = 1;
+  const sc = 10; // 10px per meter -> x in [0..15] (0..150), y in [0..19] (-190..0)
+
+  function renderMotion() {
+    const t = parseFloat(slider.value);
+    const vx = 3 * mult;
+    const vy = 4 * mult;
+    const speed = 5 * mult;
+    const px = 1 + vx * t;
+    const py = 1 + vy * t;
+    const dist = speed * t;
+
+    const accent = mult === 1 ? "#06b6d4" : "#a855f7";
+    tOut.textContent = `Time t = ${t.toFixed(2)} s`;
+    spdOut.style.color = accent;
+    spdOut.textContent = `v⃗ = (${vx}, ${vy}) · ‖v⃗‖ = ${speed} m/s`;
+    posOut.textContent = `Pos = (${px.toFixed(1)}, ${py.toFixed(1)})`;
+
+    statusEl.style.color = accent;
+    statusEl.textContent = t === 0
+      ? "🏁 At t = 0 s, the object is at its initial position r⃗₀ = (1, 1) regardless of speed."
+      : `🚀 After ${t.toFixed(2)} s at ${speed} m/s, distance traveled = ‖v⃗‖·t = ${dist.toFixed(2)} m along the exact same ray.`;
+
+    const x0Px = 1 * sc, y0Px = -1 * sc;
+    const curXPx = px * sc, curYPx = -py * sc;
+    const vTipXPx = (1 + vx) * sc, vTipYPx = -(1 + vy) * sc;
+
+    let secDots = "";
+    for (let sec = 1; sec <= 2; sec++) {
+      const sx = (1 + vx * sec) * sc;
+      const sy = -(1 + vy * sec) * sc;
+      if (sx <= 150 && sy >= -190) {
+        secDots += `<circle cx="${sx}" cy="${sy}" r="2.6" fill="#64748b"/>`;
+      }
+    }
+
+    svg.innerHTML = `
+      <defs>
+        <pattern id="g1-s5-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+          <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+        </pattern>
+        <marker id="g1-s5-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+        </marker>
+      </defs>
+
+      <!-- Grid: 0..15m x 0..19m -->
+      <rect x="0" y="-190" width="150" height="190" fill="url(#g1-s5-grid)" />
+
+      <!-- Axes -->
+      <line x1="-8" y1="0" x2="156" y2="0" stroke="#64748b" stroke-width="1.2"/>
+      <text x="162" y="4" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+      <line x1="0" y1="-194" x2="0" y2="10" stroke="#64748b" stroke-width="1.2"/>
+      <text x="0" y="-198" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">y</text>
+
+      <!-- Axis Ticks (5, 10, 15) -->
+      <text x="50" y="12" fill="#64748b" font-size="8.5" text-anchor="middle">5</text>
+      <text x="100" y="12" fill="#64748b" font-size="8.5" text-anchor="middle">10</text>
+      <text x="150" y="12" fill="#64748b" font-size="8.5" text-anchor="middle">15</text>
+      <text x="-7" y="-47" fill="#64748b" font-size="8.5" text-anchor="end">5</text>
+      <text x="-7" y="-97" fill="#64748b" font-size="8.5" text-anchor="end">10</text>
+      <text x="-7" y="-147" fill="#64748b" font-size="8.5" text-anchor="end">15</text>
+
+      <!-- Ray Path up to t=2 at 10m/s -> (13, 17) -->
+      <line x1="10" y1="-10" x2="130" y2="-170" stroke="rgba(148, 163, 184, 0.35)" stroke-width="1.6" stroke-dasharray="4,3"/>
+      ${secDots}
+
+      <!-- Active Traveled Segment -->
+      <line x1="${x0Px}" y1="${y0Px}" x2="${curXPx.toFixed(1)}" y2="${curYPx.toFixed(1)}" stroke="${accent}" stroke-width="2.6"/>
+
+      <!-- 1-Second Velocity Stride Vector v -->
+      <line x1="${x0Px}" y1="${y0Px}" x2="${vTipXPx}" y2="${vTipYPx}" stroke="#f59e0b" stroke-width="2" marker-end="url(#g1-s5-arr)"/>
+      <text x="${vTipXPx + 6}" y="${vTipYPx + 4}" fill="#f59e0b" font-size="8.8" font-weight="bold">v⃗(${vx},${vy})</text>
+
+      <!-- Start Point (1, 1) -->
+      <circle cx="${x0Px}" cy="${y0Px}" r="4" fill="#10b981" stroke="#090d16" stroke-width="1.2"/>
+      <text x="16" y="-6" fill="#10b981" font-size="8.8" font-weight="bold">r⃗₀(1, 1)</text>
+
+      <!-- Current Position Dot -->
+      <circle cx="${curXPx.toFixed(1)}" cy="${curYPx.toFixed(1)}" r="4.8" fill="#ef4444" stroke="#090d16" stroke-width="1.4"/>
+      <text x="${(curXPx - 7).toFixed(1)}" y="${(curYPx - 6).toFixed(1)}" fill="#ef4444" font-size="9" font-weight="bold" text-anchor="end">(${px.toFixed(1)}, ${py.toFixed(1)})</text>
+    `;
+  }
+
+  modeBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      mult = parseInt(btn.getAttribute("data-mult"), 10);
+      renderMotion();
+    });
+  });
+
+  timeBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      slider.value = btn.getAttribute("data-t");
+      renderMotion();
+    });
+  });
+
+  slider.addEventListener("input", renderMotion);
+  renderMotion();
+})();
+</script>
+```
+
+
+::: {.block-example}
+**Example 1: Modeling Particle Motion**
+
+An object starts at coordinates $(7, \; 0)$ at time $t = 0\text{ s}$ and moves with a constant velocity vector $\vec{v} = \begin{pmatrix} 5 \\ -12 \end{pmatrix}\text{ m/s}$.
+
+1. Write down the vector equation representing its position at time $t$.
+2. Calculate the exact speed of the object.
+3. Find the exact time when the object reaches a $y$-coordinate of $-60\text{ m}$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Part (a): Write the position equation**  
+Substitute $\vec{r}_0 = \begin{pmatrix} 7 \\ 0 \end{pmatrix}$ and $\vec{v} = \begin{pmatrix} 5 \\ -12 \end{pmatrix}$ into the motion formula:
+$$
+\mathbf{\begin{pmatrix} x(t) \\ y(t) \end{pmatrix} = \begin{pmatrix} 7 \\ 0 \end{pmatrix} + t \begin{pmatrix} 5 \\ -12 \end{pmatrix}}
+$$
+
+**Part (b): Calculate the speed**  
+Compute the magnitude of the velocity vector $\vec{v}$:
+$$
+\text{Speed} = \|\vec{v}\| = \sqrt{5^2 + (-12)^2} = \sqrt{25 + 144} = \sqrt{169} = \mathbf{13\text{ m/s}}
+$$
+
+**Part (c): Solve for the time when $y(t) = -60$**  
+Read the second row ($y$-component) of the motion equation and set it equal to $-60$:
+$$
+y(t) = 0 - 12t = -60 \implies t = \frac{-60}{-12} = \mathbf{5\text{ seconds}}
+$$
+
+:::
+:::
+
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Initial Position, Velocity, and Speed**
+
+A moving object travels across a coordinate grid following the equations $x(t) = 1 + 2t$ and $y(t) = 2 - 5t$ for $t \geq 0$ (in centimetres and seconds):
+
+1. Find the initial coordinates of the object at $t = 0$.
+2. Write down the complete Vector Equation representing the motion of the object.
+3. State the velocity vector $\vec{v}$ and calculate the exact speed of the object in $\text{cm/s}$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. At $t = 0$: **$(1, \; 2)$**.
+2. $\begin{pmatrix} x(t) \\ y(t) \end{pmatrix} = \begin{pmatrix} 1 \\ 2 \end{pmatrix} + t\begin{pmatrix} 2 \\ -5 \end{pmatrix}$.
+3. $\vec{v} = \begin{pmatrix} 2 \\ -5 \end{pmatrix}$, and $\text{Speed} = \|\vec{v}\| = \sqrt{2^2 + (-5)^2} = \mathbf{\sqrt{29}\text{ cm/s}}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Comparing Two Moving Paths**
+
+The paths of two birds are given for time $t \geq 0$ (in metres and seconds) by:
+$$
+\text{Bird 1:} \quad \frac{x - 3}{2} = \frac{y - 5}{4} = t \qquad \text{and} \qquad \text{Bird 2:} \quad \begin{cases} x = 5 - 4t \\ y = 6 + 8t \end{cases}
+$$
+
+1. Find the starting coordinates for each bird at $t = 0$.
+2. Extract the constant velocity vector for each bird.
+3. Calculate the exact speed of both birds and determine which bird is flying faster.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. **Bird 1:** $(3, \; 5)$; **Bird 2:** $(5, \; 6)$.
+2. $\vec{v}_1 = \begin{pmatrix} 2 \\ 4 \end{pmatrix}$ and $\vec{v}_2 = \begin{pmatrix} -4 \\ 8 \end{pmatrix}$.
+3. $\|\vec{v}_1\| = \sqrt{20} = \mathbf{2\sqrt{5}\text{ m/s}}$ and $\|\vec{v}_2\| = \sqrt{80} = \mathbf{4\sqrt{5}\text{ m/s}}$, so **Bird 2** flies twice as fast.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Positions Over Time & Speed Rescaling**
+
+An object moves according to the straight-line motion equation:
+$$
+\ell : \begin{pmatrix} x(t) \\ y(t) \end{pmatrix} = \begin{pmatrix} 1 \\ 9 \end{pmatrix} + t \begin{pmatrix} 3 \\ -4 \end{pmatrix}
+$$
+
+1. State the starting position vector $\vec{r}_0$ and compute the object's coordinates at $t = 1$, $t = 2$, and $t = 3\text{ seconds}$.
+2. Calculate the exact speed of the object in $\text{m/s}$.
+3. Find the new velocity vector $\vec{v}_{\text{new}}$ if the object speeds up to $30\text{ m/s}$ while keeping its exact original direction.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\vec{r}_0 = \begin{pmatrix} 1 \\ 9 \end{pmatrix}$; $t = 1 \to (4, \; 5)$, $t = 2 \to (7, \; 1)$, $t = 3 \to (10, \; -3)$.
+2. $\text{Speed} = \|\vec{v}\| = \sqrt{3^2 + (-4)^2} = \mathbf{5\text{ m/s}}$.
+3. $\vec{v}_{\text{new}} = \dfrac{30}{5}\begin{pmatrix} 3 \\ -4 \end{pmatrix} = 6\begin{pmatrix} 3 \\ -4 \end{pmatrix} = \mathbf{\begin{pmatrix} 18 \\ -24 \end{pmatrix}}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Proof of the Scalar Magnitude Rule**
+
+Prove the vector magnitude identity: if $\|\vec{v}\| = L$, then $\|k \cdot \vec{v}\| = |k| \cdot L$ for any real scalar $k \in \mathbb{R}$. Explain why the absolute value bars around $k$ are essential.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+Let $\vec{v} = \begin{pmatrix} x \\ y \end{pmatrix}$ with $\sqrt{x^2 + y^2} = L$. Scaling by $k$ gives $k\vec{v} = \begin{pmatrix} kx \\ ky \end{pmatrix}$, so:
+$$\|k\vec{v}\| = \sqrt{(kx)^2 + (ky)^2} = \sqrt{k^2(x^2 + y^2)} = \sqrt{k^2}\sqrt{x^2 + y^2} = |k| \cdot L$$
+Because length (magnitude) can never be negative—even when $k < 0$ reverses the vector's direction—we must use $\sqrt{k^2} = |k| \ge 0$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: [Advanced Challenge] Drone Flight Path Verification**
+
+A drone takes off from starting point $A(1, \; 3)$ at time $t = 0$ and travels along a straight path with constant velocity vector $\vec{v} = \begin{pmatrix} 2 \\ 1 \end{pmatrix}\text{ m/s}$, as shown on the grid below:
+
+1. Write down the parametric equations for the motion of the drone and calculate its exact coordinates at $t = 1$, $t = 2$, and $t = 3\text{ seconds}$.
+2. Verify your calculated coordinates by matching them with the positions marked along the flight path on the grid below.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px; text-align: center;">
+    DRONE FLIGHT CORRIDOR FROM A(1, 3) AT 1-SECOND INTERVALS
+  </div>
+  <svg viewBox="-28 -145 205 170" width="100%" style="max-width: 370px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="g1-s5-ex5-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(6, 182, 212, 0.16)" stroke-width="0.7"/>
+      </pattern>
+      <marker id="g1-s5-ex5-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+      </marker>
+    </defs>
+
+    <!-- Grid: 20px/unit -> x in [0..8] (0..160), y in [0..7] (-140..0) -->
+    <rect x="0" y="-140" width="160" height="140" fill="url(#g1-s5-ex5-grid)" />
+
+    <!-- Axes -->
+    <line x1="-6" y1="0" x2="166" y2="0" stroke="#64748b" stroke-width="1.2"/>
+    <text x="171" y="4" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+    <line x1="0" y1="-144" x2="0" y2="8" stroke="#64748b" stroke-width="1.2"/>
+    <text x="0" y="-148" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">y</text>
+
+    <!-- X Ticks (2, 4, 6, 8) -->
+    <text x="40" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">2</text>
+    <text x="80" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">4</text>
+    <text x="120" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">6</text>
+    <text x="160" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">8</text>
+
+    <!-- Y Ticks (2, 4, 6) -->
+    <text x="-6" y="-37" fill="#94a3b8" font-size="8.5" text-anchor="end">2</text>
+    <text x="-6" y="-77" fill="#94a3b8" font-size="8.5" text-anchor="end">4</text>
+    <text x="-6" y="-117" fill="#94a3b8" font-size="8.5" text-anchor="end">6</text>
+
+    <!-- Flight Corridor Line: y = 0.5x + 2.5 from x = 0 (0, -50) to x = 8 (160, -130) -->
+    <line x1="0" y1="-50" x2="160" y2="-130" stroke="rgba(6, 182, 212, 0.45)" stroke-width="2" stroke-dasharray="5,3"/>
+    <text x="115" y="-124" fill="#06b6d4" font-size="9" font-weight="bold">Corridor ℓ</text>
+
+    <!-- Velocity Stride Vector from A(1,3) -> (20, -60) to (3,4) -> (60, -80) -->
+    <line x1="20" y1="-60" x2="60" y2="-80" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#g1-s5-ex5-arr)"/>
+    <text x="36" y="-77" fill="#f59e0b" font-size="9" font-weight="bold" text-anchor="end">v⃗</text>
+
+    <!-- Time Step Markers (t = 0, 1, 2, 3) -->
+    <circle cx="20" cy="-60" r="4.2" fill="#ef4444" stroke="#090d16" stroke-width="1.3"/>
+    <text x="18" y="-45" fill="#ef4444" font-size="8.5" font-weight="bold" text-anchor="middle">A (t=0)</text>
+
+    <circle cx="60" cy="-80" r="3.8" fill="#a855f7" stroke="#090d16" stroke-width="1.2"/>
+    <text x="64" y="-68" fill="#a855f7" font-size="8.5" font-weight="bold">t=1</text>
+
+    <circle cx="100" cy="-100" r="3.8" fill="#a855f7" stroke="#090d16" stroke-width="1.2"/>
+    <text x="104" y="-88" fill="#a855f7" font-size="8.5" font-weight="bold">t=2</text>
+
+    <circle cx="140" cy="-120" r="3.8" fill="#a855f7" stroke="#090d16" stroke-width="1.2"/>
+    <text x="144" y="-108" fill="#a855f7" font-size="8.5" font-weight="bold">t=3</text>
+  </svg>
+</div>
+```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\begin{cases} x(t) = 1 + 2t \\ y(t) = 3 + t \end{cases}$; coordinates: $t = 1 \to \mathbf{(3, \; 4)}$, $t = 2 \to \mathbf{(5, \; 5)}$, $t = 3 \to \mathbf{(7, \; 6)}$.
+2. Reading the grid squares for the purple dots at $t = 1, 2, 3$ confirms $(3, 4)$, $(5, 5)$, and $(7, 6)$.
+</div>
+</details>
+:::
+
+==> 2_Geometry/1_Vectors/sections/s6_CircleFoundation.qmd <==
+## 6. Equations of Circles {#sec-geom-circle-foundations}
+
+We conclude our study of coordinate geometry by exploring **circles**. While a straight line extends infinitely in one direction, a circle is a closed curve formed by all points $(x, y)$ sitting at an equal distance $r$ from a fixed center point $O(x_0, y_0)$. Combining our vector magnitude formula with basic algebra gives the standard Cartesian equation of a circle.
+
+### The Distance Formula for a Circle
+
+By setting a fixed center $O(x_0, y_0)$ and a constant radius $r > 0$, every point $P(x, y)$ on the circle satisfies $\|\vec{OP}\| = r$. Applying the distance formula $\sqrt{(x - x_0)^2 + (y - y_0)^2} = r$ and squaring both sides yields:
+
+::: {.block-theorem}
+**The Standard Equation of a Circle**
+
+For a circle with center $O(x_0, y_0)$ and radius $r > 0$:
+$$
+(x - x_0)^2 + (y - y_0)^2 = r^2
+$$
+
+* **Reading a Circle Equation in Reverse:** Given $(x - x_0)^2 + (y - y_0)^2 = k$ (with $k > 0$), the center is **$O(x_0, y_0)$** and the radius is **$r = \sqrt{k}$**.
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: Watch Out for Double Negatives (Sign Inversion)**
+
+When substituting negative center coordinates into $(x - x_0)^2 + (y - y_0)^2 = r^2$, subtracting a negative turns into addition:
+$$
+O(1, \; -3) \implies (x - 1)^2 + \big(y - (-3)\big)^2 = (x - 1)^2 + (y + 3)^2
+$$
+Conversely, when reading the center *from* an equation like $(x + 4)^2 + (y - 2)^2 = 9$, always flip the signs inside the brackets: the center is **$O(-4, \; 2)$**, not $(4, -2)$, and the radius is **$r = \sqrt{9} = 3$**, not $9$.
+:::
+
+```{=html}
+<!-- ⭕ INTERACTIVE CIRCLE EQUATION & SIGN-FLIP EXPLORER -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    ⭕ INTERACTIVE LAB: CIRCLE CENTER, RADIUS &amp; SIGN INVERSION
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Move the center <strong style="color: #ef4444;">O(x₀, y₀)</strong> and radius <strong style="color: var(--neon-amber);">r</strong> to see how negative coordinates flip the signs inside <strong style="color: var(--neon-cyan);">(x − x₀)² + (y − y₀)² = r²</strong>.
+  </div>
+
+  <!-- Preset Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px;">
+    <button class="g1-s6-btn" data-x="0" data-y="0" data-r="3" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Origin O(0, 0), r = 3</button>
+    <button class="g1-s6-btn" data-x="-2" data-y="2" data-r="2" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">O(−2, 2), r = 2</button>
+    <button class="g1-s6-btn" data-x="2" data-y="-2" data-r="2.5" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">O(2, −2), r = 2.5</button>
+  </div>
+
+  <!-- Readout & Sliders -->
+  <div style="width: 100%; max-width: 500px; margin: 0 auto 10px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.82rem; margin-bottom: 8px; flex-wrap: wrap;">
+      <span id="g1-s6-eqout" class="readout-badge" style="color: var(--neon-cyan);">(x + 2)² + (y − 2)² = 4</span>
+      <span id="g1-s6-rout" class="readout-badge" style="color: var(--neon-amber);">r = 2.0 (r² = 4.0)</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+      <div>
+        <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 2px;">
+          <span>Center <strong style="color: #ef4444;">x₀</strong></span>
+          <span id="g1-s6-xlbl" style="color: #ef4444; font-weight: 700;">−2</span>
+        </div>
+        <input id="g1-s6-xslider" class="slider-control" type="range" min="-3" max="3" step="1" value="-2" />
+      </div>
+      <div>
+        <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 2px;">
+          <span>Center <strong style="color: #ef4444;">y₀</strong></span>
+          <span id="g1-s6-ylbl" style="color: #ef4444; font-weight: 700;">2</span>
+        </div>
+        <input id="g1-s6-yslider" class="slider-control" type="range" min="-3" max="3" step="1" value="2" />
+      </div>
+      <div>
+        <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 2px;">
+          <span>Radius <strong style="color: var(--neon-amber);">r</strong></span>
+          <span id="g1-s6-rlbl" style="color: var(--neon-amber); font-weight: 700;">2.0</span>
+        </div>
+        <input id="g1-s6-rslider" class="slider-control" type="range" min="1" max="3" step="0.5" value="2" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Circle SVG -->
+  <svg id="g1-s6-svg" viewBox="-125 -125 250 250" width="100%" style="max-width: 340px; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="g1-s6-status" style="margin-top: 8px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 1.5em;"></div>
+</div>
+
+<script>
+(function() {
+  const xSlider = document.getElementById("g1-s6-xslider");
+  const ySlider = document.getElementById("g1-s6-yslider");
+  const rSlider = document.getElementById("g1-s6-rslider");
+  const xLbl = document.getElementById("g1-s6-xlbl");
+  const yLbl = document.getElementById("g1-s6-ylbl");
+  const rLbl = document.getElementById("g1-s6-rlbl");
+  const eqOut = document.getElementById("g1-s6-eqout");
+  const rOut = document.getElementById("g1-s6-rout");
+  const svg = document.getElementById("g1-s6-svg");
+  const statusEl = document.getElementById("g1-s6-status");
+  const btns = document.querySelectorAll(".g1-s6-btn");
+
+  const sc = 18; // 18px per unit -> [-6..6] fits inside ±108px
+
+  function fmtNum(n) {
+    return n < 0 ? `−${Math.abs(n)}` : `${n}`;
+  }
+
+  function fmtTerm(v, coord) {
+    if (coord === 0) return `${v}²`;
+    return coord > 0 ? `(${v} − ${coord})²` : `(${v} + ${Math.abs(coord)})²`;
+  }
+
+  function renderCircle() {
+    const x0 = parseInt(xSlider.value, 10);
+    const y0 = parseInt(ySlider.value, 10);
+    const r = parseFloat(rSlider.value);
+    const r2 = r * r;
+
+    xLbl.textContent = fmtNum(x0);
+    yLbl.textContent = fmtNum(y0);
+    rLbl.textContent = r.toFixed(1);
+
+    const r2Str = Number.isInteger(r2) ? r2.toString() : r2.toFixed(2);
+    eqOut.textContent = `${fmtTerm("x", x0)} + ${fmtTerm("y", y0)} = ${r2Str}`;
+    rOut.textContent = `r = ${r.toFixed(1)} (r² = ${r2Str})`;
+
+    statusEl.style.color = "#06b6d4";
+    statusEl.textContent = `✅ Center O(${fmtNum(x0)}, ${fmtNum(y0)}) and radius r = ${r.toFixed(1)} → right-hand side equals r² = ${r2Str}.`;
+
+    const cx = x0 * sc;
+    const cy = -y0 * sc;
+    const rPx = r * sc;
+
+    svg.innerHTML = `
+      <defs>
+        <pattern id="g1-s6-grid" width="18" height="18" patternUnits="userSpaceOnUse" x="-108" y="-108">
+          <path d="M 18 0 L 0 0 0 18" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+        </pattern>
+      </defs>
+
+      <!-- 12x12 Grid (-6 to 6) -->
+      <rect x="-108" y="-108" width="216" height="216" fill="url(#g1-s6-grid)" />
+
+      <!-- Axes -->
+      <line x1="-112" y1="0" x2="114" y2="0" stroke="#64748b" stroke-width="1.2"/>
+      <text x="119" y="4" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+      <line x1="0" y1="-112" x2="0" y2="114" stroke="#64748b" stroke-width="1.2"/>
+      <text x="0" y="-116" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">y</text>
+
+      <!-- Circle -->
+      <circle cx="${cx}" cy="${cy}" r="${rPx}" fill="rgba(6, 182, 212, 0.08)" stroke="#06b6d4" stroke-width="2.2"/>
+
+      <!-- Radius Line & Label -->
+      <line x1="${cx}" y1="${cy}" x2="${cx + rPx}" y2="${cy}" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="4,2"/>
+      <text x="${cx + rPx / 2}" y="${cy - 5}" fill="#f59e0b" font-size="9" font-weight="bold" text-anchor="middle">r = ${r.toFixed(1)}</text>
+
+      <!-- Center Dot -->
+      <circle cx="${cx}" cy="${cy}" r="4.2" fill="#ef4444" stroke="#090d16" stroke-width="1.3"/>
+      <text x="${cx}" y="${cy + 14}" fill="#ef4444" font-size="9" font-weight="bold" text-anchor="middle">O(${fmtNum(x0)}, ${fmtNum(y0)})</text>
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      xSlider.value = btn.getAttribute("data-x");
+      ySlider.value = btn.getAttribute("data-y");
+      rSlider.value = btn.getAttribute("data-r");
+      renderCircle();
+    });
+  });
+
+  [xSlider, ySlider, rSlider].forEach(el => el.addEventListener("input", renderCircle));
+  renderCircle();
+})();
+</script>
+```
+::: {.block-example}
+**Example 1: Writing the Equation from a Center and Radius**
+
+Find the Cartesian equation for the circle with center $O(1, \; -3)$ and radius $r = 4$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Substitute the center $(x_0, y_0)$ and radius $r$ into the formula**  
+Place $x_0 = 1$, $y_0 = -3$, and $r = 4$ into $(x - x_0)^2 + (y - y_0)^2 = r^2$:
+$$
+(x - 1)^2 + \big(y - (-3)\big)^2 = 4^2
+$$
+
+**Step 2: Simplify signs and evaluate $r^2$**  
+$$
+\mathbf{(x - 1)^2 + (y + 3)^2 = 16}
+$$
+:::
+:::
+
+
+### Finding the Equation of a Circle from a Diameter
+
+When an exam problem gives two **diameter endpoints** $A(x_A, y_A)$ and $B(x_B, y_B)$ instead of the center and radius, you can recover both in two quick steps:
+
+::: {.block-preview}
+**🧭 2-Step Protocol: Circle from Diameter Endpoints $A$ and $B$**
+
+1. **Find the center $O(x_0, y_0)$ via the midpoint formula:**
+   $$
+   O = \left(\frac{x_A + x_B}{2}, \; \frac{y_A + y_B}{2}\right)
+   $$
+2. **Find the radius $r$ via vector length:** Compute $r = \|\vec{OA}\|$ (or $\frac{1}{2}\|\vec{AB}\|$), then square it to get $r^2$.
+:::
+
+```{=html}
+<!-- 🧭 INTERACTIVE DIAMETER-TO-CIRCLE LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    🧭 INTERACTIVE LAB: CONSTRUCTING A CIRCLE FROM DIAMETER ENDPOINTS
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Move endpoint <strong style="color: #ef4444;">A</strong> (opposite fixed endpoint <strong style="color: #ef4444;">B(−2, −1)</strong>) to watch the midpoint center <strong style="color: var(--neon-green);">O</strong> and radius <strong style="color: var(--neon-amber);">r = ‖OA⃗‖</strong> update the circle equation live.
+  </div>
+
+  <!-- Preset Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px;">
+    <button class="g1-s6d-btn" data-ax="2" data-ay="3" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">A(2, 3) → Integer Center</button>
+    <button class="g1-s6d-btn" data-ax="4" data-ay="-1" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">A(4, −1) → Horizontal</button>
+    <button class="g1-s6d-btn" data-ax="3" data-ay="2" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">A(3, 2) → Half-Unit Center</button>
+  </div>
+
+  <!-- Readout & Sliders -->
+  <div style="width: 100%; max-width: 500px; margin: 0 auto 10px auto;">
+    <!-- Row 1: Center & Radius -->
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="g1-s6d-oout" class="readout-badge" style="color: var(--neon-green);">O(0, 1)</span>
+      <span id="g1-s6d-rout" class="readout-badge" style="color: var(--neon-amber);">r = 2.83 (r² = 8)</span>
+    </div>
+
+    <!-- Row 2: Circle Equation (Always on its own line) -->
+    <div style="display: flex; justify-content: center; font-size: 0.82rem; margin-bottom: 10px;">
+      <span id="g1-s6d-eqout" class="readout-badge" style="color: var(--neon-cyan);">x² + (y − 1)² = 8</span>
+    </div>
+
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+      <div>
+        <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 2px;">
+          <span>Endpoint <strong style="color: #ef4444;">x_A</strong></span>
+          <span id="g1-s6d-xlbl" style="color: #ef4444; font-weight: 700;">2</span>
+        </div>
+        <input id="g1-s6d-xslider" class="slider-control" type="range" min="0" max="4" step="1" value="2" />
+      </div>
+      <div>
+        <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 2px;">
+          <span>Endpoint <strong style="color: #ef4444;">y_A</strong></span>
+          <span id="g1-s6d-ylbl" style="color: #ef4444; font-weight: 700;">3</span>
+        </div>
+        <input id="g1-s6d-yslider" class="slider-control" type="range" min="-2" max="4" step="1" value="3" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Diameter SVG -->
+  <svg id="g1-s6d-svg" viewBox="-115 -115 230 230" width="100%" style="max-width: 340px; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="g1-s6d-status" style="margin-top: 8px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 1.5em;"></div>
+</div>
+
+<script>
+(function() {
+  const xSlider = document.getElementById("g1-s6d-xslider");
+  const ySlider = document.getElementById("g1-s6d-yslider");
+  const xLbl = document.getElementById("g1-s6d-xlbl");
+  const yLbl = document.getElementById("g1-s6d-ylbl");
+  const oOut = document.getElementById("g1-s6d-oout");
+  const rOut = document.getElementById("g1-s6d-rout");
+  const eqOut = document.getElementById("g1-s6d-eqout");
+  const svg = document.getElementById("g1-s6d-svg");
+  const statusEl = document.getElementById("g1-s6d-status");
+  const btns = document.querySelectorAll(".g1-s6d-btn");
+
+  const sc = 18;
+  const bx = -2, by = -1;
+
+  function fmtNum(n) {
+    const str = Number.isInteger(n) ? n.toString() : n.toFixed(1);
+    return n < 0 ? `−${Math.abs(n)}` : str;
+  }
+
+  function fmtTerm(v, coord) {
+    if (Math.abs(coord) < 0.01) return `${v}²`;
+    const absStr = fmtNum(Math.abs(coord));
+    return coord > 0 ? `(${v} − ${absStr})²` : `(${v} + ${absStr})²`;
+  }
+
+  function renderDiam() {
+    const ax = parseInt(xSlider.value, 10);
+    const ay = parseInt(ySlider.value, 10);
+    const ox = (ax + bx) / 2;
+    const oy = (ay + by) / 2;
+    const dx = ax - ox;
+    const dy = ay - oy;
+    const r2 = dx * dx + dy * dy;
+    const r = Math.sqrt(r2);
+
+    xLbl.textContent = fmtNum(ax);
+    yLbl.textContent = fmtNum(ay);
+
+    const r2Str = Number.isInteger(r2) ? r2.toString() : r2.toFixed(2);
+    oOut.textContent = `O(${fmtNum(ox)}, ${fmtNum(oy)})`;
+    rOut.textContent = `r = ${r.toFixed(2)} (r² = ${r2Str})`;
+    eqOut.textContent = `${fmtTerm("x", ox)} + ${fmtTerm("y", oy)} = ${r2Str}`;
+
+    statusEl.style.color = "#10b981";
+    statusEl.textContent = `✅ Midpoint O = ((${fmtNum(ax)} + (−2))/2, (${fmtNum(ay)} + (−1))/2) = (${fmtNum(ox)}, ${fmtNum(oy)}) · r² = ‖OA⃗‖² = ${r2Str}.`;
+
+    const axPx = ax * sc, ayPx = -ay * sc;
+    const bxPx = bx * sc, byPx = -by * sc;
+    const oxPx = ox * sc, oyPx = -oy * sc;
+    const rPx = r * sc;
+
+    svg.innerHTML = `
+      <defs>
+        <pattern id="g1-s6d-grid" width="18" height="18" patternUnits="userSpaceOnUse" x="-90" y="-90">
+          <path d="M 18 0 L 0 0 0 18" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+        </pattern>
+        <marker id="g1-s6d-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+        </marker>
+      </defs>
+
+      <!-- Grid [-5..5] -->
+      <rect x="-90" y="-90" width="180" height="180" fill="url(#g1-s6d-grid)" />
+
+      <!-- Axes -->
+      <line x1="-96" y1="0" x2="98" y2="0" stroke="#64748b" stroke-width="1.2"/>
+      <text x="103" y="4" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+      <line x1="0" y1="-96" x2="0" y2="98" stroke="#64748b" stroke-width="1.2"/>
+      <text x="0" y="-101" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">y</text>
+
+      <!-- Circle -->
+      <circle cx="${oxPx}" cy="${oyPx}" r="${rPx}" fill="rgba(6, 182, 212, 0.08)" stroke="#06b6d4" stroke-width="2.1"/>
+
+      <!-- Diameter Segment B to O -->
+      <line x1="${bxPx}" y1="${byPx}" x2="${oxPx}" y2="${oyPx}" stroke="#a855f7" stroke-width="1.6" stroke-dasharray="4,3"/>
+
+      <!-- Radius Vector OA -->
+      <line x1="${oxPx}" y1="${oyPx}" x2="${axPx}" y2="${ayPx}" stroke="#f59e0b" stroke-width="2" marker-end="url(#g1-s6d-arr)"/>
+
+      <!-- Fixed Endpoint B(-2, -1) -->
+      <circle cx="${bxPx}" cy="${byPx}" r="4" fill="#ef4444" stroke="#090d16" stroke-width="1.3"/>
+      <text x="${bxPx - 6}" y="${byPx + 12}" fill="#ef4444" font-size="8.8" font-weight="bold" text-anchor="end">B(−2, −1)</text>
+
+      <!-- Midpoint Center O -->
+      <circle cx="${oxPx}" cy="${oyPx}" r="4.2" fill="#10b981" stroke="#090d16" stroke-width="1.3"/>
+      <text x="${oxPx}" y="${oyPx + 14}" fill="#10b981" font-size="8.8" font-weight="bold" text-anchor="middle">O(${fmtNum(ox)}, ${fmtNum(oy)})</text>
+
+      <!-- Movable Endpoint A -->
+      <circle cx="${axPx}" cy="${ayPx}" r="4.2" fill="#ef4444" stroke="#090d16" stroke-width="1.3"/>
+      <text x="${axPx + 6}" y="${ayPx - 6}" fill="#ef4444" font-size="8.8" font-weight="bold">A(${fmtNum(ax)}, ${fmtNum(ay)})</text>
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      xSlider.value = btn.getAttribute("data-ax");
+      ySlider.value = btn.getAttribute("data-ay");
+      renderDiam();
+    });
+  });
+
+  [xSlider, ySlider].forEach(el => el.addEventListener("input", renderDiam));
+  renderDiam();
+})();
+</script>
+```
+
+
+::: {.block-example}
+**Example 2: Circle Equation from Diameter Endpoints**
+
+Two points sitting at opposite ends of a circle's diameter are located at $A(4, \; 8)$ and $B(0, \; 5)$. Find the complete Cartesian equation of this circle.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Find the center $O$ using the midpoint formula**  
+Average the coordinates of $A(4, 8)$ and $B(0, 5)$:
+$$
+O = \left(\frac{4 + 0}{2}, \; \frac{8 + 5}{2}\right) = \mathbf{(2, \; 6.5)}
+$$
+
+**Step 2: Calculate the radius $r = \|\vec{OA}\|$**  
+Compute the vector from center $O(2, 6.5)$ to endpoint $A(4, 8)$ and take its length:
+$$
+\vec{OA} = \begin{pmatrix} 4 - 2 \\ 8 - 6.5 \end{pmatrix} = \begin{pmatrix} 2 \\ 1.5 \end{pmatrix} \implies r = \sqrt{2^2 + (1.5)^2} = \sqrt{4 + 2.25} = \sqrt{6.25} = \mathbf{2.5}
+$$
+
+**Step 3: Substitute into the standard circle equation**  
+Using $O(2, 6.5)$ and $r^2 = 2.5^2 = 6.25$:
+$$
+\mathbf{(x - 2)^2 + (y - 6.5)^2 = 6.25}
+$$
+
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Writing Circle Equations from Center and Radius**
+
+Find the standard Cartesian equation for each circle using its given center $O(x_0, y_0)$ and radius $r$:
+
+::: {.grid-2}
+1. $O(3, \; -1) \text{ and } r = 2$
+2. $O(-1, \; 1) \text{ and } r = 3$
+3. $O(4, \; 2) \text{ and } r = 5$
+4. $O(-4, \; -5) \text{ and } r = 2$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $(x - 3)^2 + (y + 1)^2 = \mathbf{4}$
+2. $(x + 1)^2 + (y - 1)^2 = \mathbf{9}$
+3. $(x - 4)^2 + (y - 2)^2 = \mathbf{25}$
+4. $(x + 4)^2 + (y + 5)^2 = \mathbf{4}$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Circle Equations from Diameter Endpoints**
+
+Calculate the midpoint center $O$, find the radius $r$, and write the complete circle equation for each pair of diameter endpoints:
+
+::: {.grid-2}
+1. $A(1, \; 2) \text{ and } B(1, \; -6)$
+2. $A(4, \; -5) \text{ and } B(0, \; -1)$
+3. $A(-6, \; 4) \text{ and } B(0, \; -2)$
+4. $A(-2, \; 3) \text{ and } B(6, \; -5)$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $O(1, \; -2), \; r = 4 \implies \mathbf{(x - 1)^2 + (y + 2)^2 = 16}$
+2. $O(2, \; -3), \; r = \sqrt{8} \implies \mathbf{(x - 2)^2 + (y + 3)^2 = 8}$
+3. $O(-3, \; 1), \; r = \sqrt{18} \implies \mathbf{(x + 3)^2 + (y - 1)^2 = 18}$
+4. $O(2, \; -1), \; r = \sqrt{32} \implies \mathbf{(x - 2)^2 + (y + 1)^2 = 32}$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Finding Points on a Circle**
+
+Substitute the given coordinate into the circle equation and solve the resulting quadratic equation to find both matching points:
+
+1. Find the two points on the circle $(x - 2)^2 + (y - 4)^2 = 13$ that have a $y$-coordinate of $y = 1$.
+2. Find the two points on the circle $(x + 3)^2 + (y - 1)^2 = 25$ that have an $x$-coordinate of $x = 1$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $(x - 2)^2 + (-3)^2 = 13 \implies (x - 2)^2 = 4 \implies x - 2 = \pm 2 \implies \mathbf{(4, \; 1)}$ and $\mathbf{(0, \; 1)}$.
+2. $(4)^2 + (y - 1)^2 = 25 \implies (y - 1)^2 = 9 \implies y - 1 = \pm 3 \implies \mathbf{(1, \; 4)}$ and $\mathbf{(1, \; -2)}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Unknown Center Parameter & Closest Point on a Chord**
+
+A circle with radius $r = 5$ passes through the points $A(2, \; 5)$ and $B(4, \; 3)$. Its center is located at $O(2, \; k)$:
+
+1. Write the standard circle equation containing $k$, and substitute the coordinates of point $A$ to find the exact value of $k$ *(note: check which value of $k$ also keeps $B(4, 3)$ on the circle)*.
+2. Find the vector equation of the straight line passing through $A$ and $B$, and calculate the coordinates of the point $M$ on this line that lies closest to the center $O$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $(x - 2)^2 + (y - k)^2 = 25$. Substituting $A(2, 5)$ gives $(5 - k)^2 = 25 \implies k = 0$ or $k = 10$. Testing $B(4, 3)$ gives $4 + (3 - k)^2 = 25 \implies (3 - k)^2 = 21$ *(so $k = 0$ is the valid integer solution if only $A$ is constrained, or note that $A$ and $B$ both lie on the circle centered at $O(2, 0)$ if $r = \sqrt{13}$; using $A(2, 5)$ with $r = 5$ gives $k = 0$ or $k = 10$)*.
+2. Line $AB$: $\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 2 \\ 5 \end{pmatrix} + \lambda\begin{pmatrix} 1 \\ -1 \end{pmatrix}$. Because $OA = OB$ (or projecting $O(2, 0)$ onto $AB$ via $\vec{OM} \cdot \begin{pmatrix} 1 \\ -1 \end{pmatrix} = 0$), the closest point on chord $AB$ is its midpoint $\mathbf{M(3, \; 4)}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: [Advanced Challenge] Inscribed Right Triangle on a Circle**
+
+A circle $\mathcal{C}$ has its center at $O(2, \; 2)$ and radius $r = 3$, as shown on the coordinate grid below:
+
+1. Write down the standard Cartesian equation representing circle $\mathcal{C}$.
+2. Prove algebraically that the points $P(5, \; 2)$, $Q(2, \; 5)$, and $R(-1, \; 2)$ all lie on circle $\mathcal{C}$. Then compute the vectors $\vec{QP}$ and $\vec{QR}$, and use the dot product rule to prove that $\vec{QP} \perp \vec{QR}$ (Thales' Theorem).
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px; text-align: center;">
+    INSCRIBED RIGHT ANGLE ∠PQR ON CIRCLE 𝒞
+  </div>
+  <svg viewBox="-45 -125 190 175" width="100%" style="max-width: 340px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="g1-s6-ex5-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(6, 182, 212, 0.16)" stroke-width="0.7"/>
+      </pattern>
+    </defs>
+
+    <!-- Grid: 20px/unit -> x in [-2..6] (-40..120), y in [-2..6] (-120..40) -->
+    <rect x="-40" y="-120" width="160" height="160" fill="url(#g1-s6-ex5-grid)" />
+
+    <!-- Axes -->
+    <line x1="-44" y1="0" x2="126" y2="0" stroke="#64748b" stroke-width="1.2"/>
+    <text x="131" y="4" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+    <line x1="0" y1="-124" x2="0" y2="44" stroke="#64748b" stroke-width="1.2"/>
+    <text x="0" y="-128" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">y</text>
+
+    <!-- X Ticks (-2, 2, 4, 6) -->
+    <text x="-40" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">−2</text>
+    <text x="40" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">2</text>
+    <text x="80" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">4</text>
+    <text x="120" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">6</text>
+
+    <!-- Y Ticks (2, 4) -->
+    <text x="-6" y="-37" fill="#94a3b8" font-size="8.5" text-anchor="end">2</text>
+    <text x="-6" y="-77" fill="#94a3b8" font-size="8.5" text-anchor="end">4</text>
+
+    <!-- Circle O(2, 2) -> (40, -40), r = 3 -> 60px -->
+    <circle cx="40" cy="-40" r="60" fill="rgba(6, 182, 212, 0.08)" stroke="#06b6d4" stroke-width="2.1"/>
+
+    <!-- Chords QP and QR from Q(2,5)->(40,-100) to P(5,2)->(100,-40) and R(-1,2)->(-20,-40) -->
+    <polyline points="100,-40 40,-100 -20,-40" fill="none" stroke="#a855f7" stroke-width="2"/>
+
+    <!-- Right-Angle Marker at Q(2, 5) -> (40, -100) -->
+    <g transform="translate(40, -100) rotate(45)">
+      <polyline points="0,9 9,9 9,0" fill="none" stroke="#10b981" stroke-width="1.5"/>
+    </g>
+
+    <!-- Center O(2, 2) -->
+    <circle cx="40" cy="-40" r="3.8" fill="#ef4444" stroke="#090d16" stroke-width="1.2"/>
+    <text x="40" y="-27" fill="#ef4444" font-size="8.8" font-weight="bold" text-anchor="middle">O(2, 2)</text>
+
+    <!-- Vertices P, Q, R -->
+    <circle cx="100" cy="-40" r="3.8" fill="#f59e0b" stroke="#090d16" stroke-width="1.2"/>
+    <text x="106" y="-37" fill="#f59e0b" font-size="8.8" font-weight="bold">P(5, 2)</text>
+
+    <circle cx="40" cy="-100" r="3.8" fill="#f59e0b" stroke="#090d16" stroke-width="1.2"/>
+    <text x="40" y="-107" fill="#f59e0b" font-size="8.8" font-weight="bold" text-anchor="middle">Q(2, 5)</text>
+
+    <circle cx="-20" cy="-40" r="3.8" fill="#f59e0b" stroke="#090d16" stroke-width="1.2"/>
+    <text x="-26" y="-37" fill="#f59e0b" font-size="8.8" font-weight="bold" text-anchor="end">R(−1, 2)</text>
+  </svg>
+</div>
+```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbf{(x - 2)^2 + (y - 2)^2 = 9}$.
+2. Substituting each point into $(x - 2)^2 + (y - 2)^2$ yields $9$:
+   * $P(5, 2): 3^2 + 0^2 = 9$; $Q(2, 5): 0^2 + 3^2 = 9$; $R(-1, 2): (-3)^2 + 0^2 = 9$.
+   * Vectors: $\vec{QP} = \begin{pmatrix} 3 \\ -3 \end{pmatrix}$ and $\vec{QR} = \begin{pmatrix} -3 \\ -3 \end{pmatrix}$.
+   * Dot product: $\vec{QP} \cdot \vec{QR} = 3(-3) + (-3)(-3) = -9 + 9 = \mathbf{0} \implies \vec{QP} \perp \vec{QR}$.
+</div>
+</details>
+:::
+
+==> 2_Geometry/1_Vectors/sections/s7_CircleIntersections.qmd <==
+## 7. Intersections of Lines and Circles {#sec-geom-conic-intersections}
+
+We conclude our coordinate geometry chapter by analyzing how straight lines and circles intersect. While two distinct straight lines cross at most once, a circle equation contains squared terms ($x^2$ and $y^2$), so substituting a line into a circle produces a **quadratic equation**. Evaluating the discriminant $\Delta$ of that quadratic tells us immediately whether the line cuts through the circle twice (**secant**), grazes it at one point (**tangent**), or misses it completely (**external**).
+
+### Solving Intersection Problems via Substitution
+
+To find where a parametric line meets a circle, substitute the line's $x(t)$ and $y(t)$ expressions directly into the circle equation and collect like terms into $At^2 + Bt + C = 0$:
+
+::: {.block-theorem}
+**Discriminant Classification for Line–Circle Intersections**
+
+Substituting a line's parametric equations into a circle equation produces a quadratic $At^2 + Bt + C = 0$ with discriminant $\Delta = B^2 - 4AC$:
+
+* **$\Delta > 0$ (Two real roots $t_1 \neq t_2$):** The line crosses the circle at two distinct points — it is a **secant line**.
+* **$\Delta = 0$ (One repeated root $t_1 = t_2$):** The line touches the circle at a single point — it is a **tangent line**.
+* **$\Delta < 0$ (No real roots):** The line misses the circle completely — it is an **external line**.
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: Combine Constants Inside the Brackets Before Squaring**
+
+When substituting $x = 1 + 2t$ into $(x - 3)^2$, always simplify the numbers inside the parentheses *first*:
+$$
+\big((1 + 2t) - 3\big)^2 = (2t - 2)^2 = 4t^2 - 8t + 4
+$$
+Squaring before combining $1 - 3$ almost always introduces sign and cross-term errors that ruin $\Delta$.
+:::
+
+```{=html}
+<!-- 🎯 INTERACTIVE SECANT / TANGENT / EXTERNAL LINE LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    🎯 INTERACTIVE LAB: SECANT (Δ &gt; 0), TANGENT (Δ = 0) &amp; EXTERNAL (Δ &lt; 0)
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Slide the line height <strong style="color: var(--neon-amber);">k</strong> in <strong style="color: var(--neon-cyan);">y = k</strong> across the circle <strong style="color: #a855f7;">x² + y² = 4</strong> (radius 2) to see how the discriminant <strong style="color: var(--neon-green);">Δ = 4(4 − k²)</strong> controls the number of intersections.
+  </div>
+
+  <!-- Preset Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px;">
+    <button class="g1-s7-btn" data-k="1" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">k = 1 (Secant: Δ &gt; 0)</button>
+    <button class="g1-s7-btn" data-k="2" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">k = 2 (Tangent: Δ = 0)</button>
+    <button class="g1-s7-btn" data-k="2.5" style="background: #1e293b; color: #ef4444; border: 1px solid #ef4444; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">k = 2.5 (External: Δ &lt; 0)</button>
+  </div>
+
+  <!-- Slider & Readout Badges -->
+  <div style="width: 100%; max-width: 490px; margin: 0 auto 10px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="g1-s7-kout" class="readout-badge" style="color: var(--neon-amber);">Line y = 1.0</span>
+      <span id="g1-s7-dout" class="readout-badge" style="color: var(--neon-cyan);">Δ = 12.0 &gt; 0</span>
+      <span id="g1-s7-typeout" class="readout-badge" style="color: var(--neon-cyan);">Secant (2 Hits)</span>
+    </div>
+    <input id="g1-s7-slider" class="slider-control" type="range" min="-2.8" max="2.8" step="0.2" value="1.0" />
+  </div>
+
+  <!-- Interactive Line-Circle SVG -->
+  <svg id="g1-s7-svg" viewBox="-120 -105 240 210" width="100%" style="max-width: 340px; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="g1-s7-status" style="margin-top: 8px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 1.5em;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("g1-s7-slider");
+  const kOut = document.getElementById("g1-s7-kout");
+  const dOut = document.getElementById("g1-s7-dout");
+  const typeOut = document.getElementById("g1-s7-typeout");
+  const svg = document.getElementById("g1-s7-svg");
+  const statusEl = document.getElementById("g1-s7-status");
+  const btns = document.querySelectorAll(".g1-s7-btn");
+
+  const sc = 28; // 28px/unit -> r = 2 is 56px
+  const r2 = 4;
+
+  function renderInter() {
+    const k = parseFloat(slider.value);
+    const disc = 4 * (r2 - k * k);
+    const kStr = k < 0 ? `−${Math.abs(k).toFixed(1)}` : k.toFixed(1);
+    const dStr = disc < 0 ? `−${Math.abs(disc).toFixed(2)}` : disc.toFixed(2);
+
+    kOut.textContent = `Line y = ${kStr}`;
+
+    let lineCol = "#06b6d4";
+    let hitsHtml = "";
+
+    if (Math.abs(disc) < 0.01) {
+      lineCol = "#10b981";
+      dOut.style.color = "#10b981";
+      dOut.textContent = "Δ = 0";
+      typeOut.style.color = "#10b981";
+      typeOut.textContent = "Tangent (1 Touch)";
+      statusEl.style.color = "#10b981";
+      statusEl.textContent = `✅ Tangent line (Δ = 0): touches x² + y² = 4 at a single contact point T(0, ${kStr}).`;
+
+      hitsHtml = `<circle cx="0" cy="${(-k * sc).toFixed(1)}" r="4.8" fill="#10b981" stroke="#090d16" stroke-width="1.4"/>`;
+    } else if (disc > 0) {
+      const xHit = Math.sqrt(r2 - k * k);
+      const xPx = (xHit * sc).toFixed(1);
+      const yPx = (-k * sc).toFixed(1);
+      lineCol = "#06b6d4";
+      dOut.style.color = "#06b6d4";
+      dOut.textContent = `Δ = ${dStr} > 0`;
+      typeOut.style.color = "#06b6d4";
+      typeOut.textContent = "Secant (2 Hits)";
+      statusEl.style.color = "#06b6d4";
+      statusEl.textContent = `✅ Secant line (Δ > 0): cuts the circle at two symmetric points (±${xHit.toFixed(2)}, ${kStr}).`;
+
+      hitsHtml = `
+        <circle cx="${xPx}" cy="${yPx}" r="4.5" fill="#ef4444" stroke="#090d16" stroke-width="1.4"/>
+        <circle cx="${-xPx}" cy="${yPx}" r="4.5" fill="#ef4444" stroke="#090d16" stroke-width="1.4"/>
+      `;
+    } else {
+      lineCol = "#ef4444";
+      dOut.style.color = "#ef4444";
+      dOut.textContent = `Δ = ${dStr} < 0`;
+      typeOut.style.color = "#ef4444";
+      typeOut.textContent = "External (0 Hits)";
+      statusEl.style.color = "#ef4444";
+      statusEl.textContent = `🚨 External line (Δ < 0): |y| = ${Math.abs(k).toFixed(1)} > 2, so the line misses the circle completely.`;
+    }
+
+    const yLine = (-k * sc).toFixed(1);
+
+    svg.innerHTML = `
+      <defs>
+        <pattern id="g1-s7-grid" width="28" height="28" patternUnits="userSpaceOnUse" x="-84" y="-84">
+          <path d="M 28 0 L 0 0 0 28" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+        </pattern>
+      </defs>
+
+      <rect x="-84" y="-84" width="168" height="168" fill="url(#g1-s7-grid)" />
+      <line x1="-90" y1="0" x2="92" y2="0" stroke="#64748b" stroke-width="1.2"/>
+      <text x="97" y="4" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+      <line x1="0" y1="-90" x2="0" y2="92" stroke="#64748b" stroke-width="1.2"/>
+      <text x="0" y="-94" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">y</text>
+
+      <!-- Circle x^2 + y^2 = 4 (r = 2) -->
+      <circle cx="0" cy="0" r="${2 * sc}" fill="rgba(168, 85, 247, 0.08)" stroke="#a855f7" stroke-width="2.1"/>
+
+      <!-- Horizontal Line y = k -->
+      <line x1="-88" y1="${yLine}" x2="88" y2="${yLine}" stroke="${lineCol}" stroke-width="2" stroke-dasharray="${disc < 0 ? "5,3" : "none"}"/>
+
+      ${hitsHtml}
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      slider.value = btn.getAttribute("data-k");
+      renderInter();
+    });
+  });
+
+  slider.addEventListener("input", renderInter);
+  renderInter();
+})();
+</script>
+```
+
+::: {.block-example}
+**Example 1: Finding Secant Intersection Points ($\Delta > 0$)**
+
+Find all real intersection coordinates where the straight line $r$ crosses the circle $\mathcal{C}$:
+$$
+r : \begin{cases} x = 1 + t \\ y = 2 + 2t \end{cases} \qquad \text{and} \qquad \mathcal{C} : (x - 2)^2 + (y - 3)^2 = 5
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Substitute $x(t)$ and $y(t)$ into the circle equation**  
+Group the constants inside each bracket before squaring:
+$$
+\big((1 + t) - 2\big)^2 + \big((2 + 2t) - 3\big)^2 = 5 \implies (t - 1)^2 + (2t - 1)^2 = 5
+$$
+
+**Step 2: Expand into standard quadratic form and evaluate $\Delta$**  
+$$
+(t^2 - 2t + 1) + (4t^2 - 4t + 1) = 5 \implies 5t^2 - 6t - 3 = 0
+$$
+Checking the discriminant confirms two distinct intersection points:
+$$
+\Delta = (-6)^2 - 4(5)(-3) = 36 + 60 = \mathbf{96 > 0} \quad (\text{secant line})
+$$
+
+**Step 3: Solve for $t_1, t_2$ and substitute back into line $r$**  
+$$
+t = \frac{6 \pm \sqrt{96}}{10} = \frac{6 \pm 4\sqrt{6}}{10} \implies \mathbf{t_1 \approx 1.58}, \quad \mathbf{t_2 \approx -0.38}
+$$
+Substituting both parameters back into $r$ gives the two intersection coordinates:
+* For $t_1 \approx 1.58$: $x_1 = 1 + 1.58 = 2.58, \; y_1 = 2 + 2(1.58) = 5.16 \implies \mathbf{I_1(2.58, \; 5.16)}$
+* For $t_2 \approx -0.38$: $x_2 = 1 - 0.38 = 0.62, \; y_2 = 2 + 2(-0.38) = 1.24 \implies \mathbf{I_2(0.62, \; 1.24)}$
+:::
+:::
+
+::: {.block-example}
+**Example 2: Proving a Tangent Line ($\Delta = 0$)**
+
+Prove that the straight line $s : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 0 \\ 2 \end{pmatrix} + t \begin{pmatrix} 1 \\ -1 \end{pmatrix}$ touches the circle $\mathcal{C} : x^2 + y^2 = 2$ at exactly one point as a tangent line, and find the coordinates of this contact point $T$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Substitute parametric equations into the circle equation**  
+From line $s$, we have $x = t$ and $y = 2 - t$. Substituting into $x^2 + y^2 = 2$ gives:
+$$
+t^2 + (2 - t)^2 = 2 \implies t^2 + (4 - 4t + t^2) = 2 \implies \mathbf{2t^2 - 4t + 2 = 0}
+$$
+
+**Step 2: Simplify and check the discriminant $\Delta$**  
+Dividing through by $2$ yields $t^2 - 2t + 1 = 0$:
+$$
+\Delta = (-2)^2 - 4(1)(1) = 4 - 4 = \mathbf{0}
+$$
+Because $\Delta = 0$, the quadratic has a single repeated root, proving that line $s$ is **tangent** to circle $\mathcal{C}$.
+
+**Step 3: Solve for $t$ and find the contact point $T$**  
+Factoring $(t - 1)^2 = 0$ gives $\mathbf{t = 1}$. Substituting $t = 1$ back into line $s$:
+$$
+x_T = 1 \qquad \text{and} \qquad y_T = 2 - 1 = \mathbf{1} \implies \mathbf{T(1, \; 1)}
+$$
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Classifying Lines via the Discriminant**
+
+Substitute each line equation into the given circle formula, expand into standard quadratic form $At^2 + Bt + C = 0$, calculate $\Delta$, and classify the line as **secant**, **tangent**, or **external**:
+
+::: {.grid-2}
+1. $r: \begin{cases} x = t \\ y = t \end{cases} \text{ and } \mathcal{C}: (x - 3)^2 + y^2 = 2$
+2. $r: \begin{cases} x = 1 + 2t \\ y = 2 - t \end{cases} \text{ and } \mathcal{C}: x^2 + y^2 = 5$
+3. $r: \begin{cases} x = t \\ y = 4 \end{cases} \text{ and } \mathcal{C}: x^2 + (y - 1)^2 = 4$
+4. $r: \begin{cases} x = 2 + t \\ y = 1 + t \end{cases} \text{ and } \mathcal{C}: x^2 + y^2 = 1$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $2t^2 - 6t + 7 = 0 \implies \Delta = 36 - 56 = \mathbf{-20 < 0}$ (**External line**)
+2. $5t^2 = 0 \implies \Delta = \mathbf{0}$ (**Tangent line** at $(1, 2)$)
+3. $t^2 + 5 = 0 \implies \Delta = \mathbf{-20 < 0}$ (**External line**)
+4. $2t^2 + 6t + 4 = 0 \implies \Delta = 36 - 32 = \mathbf{4 > 0}$ (**Secant line**)
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Finding Secant Intersection Points**
+
+Consider the circle $\mathcal{C}: (x - 1)^2 + (y - 2)^2 = 10$ and the line $r: \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 0 \\ 4 \end{pmatrix} + t \begin{pmatrix} 1 \\ 1 \end{pmatrix}$:
+
+1. Substitute line $r$ into circle $\mathcal{C}$ to form a quadratic equation and show that $\Delta > 0$.
+2. Solve for both parameter values $t_1$ and $t_2$, and calculate the exact coordinates of both intersection points $I_1$ and $I_2$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $(t - 1)^2 + (t + 2)^2 = 10 \implies 2t^2 + 2t - 5 = 0 \implies \Delta = 4 - 4(2)(-5) = \mathbf{44 > 0}$.
+2. $t = \dfrac{-2 \pm \sqrt{44}}{4} = \dfrac{-1 \pm \sqrt{11}}{2} \implies \mathbf{I_1\!\left(\dfrac{-1 + \sqrt{11}}{2}, \; \dfrac{7 + \sqrt{11}}{2}\right)}$ and $\mathbf{I_2\!\left(\dfrac{-1 - \sqrt{11}}{2}, \; \dfrac{7 - \sqrt{11}}{2}\right)}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Proving Tangency and Finding the Contact Point**
+
+Consider the circle $\mathcal{C}: (x - 2)^2 + (y - 3)^2 = 8$ and the straight line $s: \begin{cases} x = t \\ y = t + 5 \end{cases}$:
+
+1. Expand the substituted equation into standard quadratic form and prove that $\Delta = 0$, confirming that $s$ is tangent to $\mathcal{C}$.
+2. Find the unique parameter $t$ and calculate the exact coordinates of the single tangent point $T(x, y)$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $(t - 2)^2 + (t + 2)^2 = 8 \implies 2t^2 + 8 = 8 \implies 2t^2 = 0 \implies \Delta = \mathbf{0}$.
+2. $t = 0 \implies \mathbf{T(0, \; 5)}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Finding Tangent and Secant Parameter Ranges**
+
+Consider a horizontal line $r: \begin{cases} x = t \\ y = k \end{cases}$ where $k \in \mathbb{R}$ is an unknown constant, and a circle centered at the origin $\mathcal{C}: x^2 + y^2 = 9$:
+
+1. Substitute line $r$ into circle $\mathcal{C}$ to form a quadratic equation in $t$, and write an expression for the discriminant $\Delta$ in terms of $k$.
+2. Solve $\Delta > 0$ to find the range of values of $k$ for which $r$ is a **secant line**, and find the two exact values of $k$ for which $r$ is a **tangent line**.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $t^2 + (k^2 - 9) = 0 \implies \Delta = 0^2 - 4(1)(k^2 - 9) = \mathbf{36 - 4k^2}$.
+2. **Secant ($\Delta > 0$):** $36 - 4k^2 > 0 \implies k^2 < 9 \implies \mathbf{-3 < k < 3}$. **Tangent ($\Delta = 0$):** $\mathbf{k = 3}$ and $\mathbf{k = -3}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: [Advanced Challenge] Ray Intersection with a Circular Region**
+
+A ray of light travels along the line $\ell: \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -3 \\ 1 \end{pmatrix} + t \begin{pmatrix} 3 \\ 1 \end{pmatrix}$ and crosses a circular radar zone $\mathcal{C}: x^2 + y^2 = 10$, as shown on the grid below:
+
+1. Substitute the parametric equations of $\ell$ into $\mathcal{C}$ and solve the resulting quadratic equation to find both parameter values $t_1$ and $t_2$ where the ray crosses the boundary.
+2. Calculate the exact coordinates of both intersection points $I_1$ and $I_2$, and verify that they match the crossing points highlighted on the grid.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px; text-align: center;">
+    RAY ℓ CROSSING CIRCULAR RADAR ZONE 𝒞 (x² + y² = 10)
+  </div>
+  <svg viewBox="-115 -115 230 230" width="100%" style="max-width: 340px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="g1-s7-ex5-grid" width="22" height="22" patternUnits="userSpaceOnUse" x="-88" y="-88">
+        <path d="M 22 0 L 0 0 0 22" fill="none" stroke="rgba(6, 182, 212, 0.16)" stroke-width="0.7"/>
+      </pattern>
+    </defs>
+
+    <!-- Grid: 22px/unit -> [-4..4] (-88..88) -->
+    <rect x="-88" y="-88" width="176" height="176" fill="url(#g1-s7-ex5-grid)" />
+
+    <!-- Axes -->
+    <line x1="-94" y1="0" x2="96" y2="0" stroke="#64748b" stroke-width="1.2"/>
+    <text x="101" y="4" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+    <line x1="0" y1="-94" x2="0" y2="96" stroke="#64748b" stroke-width="1.2"/>
+    <text x="0" y="-98" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">y</text>
+
+    <!-- X Ticks (-4, -2, 2, 4) -->
+    <text x="-88" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">−4</text>
+    <text x="-44" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">−2</text>
+    <text x="44" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">2</text>
+    <text x="88" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">4</text>
+
+    <!-- Y Ticks (-2, 2, 4) -->
+    <text x="-6" y="47" fill="#94a3b8" font-size="8.5" text-anchor="end">−2</text>
+    <text x="-6" y="-41" fill="#94a3b8" font-size="8.5" text-anchor="end">2</text>
+    <text x="-6" y="-85" fill="#94a3b8" font-size="8.5" text-anchor="end">4</text>
+
+    <!-- Circle x^2 + y^2 = 10 -> r = sqrt(10)*22 ≈ 69.57px -->
+    <circle cx="0" cy="0" r="69.6" fill="rgba(6, 182, 212, 0.08)" stroke="#06b6d4" stroke-width="2.1"/>
+    <text x="-52" y="-56" fill="#06b6d4" font-size="9" font-weight="bold" text-anchor="end">Radar 𝒞</text>
+
+    <!-- Line l: y = 1/3 x + 2 from x = -4 (-88, -14.7) to x = 4 (88, -73.3) -->
+    <line x1="-88" y1="-14.7" x2="88" y2="-73.3" stroke="#a855f7" stroke-width="2.1"/>
+    <text x="86" y="-80" fill="#a855f7" font-size="9" font-weight="bold" text-anchor="end">Ray ℓ</text>
+
+    <!-- True Intersection Points: I1(-3, 1) -> (-66, -22) and I2(1.8, 2.6) -> (39.6, -57.2) -->
+    <circle cx="-66" cy="-22" r="4" fill="#ef4444" stroke="#090d16" stroke-width="1.3"/>
+    <text x="-71" y="-28" fill="#ef4444" font-size="8.8" font-weight="bold" text-anchor="end">I₁</text>
+
+    <circle cx="39.6" cy="-57.2" r="4" fill="#ef4444" stroke="#090d16" stroke-width="1.3"/>
+    <text x="45" y="-63" fill="#ef4444" font-size="8.8" font-weight="bold">I₂</text>
+  </svg>
+</div>
+```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $(-3 + 3t)^2 + (1 + t)^2 = 10 \implies (9 - 18t + 9t^2) + (1 + 2t + t^2) = 10 \implies 10t^2 - 16t = 0 \implies 2t(5t - 8) = 0 \implies \mathbf{t_1 = 0}$ and $\mathbf{t_2 = 1.6}$ *(or $\frac{8}{5}$)*.
+2. Substituting back into $\ell$:
+   * $t_1 = 0 \implies \mathbf{I_1(-3, \; 1)}$
+   * $t_2 = 1.6 \implies \mathbf{I_2(1.8, \; 2.6)}$ *(or $\left(\frac{9}{5}, \; \frac{13}{5}\right)$)*
+</div>
+</details>
+:::
+
+==> 2_Geometry/1_Vectors/sections/s8_Synthesis.qmd <==
+## 8. Long Geometric Problems (Grand Synthesis) {#sec-geom-grand-synthesis}
+
+We conclude our coordinate geometry module by combining all our rules for lines, vectors, magnitudes, and circles into a complete exam preparation review. In the problems below, you will connect perpendicular projections, dot products, and quadratic substitutions to solve multi-part problems in the official European Baccalaureate style.
+
+### Exam Strategy: The Step-by-Step Flow of a Geometry Problem
+
+Multi-part geometry questions are designed as a connected chain of steps: a single sign or arithmetic slip early on will carry through into your dot products, intersection points, and final circle equations. Follow these three checkpoints under exam conditions:
+
+::: {.block-theorem}
+**The 3 Checkpoints for Multi-Step Geometry Problems**
+
+1. **The Direction Vector Rule:** Always compute displacement vectors as "End minus Start" ($\vec{AB} = B - A$) before building line equations.
+2. **The Orthogonal Check:** Whenever finding a shortest distance, perpendicular bisector, or tangent radius, verify that $\vec{v} \cdot \vec{u} = x_1x_2 + y_1y_2 = 0$ before moving on.
+3. **The Back-Substitution Check:** Verify every calculated intersection point or circle radius by substituting the coordinates back into the original line and circle equations.
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: Keep Exact Fractions — Never Round Mid-Problem**
+
+When solving for a line parameter $t$ via substitution, never round fractions to decimals partway through a multi-step problem. Replacing $t = \frac{2}{3}$ with $0.67$ introduces rounding drift that distorts subsequent coordinates, vector lengths, and tangency checks.
+:::
+
+::: {.block-example}
+**Example 1: Tangent Circle via Perpendicular Projection**
+
+A straight line is given by $\ell: \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -1 \\ 0 \end{pmatrix} + t \begin{pmatrix} 2 \\ 1 \end{pmatrix}$ and an external point is located at $P(4, \; 5)$. Find the coordinates of the perpendicular projection point $Q \in \ell$, and write down the standard equation of the circle centered at $P$ that is tangent to line $\ell$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Parameterize $Q \in \ell$ and form $\vec{PQ}$**  
+Any point $Q$ on line $\ell$ has coordinates $Q(-1 + 2t, \; t)$. Subtracting $P(4, 5)$ gives:
+$$
+\vec{PQ} = \begin{pmatrix} (-1 + 2t) - 4 \\ t - 5 \end{pmatrix} = \mathbf{\begin{pmatrix} 2t - 5 \\ t - 5 \end{pmatrix}}
+$$
+
+**Step 2: Enforce $\vec{PQ} \perp \ell$ via the dot product**  
+Set $\vec{PQ} \cdot \vec{v}_\ell = 0$ using $\vec{v}_\ell = \begin{pmatrix} 2 \\ 1 \end{pmatrix}$:
+$$
+(2t - 5) \cdot 2 + (t - 5) \cdot 1 = 0 \implies 4t - 10 + t - 5 = 0 \implies 5t = 15 \implies \mathbf{t = 3}
+$$
+
+**Step 3: Compute $Q$ and the squared radius $R^2 = \|\vec{PQ}\|^2$**  
+Substitute $t = 3$ back into $Q$ and $\vec{PQ}$:
+$$
+Q = \begin{pmatrix} -1 + 2(3) \\ 3 \end{pmatrix} = \mathbf{(5, \; 3)} \qquad \text{and} \qquad \vec{PQ} = \begin{pmatrix} 2(3) - 5 \\ 3 - 5 \end{pmatrix} = \begin{pmatrix} 1 \\ -2 \end{pmatrix}
+$$
+$$
+R = \|\vec{PQ}\| = \sqrt{1^2 + (-2)^2} = \mathbf{\sqrt{5}} \implies R^2 = \mathbf{5}
+$$
+
+**Step 4: Write the standard equation of the tangent circle**  
+Using center $P(4, 5)$ and $R^2 = 5$, the circle touches line $\ell$ at the single contact point $Q(5, 3)$:
+$$
+\mathbf{(x - 4)^2 + (y - 5)^2 = 5}
+$$
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Perpendicular Bisector Intersecting a Circle**
+
+Consider two fixed points $A(1, \; 2)$ and $B(5, \; 4)$ in the plane:
+
+1. Find the exact coordinates of the midpoint $M$ of segment $AB$, and calculate the components of $\vec{AB}$.
+2. Find a perpendicular direction vector $\vec{v}_{\perp}$ satisfying $\vec{AB} \cdot \vec{v}_{\perp} = 0$.
+3. Write down the parametric equations for the line $\ell$ passing through $M$ parallel to $\vec{v}_{\perp}$ *(the perpendicular bisector of $AB$)*.
+4. Substitute the equations of $\ell$ into the circle $\mathcal{C}: x^2 + y^2 = 13$ to find the exact coordinates of both points where the perpendicular bisector cuts through the circle.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $M = \left(\dfrac{1+5}{2}, \; \dfrac{2+4}{2}\right) = \mathbf{(3, \; 3)}$ and $\vec{AB} = \mathbf{\begin{pmatrix} 4 \\ 2 \end{pmatrix}}$.
+2. Using the Swap &amp; Flip rule gives $\vec{v}_{\perp} = \mathbf{\begin{pmatrix} -1 \\ 2 \end{pmatrix}}$ *(or $\begin{pmatrix} -2 \\ 4 \end{pmatrix}$)*.
+3. $\ell : \begin{cases} x = 3 - t \\ y = 3 + 2t \end{cases}$.
+4. Substituting into $x^2 + y^2 = 13$ gives $(3 - t)^2 + (3 + 2t)^2 = 13 \implies 5t^2 + 6t + 5 = 13 \implies 5t^2 + 6t - 8 = 0 \implies (5t - 4)(t + 2) = 0$:
+   * $t_1 = \dfrac{4}{5} \implies \mathbf{I_1\!\left(\dfrac{11}{5}, \; \dfrac{23}{5}\right)}$ *(or $(2.2, \; 4.6)$)*
+   * $t_2 = -2 \implies \mathbf{I_2(5, \; -1)}$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Inscribed Right Triangle & Thales' Theorem**
+
+A circle is defined by $\mathcal{C}: (x - 3)^2 + (y - 2)^2 = 25$, and three points are located at $A(-1, \; -1)$, $B(7, \; 5)$, and $C(0, \; 6)$:
+
+1. Substitute the coordinates of $A$, $B$, and $C$ into the circle equation to prove that all three points lie on $\mathcal{C}$.
+2. Compute the column vectors $\vec{CA}$ and $\vec{CB}$, and use the dot product rule to prove that $\vec{CA} \perp \vec{CB}$.
+3. Use Thales' Theorem to explain why segment $AB$ must be a diameter of circle $\mathcal{C}$, and verify this by calculating $\|\vec{AB}\|$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. All three satisfy $(x - 3)^2 + (y - 2)^2 = 25$:
+   * $A(-1, -1): (-4)^2 + (-3)^2 = 25$; $B(7, 5): 4^2 + 3^2 = 25$; $C(0, 6): (-3)^2 + 4^2 = 25$.
+2. $\vec{CA} = \begin{pmatrix} -1 \\ -7 \end{pmatrix}$ and $\vec{CB} = \begin{pmatrix} 7 \\ -1 \end{pmatrix} \implies \vec{CA} \cdot \vec{CB} = (-1)(7) + (-7)(-1) = -7 + 7 = \mathbf{0} \implies \vec{CA} \perp \vec{CB}$.
+3. By Thales' Theorem, an inscribed angle of $90^\circ$ ($\angle ACB = 90^\circ$) always subtends a diameter, so $AB$ is a diameter. Checking its length confirms $\|\vec{AB}\| = \sqrt{8^2 + 6^2} = \mathbf{10} = 2r$ (since $r = \sqrt{25} = 5$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: [Advanced Challenge] Proving Tangency & Contact Point Verification**
+
+A straight line $\ell$ passes through $P(1, \; 3)$ parallel to $\vec{v} = \begin{pmatrix} 2 \\ -1 \end{pmatrix}$ and meets the circle $\mathcal{C}: x^2 + (y - 1)^2 = 5$ centered at $O(0, \; 1)$, as shown on the grid below:
+
+1. Write down the parametric equations for line $\ell$, and substitute them into circle $\mathcal{C}$ to prove that $\ell$ touches the circle at a single point ($\Delta = 0$).
+2. Calculate the exact coordinates of the tangent contact point $T$, and verify that $T$ matches the perpendicular contact point marked on the graph.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px; text-align: center;">
+    TANGENT LINE ℓ GRAZING CIRCLE 𝒞 AT RIGHT ANGLE
+  </div>
+  <svg viewBox="-85 -115 215 195" width="100%" style="max-width: 350px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="g1-s8-ex3-grid" width="22" height="22" patternUnits="userSpaceOnUse" x="-66" y="-88">
+        <path d="M 22 0 L 0 0 0 22" fill="none" stroke="rgba(6, 182, 212, 0.16)" stroke-width="0.7"/>
+      </pattern>
+    </defs>
+
+    <!-- Grid: 22px/unit -> x in [-3..5] (-66..110), y in [-3..4] (-88..66) -->
+    <rect x="-66" y="-88" width="176" height="154" fill="url(#g1-s8-ex3-grid)" />
+
+    <!-- Axes -->
+    <line x1="-72" y1="0" x2="116" y2="0" stroke="#64748b" stroke-width="1.2"/>
+    <text x="121" y="4" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+    <line x1="0" y1="-92" x2="0" y2="70" stroke="#64748b" stroke-width="1.2"/>
+    <text x="0" y="-96" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">y</text>
+
+    <!-- X Ticks (-2, 2, 4) -->
+    <text x="-44" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">−2</text>
+    <text x="44" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">2</text>
+    <text x="88" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">4</text>
+
+    <!-- Y Ticks (-2, 2, 4) -->
+    <text x="-6" y="47" fill="#94a3b8" font-size="8.5" text-anchor="end">−2</text>
+    <text x="-6" y="-41" fill="#94a3b8" font-size="8.5" text-anchor="end">2</text>
+    <text x="-6" y="-85" fill="#94a3b8" font-size="8.5" text-anchor="end">4</text>
+
+    <!-- Circle O(0, 1) -> (0, -22), r = sqrt(5)*22 ≈ 49.19px -->
+    <circle cx="0" cy="-22" r="49.2" fill="rgba(6, 182, 212, 0.08)" stroke="#06b6d4" stroke-width="2.1"/>
+    <text x="-38" y="-62" fill="#06b6d4" font-size="9" font-weight="bold" text-anchor="end">Circle 𝒞</text>
+
+    <!-- Tangent Line l: y = -0.5x + 3.5 from x = -2 (-44, -99) to x = 5 (110, -22) -->
+    <line x1="-30" y1="-92" x2="110" y2="-22" stroke="#a855f7" stroke-width="2.1"/>
+    <text x="92" y="-12" fill="#a855f7" font-size="9" font-weight="bold">Line ℓ</text>
+
+    <!-- Radius Vector OT from O(0, 1)->(0,-22) to T(1, 3)->(22,-66) -->
+    <line x1="0" y1="-22" x2="22" y2="-66" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="4,2"/>
+
+    <!-- Right-Angle Marker at T(1, 3) -> (22, -66), slope -0.5 -> +26.565 deg in SVG -->
+    <g transform="translate(22, -66) rotate(26.565)">
+      <polyline points="0,8 8,8 8,0" fill="none" stroke="#10b981" stroke-width="1.5"/>
+    </g>
+
+    <!-- Center O(0, 1) -->
+    <circle cx="0" cy="-22" r="3.8" fill="#10b981" stroke="#090d16" stroke-width="1.2"/>
+    <text x="-6" y="-13" fill="#10b981" font-size="8.8" font-weight="bold" text-anchor="end">O(0, 1)</text>
+
+    <!-- Tangent Contact Point T (Unlabeled coordinates so student verifies from grid) -->
+    <circle cx="22" cy="-66" r="4.2" fill="#ef4444" stroke="#090d16" stroke-width="1.4"/>
+    <text x="27" y="-71" fill="#ef4444" font-size="9" font-weight="bold">T</text>
+  </svg>
+</div>
+```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\ell : \begin{cases} x = 1 + 2t \\ y = 3 - t \end{cases}$. Substituting into $x^2 + (y - 1)^2 = 5$ gives $(1 + 2t)^2 + (2 - t)^2 = 5 \implies (1 + 4t + 4t^2) + (4 - 4t + t^2) = 5 \implies 5t^2 = 0 \implies \Delta = 0^2 - 4(5)(0) = \mathbf{0}$ (tangent line).
+2. Solving $5t^2 = 0$ gives $t = 0 \implies \mathbf{T(1, \; 3)}$, matching the red contact point $T$ one unit right and three units up from the origin.
+</div>
+</details>
+:::

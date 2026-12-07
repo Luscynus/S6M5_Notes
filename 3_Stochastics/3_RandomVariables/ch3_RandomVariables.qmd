@@ -1,0 +1,8 @@
+# Random Variables
+
+{{< include sections/s1_DiscreteRandomVariables.qmd >}}
+{{< include sections/s2_ExpectationAndCDF.qmd >}}
+{{< include sections/s3_VarianceAndDeviation.qmd >}}
+{{< include sections/s4_BinomialDistribution.qmd >}}
+{{< include sections/s5_GrandSynthesis.qmd >}}
+

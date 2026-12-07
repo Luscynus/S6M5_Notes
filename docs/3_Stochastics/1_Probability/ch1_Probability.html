@@ -1,0 +1,2698 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Probability – Mathematics — S6M5</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../3_Stochastics/2_Combinatorics/ch2_Combinatorics.html" rel="next">
+<link href="../../2_Geometry/1_Vectors/ch1_Vectors.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-21e47eb8cda4ba76cb6ca935b31e0e96.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+</head><body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><div style="display:none;">
+$$
+\let\oldmathbf\mathbf
+\renewcommand{\mathbf}[1]{\class{math-bold}{\oldmathbf{#1}}}
+$$
+</div>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../assets/style.css">
+
+
+
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../3_Stochastics/1_Probability/ch1_Probability.html">Part III: Stochastics</a></li><li class="breadcrumb-item"><a href="../../3_Stochastics/1_Probability/ch1_Probability.html"><span class="chapter-title">Probability</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Mathematics — S6M5</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Course Overview</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I: Algebra &amp; Analysis</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../1_Algebra/1_Complex_Sequences/ch1_ComplexSequences.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Complex Numbers and Sequences</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../1_Algebra/2_Analysis_Foundation/ch2_Analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Analysis Foundations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../1_Algebra/3_Exp_Log_Functions/ch3_ExpLogCalculus.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Exponential and Logarithmic Calculus</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II: Geometry</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../2_Geometry/1_Vectors/ch1_Vectors.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Vectors</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III: Stochastics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../3_Stochastics/1_Probability/ch1_Probability.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../3_Stochastics/2_Combinatorics/ch2_Combinatorics.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Combinatorics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../3_Stochastics/3_RandomVariables/ch3_RandomVariables.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Random Variables</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../3_Stochastics/1_Probability/ch1_Probability.html">Part III: Stochastics</a></li><li class="breadcrumb-item"><a href="../../3_Stochastics/1_Probability/ch1_Probability.html"><span class="chapter-title">Probability</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Probability</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+<nav id="TOC" role="doc-toc" aria-labelledby="toc-title">
+    <h2 id="toc-title">Chapter Contents</h2>
+   
+  <ul>
+  <li><a href="#sec-stoch-sample-spaces" id="toc-sec-stoch-sample-spaces">1. Sample Spaces, Set Operations &amp; Complementary Events</a></li>
+  <li><a href="#sec-stoch-conditional-landscapes" id="toc-sec-stoch-conditional-landscapes">2. Conditional Probability, Venn Diagrams &amp; Two-Way Tables</a></li>
+  <li><a href="#sec-stoch-tree-diagrams" id="toc-sec-stoch-tree-diagrams">3. Tree Diagrams &amp; The Law of Total Probability</a></li>
+  <li><a href="#sec-stoch-bayes-theorem" id="toc-sec-stoch-bayes-theorem">4. Bayes’ Theorem &amp; False Positives</a></li>
+  <li><a href="#sec-stoch-independence-proofs" id="toc-sec-stoch-independence-proofs">5. Independence &amp; Probabilistic Proofs</a></li>
+  </ul>
+</nav>
+<section id="sec-stoch-sample-spaces" class="level2">
+<h2 class="anchored" data-anchor-id="sec-stoch-sample-spaces">1. Sample Spaces, Set Operations &amp; Complementary Events</h2>
+<p>We begin our probability module by introducing the mathematical framework used to track random events. Instead of guessing based on intuition, we use set theory rules to model uncertainty. By defining every possible outcome of an experiment inside a structured universe, we turn calculating probabilities into finding an exact fraction. In this section, we combine and analyze events using intersections, unions, and the law of complements.</p>
+<section id="sample-spaces-and-set-notation" class="level3">
+<h3 class="anchored" data-anchor-id="sample-spaces-and-set-notation">Sample Spaces and Set Notation</h3>
+<p>Every random experiment takes place inside a clearly defined set containing all possible individual results:</p>
+<div class="block-theorem">
+<p><strong>The Sample Space (<span class="math inline">\(\Omega\)</span>) &amp; Equally Likely Probability</strong></p>
+<p>The collection of all possible outcomes of a random experiment is called the <strong>Sample Space</strong>, denoted by <span class="math inline">\(\Omega\)</span>.</p>
+<ul>
+<li><strong>Outcome (<span class="math inline">\(\omega\)</span>):</strong> A single result belonging to the sample space (<span class="math inline">\(\omega \in \Omega\)</span>).</li>
+<li><strong>Event (<span class="math inline">\(E\)</span>):</strong> A specific subset of one or more outcomes (<span class="math inline">\(E \subseteq \Omega\)</span>).</li>
+<li><strong>Equally Likely Outcomes:</strong> When every outcome in a finite sample space has the exact same chance of occurring: <span class="math display">\[
+\mathbb{P}(E) = \frac{|E|}{|\Omega|} \qquad \Big(0 \leq \mathbb{P}(E) \leq 1\Big)
+\]</span></li>
+</ul>
+</div>
+<p>To combine and compare different events inside <span class="math inline">\(\Omega\)</span>, we use three core set operations:</p>
+<div class="block-definition">
+<p><strong>Core Set Operations on Events</strong></p>
+<ol type="1">
+<li><strong>The Intersection (<span class="math inline">\(A \cap B\)</span>):</strong> Outcomes belonging to <strong>both</strong> <span class="math inline">\(A\)</span> <strong>AND</strong> <span class="math inline">\(B\)</span> simultaneously.</li>
+<li><strong>The Union (<span class="math inline">\(A \cup B\)</span>):</strong> Outcomes belonging to <span class="math inline">\(A\)</span> <strong>OR</strong> <span class="math inline">\(B\)</span> (or both).</li>
+<li><strong>The Complement (<span class="math inline">\(E'\)</span> or <span class="math inline">\(E^c\)</span>):</strong> Outcomes in <span class="math inline">\(\Omega\)</span> that are <strong>not</strong> in <span class="math inline">\(E\)</span>.</li>
+</ol>
+</div>
+<div class="block-attention">
+<p><strong>🚨 Common Trap: Avoid Double-Counting in Unions (<span class="math inline">\(A \cup B\)</span>)</strong></p>
+<p>When counting outcomes in a union <span class="math inline">\(A \cup B\)</span>, never simply add <span class="math inline">\(|A| + |B|\)</span> if the two events overlap. Any shared outcome in the intersection <span class="math inline">\(A \cap B\)</span> gets counted twice—once in <span class="math inline">\(A\)</span> and once in <span class="math inline">\(B\)</span>. Always subtract the overlap once:</p>
+<p><span class="math display">\[
+|A \cup B| = |A| + |B| - |A \cap B| \implies \mathbb{P}(A \cup B) = \mathbb{P}(A) + \mathbb{P}(B) - \mathbb{P}(A \cap B)
+\]</span></p>
+</div>
+<!-- 🎯 INTERACTIVE VENN DIAGRAM & SET OPERATIONS LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    🎯 INTERACTIVE LAB: VENN REGIONS &amp; SET OPERATIONS IN Ω
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Click a set operation below to highlight the matching region inside a sample space of <strong style="color: var(--neon-amber);">|Ω| = 20</strong> outcomes (<strong style="color: var(--neon-cyan);">|A| = 10</strong>, <strong style="color: #a855f7;">|B| = 9</strong>, overlap <strong style="color: var(--neon-green);">|A ∩ B| = 4</strong>).
+  </div>
+
+  <!-- Set Operation Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px;">
+    <button class="s1-st-btn" data-op="inter" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">A ∩ B (Both)</button>
+    <button class="s1-st-btn" data-op="union" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">A ∪ B (Either)</button>
+    <button class="s1-st-btn" data-op="onlyA" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">A ∩ B′ (Only A)</button>
+    <button class="s1-st-btn" data-op="compA" style="background: #1e293b; color: #f59e0b; border: 1px solid #f59e0b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">A′ (Not A)</button>
+    <button class="s1-st-btn" data-op="neither" style="background: #1e293b; color: #ef4444; border: 1px solid #ef4444; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">(A ∪ B)′ (Neither)</button>
+  </div>
+
+  <!-- Live Readout Badges -->
+  <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 8px; flex-wrap: wrap;">
+    <span id="s1-st-opout" class="readout-badge" style="color: var(--neon-green);">Region: A ∩ B</span>
+    <span id="s1-st-cntout" class="readout-badge" style="color: var(--neon-amber);">Count = 4 / 20</span>
+    <span id="s1-st-probout" class="readout-badge" style="color: var(--neon-cyan);">ℙ = 4/20 = 0.20</span>
+  </div>
+
+  <!-- Interactive Venn SVG -->
+  <svg id="s1-st-svg" viewbox="-15 -10 290 175" width="100%" style="max-width: 380px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="s1-st-status" style="margin-top: 8px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 2.3em;"></div>
+</div>
+
+<script>
+(function() {
+  const opOut = document.getElementById("s1-st-opout");
+  const cntOut = document.getElementById("s1-st-cntout");
+  const probOut = document.getElementById("s1-st-probout");
+  const svg = document.getElementById("s1-st-svg");
+  const statusEl = document.getElementById("s1-st-status");
+  const btns = document.querySelectorAll(".s1-st-btn");
+
+  // Regions: onlyA = 6, inter = 4, onlyB = 5, outside = 5 => |Omega| = 20
+  const configs = {
+    inter: {
+      label: "A ∩ B",
+      count: 4,
+      frac: "4/20 = 1/5",
+      color: "#10b981",
+      active: { out: false, a: false, mid: true, b: false },
+      msg: "✅ Intersection (A ∩ B): only the 4 shared outcomes inside both circles (ℙ = 4/20 = 0.20)."
+    },
+    union: {
+      label: "A ∪ B",
+      count: 15,
+      frac: "15/20 = 3/4",
+      color: "#06b6d4",
+      active: { out: false, a: true, mid: true, b: true },
+      msg: "✅ Union (A ∪ B): |A| + |B| − |A ∩ B| = 10 + 9 − 4 = 15 outcomes (subtracting 4 avoids double-counting!)."
+    },
+    onlyA: {
+      label: "A ∩ B′",
+      count: 6,
+      frac: "6/20 = 3/10",
+      color: "#a855f7",
+      active: { out: false, a: true, mid: false, b: false },
+      msg: "✅ Only A (A ∩ B′): |A| − |A ∩ B| = 10 − 4 = 6 outcomes in A that exclude B."
+    },
+    compA: {
+      label: "A′",
+      count: 10,
+      frac: "10/20 = 1/2",
+      color: "#f59e0b",
+      active: { out: true, a: false, mid: false, b: true },
+      msg: "✅ Complement of A (A′): everything outside circle A = 5 (only B) + 5 (neither) = 10 outcomes."
+    },
+    neither: {
+      label: "(A ∪ B)′",
+      count: 5,
+      frac: "5/20 = 1/4",
+      color: "#ef4444",
+      active: { out: true, a: false, mid: false, b: false },
+      msg: "✅ Complement of Union (A ∪ B)′: 20 − 15 = 5 outcomes outside both circles."
+    }
+  };
+
+    function renderVenn(key) {
+    const c = configs[key];
+    opOut.style.color = c.color;
+    opOut.textContent = `Region: ${c.label}`;
+    cntOut.textContent = `Count = ${c.count} / 20`;
+    probOut.style.color = c.color;
+    probOut.textContent = `ℙ = ${c.frac}`;
+    statusEl.style.color = c.color;
+    statusEl.textContent = c.msg;
+
+    const hi = c.color;
+    const dim = "rgba(15, 23, 42, 0.85)";
+    const hiOp = "0.28";
+
+    svg.innerHTML = `
+      <defs>
+        <clipPath id="s1-st-clipA"><circle cx="102" cy="80" r="52"/></clipPath>
+        <mask id="s1-st-onlyAMask">
+          <rect x="0" y="0" width="260" height="160" fill="white"/>
+          <circle cx="158" cy="80" r="52" fill="black"/>
+        </mask>
+        <mask id="s1-st-onlyBMask">
+          <rect x="0" y="0" width="260" height="160" fill="white"/>
+          <circle cx="102" cy="80" r="52" fill="black"/>
+        </mask>
+        <mask id="s1-st-outMask">
+          <rect x="0" y="0" width="260" height="160" fill="white"/>
+          <circle cx="102" cy="80" r="52" fill="black"/>
+          <circle cx="158" cy="80" r="52" fill="black"/>
+        </mask>
+      </defs>
+
+      <!-- Outside Region -->
+      <rect x="10" y="8" width="240" height="144" rx="8" fill="${c.active.out ? hi : dim}" fill-opacity="${c.active.out ? hiOp : "1"}" mask="url(#s1-st-outMask)"/>
+
+      <!-- Only A Region -->
+      <circle cx="102" cy="80" r="52" fill="${c.active.a ? hi : dim}" fill-opacity="${c.active.a ? hiOp : "1"}" mask="url(#s1-st-onlyAMask)"/>
+
+      <!-- Only B Region -->
+      <circle cx="158" cy="80" r="52" fill="${c.active.b ? hi : dim}" fill-opacity="${c.active.b ? hiOp : "1"}" mask="url(#s1-st-onlyBMask)"/>
+
+      <!-- Intersection Region -->
+      <g clip-path="url(#s1-st-clipA)">
+        <circle cx="158" cy="80" r="52" fill="${c.active.mid ? hi : dim}" fill-opacity="${c.active.mid ? hiOp : "1"}"/>
+      </g>
+
+      <!-- Borders -->
+      <rect x="10" y="8" width="240" height="144" rx="8" fill="none" stroke="#64748b" stroke-width="1.4"/>
+      <text x="240" y="24" fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="end">Ω (20)</text>
+
+      <circle cx="102" cy="80" r="52" fill="none" stroke="#06b6d4" stroke-width="2"/>
+      <text x="58" y="34" fill="#06b6d4" font-size="10.5" font-weight="bold">A (10)</text>
+
+      <circle cx="158" cy="80" r="52" fill="none" stroke="#a855f7" stroke-width="2"/>
+      <text x="202" y="34" fill="#a855f7" font-size="10.5" font-weight="bold" text-anchor="end">B (9)</text>
+
+      <!-- Region Counts -->
+      <text x="82" y="84" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">6</text>
+      <text x="130" y="84" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">4</text>
+      <text x="178" y="84" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">5</text>
+      <text x="26" y="140" fill="#94a3b8" font-size="10.5" font-weight="bold">5</text>
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => renderVenn(btn.getAttribute("data-op")));
+  });
+
+  renderVenn("inter");
+})();
+</script>
+<div class="block-example">
+<p><strong>Example 1: Sample Space and Event Probability</strong></p>
+<p>Two fair coins are flipped one after the other. Write down the sample space <span class="math inline">\(\Omega\)</span> as a list, list the outcomes matching the event <span class="math inline">\(E\)</span>: <em>“at least one coin lands on Heads”</em>, and calculate its exact probability.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: List the entire sample space</strong><br>
+Write down every ordered pair using <span class="math inline">\(H\)</span> (Heads) and <span class="math inline">\(T\)</span> (Tails): <span class="math display">\[
+\mathbf{\Omega = \big\{(H, H), \; (H, T), \; (T, H), \; (T, T)\big\}} \implies |\Omega| = 4
+\]</span></p>
+<p><strong>Step 2: List the outcomes matching event <span class="math inline">\(E\)</span></strong><br>
+Select all pairs containing at least one <span class="math inline">\(H\)</span>: <span class="math display">\[
+\mathbf{E = \big\{(H, H), \; (H, T), \; (T, H)\big\}} \implies |E| = 3
+\]</span></p>
+<p><strong>Step 3: Calculate the probability fraction</strong><br>
+Because the coins are fair, all 4 outcomes are equally likely: <span class="math display">\[
+\mathbb{P}(E) = \frac{|E|}{|\Omega|} = \mathbf{\frac{3}{4}}
+\]</span></p>
+</div>
+</div>
+</section>
+<section id="the-law-of-complements" class="level3">
+<h3 class="anchored" data-anchor-id="the-law-of-complements">The Law of Complements</h3>
+<p>Calculating the probability of phrases like <em>“at least one element satisfies a condition”</em> can become tedious if you try to list every successful combination. The fastest shortcut in probability is to evaluate the <strong>Complement</strong> (<span class="math inline">\(E'\)</span>) instead:</p>
+<div class="block-theorem">
+<p><strong>The Law of Complements</strong> <span class="math display">\[
+\mathbb{P}(E) + \mathbb{P}(E') = 1 \iff \mathbb{P}(E) = 1 - \mathbb{P}(E')
+\]</span></p>
+<ul>
+<li><strong>Why It Works:</strong> An event and its complement partition the entire sample space (<span class="math inline">\(E \cup E' = \Omega\)</span>) with zero overlap (<span class="math inline">\(E \cap E' = \emptyset\)</span>), so subtracting the probability of the unwanted outcomes from <span class="math inline">\(1\)</span> always yields <span class="math inline">\(\mathbb{P}(E)\)</span>.</li>
+</ul>
+</div>
+<div class="block-example">
+<p><strong>Example 2: Using the Complement Shortcut</strong></p>
+<p>Three fair six-sided dice are rolled at the same time. Calculate the exact probability that the number <span class="math inline">\(6\)</span> appears at least once across the roll.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Find the total number of outcomes in <span class="math inline">\(\Omega\)</span></strong><br>
+Each independent die has <span class="math inline">\(6\)</span> possible outcomes, so by the multiplication rule: <span class="math display">\[
+|\Omega| = 6 \cdot 6 \cdot 6 = 6^3 = \mathbf{216}
+\]</span></p>
+<p><strong>Step 2: Define and evaluate the complement event <span class="math inline">\(E'\)</span></strong><br>
+Let <span class="math inline">\(E\)</span> be <em>“at least one <span class="math inline">\(6\)</span> appears”</em>. Its complement <span class="math inline">\(E'\)</span> is <em>“no <span class="math inline">\(6\)</span> appears anywhere”</em>, restricting each die to the <span class="math inline">\(5\)</span> outcomes <span class="math inline">\(\{1, 2, 3, 4, 5\}\)</span>: <span class="math display">\[
+|E'| = 5 \cdot 5 \cdot 5 = 5^3 = \mathbf{125} \implies \mathbb{P}(E') = \frac{125}{216}
+\]</span></p>
+<p><strong>Step 3: Subtract from <span class="math inline">\(1\)</span> to find <span class="math inline">\(\mathbb{P}(E)\)</span></strong><br>
+<span class="math display">\[
+\mathbb{P}(E) = 1 - \mathbb{P}(E') = 1 - \frac{125}{216} = \frac{216 - 125}{216} = \mathbf{\frac{91}{216}}
+\]</span></p>
+</div>
+</div>
+</section>
+<section id="practice" class="level3">
+<h3 class="anchored" data-anchor-id="practice">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Listing Sample Spaces</strong></p>
+<p>Write down the complete sample space <span class="math inline">\(\Omega\)</span> as a list and state the total number of outcomes <span class="math inline">\(|\Omega|\)</span> for each experiment:</p>
+<ol type="1">
+<li>A standard fair coin is tossed three times in a row.</li>
+<li>An urn holds <span class="math inline">\(3\)</span> balls marked red (<span class="math inline">\(R\)</span>), green (<span class="math inline">\(G\)</span>), and yellow (<span class="math inline">\(Y\)</span>). Two balls are drawn, one after the other, with replacement.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\Omega = \{HHH, \; HHT, \; HTH, \; HTT, \; THH, \; THT, \; TTH, \; TTT\} \implies \mathbf{|\Omega| = 8}\)</span>.</li>
+<li><span class="math inline">\(\Omega = \{(R, R), \; (R, G), \; (R, Y), \; (G, R), \; (G, G), \; (G, Y), \; (Y, R), \; (Y, G), \; (Y, Y)\} \implies \mathbf{|\Omega| = 9}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Set Operations and the Addition Rule</strong></p>
+<p>A standard fair six-sided die is rolled once. Let <span class="math inline">\(A\)</span> be the event <em>“rolling an even number”</em> and <span class="math inline">\(B\)</span> be the event <em>“rolling a number greater than <span class="math inline">\(4\)</span>”</em>:</p>
+<ol type="1">
+<li>List the outcomes for <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, and the intersection <span class="math inline">\(A \cap B\)</span>.</li>
+<li>Calculate <span class="math inline">\(\mathbb{P}(A \cup B)\)</span> using the addition rule <span class="math inline">\(\mathbb{P}(A \cup B) = \mathbb{P}(A) + \mathbb{P}(B) - \mathbb{P}(A \cap B)\)</span>, and explain why subtracting the intersection is necessary.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(A = \{2, 4, 6\}\)</span>, <span class="math inline">\(B = \{5, 6\}\)</span>, and <span class="math inline">\(A \cap B = \mathbf{\{6\}}\)</span>.</li>
+<li><span class="math inline">\(\mathbb{P}(A \cup B) = \dfrac{3}{6} + \dfrac{2}{6} - \dfrac{1}{6} = \dfrac{4}{6} = \mathbf{\dfrac{2}{3}}\)</span>. Subtracting <span class="math inline">\(\mathbb{P}(A \cap B)\)</span> prevents the shared outcome <span class="math inline">\(6\)</span> from being counted twice.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Computing Probabilities via Sample Space Size</strong></p>
+<p>Calculate the exact probability of each event by counting the successful outcomes and the total sample space size:</p>
+<ol type="1">
+<li>Four fair coins are flipped at the same time. Calculate the exact probability that all four land on the same face.</li>
+<li>Two fair six-sided dice are rolled. Find the exact probability that the sum of the numbers showing is exactly <span class="math inline">\(5\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(|\Omega| = 2^4 = 16\)</span>, and <span class="math inline">\(E = \{HHHH, \; TTTT\} \implies |E| = 2 \implies \mathbb{P}(E) = \dfrac{2}{16} = \mathbf{\dfrac{1}{8}}\)</span>.</li>
+<li><span class="math inline">\(|\Omega| = 6^2 = 36\)</span>, and <span class="math inline">\(E = \{(1, 4), \; (2, 3), \; (3, 2), \; (4, 1)\} \implies |E| = 4 \implies \mathbb{P}(E) = \dfrac{4}{36} = \mathbf{\dfrac{1}{9}}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: Applying the Law of Complements</strong></p>
+<p>Use the law of complements (<span class="math inline">\(\mathbb{P}(E) = 1 - \mathbb{P}(E')\)</span>) to calculate each probability without drawing large tree diagrams:</p>
+<ol type="1">
+<li>A fair coin is tossed five times in a row. Identify the complement event <span class="math inline">\(E'\)</span>, find its probability, and calculate the exact probability of obtaining at least one Head.</li>
+<li>A bag contains <span class="math inline">\(6\)</span> red marbles, <span class="math inline">\(4\)</span> blue marbles, and <span class="math inline">\(3\)</span> green marbles. If three marbles are drawn at random at the same time, find the exact probability that at least one red marble is selected.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(E'\)</span>: <em>“all five tosses land on Tails”</em> (<span class="math inline">\(TTTTT\)</span>), with <span class="math inline">\(\mathbb{P}(E') = \left(\dfrac{1}{2}\right)^5 = \dfrac{1}{32} \implies \mathbb{P}(E) = 1 - \dfrac{1}{32} = \mathbf{\dfrac{31}{32}}\)</span>.</li>
+<li>Out of <span class="math inline">\(13\)</span> marbles total, <span class="math inline">\(7\)</span> are non-red (<span class="math inline">\(4\)</span> blue + <span class="math inline">\(3\)</span> green). Thus <span class="math inline">\(\mathbb{P}(E') = \dfrac{\binom{7}{3}}{\binom{13}{3}} = \dfrac{35}{286} \implies \mathbb{P}(E) = 1 - \dfrac{35}{286} = \mathbf{\dfrac{251}{286}}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: Reading Cardinalities and Probabilities from a Venn Diagram</strong></p>
+<p>An experiment takes place within a sample space <span class="math inline">\(\Omega\)</span> containing events <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, with region counts shown on the diagram below:</p>
+<ol type="1">
+<li>Use the diagram to find the total number of outcomes inside the entire sample space <span class="math inline">\(|\Omega|\)</span>, the individual events <span class="math inline">\(|A|\)</span> and <span class="math inline">\(|B|\)</span>, and the intersection <span class="math inline">\(|A \cap B|\)</span>.</li>
+<li>Calculate the exact probabilities <span class="math inline">\(\mathbb{P}(A \cap B)\)</span>, <span class="math inline">\(\mathbb{P}(A \cup B)\)</span>, and the region outside both circles <span class="math inline">\(\mathbb{P}((A \cup B)')\)</span>.</li>
+</ol>
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 10px; letter-spacing: 0.4px; text-align: center;">
+    VENN DIAGRAM OF SAMPLE SPACE Ω WITH REGION COUNTS
+  </div>
+  <svg viewbox="-10 -10 280 175" width="100%" style="max-width: 360px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <clippath id="s1-st-ex5-clipA">
+        <circle cx="102" cy="80" r="52"></circle>
+      </clippath>
+    </defs>
+
+    <!-- Outer Sample Space Rectangle -->
+    <rect x="10" y="8" width="240" height="144" rx="8" fill="rgba(15, 23, 42, 0.7)" stroke="#64748b" stroke-width="1.4"></rect>
+    <text x="240" y="24" fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="end">Ω</text>
+
+    <!-- Subtle Highlight on Intersection -->
+    <g clip-path="url(#s1-st-ex5-clipA)">
+      <circle cx="158" cy="80" r="52" fill="rgba(16, 185, 129, 0.16)"></circle>
+    </g>
+
+    <!-- Event Circles A and B -->
+    <circle cx="102" cy="80" r="52" fill="rgba(6, 182, 212, 0.07)" stroke="#06b6d4" stroke-width="2"></circle>
+    <text x="56" y="34" fill="#06b6d4" font-size="11" font-weight="bold">A</text>
+
+    <circle cx="158" cy="80" r="52" fill="rgba(168, 85, 247, 0.07)" stroke="#a855f7" stroke-width="2"></circle>
+    <text x="204" y="34" fill="#a855f7" font-size="11" font-weight="bold" text-anchor="end">B</text>
+
+    <!-- Region Counts -->
+    <text x="80" y="84" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">15</text>
+    <text x="130" y="84" fill="#10b981" font-size="11" font-weight="bold" text-anchor="middle">8</text>
+    <text x="180" y="84" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">12</text>
+    <text x="26" y="138" fill="#94a3b8" font-size="10.5" font-weight="bold">5</text>
+  </svg>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(|\Omega| = 15 + 8 + 12 + 5 = \mathbf{40}\)</span>, <span class="math inline">\(|A| = 15 + 8 = \mathbf{23}\)</span>, <span class="math inline">\(|B| = 8 + 12 = \mathbf{20}\)</span>, and <span class="math inline">\(|A \cap B| = \mathbf{8}\)</span>.</li>
+<li><span class="math inline">\(\mathbb{P}(A \cap B) = \dfrac{8}{40} = \mathbf{\dfrac{1}{5}}\)</span>, <span class="math inline">\(\mathbb{P}(A \cup B) = \dfrac{15 + 8 + 12}{40} = \dfrac{35}{40} = \mathbf{\dfrac{7}{8}}\)</span>, and <span class="math inline">\(\mathbb{P}((A \cup B)') = \dfrac{5}{40} = \mathbf{\dfrac{1}{8}}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+</section>
+</section>
+<section id="sec-stoch-conditional-landscapes" class="level2">
+<h2 class="anchored" data-anchor-id="sec-stoch-conditional-landscapes">2. Conditional Probability, Venn Diagrams &amp; Two-Way Tables</h2>
+<p>We extend our probability skills by moving from unconditional sample space fractions to restricted conditions. In many real-world scenarios, the probability of an event shifts once new information or constraints are known. To organize and solve these multi-part problems systematically during exams, we structure raw data into <strong>Venn Diagrams</strong> and <strong>Two-Way Tables</strong>, linking overlaps directly to formal conditional equations.</p>
+<section id="the-addition-rule-finding-intersections" class="level3">
+<h3 class="anchored" data-anchor-id="the-addition-rule-finding-intersections">The Addition Rule &amp; Finding Intersections</h3>
+<p>When calculating the probability of a union (<span class="math inline">\(\mathbb{P}(A \cup B)\)</span>, meaning event <span class="math inline">\(A\)</span> <strong>OR</strong> event <span class="math inline">\(B\)</span> occurs), you cannot simply add <span class="math inline">\(\mathbb{P}(A) + \mathbb{P}(B)\)</span>. Because shared outcomes inside the overlap are counted twice, you must subtract the intersection once—and rearranging that rule lets you solve for unknown intersections:</p>
+<div class="block-theorem">
+<p><strong>The General Addition Rule &amp; Intersection Formula</strong></p>
+<ul>
+<li><strong>Addition Rule for Unions:</strong> <span class="math display">\[
+\mathbb{P}(A \cup B) = \mathbb{P}(A) + \mathbb{P}(B) - \mathbb{P}(A \cap B)
+\]</span></li>
+<li><strong>Rearranged Intersection Formula:</strong> <span class="math display">\[
+\mathbb{P}(A \cap B) = \mathbb{P}(A) + \mathbb{P}(B) - \mathbb{P}(A \cup B)
+\]</span></li>
+</ul>
+</div>
+<div class="block-example">
+<p><strong>Example 1: Finding an Unknown Intersection Probability</strong></p>
+<p>A local consumer survey shows that <span class="math inline">\(70\%\)</span> of households subscribe to streaming service <span class="math inline">\(A\)</span> (<span class="math inline">\(\mathbb{P}(A) = 0.70\)</span>) and <span class="math inline">\(50\%\)</span> subscribe to service <span class="math inline">\(B\)</span> (<span class="math inline">\(\mathbb{P}(B) = 0.50\)</span>). If <span class="math inline">\(90\%\)</span> of households subscribe to at least one of these services (<span class="math inline">\(\mathbb{P}(A \cup B) = 0.90\)</span>), calculate the exact probability that a randomly chosen home subscribes to both platforms.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Substitute known probabilities into the rearranged intersection formula</strong><br>
+<span class="math display">\[
+\mathbb{P}(A \cap B) = \mathbb{P}(A) + \mathbb{P}(B) - \mathbb{P}(A \cup B)
+\]</span> <span class="math display">\[
+\mathbb{P}(A \cap B) = 0.70 + 0.50 - 0.90 = 1.20 - 0.90 = \mathbf{0.30}
+\]</span> Exactly <strong><span class="math inline">\(30\%\)</span></strong> of households subscribe to both streaming platforms simultaneously.</p>
+</div>
+</div>
+</section>
+<section id="the-definition-of-conditional-probability" class="level3">
+<h3 class="anchored" data-anchor-id="the-definition-of-conditional-probability">The Definition of Conditional Probability</h3>
+<p>Conditional probability measures the likelihood of an event <span class="math inline">\(A\)</span> occurring <strong>given</strong> the certainty that another event <span class="math inline">\(B\)</span> has already happened. This known condition shrinks our sample space from the entire universe <span class="math inline">\(\Omega\)</span> down exclusively to the outcomes inside <span class="math inline">\(B\)</span>:</p>
+<div class="block-theorem">
+<p><strong>The Conditional Probability Formula</strong></p>
+<p>For any two events <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> with <span class="math inline">\(\mathbb{P}(B) &gt; 0\)</span>, the conditional probability of <span class="math inline">\(A\)</span> given <span class="math inline">\(B\)</span> is: <span class="math display">\[
+\mathbb{P}(A \mid B) = \frac{\mathbb{P}(A \cap B)}{\mathbb{P}(B)} = \frac{|A \cap B|}{|B|}
+\]</span></p>
+</div>
+<div class="block-attention">
+<p><strong>🚨 Common Trap: The Order of Conditions Matters (<span class="math inline">\(\mathbb{P}(A \mid B) \neq \mathbb{P}(B \mid A)\)</span>)</strong></p>
+<p>The vertical bar notation <span class="math inline">\(\mathbb{P}(A \mid B)\)</span> is <strong>not symmetric</strong>. <span class="math inline">\(\mathbb{P}(A \mid B)\)</span> restricts the denominator to the given condition <strong><span class="math inline">\(B\)</span></strong>, whereas <span class="math inline">\(\mathbb{P}(B \mid A)\)</span> restricts the denominator to <strong><span class="math inline">\(A\)</span></strong>. Even though both share the exact same numerator <span class="math inline">\(\mathbb{P}(A \cap B)\)</span>, dividing by different denominators produces completely different probabilities.</p>
+</div>
+<!-- 🔍 INTERACTIVE CONDITIONAL SAMPLE-SPACE NARROWING LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    🔍 INTERACTIVE LAB: HOW GIVEN CONDITIONS SHRINK THE SAMPLE SPACE
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Compare <strong style="color: var(--neon-cyan);">ℙ(A | B)</strong> vs. <strong style="color: #a855f7;">ℙ(B | A)</strong> on a sample space of <strong style="color: var(--neon-amber);">|Ω| = 30</strong> (<strong style="color: var(--neon-cyan);">|A| = 12</strong>, <strong style="color: #a855f7;">|B| = 15</strong>, overlap <strong style="color: var(--neon-green);">|A ∩ B| = 6</strong>) to see why swapping the given condition changes the denominator.
+  </div>
+
+  <!-- Condition Toggle Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px;">
+    <button class="s2-st-btn" data-mode="uncond" style="background: #1e293b; color: #94a3b8; border: 1px solid #64748b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Unconditional: ℙ(A ∩ B)</button>
+    <button class="s2-st-btn" data-mode="AgivenB" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Given B: ℙ(A | B)</button>
+    <button class="s2-st-btn" data-mode="BgivenA" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Given A: ℙ(B | A)</button>
+  </div>
+
+  <!-- Live Readout Badges -->
+  <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 8px; flex-wrap: wrap;">
+    <span id="s2-st-denout" class="readout-badge" style="color: var(--neon-amber);">Denominator: |B| = 15</span>
+    <span id="s2-st-numout" class="readout-badge" style="color: var(--neon-green);">Numerator: |A ∩ B| = 6</span>
+    <span id="s2-st-resout" class="readout-badge" style="color: var(--neon-cyan);">ℙ(A | B) = 6/15 = 0.40</span>
+  </div>
+
+  <!-- Interactive Venn SVG -->
+  <svg id="s2-st-svg" viewbox="-15 -10 290 170" width="100%" style="max-width: 380px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="s2-st-status" style="margin-top: 8px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 2.3em;"></div>
+</div>
+
+<script>
+(function() {
+  const denOut = document.getElementById("s2-st-denout");
+  const numOut = document.getElementById("s2-st-numout");
+  const resOut = document.getElementById("s2-st-resout");
+  const svg = document.getElementById("s2-st-svg");
+  const statusEl = document.getElementById("s2-st-status");
+  const btns = document.querySelectorAll(".s2-st-btn");
+
+  // Only A = 6, A & B = 6, Only B = 9, Neither = 9 => |Omega| = 30
+  const modes = {
+    uncond: {
+      den: "Denominator: |Ω| = 30",
+      num: "Numerator: |A ∩ B| = 6",
+      res: "ℙ(A ∩ B) = 6/30 = 0.20",
+      color: "#94a3b8",
+      focus: "omega",
+      msg: "🌐 No condition given: we compare the 6 shared outcomes against the full universe |Ω| = 30 (20%)."
+    },
+    AgivenB: {
+      den: "Given B: |B| = 15",
+      num: "Overlap: |A ∩ B| = 6",
+      res: "ℙ(A | B) = 6/15 = 0.40",
+      color: "#06b6d4",
+      focus: "B",
+      msg: "✅ Given B occurred: ignore everything outside circle B! Inside B's 15 outcomes, 6 are in A → 6/15 = 40%."
+    },
+    BgivenA: {
+      den: "Given A: |A| = 12",
+      num: "Overlap: |A ∩ B| = 6",
+      res: "ℙ(B | A) = 6/12 = 0.50",
+      color: "#a855f7",
+      focus: "A",
+      msg: "✅ Given A occurred: ignore everything outside circle A! Inside A's 12 outcomes, 6 are in B → 6/12 = 50%."
+    }
+  };
+
+  function renderCond(mKey) {
+    const m = modes[mKey];
+    denOut.textContent = m.den;
+    numOut.textContent = m.num;
+    resOut.style.color = m.color;
+    resOut.textContent = m.res;
+    statusEl.style.color = m.color;
+    statusEl.textContent = m.msg;
+
+    const opOmega = m.focus === "omega" ? "0.8" : "0.22";
+    const opA = m.focus === "B" ? "0.22" : "1";
+    const opB = m.focus === "A" ? "0.22" : "1";
+
+    svg.innerHTML = `
+      <defs>
+        <clipPath id="s2-st-clipA"><circle cx="102" cy="80" r="52"/></clipPath>
+      </defs>
+
+      <!-- Universe Rectangle -->
+      <rect x="10" y="8" width="240" height="140" rx="8" fill="rgba(15, 23, 42, 0.75)" stroke="#64748b" stroke-width="1.3" opacity="${opOmega}"/>
+      <text x="240" y="24" fill="#94a3b8" font-size="10.5" font-weight="bold" text-anchor="end" opacity="${opOmega}">Ω (30)</text>
+
+      <!-- Circle A -->
+      <circle cx="102" cy="80" r="52" fill="rgba(6, 182, 212, ${m.focus === "A" ? "0.22" : "0.07"})" stroke="#06b6d4" stroke-width="${m.focus === "A" ? "2.6" : "1.8"}" opacity="${opA}"/>
+      <text x="58" y="34" fill="#06b6d4" font-size="10.5" font-weight="bold" opacity="${opA}">A (12)</text>
+
+      <!-- Circle B -->
+      <circle cx="158" cy="80" r="52" fill="rgba(168, 85, 247, ${m.focus === "B" ? "0.22" : "0.07"})" stroke="#a855f7" stroke-width="${m.focus === "B" ? "2.6" : "1.8"}" opacity="${opB}"/>
+      <text x="202" y="34" fill="#a855f7" font-size="10.5" font-weight="bold" text-anchor="end" opacity="${opB}">B (15)</text>
+
+      <!-- Intersection Highlight -->
+      <g clip-path="url(#s2-st-clipA)">
+        <circle cx="158" cy="80" r="52" fill="rgba(16, 185, 129, 0.32)"/>
+      </g>
+
+      <!-- Counts -->
+      <text x="80" y="84" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle" opacity="${opA}">6</text>
+      <text x="130" y="84" fill="#10b981" font-size="11.5" font-weight="bold" text-anchor="middle">6</text>
+      <text x="180" y="84" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle" opacity="${opB}">9</text>
+      <text x="26" y="136" fill="#94a3b8" font-size="10.5" font-weight="bold" opacity="${opOmega}">9</text>
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => renderCond(btn.getAttribute("data-mode")));
+  });
+
+  renderCond("AgivenB");
+})();
+</script>
+<div class="block-example">
+<p><strong>Example 2: Conditional Probability from Survey Data</strong></p>
+<p>In a group of <span class="math inline">\(25\)</span> advanced mathematics students, a survey shows that <span class="math inline">\(15\)</span> students use Python (<span class="math inline">\(P\)</span>) and <span class="math inline">\(17\)</span> students use LaTeX (<span class="math inline">\(L\)</span>). Exactly <span class="math inline">\(9\)</span> students use both platforms at the same time, while <span class="math inline">\(2\)</span> students use neither.</p>
+<p>Calculate the exact probability that a randomly selected student uses LaTeX given that they are already known to use Python.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Find the intersection and given-condition probabilities</strong><br>
+Extract the sample space size and the counts for <span class="math inline">\(P\)</span> and <span class="math inline">\(P \cap L\)</span>: <span class="math display">\[
+|\Omega| = 25 \implies \mathbb{P}(P) = \frac{15}{25} = 0.6 \qquad \text{and} \qquad |P \cap L| = 9 \implies \mathbb{P}(P \cap L) = \frac{9}{25} = 0.36
+\]</span></p>
+<p><strong>Step 2: Apply the conditional probability formula</strong><br>
+Treat Python (<span class="math inline">\(P\)</span>) as the restricted condition in the denominator: <span class="math display">\[
+\mathbb{P}(L \mid P) = \frac{\mathbb{P}(L \cap P)}{\mathbb{P}(P)} = \frac{9/25}{15/25} = \frac{9}{15} = \frac{3}{5} = \mathbf{0.6}
+\]</span> There is a <strong><span class="math inline">\(60\%\)</span></strong> probability that a Python-using student also uses LaTeX.</p>
+</div>
+</div>
+</section>
+<section id="organising-data-using-two-way-tables" class="level3">
+<h3 class="anchored" data-anchor-id="organising-data-using-two-way-tables">Organising Data using Two-Way Tables</h3>
+<p>When an experiment tracks two categories with multiple choices, Venn diagrams can quickly become cluttered. For these problems, we organize the counts into a cross-referenced <strong>Two-Way Table</strong>, where the horizontal rows show one characteristic and the vertical columns show the other.</p>
+<div class="block-example">
+<p><strong>Example 3: Balancing and Reading a Two-Way Table</strong></p>
+<p>A scientific conference classifies its <span class="math inline">\(100\)</span> attending delegates across two variables: their research track (Physics, Chemistry, or Computing) and their region (Europe or Asia). The raw data is recorded as follows:</p>
+<ul>
+<li><span class="math inline">\(40\)</span> delegates are from Europe, and <span class="math inline">\(15\)</span> of them specialize in Computing.</li>
+<li><span class="math inline">\(35\)</span> total delegates specialize in Physics, with <span class="math inline">\(20\)</span> from Asia.</li>
+<li><span class="math inline">\(20\)</span> total delegates specialize in Chemistry.</li>
+</ul>
+<p>Complete the Two-Way Table, and find the exact probability that a randomly chosen Asian delegate specializes in Computing.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Construct and balance the Two-Way Table</strong><br>
+Enter the given counts and subtract across rows and columns against the grand total of <span class="math inline">\(100\)</span> delegates:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Region</th>
+<th style="text-align: center;">Physics</th>
+<th style="text-align: center;">Chemistry</th>
+<th style="text-align: center;">Computing</th>
+<th style="text-align: center;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Europe</strong></td>
+<td style="text-align: center;"><span class="math inline">\(15\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(15\)</span></td>
+<td style="text-align: center;"><strong><span class="math inline">\(40\)</span></strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Asia</strong></td>
+<td style="text-align: center;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(30\)</span></td>
+<td style="text-align: center;"><strong><span class="math inline">\(60\)</span></strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Total</strong></td>
+<td style="text-align: center;"><strong><span class="math inline">\(35\)</span></strong></td>
+<td style="text-align: center;"><strong><span class="math inline">\(20\)</span></strong></td>
+<td style="text-align: center;"><strong><span class="math inline">\(45\)</span></strong></td>
+<td style="text-align: center;"><strong><span class="math inline">\(100\)</span></strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 2: Restrict the sample space to the given condition</strong><br>
+The question asks for the probability <em>given</em> that the delegate is from Asia, narrowing our denominator to: <span class="math display">\[
+|\text{Asia}| = 60
+\]</span></p>
+<p><strong>Step 3: Calculate the conditional probability</strong><br>
+Divide the shared cell <span class="math inline">\(|\text{Computing} \cap \text{Asia}| = 30\)</span> by the restricted row total: <span class="math display">\[
+\mathbb{P}(\text{Computing} \mid \text{Asia}) = \frac{|\text{Computing} \cap \text{Asia}|}{|\text{Asia}|} = \frac{30}{60} = \mathbf{0.5}
+\]</span></p>
+</div>
+</div>
+</section>
+<section id="practice-1" class="level3">
+<h3 class="anchored" data-anchor-id="practice-1">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Using the Addition Rule &amp; Conditional Formula</strong></p>
+<p>Use the intersection formula <span class="math inline">\(\mathbb{P}(A \cap B) = \mathbb{P}(A) + \mathbb{P}(B) - \mathbb{P}(A \cup B)\)</span> and conditional probability rules to solve each problem:</p>
+<ol type="1">
+<li>Given <span class="math inline">\(\mathbb{P}(A) = 0.55\)</span>, <span class="math inline">\(\mathbb{P}(B) = 0.40\)</span>, and <span class="math inline">\(\mathbb{P}(A \cup B) = 0.75\)</span>, calculate the exact intersection <span class="math inline">\(\mathbb{P}(A \cap B)\)</span> and the conditional probability <span class="math inline">\(\mathbb{P}(B \mid A)\)</span>.</li>
+<li>Given <span class="math inline">\(\mathbb{P}(X) = 0.60\)</span>, <span class="math inline">\(\mathbb{P}(Y \mid X) = 0.50\)</span>, and <span class="math inline">\(\mathbb{P}(X \cup Y) = 0.80\)</span>, calculate the shared intersection <span class="math inline">\(\mathbb{P}(X \cap Y)\)</span> first, and then find <span class="math inline">\(\mathbb{P}(Y)\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\mathbb{P}(A \cap B) = 0.55 + 0.40 - 0.75 = \mathbf{0.20}\)</span>, and <span class="math inline">\(\mathbb{P}(B \mid A) = \dfrac{0.20}{0.55} = \mathbf{\dfrac{4}{11}}\)</span> (<span class="math inline">\(\approx 0.364\)</span>).</li>
+<li><span class="math inline">\(\mathbb{P}(X \cap Y) = \mathbb{P}(Y \mid X) \cdot \mathbb{P}(X) = 0.50 \times 0.60 = \mathbf{0.30}\)</span>, so <span class="math inline">\(\mathbb{P}(Y) = \mathbb{P}(X \cup Y) + \mathbb{P}(X \cap Y) - \mathbb{P}(X) = 0.80 + 0.30 - 0.60 = \mathbf{0.50}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Triple-Set Venn Diagram &amp; Inclusion–Exclusion</strong></p>
+<p>A group of <span class="math inline">\(40\)</span> students is tracked across their enrolment in three science subjects: Physics (<span class="math inline">\(P\)</span>), Chemistry (<span class="math inline">\(C\)</span>), and Biology (<span class="math inline">\(B\)</span>). A registration check reveals the following data:</p>
+<ul>
+<li>Every student in the group is enrolled in at least one subject (<span class="math inline">\(|P \cup C \cup B| = 40\)</span>).</li>
+<li>Total enrolments: <span class="math inline">\(|P| = 24\)</span>, <span class="math inline">\(|C| = 19\)</span>, and <span class="math inline">\(|B| = 22\)</span>.</li>
+<li>Pairwise intersections: <span class="math inline">\(|P \cap C| = 11\)</span>, <span class="math inline">\(|P \cap B| = 9\)</span>, and <span class="math inline">\(|C \cap B| = 8\)</span>.</li>
+</ul>
+<ol type="1">
+<li>Let <span class="math inline">\(x = |P \cap C \cap B|\)</span> represent the unknown number of students taking all three subjects. Write down the triple-set inclusion–exclusion formula for <span class="math inline">\(|P \cup C \cup B|\)</span>.</li>
+<li>Substitute your known values into the equation and solve for <span class="math inline">\(x\)</span>.</li>
+<li>Determine the exact count for all <span class="math inline">\(7\)</span> individual regions of the <span class="math inline">\(3\)</span>-circle Venn diagram.</li>
+<li>Calculate the conditional probability that a randomly chosen student is taking Biology, given that they are already enrolled in Chemistry.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(|P \cup C \cup B| = |P| + |C| + |B| - |P \cap C| - |P \cap B| - |C \cap B| + |P \cap C \cap B|\)</span>.</li>
+<li><span class="math inline">\(40 = 24 + 19 + 22 - 11 - 9 - 8 + x \implies 40 = 37 + x \implies \mathbf{x = 3}\)</span>.</li>
+<li><strong>Center (<span class="math inline">\(P \cap C \cap B\)</span>):</strong> <span class="math inline">\(3\)</span>; <strong>Pairwise only:</strong> <span class="math inline">\(P \cap C \text{ only} = 8\)</span>, <span class="math inline">\(P \cap B \text{ only} = 6\)</span>, <span class="math inline">\(C \cap B \text{ only} = 5\)</span>; <strong>Single subject only:</strong> <span class="math inline">\(P \text{ only} = 7\)</span>, <span class="math inline">\(C \text{ only} = 3\)</span>, <span class="math inline">\(B \text{ only} = 8\)</span> <em>(sum <span class="math inline">\(= 3 + 8 + 6 + 5 + 7 + 3 + 8 = 40\)</span>)</em>.</li>
+<li><span class="math inline">\(\mathbb{P}(B \mid C) = \dfrac{|B \cap C|}{|C|} = \mathbf{\dfrac{8}{19}}\)</span> (<span class="math inline">\(\approx 0.421\)</span>).</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Balancing a Wildlife Two-Way Table</strong></p>
+<p>A wildlife station tracks a total of <span class="math inline">\(50\)</span> woodland mammals classified by two variables: their species (Deer, Fox, or Badger) and their health classification (Healthy or Under Observation). Complete the following table and calculate the requested conditional probabilities:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Species</th>
+<th style="text-align: center;">Healthy</th>
+<th style="text-align: center;">Under Observation</th>
+<th style="text-align: center;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Deer</strong></td>
+<td style="text-align: center;"><span class="math inline">\(18\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: center;"><em>?</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Fox</strong></td>
+<td style="text-align: center;"><em>?</em></td>
+<td style="text-align: center;"><span class="math inline">\(6\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(15\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Badger</strong></td>
+<td style="text-align: center;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: center;"><em>?</em></td>
+<td style="text-align: center;"><em>?</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Total</strong></td>
+<td style="text-align: center;"><em>?</em></td>
+<td style="text-align: center;"><span class="math inline">\(13\)</span></td>
+<td style="text-align: center;"><strong><span class="math inline">\(50\)</span></strong></td>
+</tr>
+</tbody>
+</table>
+<ol type="1">
+<li>Fill in the missing numbers by balancing the row and column totals against the grand total of <span class="math inline">\(50\)</span>.</li>
+<li>Find the probability that a mammal chosen at random is a Badger, given that it is currently under observation.</li>
+<li>Find the probability that a mammal chosen at random is healthy, given that it is either a Deer or a Fox.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><strong>Completed Table:</strong> Deer Total <span class="math inline">\(= \mathbf{22}\)</span>; Fox Healthy <span class="math inline">\(= \mathbf{9}\)</span>; Badger Under Observation <span class="math inline">\(= 13 - (4 + 6) = \mathbf{3}\)</span>; Badger Total <span class="math inline">\(= 10 + 3 = \mathbf{13}\)</span>; Healthy Total <span class="math inline">\(= 18 + 9 + 10 = \mathbf{37}\)</span>.</li>
+<li><span class="math inline">\(\mathbb{P}(\text{Badger} \mid \text{Under Observation}) = \mathbf{\dfrac{3}{13}}\)</span> (<span class="math inline">\(\approx 0.231\)</span>).</li>
+<li>Out of <span class="math inline">\(22 + 15 = 37\)</span> Deer and Foxes total, <span class="math inline">\(18 + 9 = 27\)</span> are healthy <span class="math inline">\(\implies \mathbb{P}(\text{Healthy} \mid \text{Deer or Fox}) = \mathbf{\dfrac{27}{37}}\)</span> (<span class="math inline">\(\approx 0.730\)</span>).</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: [Advanced Challenge] Language School Overlap</strong></p>
+<p>In a group of <span class="math inline">\(30\)</span> language school applicants, <span class="math inline">\(18\)</span> choose to study French (<span class="math inline">\(F\)</span>), <span class="math inline">\(15\)</span> choose to study German (<span class="math inline">\(G\)</span>), and <span class="math inline">\(4\)</span> study neither subject. Find the exact probability that a randomly selected applicant:</p>
+<ol type="1">
+<li>Studies both French and German.</li>
+<li>Studies German, given that they already study French.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li>Since <span class="math inline">\(4\)</span> study neither, <span class="math inline">\(|F \cup G| = 30 - 4 = 26\)</span>. Thus <span class="math inline">\(|F \cap G| = 18 + 15 - 26 = 7 \implies \mathbb{P}(F \cap G) = \mathbf{\dfrac{7}{30}}\)</span>.</li>
+<li><span class="math inline">\(\mathbb{P}(G \mid F) = \dfrac{|F \cap G|}{|F|} = \dfrac{7}{18} \implies \mathbf{\dfrac{7}{18}}\)</span> (<span class="math inline">\(\approx 0.389\)</span>).</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: Testing Condition Symmetry in an Animal Shelter</strong></p>
+<p>An animal shelter classifies its recently adopted pets across two variables—species type and age group—in the table below:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Species</th>
+<th style="text-align: center;">Young</th>
+<th style="text-align: center;">Adult</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Dog</strong></td>
+<td style="text-align: center;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Cat</strong></td>
+<td style="text-align: center;"><span class="math inline">\(7\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Rabbit</strong></td>
+<td style="text-align: center;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3\)</span></td>
+</tr>
+</tbody>
+</table>
+<ol type="1">
+<li>Calculate the conditional probability that a randomly chosen adopted pet is <strong>Young</strong>, given that it is known to be a <strong>Rabbit</strong>: <span class="math inline">\(\mathbb{P}(\text{Young} \mid \text{Rabbit})\)</span>.</li>
+<li>Calculate the conditional probability that an adopted pet is a <strong>Rabbit</strong>, given that it belongs to the <strong>Young</strong> age group: <span class="math inline">\(\mathbb{P}(\text{Rabbit} \mid \text{Young})\)</span>. Compare this result with part (a) to explain why the order of conditions matters.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li>Total Rabbits <span class="math inline">\(= 2 + 3 = 5\)</span>, of which <span class="math inline">\(2\)</span> are Young <span class="math inline">\(\implies \mathbb{P}(\text{Young} \mid \text{Rabbit}) = \mathbf{\dfrac{2}{5}} = \mathbf{0.40}\)</span>.</li>
+<li>Total Young pets <span class="math inline">\(= 5 + 7 + 2 = 14\)</span>, of which <span class="math inline">\(2\)</span> are Rabbits <span class="math inline">\(\implies \mathbb{P}(\text{Rabbit} \mid \text{Young}) = \dfrac{2}{14} = \mathbf{\dfrac{1}{7}}\)</span> (<span class="math inline">\(\approx 0.143\)</span>). Although both share the exact same numerator (<span class="math inline">\(2\)</span> young rabbits), changing the given condition changes the denominator (<span class="math inline">\(5\)</span> rabbits vs.&nbsp;<span class="math inline">\(14\)</span> young pets), proving <span class="math inline">\(\mathbb{P}(A \mid B) \neq \mathbb{P}(B \mid A)\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+</section>
+</section>
+<section id="sec-stoch-tree-diagrams" class="level2">
+<h2 class="anchored" data-anchor-id="sec-stoch-tree-diagrams">3. Tree Diagrams &amp; The Law of Total Probability</h2>
+<p>We extend our work with conditional probability by modeling multi-stage random experiments. When an experiment unfolds across several sequential steps, listing every outcome manually becomes error-prone. To organize these branching paths clearly, we draw chronological <strong>Tree Diagrams</strong> from left to right. By labeling each branch with its step probability, we turn complex multi-stage problems into straightforward multiplication and addition.</p>
+<section id="calculating-probabilities-along-tree-branches" class="level3">
+<h3 class="anchored" data-anchor-id="calculating-probabilities-along-tree-branches">Calculating Probabilities along Tree Branches</h3>
+<p>A tree diagram reads chronologically from left to right. Each node splits into mutually exclusive branches whose probabilities <strong>must always sum to <span class="math inline">\(1\)</span></strong>:</p>
+<div class="block-theorem">
+<p><strong>Rules for Tree Diagram Calculations</strong></p>
+<ol type="1">
+<li><strong>The Multiplication Rule (Along a Branch):</strong> To find the probability of a single combined path (an intersection), multiply the probabilities along that path from left to right: <span class="math display">\[
+\mathbb{P}(A \cap B) = \mathbb{P}(A) \cdot \mathbb{P}(B \mid A)
+\]</span></li>
+<li><strong>The Law of Total Probability (Across Multiple Branches):</strong> To find the total probability of an outcome appearing at the end of multiple separate paths, compute each path’s product and <strong>add</strong> those products together: <span class="math display">\[
+\mathbb{P}(B) = \mathbb{P}(A \cap B) + \mathbb{P}(A' \cap B) = \mathbb{P}(A)\cdot\mathbb{P}(B \mid A) + \mathbb{P}(A')\cdot\mathbb{P}(B \mid A')
+\]</span></li>
+</ol>
+</div>
+<div class="block-attention">
+<p><strong>🚨 Common Trap: With Replacement vs.&nbsp;Without Replacement</strong></p>
+<p>Always check whether selected items are returned before the next draw:</p>
+<ul>
+<li><strong>With Replacement:</strong> The bag resets after each draw—denominators and numerators stay <strong>constant</strong> at every stage.</li>
+<li><strong>Without Replacement:</strong> One item is removed—the denominator <strong>drops by <span class="math inline">\(1\)</span></strong> on the second draw, and the numerator drops by <span class="math inline">\(1\)</span> along the branch matching the first item drawn.</li>
+</ul>
+</div>
+<!-- 🌳 INTERACTIVE TREE DIAGRAM & REPLACEMENT LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    🌳 INTERACTIVE LAB: WITH VS. WITHOUT REPLACEMENT TREE
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    A pouch holds <strong style="color: var(--neon-amber);">3 Gold (G)</strong> and <strong style="color: var(--neon-cyan);">2 Silver (S)</strong> tokens. Switch between <strong style="color: var(--neon-green);">With Replacement</strong> and <strong style="color: #a855f7;">Without Replacement</strong> to watch how the second-stage fractions and total <strong style="color: var(--neon-amber);">ℙ(2nd is G)</strong> shift.
+  </div>
+
+  <!-- Mode Toggle Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px;">
+    <button class="s3-st-btn" data-rep="with" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">With Replacement (Reset)</button>
+    <button class="s3-st-btn" data-rep="without" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Without Replacement (Drops by 1)</button>
+  </div>
+
+  <!-- Live Readout Badges -->
+  <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 8px; flex-wrap: wrap;">
+    <span id="s3-st-ggout" class="readout-badge" style="color: var(--neon-amber);">ℙ(G ∩ G) = 6/20</span>
+    <span id="s3-st-sgout" class="readout-badge" style="color: var(--neon-cyan);">ℙ(S ∩ G) = 6/20</span>
+    <span id="s3-st-totout" class="readout-badge" style="color: #a855f7;">Total ℙ(2nd G) = 12/20 = 3/5</span>
+  </div>
+
+  <!-- Interactive Tree SVG -->
+  <svg id="s3-st-svg" viewbox="-10 -5 360 185" width="100%" style="max-width: 470px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="s3-st-status" style="margin-top: 8px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 2.3em;"></div>
+</div>
+
+<script>
+(function() {
+  const ggOut = document.getElementById("s3-st-ggout");
+  const sgOut = document.getElementById("s3-st-sgout");
+  const totOut = document.getElementById("s3-st-totout");
+  const svg = document.getElementById("s3-st-svg");
+  const statusEl = document.getElementById("s3-st-status");
+  const btns = document.querySelectorAll(".s3-st-btn");
+
+  const data = {
+    with: {
+      col: "#10b981",
+      b1: ["3/5", "2/5"],
+      b2: ["3/5", "2/5", "3/5", "2/5"],
+      paths: ["9/25", "6/25", "6/25", "4/25"],
+      gg: "ℙ(G ∩ G) = 9/25",
+      sg: "ℙ(S ∩ G) = 6/25",
+      tot: "Total ℙ(2nd G) = 15/25 = 3/5",
+      msg: "✅ With replacement: all second-stage denominators stay 5, and Total ℙ(2nd is G) = 9/25 + 6/25 = 15/25 = 3/5."
+    },
+    without: {
+      col: "#a855f7",
+      b1: ["3/5", "2/5"],
+      b2: ["2/4", "2/4", "3/4", "1/4"],
+      paths: ["6/20", "6/20", "6/20", "2/20"],
+      gg: "ℙ(G ∩ G) = 6/20",
+      sg: "ℙ(S ∩ G) = 6/20",
+      tot: "Total ℙ(2nd G) = 12/20 = 3/5",
+      msg: "✅ Without replacement: denominators drop from 5 to 4! Notice Total ℙ(2nd is G) = 6/20 + 6/20 = 12/20 = 3/5 (symmetry!)."
+    }
+  };
+
+  function renderTree(mode) {
+    const d = data[mode];
+    ggOut.textContent = d.gg;
+    sgOut.textContent = d.sg;
+    totOut.style.color = d.col;
+    totOut.textContent = d.tot;
+    statusEl.style.color = d.col;
+    statusEl.textContent = d.msg;
+
+    svg.innerHTML = `
+      <!-- Root to Stage 1 -->
+      <line x1="14" y1="90" x2="105" y2="48" stroke="#f59e0b" stroke-width="1.8"/>
+      <text x="56" y="61" fill="#f59e0b" font-size="9.5" font-weight="bold" text-anchor="middle">${d.b1[0]}</text>
+
+      <line x1="14" y1="90" x2="105" y2="132" stroke="#06b6d4" stroke-width="1.8"/>
+      <text x="56" y="125" fill="#06b6d4" font-size="9.5" font-weight="bold" text-anchor="middle">${d.b1[1]}</text>
+
+      <!-- Stage 1 Nodes -->
+      <circle cx="14" cy="90" r="3.5" fill="#94a3b8"/>
+      <text x="114" y="51" fill="#f59e0b" font-size="10.5" font-weight="bold">G</text>
+      <text x="114" y="135" fill="#06b6d4" font-size="10.5" font-weight="bold">S</text>
+
+      <!-- Stage 1 to Stage 2 (Top G) -->
+      <line x1="128" y1="48" x2="215" y2="24" stroke="#f59e0b" stroke-width="1.7"/>
+      <text x="170" y="29" fill="${d.col}" font-size="9.5" font-weight="bold" text-anchor="middle">${d.b2[0]}</text>
+
+      <line x1="128" y1="48" x2="215" y2="70" stroke="#06b6d4" stroke-width="1.7"/>
+      <text x="170" y="69" fill="${d.col}" font-size="9.5" font-weight="bold" text-anchor="middle">${d.b2[1]}</text>
+
+      <!-- Stage 1 to Stage 2 (Bottom S) -->
+      <line x1="128" y1="132" x2="215" y2="110" stroke="#f59e0b" stroke-width="1.7"/>
+      <text x="170" y="114" fill="${d.col}" font-size="9.5" font-weight="bold" text-anchor="middle">${d.b2[2]}</text>
+
+      <line x1="128" y1="132" x2="215" y2="156" stroke="#06b6d4" stroke-width="1.7"/>
+      <text x="170" y="155" fill="${d.col}" font-size="9.5" font-weight="bold" text-anchor="middle">${d.b2[3]}</text>
+
+      <!-- Leaves & Path Products -->
+      <text x="223" y="27" fill="#f59e0b" font-size="9.5" font-weight="bold">G → ℙ(G∩G) = ${d.paths[0]}</text>
+      <text x="223" y="73" fill="#94a3b8" font-size="9.5" font-weight="bold">S → ℙ(G∩S) = ${d.paths[1]}</text>
+      <text x="223" y="113" fill="#f59e0b" font-size="9.5" font-weight="bold">G → ℙ(S∩G) = ${d.paths[2]}</text>
+      <text x="223" y="159" fill="#94a3b8" font-size="9.5" font-weight="bold">S → ℙ(S∩S) = ${d.paths[3]}</text>
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => renderTree(btn.getAttribute("data-rep")));
+  });
+
+  renderTree("without");
+})();
+</script>
+<div class="block-example">
+<p><strong>Example 1: Drawing Without Replacement</strong></p>
+<p>An urn contains <span class="math inline">\(6\)</span> red marbles and <span class="math inline">\(4\)</span> blue marbles. Two marbles are drawn one after the other at random from the urn without replacement:</p>
+<ol type="a">
+<li>Construct a complete tree diagram for this experiment.</li>
+<li>Calculate the exact probability that both drawn marbles are red.</li>
+<li>Calculate the total probability that exactly one marble of each colour is selected.</li>
+</ol>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Part (a): Construct the Tree Diagram</strong><br>
+At the first draw, there are <span class="math inline">\(10\)</span> marbles total. Because there is no replacement, the denominator drops to <span class="math inline">\(9\)</span> on the second draw, and the numerator drops by <span class="math inline">\(1\)</span> for whichever colour was taken first:</p>
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px; text-align: center;">
+    TWO-STAGE TREE DIAGRAM WITHOUT REPLACEMENT (6 RED, 4 BLUE)
+  </div>
+  <svg viewbox="-10 -5 365 185" width="100%" style="max-width: 470px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;">
+    <!-- Root to Stage 1 -->
+    <line x1="14" y1="90" x2="105" y2="48" stroke="#ef4444" stroke-width="1.8"></line>
+    <text x="56" y="61" fill="#ef4444" font-size="9.5" font-weight="bold" text-anchor="middle">6/10</text>
+
+    <line x1="14" y1="90" x2="105" y2="132" stroke="#06b6d4" stroke-width="1.8"></line>
+    <text x="56" y="125" fill="#06b6d4" font-size="9.5" font-weight="bold" text-anchor="middle">4/10</text>
+
+    <!-- Stage 1 Nodes -->
+    <circle cx="14" cy="90" r="3.5" fill="#94a3b8"></circle>
+    <text x="114" y="51" fill="#ef4444" font-size="10.5" font-weight="bold">R</text>
+    <text x="114" y="135" fill="#06b6d4" font-size="10.5" font-weight="bold">B</text>
+
+    <!-- Stage 1 to Stage 2 (Top R) -->
+    <line x1="128" y1="48" x2="215" y2="24" stroke="#ef4444" stroke-width="1.7"></line>
+    <text x="170" y="29" fill="#ef4444" font-size="9.5" font-weight="bold" text-anchor="middle">5/9</text>
+
+    <line x1="128" y1="48" x2="215" y2="70" stroke="#06b6d4" stroke-width="1.7"></line>
+    <text x="170" y="69" fill="#06b6d4" font-size="9.5" font-weight="bold" text-anchor="middle">4/9</text>
+
+    <!-- Stage 1 to Stage 2 (Bottom B) -->
+    <line x1="128" y1="132" x2="215" y2="110" stroke="#ef4444" stroke-width="1.7"></line>
+    <text x="170" y="114" fill="#ef4444" font-size="9.5" font-weight="bold" text-anchor="middle">6/9</text>
+
+    <line x1="128" y1="132" x2="215" y2="156" stroke="#06b6d4" stroke-width="1.7"></line>
+    <text x="170" y="155" fill="#06b6d4" font-size="9.5" font-weight="bold" text-anchor="middle">3/9</text>
+
+    <!-- Leaves & Path Products -->
+    <text x="223" y="27" fill="#ef4444" font-size="9.5" font-weight="bold">R → ℙ(R ∩ R) = 30/90</text>
+    <text x="223" y="73" fill="#10b981" font-size="9.5" font-weight="bold">B → ℙ(R ∩ B) = 24/90</text>
+    <text x="223" y="113" fill="#10b981" font-size="9.5" font-weight="bold">R → ℙ(B ∩ R) = 24/90</text>
+    <text x="223" y="159" fill="#06b6d4" font-size="9.5" font-weight="bold">B → ℙ(B ∩ B) = 12/90</text>
+  </svg>
+</div>
+<p><strong>Part (b): Calculate the Double Red Path Intersection</strong><br>
+Multiply the probabilities along the top branch sequence (<span class="math inline">\(R \rightarrow R\)</span>): <span class="math display">\[
+\mathbb{P}(R \cap R) = \mathbb{P}(R) \cdot \mathbb{P}(R \mid R) = \frac{6}{10} \cdot \frac{5}{9} = \frac{30}{90} = \mathbf{\frac{1}{3}}
+\]</span></p>
+<p><strong>Part (c): Apply the Law of Total Probability for Mixed Colours</strong><br>
+The event <em>“exactly one marble of each colour”</em> occurs along two separate paths: <span class="math inline">\((R \cap B)\)</span> or <span class="math inline">\((B \cap R)\)</span>. Add their individual path products: <span class="math display">\[
+\mathbb{P}(\text{Mixed}) = \mathbb{P}(R \cap B) + \mathbb{P}(B \cap R) = \left(\frac{6}{10} \cdot \frac{4}{9}\right) + \left(\frac{4}{10} \cdot \frac{6}{9}\right) = \frac{24}{90} + \frac{24}{90} = \frac{48}{90} = \mathbf{\frac{8}{15}}
+\]</span></p>
+</div>
+</div>
+</section>
+<section id="practice-2" class="level3">
+<h3 class="anchored" data-anchor-id="practice-2">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Independent Coin Tosses Tree</strong></p>
+<p>A fair coin is tossed three times in a row. Because the tosses are completely independent, the branch probabilities remain constant at every stage:</p>
+<ol type="1">
+<li>Construct a complete three-step tree diagram showing all <span class="math inline">\(8\)</span> individual outcomes of the sample space <span class="math inline">\(\Omega\)</span>.</li>
+<li>Calculate the exact probability of obtaining the specific sequence <span class="math inline">\(\text{Heads} \rightarrow \text{Tails} \rightarrow \text{Heads}\)</span>.</li>
+<li>Use the Law of Total Probability to find the total probability of obtaining <strong>exactly two Heads</strong> across the experiment.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li>Each branch has probability <span class="math inline">\(\frac{1}{2}\)</span>, leading to <span class="math inline">\(8\)</span> equally likely paths of probability <span class="math inline">\(\left(\frac{1}{2}\right)^3 = \frac{1}{8}\)</span>: <span class="math inline">\(\{HHH, HHT, HTH, HTT, THH, THT, TTH, TTT\}\)</span>.</li>
+<li><span class="math inline">\(\mathbb{P}(H \cap T \cap H) = \frac{1}{2} \cdot \frac{1}{2} \cdot \frac{1}{2} = \mathbf{\dfrac{1}{8}}\)</span>.</li>
+<li>Three paths contain exactly two Heads (<span class="math inline">\(HHT, \; HTH, \; THH\)</span>), so <span class="math inline">\(\mathbb{P}(\text{2 Heads}) = \frac{1}{8} + \frac{1}{8} + \frac{1}{8} = \mathbf{\dfrac{3}{8}}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Drawing Marbles Without Replacement</strong></p>
+<p>An urn contains <span class="math inline">\(5\)</span> green marbles and <span class="math inline">\(3\)</span> purple marbles. Two marbles are drawn one after the other at random without replacement:</p>
+<ol type="1">
+<li>Calculate the exact probability that both drawn marbles are green.</li>
+<li>Calculate the exact probability that both drawn marbles are purple.</li>
+<li>Find the total probability that the second marble drawn is green.</li>
+<li>Find the total probability that the two marbles are different colours.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\mathbb{P}(G \cap G) = \dfrac{5}{8} \cdot \dfrac{4}{7} = \dfrac{20}{56} = \mathbf{\dfrac{5}{14}}\)</span>.</li>
+<li><span class="math inline">\(\mathbb{P}(P \cap P) = \dfrac{3}{8} \cdot \dfrac{2}{7} = \dfrac{6}{56} = \mathbf{\dfrac{3}{28}}\)</span>.</li>
+<li><span class="math inline">\(\mathbb{P}(\text{2nd } G) = \mathbb{P}(G \cap G) + \mathbb{P}(P \cap G) = \dfrac{20}{56} + \left(\dfrac{3}{8} \cdot \dfrac{5}{7}\right) = \dfrac{35}{56} = \mathbf{\dfrac{5}{8}}\)</span>.</li>
+<li><span class="math inline">\(\mathbb{P}(\text{Different}) = \mathbb{P}(G \cap P) + \mathbb{P}(P \cap G) = \dfrac{15}{56} + \dfrac{15}{56} = \dfrac{30}{56} = \mathbf{\dfrac{15}{28}}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Factory Quality Control Tree</strong></p>
+<p>A factory uses two assembly lines to produce microchips: Line <span class="math inline">\(A\)</span> handles <span class="math inline">\(60\%\)</span> of total production, while Line <span class="math inline">\(B\)</span> processes the remaining <span class="math inline">\(40\%\)</span>. Quality control records show that <span class="math inline">\(3\%\)</span> of chips from Line <span class="math inline">\(A\)</span> are defective, while <span class="math inline">\(5\%\)</span> of chips from Line <span class="math inline">\(B\)</span> are defective:</p>
+<ol type="1">
+<li>Sketch a two-step tree diagram representing this process, treating the choice of assembly line as the first step and the defect status (<span class="math inline">\(D\)</span> vs.&nbsp;<span class="math inline">\(D'\)</span>) as the second step.</li>
+<li>Apply the Law of Total Probability to calculate the exact total probability that a randomly selected microchip from the warehouse is defective.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><strong>Stage 1:</strong> <span class="math inline">\(\mathbb{P}(A) = 0.60, \; \mathbb{P}(B) = 0.40\)</span>; <strong>Stage 2:</strong> <span class="math inline">\(\mathbb{P}(D \mid A) = 0.03, \; \mathbb{P}(D' \mid A) = 0.97\)</span> and <span class="math inline">\(\mathbb{P}(D \mid B) = 0.05, \; \mathbb{P}(D' \mid B) = 0.95\)</span>.</li>
+<li><span class="math inline">\(\mathbb{P}(D) = \mathbb{P}(A \cap D) + \mathbb{P}(B \cap D) = (0.60 \times 0.03) + (0.40 \times 0.05) = 0.018 + 0.020 = \mathbf{0.038}\)</span> (<span class="math inline">\(3.8\%\)</span>).</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: Weather-Dependent Flight Delays</strong></p>
+<p>A local airline reports that on any given day, the probability of a heavy storm hitting the airport is <span class="math inline">\(0.20\)</span>. If a storm occurs, the probability of a flight delay is <span class="math inline">\(0.75\)</span>. If the weather remains clear, the probability of a flight delay drops to <span class="math inline">\(0.10\)</span>:</p>
+<ol type="1">
+<li>State the probability that a flight is delayed given that the day is stormy.</li>
+<li>Find the total probability that a flight experiences a delay on a randomly chosen day.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li>Read directly from the problem statement: <span class="math inline">\(\mathbb{P}(\text{Delay} \mid \text{Storm}) = \mathbf{0.75}\)</span>.</li>
+<li>Since <span class="math inline">\(\mathbb{P}(\text{Clear}) = 1 - 0.20 = 0.80\)</span>, <span class="math inline">\(\mathbb{P}(\text{Delay}) = (0.20 \times 0.75) + (0.80 \times 0.10) = 0.15 + 0.08 = \mathbf{0.23}\)</span> (<span class="math inline">\(23\%\)</span>).</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: [Advanced Challenge] Two-Urn Selection Tree</strong></p>
+<p>An experiment first selects an urn at random and then draws a ball, as modeled by the tree diagram below:</p>
+<ol type="1">
+<li>Multiply along the relevant branches and apply the Law of Total Probability to find the exact total probability of selecting a white ball (<span class="math inline">\(\mathbb{P}(W)\)</span>).</li>
+<li>Use the Law of Complements to deduce the total probability of selecting a black ball (<span class="math inline">\(\mathbb{P}(B)\)</span>), and verify your answer by summing the remaining two paths.</li>
+</ol>
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px; text-align: center;">
+    TWO-URN PROBABILITY TREE DIAGRAM
+  </div>
+  <svg viewbox="-10 -5 290 185" width="100%" style="max-width: 390px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;">
+    <!-- Root to Stage 1 -->
+    <line x1="14" y1="90" x2="105" y2="48" stroke="#06b6d4" stroke-width="1.8"></line>
+    <text x="56" y="61" fill="#06b6d4" font-size="9.5" font-weight="bold" text-anchor="middle">2/3</text>
+
+    <line x1="14" y1="90" x2="105" y2="132" stroke="#a855f7" stroke-width="1.8"></line>
+    <text x="56" y="125" fill="#a855f7" font-size="9.5" font-weight="bold" text-anchor="middle">1/3</text>
+
+    <!-- Stage 1 Nodes -->
+    <circle cx="14" cy="90" r="3.5" fill="#94a3b8"></circle>
+    <text x="112" y="51" fill="#06b6d4" font-size="10" font-weight="bold">Urn 1</text>
+    <text x="112" y="135" fill="#a855f7" font-size="10" font-weight="bold">Urn 2</text>
+
+    <!-- Stage 1 to Stage 2 (Urn 1) -->
+    <line x1="146" y1="48" x2="230" y2="24" stroke="#10b981" stroke-width="1.7"></line>
+    <text x="186" y="29" fill="#10b981" font-size="9.5" font-weight="bold" text-anchor="middle">3/5</text>
+
+    <line x1="146" y1="48" x2="230" y2="70" stroke="#94a3b8" stroke-width="1.7"></line>
+    <text x="186" y="69" fill="#94a3b8" font-size="9.5" font-weight="bold" text-anchor="middle">2/5</text>
+
+    <!-- Stage 1 to Stage 2 (Urn 2) -->
+    <line x1="146" y1="132" x2="230" y2="110" stroke="#10b981" stroke-width="1.7"></line>
+    <text x="186" y="114" fill="#10b981" font-size="9.5" font-weight="bold" text-anchor="middle">3/8</text>
+
+    <line x1="146" y1="132" x2="230" y2="156" stroke="#94a3b8" stroke-width="1.7"></line>
+    <text x="186" y="155" fill="#94a3b8" font-size="9.5" font-weight="bold" text-anchor="middle">5/8</text>
+
+    <!-- Leaves (Unspoiled) -->
+    <text x="238" y="27" fill="#10b981" font-size="10" font-weight="bold">W</text>
+    <text x="238" y="73" fill="#94a3b8" font-size="10" font-weight="bold">B</text>
+    <text x="238" y="113" fill="#10b981" font-size="10" font-weight="bold">W</text>
+    <text x="238" y="159" fill="#94a3b8" font-size="10" font-weight="bold">B</text>
+  </svg>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\mathbb{P}(W) = \mathbb{P}(\text{Urn 1} \cap W) + \mathbb{P}(\text{Urn 2} \cap W) = \left(\dfrac{2}{3} \cdot \dfrac{3}{5}\right) + \left(\dfrac{1}{3} \cdot \dfrac{3}{8}\right) = \dfrac{2}{5} + \dfrac{1}{8} = \mathbf{\dfrac{21}{40}}\)</span> (<span class="math inline">\(0.525\)</span>).</li>
+<li>By the Law of Complements: <span class="math inline">\(\mathbb{P}(B) = 1 - \dfrac{21}{40} = \mathbf{\dfrac{19}{40}}\)</span>. Checking the two <span class="math inline">\(B\)</span> branches confirms: <span class="math inline">\(\left(\dfrac{2}{3} \cdot \dfrac{2}{5}\right) + \left(\dfrac{1}{3} \cdot \dfrac{5}{8}\right) = \dfrac{4}{15} + \dfrac{5}{24} = \dfrac{32 + 25}{120} = \dfrac{57}{120} = \dfrac{19}{40}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+</section>
+</section>
+<section id="sec-stoch-bayes-theorem" class="level2">
+<h2 class="anchored" data-anchor-id="sec-stoch-bayes-theorem">4. Bayes’ Theorem &amp; False Positives</h2>
+<p>We conclude our work on conditional probability by reversing the direction of a multi-stage experiment. In standard tree diagrams, we compute forward probabilities where an initial condition leads to a subsequent result. However, critical real-world decisions—such as medical screening and factory fault diagnosis—ask the inverse question: given that a specific final result occurred, what is the probability that it came from a particular initial cause? To answer this accurately, we use <strong>Bayes’ Theorem</strong>.</p>
+<section id="reversing-conditional-probabilities" class="level3">
+<h3 class="anchored" data-anchor-id="reversing-conditional-probabilities">Reversing Conditional Probabilities</h3>
+<p>Bayes’ Theorem connects a forward conditional probability <span class="math inline">\(\mathbb{P}(B \mid A)\)</span> to its reversed form <span class="math inline">\(\mathbb{P}(A \mid B)\)</span>. Substituting <span class="math inline">\(\mathbb{P}(A \cap B) = \mathbb{P}(A) \cdot \mathbb{P}(B \mid A)\)</span> into the conditional probability definition gives:</p>
+<div class="block-theorem">
+<p><strong>Bayes’ Theorem (Two-State &amp; General Partition Forms)</strong></p>
+<ul>
+<li><strong>Two-State Formula:</strong> For any two events <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> with <span class="math inline">\(\mathbb{P}(A) &gt; 0\)</span> and <span class="math inline">\(\mathbb{P}(B) &gt; 0\)</span>: <span class="math display">\[
+\mathbb{P}(A \mid B) = \frac{\mathbb{P}(A) \cdot \mathbb{P}(B \mid A)}{\mathbb{P}(B)}
+\]</span></li>
+<li><strong>Expanded Partition Form:</strong> When the sample space splits into mutually exclusive states <span class="math inline">\(A_1, A_2, \dots, A_n\)</span>, expand <span class="math inline">\(\mathbb{P}(B)\)</span> using the Law of Total Probability: <span class="math display">\[
+\mathbb{P}(A_k \mid B) = \frac{\mathbb{P}(A_k) \cdot \mathbb{P}(B \mid A_k)}{\mathbb{P}(A_1)\mathbb{P}(B \mid A_1) + \mathbb{P}(A_2)\mathbb{P}(B \mid A_2) + \dots + \mathbb{P}(A_n)\mathbb{P}(B \mid A_n)}
+\]</span></li>
+</ul>
+</div>
+<div class="block-attention">
+<p><strong>🚨 Common Trap: The False-Positive Paradox</strong></p>
+<p>When a screening test is <span class="math inline">\(95\%\)</span> or <span class="math inline">\(99\%\)</span> accurate, it is tempting to assume that testing positive means a <span class="math inline">\(95\%\)</span> or <span class="math inline">\(99\%\)</span> chance of having the condition. <strong>This is false whenever the condition is rare.</strong> Because the healthy group <span class="math inline">\(V'\)</span> is vastly larger than the infected group <span class="math inline">\(V\)</span>, even a tiny false-positive rate generates far more false alarms than true positives. Always compute the full denominator <span class="math inline">\(\mathbb{P}(+)\)</span> before dividing.</p>
+</div>
+<!-- 🧬 INTERACTIVE BAYES FALSE-POSITIVE PARADOX LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    🧬 INTERACTIVE LAB: WHY RARE DISEASES CREATE MANY FALSE POSITIVES
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Suppose a screening test has <strong style="color: var(--neon-green);">96% true-positive accuracy</strong> and only a <strong style="color: #ef4444;">4% false-positive rate</strong>. Slide the population prevalence <strong style="color: var(--neon-amber);">ℙ(V)</strong> across <strong style="color: var(--neon-cyan);">10,000 people</strong> to watch <strong style="color: var(--neon-cyan);">ℙ(V | +)</strong> change.
+  </div>
+
+  <!-- Preset Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px;">
+    <button class="s4-st-btn" data-p="0.5" style="background: #1e293b; color: #ef4444; border: 1px solid #ef4444; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">0.5% Infected (Rare)</button>
+    <button class="s4-st-btn" data-p="2" style="background: #1e293b; color: #f59e0b; border: 1px solid #f59e0b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">2% Infected (Low)</button>
+    <button class="s4-st-btn" data-p="10" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">10% Infected (Outbreak)</button>
+    <button class="s4-st-btn" data-p="25" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">25% Infected (High Risk)</button>
+  </div>
+
+
+  <!-- Slider & Readouts -->
+  <div style="width: 100%; max-width: 500px; margin: 0 auto 8px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="s4-st-prevout" class="readout-badge" style="color: var(--neon-amber);">Prevalence ℙ(V) = 2.0%</span>
+      <span id="s4-st-cntout" class="readout-badge" style="color: #a855f7;">192 True+ vs 392 False+</span>
+      <span id="s4-st-postout" class="readout-badge" style="color: var(--neon-cyan);">ℙ(V | +) = 32.9%</span>
+    </div>
+    <input id="s4-st-slider" class="slider-control" type="range" min="0.5" max="25" step="0.5" value="2">
+  </div>
+
+  <!-- Two-Stage Population Split & Positive Bar SVG -->
+  <svg id="s4-st-svg" viewbox="0 0 340 165" width="100%" style="max-width: 470px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="s4-st-status" style="margin-top: 6px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 2.3em;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("s4-st-slider");
+  const prevOut = document.getElementById("s4-st-prevout");
+  const cntOut = document.getElementById("s4-st-cntout");
+  const postOut = document.getElementById("s4-st-postout");
+  const svg = document.getElementById("s4-st-svg");
+  const statusEl = document.getElementById("s4-st-status");
+  const btns = document.querySelectorAll(".s4-st-btn");
+
+  const pop = 10000;
+  const sens = 0.96; // P(+ | V)
+  const fpr = 0.04;  // P(+ | V')
+
+  function renderBayes() {
+    const pct = parseFloat(slider.value);
+    const pV = pct / 100;
+    const inf = Math.round(pop * pV);
+    const hlth = pop - inf;
+    const tp = Math.round(inf * sens);
+    const fp = Math.round(hlth * fpr);
+    const totPos = tp + fp;
+    const postPct = (tp / totPos) * 100;
+
+    prevOut.textContent = `Prevalence ℙ(V) = ${pct.toFixed(1)}%`;
+    cntOut.textContent = `${tp} True+ vs ${fp} False+`;
+    postOut.style.color = postPct >= 50 ? "#10b981" : "#f59e0b";
+    postOut.textContent = `ℙ(V | +) = ${postPct.toFixed(1)}%`;
+
+    statusEl.style.color = postPct >= 50 ? "#10b981" : "#f59e0b";
+    statusEl.textContent = `Out of ${totPos} positive tests, only ${tp} come from the infected group → ℙ(V | +) = ${tp} / ${totPos} = ${postPct.toFixed(1)}%.`;
+
+    const barW = 300;
+    const tpW = Math.max(4, (tp / totPos) * barW);
+    const fpW = barW - tpW;
+
+    svg.innerHTML = `
+      <defs>
+        <marker id="s4-st-arrg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+        </marker>
+        <marker id="s4-st-arrr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+        </marker>
+      </defs>
+
+      <!-- Step 1: Total Population Header -->
+      <rect x="95" y="4" width="150" height="22" rx="5" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>
+      <text x="170" y="18.5" fill="#e2e8f0" font-size="9.5" font-weight="bold" text-anchor="middle">10,000 People Tested</text>
+
+      <!-- Split Arrows to Infected vs Healthy -->
+      <line x1="135" y1="26" x2="85" y2="46" stroke="#10b981" stroke-width="1.4"/>
+      <line x1="205" y1="26" x2="255" y2="46" stroke="#94a3b8" stroke-width="1.4"/>
+
+      <!-- Left Box: Infected V -->
+      <rect x="18" y="46" width="134" height="32" rx="5" fill="rgba(16, 185, 129, 0.12)" stroke="#10b981" stroke-width="1.3"/>
+      <text x="85" y="60" fill="#10b981" font-size="9" font-weight="bold" text-anchor="middle">Infected (V): ${inf}</text>
+      <text x="85" y="72" fill="#94a3b8" font-size="8.2" text-anchor="middle">96% test + → ${tp} True+</text>
+
+      <!-- Right Box: Healthy V' -->
+      <rect x="188" y="46" width="134" height="32" rx="5" fill="rgba(239, 68, 68, 0.1)" stroke="#ef4444" stroke-width="1.3"/>
+      <text x="255" y="60" fill="#ef4444" font-size="9" font-weight="bold" text-anchor="middle">Healthy (V′): ${hlth}</text>
+      <text x="255" y="72" fill="#94a3b8" font-size="8.2" text-anchor="middle">4% test + → ${fp} False+</text>
+
+      <!-- Arrows Merging into Positive Pool -->
+      <line x1="85" y1="78" x2="85" y2="106" stroke="#10b981" stroke-width="1.6" marker-end="url(#s4-st-arrg)"/>
+      <line x1="255" y1="78" x2="255" y2="106" stroke="#ef4444" stroke-width="1.6" marker-end="url(#s4-st-arrr)"/>
+
+      <!-- Step 2: Combined Positive Tests Bar (Centered label between arrows) -->
+      <text x="170" y="99" fill="#94a3b8" font-size="8.6" font-weight="bold" text-anchor="middle">${totPos} POSITIVE TESTS (+)</text>
+      <rect x="20" y="111" width="${tpW.toFixed(1)}" height="22" rx="4" fill="#10b981"/>
+      <rect x="${(20 + tpW).toFixed(1)}" y="111" width="${fpW.toFixed(1)}" height="22" rx="4" fill="#ef4444" fill-opacity="0.85"/>
+
+      <!-- Legend -->
+      <circle cx="26" cy="149" r="4.2" fill="#10b981"/>
+      <text x="35" y="152.5" fill="#10b981" font-size="9" font-weight="bold">True+: ${tp} (${postPct.toFixed(1)}%)</text>
+
+      <circle cx="180" cy="149" r="4.2" fill="#ef4444"/>
+      <text x="189" y="152.5" fill="#ef4444" font-size="9" font-weight="bold">False+: ${fp} (${(100 - postPct).toFixed(1)}%)</text>
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      slider.value = btn.getAttribute("data-p");
+      renderBayes();
+    });
+  });
+
+  slider.addEventListener("input", renderBayes);
+  renderBayes();
+})();
+</script>
+
+<div class="block-example">
+<p><strong>Example 1: Medical Screening &amp; False Positives</strong></p>
+<p>A virus affects exactly <span class="math inline">\(1\%\)</span> of the population in a region (<span class="math inline">\(V\)</span>). A medical screening test has a correct positive rate of <span class="math inline">\(95\%\)</span> (<span class="math inline">\(\mathbb{P}(+ \mid V) = 0.95\)</span>), while its false-positive rate among the healthy population is <span class="math inline">\(5\%\)</span> (<span class="math inline">\(\mathbb{P}(+ \mid V') = 0.05\)</span>):</p>
+<ol type="a">
+<li>Calculate the total probability <span class="math inline">\(\mathbb{P}(+)\)</span> that a randomly selected person tests positive.</li>
+<li>Apply Bayes’ Theorem to calculate the exact probability that a person who tests positive actually has the virus.</li>
+</ol>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Part (a): Calculate the Total Probability of a Positive Result</strong><br>
+Use the Law of Total Probability to combine both paths leading to a positive result—an infected person testing positive (<span class="math inline">\(V \cap +\)</span>) and a healthy person testing positive (<span class="math inline">\(V' \cap +\)</span>):</p>
+<p><span class="math display">\[
+\mathbb{P}(+) = \mathbb{P}(V) \cdot \mathbb{P}(+ \mid V) + \mathbb{P}(V') \cdot \mathbb{P}(+ \mid V')
+\]</span> <span class="math display">\[
+\mathbb{P}(+) = (0.01) \cdot (0.95) + (0.99) \cdot (0.05) = 0.0095 + 0.0495 = \mathbf{0.059}
+\]</span> Exactly <strong><span class="math inline">\(5.9\%\)</span></strong> of the population receives a positive test result.</p>
+<p><strong>Part (b): Apply Bayes’ Theorem to Find the Reversed Probability</strong><br>
+Divide the true-positive path probability by the total positive probability: <span class="math display">\[
+\mathbb{P}(V \mid +) = \frac{\mathbb{P}(V) \cdot \mathbb{P}(+ \mid V)}{\mathbb{P}(+)} = \frac{0.01 \cdot 0.95}{0.059} = \frac{0.0095}{0.059} = \frac{95}{590} \approx \mathbf{0.161}
+\]</span> Even though the test is <span class="math inline">\(95\%\)</span> accurate, a person receiving a positive result has only a <strong><span class="math inline">\(16.1\%\)</span> actual chance</strong> of having the virus because false positives among the <span class="math inline">\(99\%\)</span> healthy group heavily outnumber true positives.</p>
+</div>
+</div>
+</section>
+<section id="practice-3" class="level3">
+<h3 class="anchored" data-anchor-id="practice-3">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Direct Bayes’ Theorem Calculations</strong></p>
+<p>Apply Bayes’ Theorem to find each reversed conditional probability:</p>
+<ol type="1">
+<li>Given <span class="math inline">\(\mathbb{P}(A) = 0.3\)</span>, <span class="math inline">\(\mathbb{P}(B \mid A) = 0.8\)</span>, and the total probability <span class="math inline">\(\mathbb{P}(B) = 0.4\)</span>, calculate the exact conditional probability <span class="math inline">\(\mathbb{P}(A \mid B)\)</span>.</li>
+<li>Given <span class="math inline">\(\mathbb{P}(X) = 0.6\)</span>, <span class="math inline">\(\mathbb{P}(Y \mid X) = 0.2\)</span>, and <span class="math inline">\(\mathbb{P}(Y \mid X') = 0.5\)</span>, calculate the total probability <span class="math inline">\(\mathbb{P}(Y)\)</span> and find the conditional probability <span class="math inline">\(\mathbb{P}(X \mid Y)\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\mathbb{P}(A \mid B) = \dfrac{0.3 \times 0.8}{0.4} = \dfrac{0.24}{0.4} = \mathbf{0.6}\)</span> (<span class="math inline">\(\frac{3}{5}\)</span>).</li>
+<li><span class="math inline">\(\mathbb{P}(Y) = (0.6 \times 0.2) + (0.4 \times 0.5) = 0.12 + 0.20 = \mathbf{0.32}\)</span>, so <span class="math inline">\(\mathbb{P}(X \mid Y) = \dfrac{0.12}{0.32} = \mathbf{0.375}\)</span> (<span class="math inline">\(\frac{3}{8}\)</span>).</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Multi-Machine Factory Fault Diagnosis</strong></p>
+<p>A printing facility uses three independent machines for production: Machine 1 handles <span class="math inline">\(50\%\)</span> of total output, Machine 2 processes <span class="math inline">\(30\%\)</span>, and Machine 3 handles the remaining <span class="math inline">\(20\%\)</span>. Quality records show that the defect rates for each machine are <span class="math inline">\(1\%\)</span>, <span class="math inline">\(2\%\)</span>, and <span class="math inline">\(4\%\)</span>, respectively:</p>
+<ol type="1">
+<li>Apply the Law of Total Probability to calculate the total probability <span class="math inline">\(\mathbb{P}(D)\)</span> that a randomly selected printed item is defective.</li>
+<li>An inspector selects a completed item and confirms it is defective. Calculate the exact probability that this item was manufactured by Machine 3.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\mathbb{P}(D) = (0.50 \times 0.01) + (0.30 \times 0.02) + (0.20 \times 0.04) = 0.005 + 0.006 + 0.008 = \mathbf{0.019}\)</span> (<span class="math inline">\(1.9\%\)</span>).</li>
+<li><span class="math inline">\(\mathbb{P}(M_3 \mid D) = \dfrac{0.008}{0.019} = \mathbf{\dfrac{8}{19}}\)</span> (<span class="math inline">\(\approx 0.421\)</span>).</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: [Advanced Challenge] Spam Filter False Positives</strong></p>
+<p>An email server uses an automated filter to flag spam messages. Records confirm that <span class="math inline">\(40\%\)</span> of all incoming emails are spam (<span class="math inline">\(S\)</span>), while the remaining <span class="math inline">\(60\%\)</span> are legitimate messages (<span class="math inline">\(S'\)</span>). The filter correctly flags <span class="math inline">\(90\%\)</span> of spam emails (<span class="math inline">\(\mathbb{P}(\text{Flag} \mid S) = 0.90\)</span>), but has a false-positive rate of <span class="math inline">\(5\%\)</span> among legitimate emails (<span class="math inline">\(\mathbb{P}(\text{Flag} \mid S') = 0.05\)</span>):</p>
+<ol type="1">
+<li>Calculate the total probability <span class="math inline">\(\mathbb{P}(\text{Flag})\)</span> that an incoming email is flagged by the filter.</li>
+<li>Calculate the exact conditional probability that an email flagged by the server is actually a legitimate message.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\mathbb{P}(\text{Flag}) = (0.40 \times 0.90) + (0.60 \times 0.05) = 0.36 + 0.03 = \mathbf{0.39}\)</span> (<span class="math inline">\(39\%\)</span>).</li>
+<li><span class="math inline">\(\mathbb{P}(S' \mid \text{Flag}) = \dfrac{0.60 \times 0.05}{0.39} = \dfrac{0.03}{0.39} = \mathbf{\dfrac{1}{13}}\)</span> (<span class="math inline">\(\approx 0.0769\)</span> or <span class="math inline">\(7.7\%\)</span>).</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: Rare Condition Medical Screening</strong></p>
+<p>A medical clinic screens individuals for a very rare condition that affects <span class="math inline">\(0.1\%\)</span> of the local population (<span class="math inline">\(D\)</span>). A blood test has a correct positive rate of <span class="math inline">\(99\%\)</span> (<span class="math inline">\(\mathbb{P}(+ \mid D) = 0.99\)</span>) and a correct negative rate of <span class="math inline">\(98\%\)</span> (<span class="math inline">\(\mathbb{P}(- \mid D') = 0.98\)</span>):</p>
+<ol type="1">
+<li>Sketch a complete tree diagram showing how the population splits across the true-positive, false-positive, true-negative, and false-negative branches.</li>
+<li>Calculate the total probability that a randomly tested person receives a positive test result.</li>
+<li>Calculate the conditional probability that a person who tests positive actually has the condition, and explain how false positives drive this result.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><strong>Stage 1:</strong> <span class="math inline">\(\mathbb{P}(D) = 0.001, \; \mathbb{P}(D') = 0.999\)</span>; <strong>Stage 2:</strong> <span class="math inline">\(\mathbb{P}(+ \mid D) = 0.99, \; \mathbb{P}(- \mid D) = 0.01\)</span> and <span class="math inline">\(\mathbb{P}(+ \mid D') = 0.02, \; \mathbb{P}(- \mid D') = 0.98\)</span>.</li>
+<li><span class="math inline">\(\mathbb{P}(+) = (0.001 \times 0.99) + (0.999 \times 0.02) = 0.00099 + 0.01998 = \mathbf{0.02097}\)</span> (<span class="math inline">\(2.097\%\)</span>).</li>
+<li><span class="math inline">\(\mathbb{P}(D \mid +) = \dfrac{0.00099}{0.02097} = \dfrac{99}{2097} = \mathbf{\dfrac{11}{233}}\)</span> (<span class="math inline">\(\approx \mathbf{0.0472}\)</span> or <span class="math inline">\(4.7\%\)</span>). Because <span class="math inline">\(99.9\%\)</span> of the population is healthy, a <span class="math inline">\(2\%\)</span> false-positive rate produces roughly <span class="math inline">\(20\)</span> times more false alarms (<span class="math inline">\(0.01998\)</span>) than true positives (<span class="math inline">\(0.00099\)</span>).</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: Flight Cancellations During Winter Snowstorms</strong></p>
+<p>A study monitors flight cancellations due to winter snowstorms using the tree diagram shown below:</p>
+<ol type="1">
+<li>Multiply along the relevant branches and apply the Law of Total Probability to find the total probability <span class="math inline">\(\mathbb{P}(C)\)</span> that a randomly selected flight is cancelled.</li>
+<li>Given that a flight is known to be cancelled (<span class="math inline">\(C\)</span>), calculate the reversed conditional probability <span class="math inline">\(\mathbb{P}(S \mid C)\)</span> that there was a snowstorm on that day.</li>
+</ol>
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px; text-align: center;">
+    WINTER SNOWSTORM &amp; FLIGHT CANCELLATION TREE
+  </div>
+  <svg viewbox="-10 -5 320 185" width="100%" style="max-width: 420px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;">
+    <!-- Root to Stage 1 -->
+    <line x1="14" y1="90" x2="105" y2="48" stroke="#06b6d4" stroke-width="1.8"></line>
+    <text x="56" y="61" fill="#06b6d4" font-size="9.5" font-weight="bold" text-anchor="middle">0.15</text>
+
+    <line x1="14" y1="90" x2="105" y2="132" stroke="#a855f7" stroke-width="1.8"></line>
+    <text x="56" y="125" fill="#a855f7" font-size="9.5" font-weight="bold" text-anchor="middle">0.85</text>
+
+    <!-- Stage 1 Nodes -->
+    <circle cx="14" cy="90" r="3.5" fill="#94a3b8"></circle>
+    <text x="112" y="51" fill="#06b6d4" font-size="10" font-weight="bold">Storm (S)</text>
+    <text x="112" y="135" fill="#a855f7" font-size="10" font-weight="bold">No Storm (S′)</text>
+
+    <!-- Stage 1 to Stage 2 (Storm S) -->
+    <line x1="168" y1="48" x2="255" y2="24" stroke="#ef4444" stroke-width="1.7"></line>
+    <text x="210" y="29" fill="#ef4444" font-size="9.5" font-weight="bold" text-anchor="middle">0.70</text>
+
+    <line x1="168" y1="48" x2="255" y2="70" stroke="#94a3b8" stroke-width="1.7"></line>
+    <text x="210" y="69" fill="#94a3b8" font-size="9.5" font-weight="bold" text-anchor="middle">0.30</text>
+
+    <!-- Stage 1 to Stage 2 (No Storm S') -->
+    <line x1="184" y1="132" x2="255" y2="110" stroke="#ef4444" stroke-width="1.7"></line>
+    <text x="218" y="114" fill="#ef4444" font-size="9.5" font-weight="bold" text-anchor="middle">0.04</text>
+
+    <line x1="184" y1="132" x2="255" y2="156" stroke="#94a3b8" stroke-width="1.7"></line>
+    <text x="218" y="155" fill="#94a3b8" font-size="9.5" font-weight="bold" text-anchor="middle">0.96</text>
+
+    <!-- Leaves (Unspoiled) -->
+    <text x="263" y="27" fill="#ef4444" font-size="10" font-weight="bold">C</text>
+    <text x="263" y="73" fill="#94a3b8" font-size="10" font-weight="bold">C′</text>
+    <text x="263" y="113" fill="#ef4444" font-size="10" font-weight="bold">C</text>
+    <text x="263" y="159" fill="#94a3b8" font-size="10" font-weight="bold">C′</text>
+  </svg>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\mathbb{P}(C) = \mathbb{P}(S \cap C) + \mathbb{P}(S' \cap C) = (0.15 \times 0.70) + (0.85 \times 0.04) = 0.1050 + 0.0340 = \mathbf{0.139}\)</span> (<span class="math inline">\(13.9\%\)</span>).</li>
+<li><span class="math inline">\(\mathbb{P}(S \mid C) = \dfrac{0.1050}{0.1390} = \mathbf{\dfrac{105}{139}}\)</span> (<span class="math inline">\(\approx \mathbf{0.755}\)</span> or <span class="math inline">\(75.5\%\)</span>).</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 6: Insurance Risk Categories &amp; Claim Attribution</strong></p>
+<p>An insurance firm classifies its car insurance clients into three risk categories: Low Risk (<span class="math inline">\(L\)</span>) accounts for <span class="math inline">\(60\%\)</span> of clients, Medium Risk (<span class="math inline">\(M\)</span>) accounts for <span class="math inline">\(30\%\)</span>, and High Risk (<span class="math inline">\(H\)</span>) accounts for the remaining <span class="math inline">\(10\%\)</span>. Records show that the probability of a client filing a high-value claim (<span class="math inline">\(C\)</span>) within their first year varies by category: <span class="math display">\[
+\mathbb{P}(C \mid L) = 0.02, \qquad \mathbb{P}(C \mid M) = 0.08, \qquad \mathbb{P}(C \mid H) = 0.30
+\]</span></p>
+<ol type="1">
+<li>Apply the Law of Total Probability to calculate the exact total probability <span class="math inline">\(\mathbb{P}(C)\)</span> that a randomly selected client files a high-value claim.</li>
+<li>A claims manager reviews a newly submitted file and confirms it is a high-value claim. Calculate the exact conditional probability that this claim was filed by a client in the Low Risk category.</li>
+<li>Calculate the conditional probability that the claim was filed by a client in the High Risk category, and explain how the initial distribution of clients affects these results.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\mathbb{P}(C) = (0.60 \times 0.02) + (0.30 \times 0.08) + (0.10 \times 0.30) = 0.012 + 0.024 + 0.030 = \mathbf{0.066}\)</span> (<span class="math inline">\(6.6\%\)</span>).</li>
+<li><span class="math inline">\(\mathbb{P}(L \mid C) = \dfrac{0.012}{0.066} = \mathbf{\dfrac{2}{11}}\)</span> (<span class="math inline">\(\approx \mathbf{0.182}\)</span> or <span class="math inline">\(18.2\%\)</span>).</li>
+<li><span class="math inline">\(\mathbb{P}(H \mid C) = \dfrac{0.030}{0.066} = \mathbf{\dfrac{5}{11}}\)</span> (<span class="math inline">\(\approx \mathbf{0.455}\)</span> or <span class="math inline">\(45.5\%\)</span>). Even though High Risk drivers make up only <span class="math inline">\(10\%\)</span> of clients, their <span class="math inline">\(30\%\)</span> claim rate produces more total claims (<span class="math inline">\(3.0\%\)</span>) than the <span class="math inline">\(60\%\)</span> Low Risk group (<span class="math inline">\(1.2\%\)</span>).</li>
+</ol>
+</div>
+</details>
+</div>
+</section>
+</section>
+<section id="sec-stoch-independence-proofs" class="level2">
+<h2 class="anchored" data-anchor-id="sec-stoch-independence-proofs">5. Independence &amp; Probabilistic Proofs</h2>
+<p>We complete our probability module by establishing the mathematical rules for independent events. While conditional probability measures how the likelihood of an event shifts given a new condition, <strong>independence</strong> describes two events that have zero influence on one another. Under exam conditions, there are three equivalent equations you can use to prove or disprove independence across any dataset.</p>
+<section id="testing-for-independence" class="level3">
+<h3 class="anchored" data-anchor-id="testing-for-independence">Testing for Independence</h3>
+<p>Two events <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are mathematically independent if and only if the occurrence of one does not alter the probability of the other:</p>
+<div class="block-theorem">
+<p><strong>Three Equivalent Tests for Independence</strong></p>
+<p>Events <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> (with <span class="math inline">\(\mathbb{P}(A) &gt; 0\)</span> and <span class="math inline">\(\mathbb{P}(B) &gt; 0\)</span>) are <strong>independent</strong> if and only if any one of the following equations holds: <span class="math display">\[
+\begin{cases}
+\mathbb{P}(A \cap B) = \mathbb{P}(A) \cdot \mathbb{P}(B) &amp; \text{(Multiplication Rule)} \\
+\mathbb{P}(A \mid B) = \mathbb{P}(A) &amp; \text{(Conditional Test 1)} \\
+\mathbb{P}(B \mid A) = \mathbb{P}(B) &amp; \text{(Conditional Test 2)}
+\end{cases}
+\]</span> If any single equation holds, all three are guaranteed to hold; if any single equation fails, the events are <strong>dependent</strong>.</p>
+</div>
+<div class="block-attention">
+<p><strong>🚨 Common Trap: Mutually Exclusive (<span class="math inline">\(\mathbb{P}(A \cap B) = 0\)</span>) <span class="math inline">\(\neq\)</span> Independent</strong></p>
+<p>Students frequently confuse <strong>mutually exclusive</strong> events with <strong>independent</strong> events—they are actually opposites. If two non-zero events cannot happen together (<span class="math inline">\(\mathbb{P}(A \cap B) = 0\)</span>), knowing that <span class="math inline">\(A\)</span> occurred forces <span class="math inline">\(\mathbb{P}(B \mid A) = 0 \neq \mathbb{P}(B)\)</span>. Mutually exclusive events with <span class="math inline">\(\mathbb{P}(A), \mathbb{P}(B) &gt; 0\)</span> are <strong>always strongly dependent</strong>.</p>
+</div>
+<!-- ⚖️ INTERACTIVE INDEPENDENCE & OVERLAP TESTER -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    ⚖️ INTERACTIVE LAB: TESTING INDEPENDENCE BY VARYING OVERLAP
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Fix <strong style="color: var(--neon-cyan);">|A| = 20</strong> and <strong style="color: #a855f7;">|B| = 25</strong> out of <strong style="color: var(--neon-amber);">|Ω| = 50</strong> (so <strong style="color: var(--neon-cyan);">ℙ(A)·ℙ(B) = 0.40 × 0.50 = 0.20</strong>). Slide the overlap <strong style="color: var(--neon-green);">|A ∩ B|</strong> to see when <strong style="color: var(--neon-green);">ℙ(A ∩ B) = 0.20</strong> (10 outcomes) locks in independence.
+  </div>
+
+  <!-- Preset Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px;">
+    <button class="s5-st-btn" data-ov="0" style="background: #1e293b; color: #ef4444; border: 1px solid #ef4444; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">0 Overlap (Mutually Exclusive)</button>
+    <button class="s5-st-btn" data-ov="10" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">10 Overlap (Independent!)</button>
+    <button class="s5-st-btn" data-ov="18" style="background: #1e293b; color: #f59e0b; border: 1px solid #f59e0b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">18 Overlap (Positively Dependent)</button>
+  </div>
+
+  <!-- Slider & Readout Badges -->
+  <div style="width: 100%; max-width: 500px; margin: 0 auto 8px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="s5-st-actout" class="readout-badge" style="color: var(--neon-green);">Actual ℙ(A ∩ B) = 10/50 = 0.20</span>
+      <span class="readout-badge" style="color: var(--neon-cyan);">Product ℙ(A)·ℙ(B) = 0.20</span>
+      <span id="s5-st-condout" class="readout-badge" style="color: #a855f7;">ℙ(A | B) = 10/25 = 0.40</span>
+    </div>
+    <input id="s5-st-slider" class="slider-control" type="range" min="0" max="20" step="1" value="10">
+  </div>
+
+  <!-- Interactive Venn SVG -->
+  <svg id="s5-st-svg" viewbox="-15 -10 290 165" width="100%" style="max-width: 380px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="s5-st-status" style="margin-top: 8px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 2.3em;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("s5-st-slider");
+  const actOut = document.getElementById("s5-st-actout");
+  const condOut = document.getElementById("s5-st-condout");
+  const svg = document.getElementById("s5-st-svg");
+  const statusEl = document.getElementById("s5-st-status");
+  const btns = document.querySelectorAll(".s5-st-btn");
+
+  const tot = 50, nA = 20, nB = 25;
+
+  function renderInd() {
+    const ov = parseInt(slider.value, 10);
+    const onlyA = nA - ov;
+    const onlyB = nB - ov;
+    const neither = tot - (onlyA + ov + onlyB);
+    const pInter = ov / tot;
+    const pAgivenB = ov / nB;
+    const isInd = ov === 10;
+
+    actOut.textContent = `Actual ℙ(A ∩ B) = ${ov}/50 = ${pInter.toFixed(2)}`;
+    condOut.textContent = `ℙ(A | B) = ${ov}/25 = ${pAgivenB.toFixed(2)}`;
+
+    if (isInd) {
+      actOut.style.color = "#10b981";
+      statusEl.style.color = "#10b981";
+      statusEl.textContent = "✅ INDEPENDENT: ℙ(A ∩ B) = 0.20 equals ℙ(A)·ℙ(B) = 0.20, and ℙ(A | B) = 0.40 = ℙ(A)!";
+    } else if (ov === 0) {
+      actOut.style.color = "#ef4444";
+      statusEl.style.color = "#ef4444";
+      statusEl.textContent = "🚨 MUTUALLY EXCLUSIVE (0 overlap): ℙ(A ∩ B) = 0 ≠ 0.20, and ℙ(A | B) = 0 → Strongly Dependent!";
+    } else {
+      actOut.style.color = "#f59e0b";
+      statusEl.style.color = "#f59e0b";
+      statusEl.textContent = `⚠️ DEPENDENT: Actual overlap ${pInter.toFixed(2)} ≠ 0.20 (knowing B shifts ℙ(A | B) from 0.40 to ${pAgivenB.toFixed(2)}).`;
+    }
+
+    const shift = ov === 0 ? 24 : 0;
+    const cxA = 104 - shift;
+    const cxB = 156 + shift;
+    const col = isInd ? "#10b981" : (ov === 0 ? "#ef4444" : "#f59e0b");
+
+    svg.innerHTML = `
+      <defs>
+        <clipPath id="s5-st-clipA"><circle cx="${cxA}" cy="82" r="48"/></clipPath>
+      </defs>
+
+      <!-- Outer Universe Rectangle -->
+      <rect x="4" y="6" width="252" height="146" rx="8" fill="rgba(15, 23, 42, 0.75)" stroke="#64748b" stroke-width="1.3"/>
+      <text x="246" y="143" fill="#94a3b8" font-size="10.5" font-weight="bold" text-anchor="end">Ω (50)</text>
+
+      <!-- Circle A & Top-Left Shoulder Label -->
+      <circle cx="${cxA}" cy="82" r="48" fill="rgba(6, 182, 212, 0.08)" stroke="#06b6d4" stroke-width="2"/>
+      <text x="${cxA - 36}" y="27" fill="#06b6d4" font-size="10.5" font-weight="bold" text-anchor="middle">A (20)</text>
+
+      <!-- Circle B & Top-Right Shoulder Label -->
+      <circle cx="${cxB}" cy="82" r="48" fill="rgba(168, 85, 247, 0.08)" stroke="#a855f7" stroke-width="2"/>
+      <text x="${cxB + 36}" y="27" fill="#a855f7" font-size="10.5" font-weight="bold" text-anchor="middle">B (25)</text>
+
+      <!-- Overlap Shading & Count -->
+      ${ov > 0 ? `
+        <g clip-path="url(#s5-st-clipA)">
+          <circle cx="${cxB}" cy="82" r="48" fill="${col}" fill-opacity="0.26"/>
+        </g>
+        <text x="130" y="86" fill="${col}" font-size="11.5" font-weight="bold" text-anchor="middle">${ov}</text>
+      ` : ""}
+
+      <!-- Region Counts -->
+      <text x="${ov === 0 ? cxA : cxA - 18}" y="86" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">${onlyA}</text>
+      <text x="${ov === 0 ? cxB : cxB + 18}" y="86" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">${onlyB}</text>
+      <text x="16" y="143" fill="#94a3b8" font-size="10.5" font-weight="bold">${neither}</text>
+    `;
+  }
+
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      slider.value = btn.getAttribute("data-ov");
+      renderInd();
+    });
+  });
+
+  slider.addEventListener("input", renderInd);
+  renderInd();
+})();
+</script>
+<div class="block-example">
+<p><strong>Example 1: Proving Independence in a Deck of Cards</strong></p>
+<p>A standard card is drawn at random from a fair deck of <span class="math inline">\(52\)</span> cards. Let <span class="math inline">\(A\)</span> be the event <em>“drawing an Ace”</em> and <span class="math inline">\(S\)</span> be the event <em>“drawing a Spade”</em>. Use conditional probability to determine whether events <span class="math inline">\(A\)</span> and <span class="math inline">\(S\)</span> are independent.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Find the individual and intersection probabilities</strong><br>
+Count the matching cards out of the <span class="math inline">\(52\)</span>-card deck:</p>
+<p><span class="math display">\[
+|A| = 4 \implies \mathbb{P}(A) = \frac{4}{52} = \frac{1}{13} \qquad \text{and} \qquad |S| = 13 \implies \mathbb{P}(S) = \frac{13}{52} = \frac{1}{4}
+\]</span> The intersection <span class="math inline">\(A \cap S\)</span> consists of the single card that is both an Ace and a Spade (the Ace of Spades): $$</p>
+<p>|A S| = 1 (A S) = $$</p>
+<p><strong>Step 2: Calculate the conditional probability <span class="math inline">\(\mathbb{P}(A \mid S)\)</span></strong><br>
+Restrict the sample space to Spades (<span class="math inline">\(S\)</span>) to test whether the chance of drawing an Ace changes: <span class="math display">\[
+\mathbb{P}(A \mid S) = \frac{\mathbb{P}(A \cap S)}{\mathbb{P}(S)} = \frac{1/52}{13/52} = \frac{1}{13}
+\]</span></p>
+<p><strong>Step 3: Compare <span class="math inline">\(\mathbb{P}(A \mid S)\)</span> against <span class="math inline">\(\mathbb{P}(A)\)</span></strong><br>
+<span class="math display">\[
+\mathbb{P}(A \mid S) = \frac{1}{13} \qquad \text{and} \qquad \mathbb{P}(A) = \frac{1}{13} \implies \mathbf{\mathbb{P}(A \mid S) = \mathbb{P}(A)}
+\]</span> Because knowing the card is a Spade does not change the probability of drawing an Ace, events <span class="math inline">\(A\)</span> and <span class="math inline">\(S\)</span> are <strong>independent</strong>.</p>
+</div>
+</div>
+<div class="block-example">
+<p><strong>Example 2: Proving Dependence via the Multiplication Rule</strong></p>
+<p>A scanner maps faults across a batch of microchips. The probability of a surface crack is <span class="math inline">\(\mathbb{P}(C) = 0.3\)</span>, while the probability of an internal voltage leak is <span class="math inline">\(\mathbb{P}(V) = 0.2\)</span>. The intersection probability of a chip carrying both errors simultaneously is <span class="math inline">\(\mathbb{P}(C \cap V) = 0.08\)</span>.</p>
+<p>Use the multiplication rule to prove that these manufacturing defects are dependent.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Multiply the individual probabilities</strong><br>
+Compute <span class="math inline">\(\mathbb{P}(C) \cdot \mathbb{P}(V)\)</span> as if the two faults had no effect on each other: <span class="math display">\[
+\mathbb{P}(C) \cdot \mathbb{P}(V) = (0.3) \cdot (0.2) = \mathbf{0.06}
+\]</span></p>
+<p><strong>Step 2: Compare the product against the observed intersection <span class="math inline">\(\mathbb{P}(C \cap V)\)</span></strong><br>
+<span class="math display">\[
+\mathbb{P}(C \cap V) = 0.08 \qquad \text{and} \qquad \mathbb{P}(C) \cdot \mathbb{P}(V) = 0.06 \implies \mathbf{0.08 \neq 0.06}
+\]</span> Because <span class="math inline">\(\mathbb{P}(C \cap V) \neq \mathbb{P}(C) \cdot \mathbb{P}(V)\)</span>, the multiplication test fails—proving that the defects are <strong>dependent</strong>.</p>
+</div>
+</div>
+</section>
+<section id="practice-4" class="level3">
+<h3 class="anchored" data-anchor-id="practice-4">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Direct Algebraic Independence Tests</strong></p>
+<p>Test each dataset algebraically by choosing the most appropriate equation from the independence tests:</p>
+<ol type="1">
+<li>Given <span class="math inline">\(\mathbb{P}(A) = 0.35\)</span>, <span class="math inline">\(\mathbb{P}(B) = 0.60\)</span>, and <span class="math inline">\(\mathbb{P}(A \cap B) = 0.21\)</span>, determine whether <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are independent.</li>
+<li>Given <span class="math inline">\(\mathbb{P}(X) = 0.40\)</span> and <span class="math inline">\(\mathbb{P}(X \mid Y) = 0.45\)</span>, prove whether events <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent or dependent.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\mathbb{P}(A) \cdot \mathbb{P}(B) = 0.35 \times 0.60 = 0.21 = \mathbb{P}(A \cap B) \implies\)</span> <strong>Independent</strong>.</li>
+<li><span class="math inline">\(\mathbb{P}(X \mid Y) = 0.45 \neq 0.40 = \mathbb{P}(X) \implies\)</span> <strong>Dependent</strong> (knowing <span class="math inline">\(Y\)</span> increases the probability of <span class="math inline">\(X\)</span>).</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Verifying Independence Using Both Conditional Directions</strong></p>
+<p>A dataset tracks properties of printed cards. Let <span class="math inline">\(M\)</span> be the event that a card is marked (<span class="math inline">\(\mathbb{P}(M) = 0.25\)</span>) and <span class="math inline">\(C\)</span> be the event that a card is coloured (<span class="math inline">\(\mathbb{P}(C) = 0.40\)</span>), with intersection probability <span class="math inline">\(\mathbb{P}(M \cap C) = 0.10\)</span>:</p>
+<ol type="1">
+<li>Calculate the exact conditional probability <span class="math inline">\(\mathbb{P}(M \mid C)\)</span> and compare it with <span class="math inline">\(\mathbb{P}(M)\)</span> to test whether the events are independent.</li>
+<li>Calculate the reversed conditional probability <span class="math inline">\(\mathbb{P}(C \mid M)\)</span> and compare it with <span class="math inline">\(\mathbb{P}(C)\)</span> as a secondary confirmation.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\mathbb{P}(M \mid C) = \dfrac{0.10}{0.40} = \mathbf{0.25} = \mathbb{P}(M) \implies\)</span> <strong>Independent</strong>.</li>
+<li><span class="math inline">\(\mathbb{P}(C \mid M) = \dfrac{0.10}{0.25} = \mathbf{0.40} = \mathbb{P}(C) \implies\)</span> <strong>Confirmed Independent</strong>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Proof That Mutually Exclusive Events Are Dependent</strong></p>
+<p>Let <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> be two non-zero, mutually exclusive events inside a sample space, meaning <span class="math inline">\(\mathbb{P}(A) &gt; 0\)</span>, <span class="math inline">\(\mathbb{P}(B) &gt; 0\)</span>, and <span class="math inline">\(\mathbb{P}(A \cap B) = 0\)</span>:</p>
+<ol type="1">
+<li>Write down a line-by-line algebraic proof using the multiplication rule to show that <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> can never be independent.</li>
+<li>Use the conditional probability formula to explain why knowing that event <span class="math inline">\(A\)</span> happened gives you complete certainty about whether event <span class="math inline">\(B\)</span> can happen.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li>Because <span class="math inline">\(\mathbb{P}(A) &gt; 0\)</span> and <span class="math inline">\(\mathbb{P}(B) &gt; 0\)</span>, their product is strictly positive (<span class="math inline">\(\mathbb{P}(A) \cdot \mathbb{P}(B) &gt; 0\)</span>). However, since <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are mutually exclusive, <span class="math inline">\(\mathbb{P}(A \cap B) = 0\)</span>. Therefore <span class="math inline">\(\mathbb{P}(A \cap B) \neq \mathbb{P}(A) \cdot \mathbb{P}(B)\)</span>, proving they are <strong>dependent</strong>.</li>
+<li><span class="math inline">\(\mathbb{P}(B \mid A) = \dfrac{\mathbb{P}(B \cap A)}{\mathbb{P}(A)} = \dfrac{0}{\mathbb{P}(A)} = \mathbf{0} \neq \mathbb{P}(B)\)</span>. Knowing <span class="math inline">\(A\)</span> occurred guarantees with <span class="math inline">\(100\%\)</span> certainty that <span class="math inline">\(B\)</span> did <strong>not</strong> occur.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: [Advanced Challenge] Algebraic Proof of Complement Independence</strong></p>
+<p>Prove algebraically that if two events <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are independent (<span class="math inline">\(\mathbb{P}(A \cap B) = \mathbb{P}(A) \cdot \mathbb{P}(B)\)</span>), then their complements are also guaranteed to be independent, meaning: <span class="math display">\[
+\mathbb{P}(A' \cap B') = \mathbb{P}(A') \cdot \mathbb{P}(B')
+\]</span> <em>(Hint: By De Morgan’s Law, <span class="math inline">\(A' \cap B' = (A \cup B)'\)</span>, so write <span class="math inline">\(\mathbb{P}(A' \cap B') = 1 - \mathbb{P}(A \cup B)\)</span> and expand using the addition rule.)</em></p>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<p><span class="math display">\[
+\begin{aligned}
+\mathbb{P}(A' \cap B') &amp;= 1 - \mathbb{P}(A \cup B) \\
+&amp;= 1 - \big[\mathbb{P}(A) + \mathbb{P}(B) - \mathbb{P}(A \cap B)\big] \\
+&amp;= 1 - \mathbb{P}(A) - \mathbb{P}(B) + \mathbb{P}(A)\mathbb{P}(B) \quad (\text{using independence}) \\
+&amp;= \big(1 - \mathbb{P}(A)\big)\big(1 - \mathbb{P}(B)\big) = \mathbf{\mathbb{P}(A') \cdot \mathbb{P}(B')}
+\end{aligned}
+\]</span></p>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: Testing Batch Defect Independence from a Venn Diagram</strong></p>
+<p>A sample batch of components distributes its defects across a sample space <span class="math inline">\(\Omega\)</span> tracking surface corrosion (<span class="math inline">\(C\)</span>) and mechanical stress (<span class="math inline">\(S\)</span>), shown on the diagram below:</p>
+<ol type="1">
+<li>Calculate the total sample space size <span class="math inline">\(|\Omega|\)</span> and the individual probabilities <span class="math inline">\(\mathbb{P}(C)\)</span> and <span class="math inline">\(\mathbb{P}(S)\)</span> from the region counts shown on the diagram.</li>
+<li>Choose any formula from your independence tests to prove that surface corrosion and mechanical stress are completely independent defects across this batch.</li>
+</ol>
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 10px; letter-spacing: 0.4px; text-align: center;">
+    BATCH DEFECT DISTRIBUTION: CORROSION (C) VS. STRESS (S)
+  </div>
+  <svg viewbox="-10 -10 280 175" width="100%" style="max-width: 360px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <clippath id="s5-st-ex5-clipC">
+        <circle cx="102" cy="80" r="52"></circle>
+      </clippath>
+    </defs>
+
+    <!-- Outer Sample Space Rectangle -->
+    <rect x="10" y="8" width="240" height="144" rx="8" fill="rgba(15, 23, 42, 0.7)" stroke="#64748b" stroke-width="1.4"></rect>
+    <text x="240" y="24" fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="end">Ω</text>
+
+    <!-- Intersection Highlight -->
+    <g clip-path="url(#s5-st-ex5-clipC)">
+      <circle cx="158" cy="80" r="52" fill="rgba(16, 185, 129, 0.16)"></circle>
+    </g>
+
+    <!-- Event Circles C and S -->
+    <circle cx="102" cy="80" r="52" fill="rgba(6, 182, 212, 0.07)" stroke="#06b6d4" stroke-width="2"></circle>
+    <text x="56" y="34" fill="#06b6d4" font-size="11" font-weight="bold">C</text>
+
+    <circle cx="158" cy="80" r="52" fill="rgba(168, 85, 247, 0.07)" stroke="#a855f7" stroke-width="2"></circle>
+    <text x="204" y="34" fill="#a855f7" font-size="11" font-weight="bold" text-anchor="end">S</text>
+
+    <!-- Region Counts -->
+    <text x="80" y="84" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">28</text>
+    <text x="130" y="84" fill="#10b981" font-size="11" font-weight="bold" text-anchor="middle">12</text>
+    <text x="180" y="84" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">18</text>
+    <text x="26" y="138" fill="#94a3b8" font-size="10.5" font-weight="bold">42</text>
+  </svg>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(|\Omega| = 28 + 12 + 18 + 42 = \mathbf{100}\)</span>, so <span class="math inline">\(\mathbb{P}(C) = \dfrac{28 + 12}{100} = \mathbf{0.40}\)</span> and <span class="math inline">\(\mathbb{P}(S) = \dfrac{12 + 18}{100} = \mathbf{0.30}\)</span>.</li>
+<li>Using the multiplication rule: <span class="math inline">\(\mathbb{P}(C) \cdot \mathbb{P}(S) = 0.40 \times 0.30 = \mathbf{0.12}\)</span>, which equals the observed intersection probability <span class="math inline">\(\mathbb{P}(C \cap S) = \dfrac{12}{100} = \mathbf{0.12}\)</span>. Thus <span class="math inline">\(C\)</span> and <span class="math inline">\(S\)</span> are <strong>independent</strong>.</li>
+</ol>
+</div>
+</details>
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<aside id="active-section-nav"></aside>
+
+<style>
+  #active-section-nav .toc-jump-wrap {
+    width: 100%;
+  }
+  #active-section-nav .toc-dropdown {
+    max-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    opacity: 0;
+    margin-top: 0;
+    padding: 0;
+    border-top: 1px solid transparent;
+    transition: max-height 0.25s ease, opacity 0.2s ease, margin-top 0.2s ease, padding-top 0.2s ease;
+  }
+  #active-section-nav .toc-jump-wrap:hover .toc-dropdown,
+  #active-section-nav .toc-jump-wrap.open .toc-dropdown {
+    max-height: 240px;
+    opacity: 1;
+    margin-top: 0.45rem;
+    padding-top: 0.45rem;
+    border-top-color: #1e293b;
+  }
+  #active-section-nav .toc-dropdown a {
+    display: block;
+    padding: 4px 6px;
+    margin: 2px 0;
+    font-size: 0.76rem;
+    line-height: 1.3;
+    border-radius: 4px;
+    color: #94a3b8;
+    text-decoration: none;
+  }
+  #active-section-nav .toc-dropdown a:hover {
+    background: rgba(59, 130, 246, 0.14);
+    color: #f8fafc;
+  }
+  #active-section-nav .toc-dropdown a.is-active {
+    color: var(--neon-cyan);
+    font-weight: 700;
+    background: rgba(6, 182, 212, 0.1);
+  }
+</style>
+
+
+<script>
+(function() {
+  const sections = [];
+  const h2List = Array.from(document.querySelectorAll("h2")).filter(h => !h.closest("#TOC"));
+
+  h2List.forEach((h2) => {
+    const wrapper = h2.closest("section.level2");
+    const secId = h2.id || (wrapper && wrapper.id) || "";
+    let subLinks = [];
+    let lastEl = h2;
+
+    if (wrapper) {
+      lastEl = wrapper.lastElementChild || h2;
+      subLinks = Array.from(wrapper.querySelectorAll("h3")).map(h3 => {
+        const sec3 = h3.closest("section.level3");
+        const id = h3.id || (sec3 && sec3.id);
+        return id ? { id, text: h3.textContent.trim() } : null;
+      }).filter(Boolean);
+    } else {
+      let el = h2.nextElementSibling;
+      while (el && el.tagName !== "H2" && el.tagName !== "H1") {
+        if (el.tagName === "H3" && el.id) {
+          subLinks.push({ id: el.id, text: el.textContent.trim() });
+        }
+        lastEl = el;
+        el = el.nextElementSibling;
+      }
+    }
+
+    const footer = document.createElement("div");
+    footer.className = "section-footer";
+
+    const backLink = document.createElement("a");
+    backLink.href = "#TOC";
+    backLink.className = "back-toc";
+    backLink.textContent = "↑ Back to Contents";
+
+    footer.appendChild(backLink);
+    lastEl.insertAdjacentElement("afterend", footer);
+
+    sections.push({ h2, id: secId, title: h2.textContent.trim(), subLinks });
+  });
+
+  const sideNav = document.getElementById("active-section-nav");
+  let lastRenderedIndex = -1;
+
+  function updateSideNav() {
+    if (!sections.length || window.innerWidth < 1250) {
+      sideNav.style.display = "none";
+      return;
+    }
+
+
+    if (sections.at(0).h2.getBoundingClientRect().top > 260) {
+      sideNav.style.opacity = "0";
+      sideNav.style.pointerEvents = "none";
+      return;
+    }
+
+    let currentIndex = 0;
+    const atBottom = (window.innerHeight + window.scrollY) >= (document.body.offsetHeight - 40);
+
+    if (atBottom) {
+      currentIndex = sections.length - 1;
+    } else {
+      sections.forEach((sec, idx) => {
+        if (sec.h2.getBoundingClientRect().top <= 260) {
+          currentIndex = idx;
+        }
+      });
+    }
+
+    const current = sections[currentIndex];
+
+    if (current.subLinks.length) {
+      sideNav.style.display = "block";
+      sideNav.style.opacity = "1";
+      sideNav.style.pointerEvents = "auto";
+
+      // Only rebuild DOM when switching sections so hover state stays rock-solid
+      if (currentIndex === lastRenderedIndex) return;
+      lastRenderedIndex = currentIndex;
+
+      const prevSec = currentIndex > 0 ? sections[currentIndex - 1] : null;
+      const nextSec = currentIndex < sections.length - 1 ? sections[currentIndex + 1] : null;
+
+      const items = current.subLinks
+        .map(l => '<a href="#' + l.id + '">' + l.text + '</a>')
+        .join("");
+
+      const allSectionsList = sections
+        .filter(s => s.id)
+        .map((s, idx) => '<a href="#' + s.id + '" class="' + (idx === currentIndex ? 'is-active' : '') + '">' + s.title + '</a>')
+        .join("");
+
+      const prevHtml = prevSec && prevSec.id
+        ? '<a href="#' + prevSec.id + '" title="Previous Section" style="flex:1; text-align:center; padding:2px 4px; color:var(--neon-blue); font-weight:600; margin:0; font-size:0.8rem;">← Prev</a>'
+        : '<span style="flex:1; text-align:center; padding:2px 4px; color:#475569; font-size:0.8rem; opacity:0.45; cursor:default;">← Prev</span>';
+
+      const nextHtml = nextSec && nextSec.id
+        ? '<a href="#' + nextSec.id + '" title="Next Section" style="flex:1; text-align:center; padding:2px 4px; color:var(--neon-blue); font-weight:600; margin:0; font-size:0.8rem;">Next →</a>'
+        : '<span style="flex:1; text-align:center; padding:2px 4px; color:#475569; font-size:0.8rem; opacity:0.45; cursor:default;">Next →</span>';
+
+      sideNav.innerHTML =
+        '<div class="side-title" style="line-height:1.35; margin-bottom:0.55rem;">' + current.title + '</div>' +
+        items +
+        '<div style="margin-top:0.6rem; padding-top:0.5rem; border-top:1px solid #1e293b;">' +
+        '<div style="display:flex; align-items:center; margin-bottom:0.35rem;">' +
+        prevHtml +
+        '<span style="color:#334155; font-size:0.75rem;">|</span>' +
+        nextHtml +
+        '</div>' +
+        '<div class="toc-jump-wrap">' +
+        '<a href="#TOC" style="display:block; text-align:center; color:var(--neon-blue); font-weight:600; margin:0; font-size:0.82rem;">↑ Chapter Contents ▾</a>' +
+        '<div class="toc-dropdown">' +
+        allSectionsList +
+        '</div>' +
+        '</div>' +
+        '</div>';
+
+    } else {
+      sideNav.style.opacity = "0";
+      sideNav.style.pointerEvents = "none";
+    }
+  }
+
+  window.addEventListener("scroll", updateSideNav, { passive: true });
+  window.addEventListener("resize", updateSideNav, { passive: true });
+  updateSideNav();
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../../2_Geometry/1_Vectors/ch1_Vectors.html" class="pagination-link" aria-label="Vectors">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Vectors</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../3_Stochastics/2_Combinatorics/ch2_Combinatorics.html" class="pagination-link" aria-label="Combinatorics">
+        <span class="nav-page-text"><span class="chapter-title">Combinatorics</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

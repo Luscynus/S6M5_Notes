@@ -1,0 +1,386 @@
+## 3. Combinations and Selection Groups {#sec-stoch-combinations}
+
+We complete our counting sections by moving from ordered sequences to unordered groups: **Combinations**. In many probability problems, the order in which items are selected has no meaning at all—only which items end up in the final group matters. By dividing out the $k!$ internal rearrangements of the chosen items, we obtain the binomial coefficient $\binom{n}{k}$, allowing us to solve large selection probability problems without drawing massive tree diagrams.
+
+### The Formula for Choosing Groups Where Order Does Not Matter
+
+When selecting $k$ items from $n$ distinct objects where order does not matter, the permutation formula $_{n}P_{k}$ counts every $k$-item subset $k!$ times. Dividing by $k!$ eliminates those duplicate orderings:
+
+::: {.block-theorem}
+**The Binomial Coefficient Formula ("$n$-choose-$k$")**
+
+For integers $0 \leq k \leq n$, the number of unordered subsets of size $k$ chosen from $n$ distinct objects is:
+$$
+\binom{n}{k} = \frac{_{n}P_{k}}{k!} = \frac{n!}{k! \cdot (n - k)!}
+$$
+
+* **Symmetry Property:** Choosing $k$ items to include automatically leaves behind $n - k$ items, so:
+  $$
+  \binom{n}{k} = \binom{n}{n - k}
+  $$
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: Use Symmetry to Save Time on Large $k$**
+
+Never expand $18$ factors in the numerator and denominator when computing $\binom{20}{18}$. Apply the symmetry rule $\binom{n}{k} = \binom{n}{n-k}$ first:
+$$
+\binom{20}{18} = \binom{20}{2} = \frac{20 \cdot 19}{2 \cdot 1} = 190
+$$
+Similarly, always remember the boundary values $\binom{n}{0} = \binom{n}{n} = 1$ (since $0! = 1$).
+:::
+
+```{=html}
+<!-- 🔺 INTERACTIVE COMBINATIONS & SYMMETRY LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    🔺 INTERACTIVE LAB: COMBINATIONS (ₙCₖ), PERMUTATIONS (ₙPₖ) &amp; SYMMETRY
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Choose pool size <strong style="color: var(--neon-cyan);">n</strong> and slide selection size <strong style="color: var(--neon-amber);">k</strong> to see how <strong style="color: var(--neon-green);">C(n, k) = ₙPₖ / k!</strong> divides out internal orderings and mirrors across <strong style="color: #a855f7;">k ↔ n − k</strong>.
+  </div>
+
+  <!-- Pool Size Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px;">
+    <button class="s8-st-btn" data-n="4" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Pool n = 4</button>
+    <button class="s8-st-btn" data-n="5" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Pool n = 5</button>
+    <button class="s8-st-btn" data-n="6" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Pool n = 6</button>
+  </div>
+
+  <!-- Slider & Readout Badges -->
+  <div style="width: 100%; max-width: 500px; margin: 0 auto 8px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="s8-st-permout" class="readout-badge" style="color: var(--neon-cyan);">Ordered ₅P₂ = 20</span>
+      <span id="s8-st-combout" class="readout-badge" style="color: var(--neon-green);">Unordered C(5, 2) = 20 / 2! = 10</span>
+      <span id="s8-st-symout" class="readout-badge" style="color: #a855f7;">Mirror: C(5, 3) = 10</span>
+    </div>
+    <input id="s8-st-slider" class="slider-control" type="range" min="0" max="5" step="1" value="2" />
+  </div>
+
+  <!-- Interactive Row Bar Chart SVG -->
+  <svg id="s8-st-svg" viewBox="0 0 350 96" width="100%" style="max-width: 470px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="s8-st-status" style="margin-top: 6px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 2.2em;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("s8-st-slider");
+  const permOut = document.getElementById("s8-st-permout");
+  const combOut = document.getElementById("s8-st-combout");
+  const symOut = document.getElementById("s8-st-symout");
+  const svg = document.getElementById("s8-st-svg");
+  const statusEl = document.getElementById("s8-st-status");
+  const btns = document.querySelectorAll(".s8-st-btn");
+
+  let n = 5;
+  const sub = ["₀","₁","₂","₃","₄","₅","₆"];
+  function fact(x) {
+    let r = 1;
+    for (let i = 2; i <= x; i++) r *= i;
+    return r;
+  }
+  function comb(nn, kk) {
+    return fact(nn) / (fact(kk) * fact(nn - kk));
+  }
+
+  function renderComb() {
+    if (parseInt(slider.value, 10) > n) slider.value = n;
+    slider.max = n;
+    const k = parseInt(slider.value, 10);
+    const mirror = n - k;
+    const pVal = fact(n) / fact(n - k);
+    const cVal = comb(n, k);
+
+    permOut.textContent = `Ordered ${sub[n]}P${sub[k]} = ${pVal}`;
+    combOut.textContent = `C(${n}, ${k}) = ${pVal} / ${k}! = ${cVal}`;
+    symOut.textContent = `Mirror: C(${n}, ${mirror}) = ${cVal}`;
+
+    statusEl.style.color = "#10b981";
+    statusEl.textContent = `✅ Choosing ${k} items from ${n} leaves ${mirror} behind → C(${n}, ${k}) = C(${n}, ${mirror}) = ${cVal}.`;
+
+    const maxC = comb(n, Math.floor(n / 2));
+    const colW = 38;
+    const gap = 10;
+    const totalW = (n + 1) * colW + n * gap;
+    const startX = (350 - totalW) / 2;
+
+    let bars = "";
+    for (let i = 0; i <= n; i++) {
+      const val = comb(n, i);
+      const h = Math.max(8, (val / maxC) * 48);
+      const x = startX + i * (colW + gap);
+      const y = 66 - h;
+      const isSelected = i === k;
+      const isMirror = i === mirror && mirror !== k;
+      const fill = isSelected ? "#10b981" : (isMirror ? "#a855f7" : "#334155");
+      const txtCol = isSelected ? "#10b981" : (isMirror ? "#c084fc" : "#94a3b8");
+
+      bars += `
+        <rect x="${x}" y="${y.toFixed(1)}" width="${colW}" height="${h.toFixed(1)}" rx="4" fill="${fill}" fill-opacity="${isSelected || isMirror ? "0.85" : "0.6"}"/>
+        <text x="${x + colW / 2}" y="${(y - 4).toFixed(1)}" fill="${txtCol}" font-size="9.5" font-weight="bold" text-anchor="middle">${val}</text>
+        <text x="${x + colW / 2}" y="81" fill="${txtCol}" font-size="8.5" font-weight="bold" text-anchor="middle">k = ${i}</text>
+      `;
+    }
+
+    svg.innerHTML = bars;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      n = parseInt(btn.getAttribute("data-n"), 10);
+      renderComb();
+    });
+  });
+
+  slider.addEventListener("input", renderComb);
+  renderComb();
+})();
+</script>
+```
+
+::: {.block-example}
+**Example 1: Committee Selections with Inclusion & Exclusion Rules**
+
+A committee must choose a team of $4$ people out of a group of $10$ candidates. Find the number of different groups that can be formed if:
+
+a) There are no restrictions on the candidates.
+b) One specific candidate must be included in the team.
+c) One specific candidate must be completely excluded from the team.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Part (a): Unrestricted Selection**  
+Choose $4$ people from all $10$ candidates:
+$$
+N = \binom{10}{4} = \frac{10!}{4! \cdot (10 - 4)!} = \frac{10 \cdot 9 \cdot 8 \cdot 7}{4 \cdot 3 \cdot 2 \cdot 1} = \mathbf{210}
+$$
+
+**Part (b): One Specific Candidate Must Be Included**  
+Fixing that candidate into the team fills $1$ spot, leaving $3$ spots to fill from the remaining $9$ candidates:
+$$
+N = \binom{9}{3} = \frac{9!}{3! \cdot (9 - 3)!} = \frac{9 \cdot 8 \cdot 7}{3 \cdot 2 \cdot 1} = \mathbf{84}
+$$
+
+**Part (c): One Specific Candidate Must Be Excluded**  
+Removing that candidate leaves $9$ candidates from whom all $4$ team members must be chosen:
+$$
+N = \binom{9}{4} = \frac{9!}{4! \cdot (9 - 4)!} = \frac{9 \cdot 8 \cdot 7 \cdot 6}{4 \cdot 3 \cdot 2 \cdot 1} = \mathbf{126}
+$$
+*(Check: $84 + 126 = 210$, confirming Pascal's identity $\binom{9}{3} + \binom{9}{4} = \binom{10}{4}$ because every committee either includes or excludes that person.)*
+:::
+:::
+
+### Calculating Probabilities Using Combinations
+
+Combinatorics provides a fast way to compute classical probabilities for large groups without drawing massive tree diagrams:
+
+::: {.block-theorem}
+**Hypergeometric Probability via Combinations**
+
+When choosing a group at random from two distinct sub-pools (such as $a$ items of Type 1 and $b$ items of Type 2):
+$$
+\mathbb{P}(E) = \frac{\text{Number of combinations matching the rule}}{\text{Total number of unrestricted combinations}} = \frac{\binom{a}{k_1} \cdot \binom{b}{k_2}}{\binom{a + b}{k_1 + k_2}}
+$$
+:::
+
+::: {.block-example}
+**Example 2: Team Composition Probability**
+
+A sports team of $6$ players is chosen completely at random from a club group containing $4$ girls and $6$ boys. Calculate the exact probability that the chosen team contains **exactly $2$ girls and $4$ boys**.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Find the total number of unrestricted teams**  
+Count all ways to choose any $6$ players from the $10$ club members:
+$$
+|\Omega| = \binom{10}{6} = \binom{10}{4} = \mathbf{210}
+$$
+
+**Step 2: Count the combinations matching $2$ girls AND $4$ boys**  
+Multiply the ways to select $2$ girls from $4$ by the ways to select $4$ boys from $6$:
+$$
+|E| = \binom{4}{2} \cdot \binom{6}{4} = 6 \cdot 15 = \mathbf{90}
+$$
+
+**Step 3: Divide to find the exact probability**  
+$$
+\mathbb{P}(\text{2 Girls, 4 Boys}) = \frac{\binom{4}{2} \cdot \binom{6}{4}}{\binom{10}{6}} = \frac{90}{210} = \mathbf{\frac{3}{7}} \quad (\approx 0.429)
+$$
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Evaluating Binomial Coefficients**
+
+Calculate each value using the binomial coefficient formula $\binom{n}{k} = \frac{n!}{k!(n-k)!}$ and symmetry properties:
+
+::: {.grid-2}
+1. $\dbinom{5}{2}$
+2. $\dbinom{8}{3}$
+3. $\dbinom{10}{0}$
+4. $\dbinom{20}{18}$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $\dfrac{5 \times 4}{2 \times 1} = \mathbf{10}$
+2. $\dfrac{8 \times 7 \times 6}{3 \times 2 \times 1} = \mathbf{56}$
+3. $\dfrac{10!}{0! \cdot 10!} = \mathbf{1}$
+4. $\dbinom{20}{2} = \dfrac{20 \times 19}{2 \times 1} = \mathbf{190}$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Forming an Unrestricted Committee**
+
+In how many different ways can a group of $5$ students be chosen to form a committee from a class containing $12$ students?
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+$\dbinom{12}{5} = \dfrac{12 \times 11 \times 10 \times 9 \times 8}{5 \times 4 \times 3 \times 2 \times 1} = \mathbf{792}$ different committees.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Committee Selections with Inclusion & Exclusion Constraints**
+
+A committee of $6$ children must be chosen from a group of $10$ candidates. Find the total number of different selections that can be made if:
+
+::: {.grid-2}
+1. Any child can be chosen without any rules.
+2. The oldest child is left out completely.
+3. The youngest child must be included in the group.
+4. Both the oldest and youngest child must be included.
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $\dbinom{10}{6} = \dbinom{10}{4} = \mathbf{210}$
+2. $\dbinom{9}{6} = \dbinom{9}{3} = \mathbf{84}$
+3. $\dbinom{9}{5} = \dbinom{9}{4} = \mathbf{126}$
+4. $\dbinom{8}{4} = \mathbf{70}$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Debate Team Selection Probabilities**
+
+A school debate team of $5$ students is chosen at random from a group containing $8$ medical students and $3$ law students. Calculate the exact probability that:
+
+::: {.grid-2}
+1. Only medical students are chosen.
+2. All three law students are chosen.
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+Total teams: $|\Omega| = \dbinom{11}{5} = \mathbf{462}$.
+1. $\mathbb{P}(\text{5 Medical}) = \dfrac{\binom{8}{5} \cdot \binom{3}{0}}{\binom{11}{5}} = \dfrac{56 \times 1}{462} = \mathbf{\dfrac{4}{33}}$ ($\approx 0.121$).
+2. $\mathbb{P}(\text{All 3 Law}) = \dfrac{\binom{3}{3} \cdot \binom{8}{2}}{\binom{11}{5}} = \dfrac{1 \times 28}{462} = \mathbf{\dfrac{2}{33}}$ ($\approx 0.061$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Algebraic Proof of the Absorption Identity**
+
+Write out a complete line-by-line algebraic proof using factorial definitions to show that for all integers $1 \leq k \leq n$:
+$$
+k \cdot \binom{n}{k} = n \cdot \binom{n - 1}{k - 1}
+$$
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+Expanding the left-hand side using $k! = k \cdot (k - 1)!$ and $n! = n \cdot (n - 1)!$:
+$$
+\begin{aligned}
+k \cdot \binom{n}{k} &= k \cdot \frac{n!}{k! \cdot (n - k)!} \\
+&= k \cdot \frac{n \cdot (n - 1)!}{k \cdot (k - 1)! \cdot \big((n - 1) - (k - 1)\big)!} \\
+&= n \cdot \frac{(n - 1)!}{(k - 1)! \cdot \big((n - 1) - (k - 1)\big)!} = \mathbf{n \cdot \binom{n - 1}{k - 1}}
+\end{aligned}
+$$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 6: [Advanced Challenge] Random Library Book Selection**
+
+A library shelf holds $10$ different books, and a student selects a group of $4$ books at random to borrow, as shown below:
+
+1. Write down the binomial coefficient formula to calculate the total number of unique $4$-book groups that can be borrowed.
+2. If the shelf contains $4$ mathematics books and $6$ humanities books, find the exact probability that the chosen group contains **exactly $2$ mathematics books**.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 10px; letter-spacing: 0.4px; text-align: center;">
+    RANDOM SELECTION OF 4 BOOKS FROM A 10-BOOK SHELF
+  </div>
+  <svg viewBox="0 0 280 95" width="100%" style="max-width: 390px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;">
+    <!-- Shelf Base -->
+    <line x1="16" y1="68" x2="264" y2="68" stroke="#64748b" stroke-width="1.6"/>
+
+    <!-- Dashed Selection Bracket around first 4 books -->
+    <rect x="22" y="8" width="96" height="64" rx="5" fill="none" stroke="#10b981" stroke-width="1.3" stroke-dasharray="4,3"/>
+
+    <!-- 4 Selected Books -->
+    <rect x="28" y="14" width="16" height="53" rx="2" fill="rgba(16, 185, 129, 0.25)" stroke="#10b981" stroke-width="1.3"/>
+    <rect x="50" y="14" width="16" height="53" rx="2" fill="rgba(16, 185, 129, 0.25)" stroke="#10b981" stroke-width="1.3"/>
+    <rect x="72" y="14" width="16" height="53" rx="2" fill="rgba(16, 185, 129, 0.25)" stroke="#10b981" stroke-width="1.3"/>
+    <rect x="94" y="14" width="16" height="53" rx="2" fill="rgba(16, 185, 129, 0.25)" stroke="#10b981" stroke-width="1.3"/>
+
+    <!-- 6 Unselected Books -->
+    <rect x="126" y="14" width="16" height="53" rx="2" fill="rgba(100, 116, 139, 0.16)" stroke="#64748b" stroke-width="1.1"/>
+    <rect x="148" y="14" width="16" height="53" rx="2" fill="rgba(100, 116, 139, 0.16)" stroke="#64748b" stroke-width="1.1"/>
+    <rect x="170" y="14" width="16" height="53" rx="2" fill="rgba(100, 116, 139, 0.16)" stroke="#64748b" stroke-width="1.1"/>
+    <rect x="192" y="14" width="16" height="53" rx="2" fill="rgba(100, 116, 139, 0.16)" stroke="#64748b" stroke-width="1.1"/>
+    <rect x="214" y="14" width="16" height="53" rx="2" fill="rgba(100, 116, 139, 0.16)" stroke="#64748b" stroke-width="1.1"/>
+    <rect x="236" y="14" width="16" height="53" rx="2" fill="rgba(100, 116, 139, 0.16)" stroke="#64748b" stroke-width="1.1"/>
+
+    <!-- Labels -->
+    <text x="70" y="84" fill="#10b981" font-size="9" font-weight="bold" text-anchor="middle">Selected: 4</text>
+    <text x="189" y="84" fill="#94a3b8" font-size="9" font-weight="bold" text-anchor="middle">Remaining Pool: 6</text>
+  </svg>
+</div>
+```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Total groups: $|\Omega| = \dbinom{10}{4} = \dfrac{10 \times 9 \times 8 \times 7}{4 \times 3 \times 2 \times 1} = \mathbf{210}$.
+2. Selecting $2$ of the $4$ mathematics books AND $2$ of the $6$ humanities books gives $|E| = \dbinom{4}{2} \cdot \dbinom{6}{2} = 6 \times 15 = 90 \implies \mathbb{P}(\text{2 Math}) = \dfrac{90}{210} = \mathbf{\dfrac{3}{7}}$ ($\approx 0.429$).
+</div>
+</details>
+:::
+

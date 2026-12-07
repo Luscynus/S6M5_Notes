@@ -1,0 +1,408 @@
+## 3. Variance and Standard Deviation {#sec-stoch-variance-deviation}
+
+We complete our work on discrete probability distributions by measuring how spread out values are around the mean. While the expected value identifies the central balancing point, evaluating the consistency or risk of a distribution requires measuring how far individual outcomes deviate from that center. In this section, we define **Variance ($\text{Var}(X)$)** and **Standard Deviation ($\sigma$)**, and prove how linear transformations $aX + b$ affect spread.
+
+### Measuring the Spread of a Distribution
+
+Variance measures the probability-weighted average of the squared distances of each outcome from the mean $\mu = \mathbb{E}[X]$. Squaring each deviation prevents positive and negative differences from cancelling out:
+
+::: {.block-theorem}
+**Variance ($\text{Var}(X)$) & Standard Deviation ($\sigma$) Formulas**
+
+* **Variance ($\sigma^2 = \text{Var}(X)$):** Defined as $\mathbb{E}\big[(X - \mu)^2\big]$ and calculated most efficiently via the computational shortcut:
+  $$
+  \text{Var}(X) = \mathbb{E}[X^2] - \big(\mathbb{E}[X]\big)^2 \qquad \left(\text{where } \mathbb{E}[X^2] = \sum_{\text{all } x_i} x_i^2 \cdot \mathbb{P}(X = x_i)\right)
+  $$
+* **Standard Deviation ($\sigma$):** Taking the positive square root restores the original units of the random variable:
+  $$
+  \sigma = \sqrt{\text{Var}(X)} = \sqrt{\mathbb{E}[X^2] - \big(\mathbb{E}[X]\big)^2}
+  $$
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: Variance Is Always Non-Negative ($\text{Var}(X) \geq 0$)**
+
+Because variance is an average of squared distances, $\text{Var}(X)$ and $\sigma$ can **never** be negative. If your calculation yields a negative number, check two common errors:
+
+1. Forgetting to square each $x_i$ before multiplying by $\mathbb{P}(X = x_i)$ when computing $\mathbb{E}[X^2]$.
+2. Subtracting in the wrong order ($\big(\mathbb{E}[X]\big)^2 - \mathbb{E}[X^2]$ instead of $\mathbb{E}[X^2] - \big(\mathbb{E}[X]\big)^2$).
+:::
+
+```{=html}
+<!-- 📏 INTERACTIVE VARIANCE & LINEAR TRANSFORMATION (aX + b) LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    📏 INTERACTIVE LAB: HOW SHIFTING (+ b) &amp; SCALING (× a) AFFECT SPREAD
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Transform a base distribution (<strong style="color: var(--neon-cyan);">μ = 0</strong>, <strong style="color: var(--neon-cyan);">Var(X) = 1.0</strong>, <strong style="color: var(--neon-cyan);">σ = 1.0</strong>) into <strong style="color: #a855f7;">Y = aX + b</strong>. Slide <strong style="color: var(--neon-amber);">a</strong> and <strong style="color: var(--neon-green);">b</strong> to see why shifts leave variance untouched while scaling multiplies variance by <strong style="color: var(--neon-amber);">a²</strong>.
+  </div>
+
+  <!-- Live Readout & Sliders -->
+  <div style="width: 100%; max-width: 500px; margin: 0 auto 8px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 8px; flex-wrap: wrap;">
+      <span id="u2-s3-meanout" class="readout-badge" style="color: var(--neon-green);">𝔼[Y] = 2.0</span>
+      <span id="u2-s3-varout" class="readout-badge" style="color: var(--neon-amber);">Var(Y) = a²·1.0 = 2.25</span>
+      <span id="u2-s3-sdout" class="readout-badge" style="color: #a855f7;">σᵧ = |a|·1.0 = 1.50</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+      <div>
+        <div style="display: flex; justify-content: center; align-items: baseline; gap: 6px; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 3px;">
+          <span>Scale <strong style="color: var(--neon-amber);">a</strong> =</span>
+          <span id="u2-s3-albl" style="color: var(--neon-amber); font-weight: 700;">1.5</span>
+        </div>
+        <input id="u2-s3-aslider" class="slider-control" type="range" min="-2.0" max="2.0" step="0.5" value="1.5" />
+      </div>
+      <div>
+        <div style="display: flex; justify-content: center; align-items: baseline; gap: 6px; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 3px;">
+          <span>Shift <strong style="color: var(--neon-green);">b</strong> =</span>
+          <span id="u2-s3-blbl" style="color: var(--neon-green); font-weight: 700;">2.0</span>
+        </div>
+        <input id="u2-s3-bslider" class="slider-control" type="range" min="-3.0" max="3.0" step="1.0" value="2.0" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Number-Line Spread SVG -->
+  <svg id="u2-s3-svg" viewBox="-15 0 370 115" width="100%" style="max-width: 480px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="u2-s3-status" style="margin-top: 6px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 2.2em;"></div>
+</div>
+
+<script>
+(function() {
+  const aSlider = document.getElementById("u2-s3-aslider");
+  const bSlider = document.getElementById("u2-s3-bslider");
+  const aLbl = document.getElementById("u2-s3-albl");
+  const bLbl = document.getElementById("u2-s3-blbl");
+  const meanOut = document.getElementById("u2-s3-meanout");
+  const varOut = document.getElementById("u2-s3-varout");
+  const sdOut = document.getElementById("u2-s3-sdout");
+  const svg = document.getElementById("u2-s3-svg");
+  const statusEl = document.getElementById("u2-s3-status");
+
+  // Base distribution: x in {-1, 0, 1} with p = {0.5, 0, 0.5} -> mean = 0, Var = 1, SD = 1
+  const basePts = [
+    { x: -1, p: 0.5 },
+    { x: 1, p: 0.5 }
+  ];
+
+  function renderVar() {
+    const a = parseFloat(aSlider.value);
+    const b = parseFloat(bSlider.value);
+    const meanY = b;
+    const varY = a * a;
+    const sdY = Math.abs(a);
+
+    aLbl.textContent = a < 0 ? `−${Math.abs(a).toFixed(1)}` : a.toFixed(1);
+    bLbl.textContent = b < 0 ? `−${Math.abs(b).toFixed(1)}` : b.toFixed(1);
+
+    meanOut.textContent = `𝔼[Y] = ${meanY < 0 ? "−" + Math.abs(meanY).toFixed(1) : meanY.toFixed(1)}`;
+    varOut.textContent = `Var(Y) = a²·1 = ${varY.toFixed(2)}`;
+    sdOut.textContent = `σᵧ = |a|·1 = ${sdY.toFixed(2)}`;
+
+    if (a === 0) {
+      statusEl.style.color = "#ef4444";
+      statusEl.textContent = "⚠️ Scale a = 0 collapses all values onto b → zero spread (Var(Y) = 0)!";
+    } else if (Math.abs(a) === 1) {
+      statusEl.style.color = "#10b981";
+      statusEl.textContent = `✅ Pure shift/reflection (|a| = 1): spread stays identical (Var(Y) = 1.00), only center moves to ${meanY.toFixed(1)}.`;
+    } else {
+      statusEl.style.color = "#f59e0b";
+      statusEl.textContent = `📏 Scaling by a = ${a.toFixed(1)} stretches distances by |a| = ${sdY.toFixed(1)}× and variance by a² = ${varY.toFixed(2)}×.`;
+    }
+
+    // Map [-6..6] -> [20..320] (25px per unit, center 0 at 170)
+    const mapX = v => 170 + v * 25;
+
+    const y1 = a * (-1) + b;
+    const y2 = a * (1) + b;
+    const leftY = Math.min(y1, y2);
+    const rightY = Math.max(y1, y2);
+
+    let ticks = "";
+    for (let v = -6; v <= 6; v += 2) {
+      const px = mapX(v);
+      ticks += `
+        <line x1="${px}" y1="92" x2="${px}" y2="98" stroke="#64748b" stroke-width="1.1"/>
+        <text x="${px}" y="109" fill="#94a3b8" font-size="8" text-anchor="middle">${v < 0 ? "−" + Math.abs(v) : v}</text>
+      `;
+    }
+
+    svg.innerHTML = `
+      <!-- Axis -->
+      <line x1="15" y1="95" x2="325" y2="95" stroke="#64748b" stroke-width="1.3"/>
+      ${ticks}
+
+      <!-- Base X (top row y=28) -->
+      <text x="15" y="22" fill="#06b6d4" font-size="8.5" font-weight="bold">Base X (σ = 1.0):</text>
+      <line x1="${mapX(-1)}" y1="32" x2="${mapX(1)}" y2="32" stroke="#06b6d4" stroke-width="2"/>
+      <circle cx="${mapX(-1)}" cy="32" r="4.5" fill="#06b6d4"/>
+      <circle cx="${mapX(1)}" cy="32" r="4.5" fill="#06b6d4"/>
+      <circle cx="${mapX(0)}" cy="32" r="3" fill="#090d16" stroke="#06b6d4" stroke-width="1.5"/>
+
+      <!-- Transformed Y = aX + b (bottom row y=68) -->
+      <text x="15" y="56" fill="#a855f7" font-size="8.5" font-weight="bold">Transformed Y = aX + b (σᵧ = ${sdY.toFixed(1)}):</text>
+      <line x1="${mapX(leftY)}" y1="68" x2="${mapX(rightY)}" y2="68" stroke="#a855f7" stroke-width="2.4"/>
+      <circle cx="${mapX(y1)}" cy="68" r="5" fill="#a855f7"/>
+      <circle cx="${mapX(y2)}" cy="68" r="5" fill="#a855f7"/>
+      <circle cx="${mapX(meanY)}" cy="68" r="3.2" fill="#10b981"/>
+    `;
+  }
+
+  aSlider.addEventListener("input", renderVar);
+  bSlider.addEventListener("input", renderVar);
+  renderVar();
+})();
+</script>
+```
+
+::: {.block-example}
+**Example 1: Calculating Mean, Variance, and Standard Deviation**
+
+A random variable $X$ has the following probability distribution:
+
+| $x$ | $1$ | $2$ | $5$ |
+| :--- | :---: | :---: | :---: |
+| **$\mathbb{P}(X = x)$** | $0.2$ | $0.5$ | $0.3$ |
+
+Calculate the exact expected value $\mathbb{E}[X]$, the variance $\text{Var}(X)$, and the standard deviation $\sigma$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Calculate the mean $\mathbb{E}[X]$**  
+$$
+\mathbb{E}[X] = (1 \cdot 0.2) + (2 \cdot 0.5) + (5 \cdot 0.3) = 0.2 + 1.0 + 1.5 = \mathbf{2.7}
+$$
+
+**Step 2: Calculate the expected value of $X^2$, $\mathbb{E}[X^2]$**  
+Square each $x_i$ value before multiplying by its probability:
+$$
+\mathbb{E}[X^2] = (1^2 \cdot 0.2) + (2^2 \cdot 0.5) + (5^2 \cdot 0.3) = (1 \cdot 0.2) + (4 \cdot 0.5) + (25 \cdot 0.3)
+$$
+$$
+\mathbb{E}[X^2] = 0.2 + 2.0 + 7.5 = \mathbf{9.7}
+$$
+
+**Step 3: Apply the computational variance formula and take the square root**  
+$$
+\text{Var}(X) = \mathbb{E}[X^2] - \big(\mathbb{E}[X]\big)^2 = 9.7 - (2.7)^2 = 9.7 - 7.29 = \mathbf{2.41}
+$$
+$$
+\sigma = \sqrt{2.41} \approx \mathbf{1.552}
+$$
+:::
+:::
+
+### How Shifting and Multiplying Affects Variance
+
+When a dataset is scaled by $a$ and shifted by $b$, adding or subtracting $b$ moves the entire distribution without changing how spread out it is, leaving variance unchanged. Multiplying by $a$ scales distances by $|a|$, multiplying variance by $a^2$:
+
+::: {.block-theorem}
+**The Variance Transformation Theorem**
+
+For any random variable $X$ and any real constants $a, b \in \mathbb{R}$:
+$$
+\text{Var}(aX + b) = a^2\text{Var}(X) \implies \sigma_{aX+b} = |a|\sigma_X
+$$
+:::
+
+::: {.block-example}
+**Example 2: Proving and Applying the Variance Transformation Rule**
+
+Using the random variable $X$ from Example 1 where $\text{Var}(X) = 2.41$, prove this transformation rule step by step for the new expression $Y = -3X + 5$ and evaluate $\text{Var}(Y)$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Expand the variance definition for $Y = -3X + 5$**  
+Let $\mu = \mathbb{E}[X]$. By linearity of expectation, $\mathbb{E}[-3X + 5] = -3\mu + 5$. Substituting into $\text{Var}(Y) = \mathbb{E}\big[(Y - \mathbb{E}[Y])^2\big]$ cancels the constant shift $+5$:
+$$
+\text{Var}(-3X + 5) = \mathbb{E}\Big[\big((-3X + 5) - (-3\mu + 5)\big)^2\Big] = \mathbb{E}\Big[\big(-3X + 3\mu\big)^2\Big] = \mathbb{E}\Big[\big(-3(X - \mu)\big)^2\Big]
+$$
+
+**Step 2: Factor out $(-3)^2 = 9$ and substitute $\text{Var}(X) = 2.41$**  
+$$
+\text{Var}(-3X + 5) = \mathbb{E}\Big[9 \cdot (X - \mu)^2\Big] = 9\mathbb{E}\big[(X - \mu)^2\big] = 9\text{Var}(X)
+$$
+$$
+\text{Var}(-3X + 5) = (-3)^2 \cdot 2.41 = 9 \cdot 2.41 = \mathbf{21.69}
+$$
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Mean, Variance & Linear Transformation**
+
+A random variable $X$ has a probability distribution given by the table below:
+
+| $x$ | $-2$ | $0$ | $1$ | $4$ |
+| :--- | :---: | :---: | :---: | :---: |
+| **$\mathbb{P}(X = x)$** | $0.1$ | $0.3$ | $0.4$ | $0.2$ |
+
+1. Calculate the exact mean value $\mathbb{E}[X]$.
+2. Find the expected value of $X$ squared, $\mathbb{E}[X^2]$.
+3. Calculate the variance $\text{Var}(X)$.
+4. Find the exact value of $\text{Var}(-4X + 7)$ using the transformation rule.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbb{E}[X] = (-2)(0.1) + 0(0.3) + 1(0.4) + 4(0.2) = -0.2 + 0 + 0.4 + 0.8 = \mathbf{1.0}$.
+2. $\mathbb{E}[X^2] = (-2)^2(0.1) + 0^2(0.3) + 1^2(0.4) + 4^2(0.2) = 0.4 + 0 + 0.4 + 3.2 = \mathbf{4.0}$.
+3. $\text{Var}(X) = \mathbb{E}[X^2] - \big(\mathbb{E}[X]\big)^2 = 4.0 - (1.0)^2 = \mathbf{3.0}$.
+4. $\text{Var}(-4X + 7) = (-4)^2 \cdot \text{Var}(X) = 16 \times 3.0 = \mathbf{48}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Comparing Spread Across Two Systems with Equal Means**
+
+A manager checks the spread of two different systems, $X$ and $Y$, whose probability distribution tables are shown below:
+
+| $x$ | $10$ | $20$ | $30$ |
+| :--- | :---: | :---: | :---: |
+| **$\mathbb{P}(X = x)$** | $0.25$ | $0.50$ | $0.25$ |
+
+| $y$ | $5$ | $20$ | $35$ |
+| :--- | :---: | :---: | :---: |
+| **$\mathbb{P}(Y = y)$** | $0.20$ | $0.60$ | $0.20$ |
+
+1. Calculate the expected value for both systems to show that they share the exact same mean ($\mathbb{E}[X] = \mathbb{E}[Y]$).
+2. Calculate $\text{Var}(X)$ and $\text{Var}(Y)$, and determine which system is more spread out.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbb{E}[X] = 10(0.25) + 20(0.50) + 30(0.25) = \mathbf{20}$ and $\mathbb{E}[Y] = 5(0.20) + 20(0.60) + 35(0.20) = \mathbf{20}$.
+2. $\mathbb{E}[X^2] = 100(0.25) + 400(0.50) + 900(0.25) = 450 \implies \text{Var}(X) = 450 - 20^2 = \mathbf{50}$; $\mathbb{E}[Y^2] = 25(0.20) + 400(0.60) + 1225(0.20) = 490 \implies \text{Var}(Y) = 490 - 20^2 = \mathbf{90}$. Because $\text{Var}(Y) > \text{Var}(X)$, **System $Y$ is more spread out**.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Finding an Unknown Value from Variance**
+
+A probability distribution table for a random variable contains an unknown number $k \in \mathbb{R}$:
+
+| $x$ | $0$ | $2$ | $k$ |
+| :--- | :---: | :---: | :---: |
+| **$\mathbb{P}(X = x)$** | $0.4$ | $0.4$ | $0.2$ |
+
+1. Write down algebraic expressions for both $\mathbb{E}[X]$ and $\mathbb{E}[X^2]$ in terms of the variable $k$.
+2. Given that the variance of the variable is exactly $\text{Var}(X) = 2.56$, solve for the two possible real values of $k$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbb{E}[X] = 0(0.4) + 2(0.4) + k(0.2) = \mathbf{0.8 + 0.2k}$ and $\mathbb{E}[X^2] = 0^2(0.4) + 2^2(0.4) + k^2(0.2) = \mathbf{1.6 + 0.2k^2}$.
+2. Substituting into $\mathbb{E}[X^2] - \big(\mathbb{E}[X]\big)^2 = 2.56$:
+   $$(1.6 + 0.2k^2) - (0.8 + 0.2k)^2 = 2.56 \implies 1.6 + 0.2k^2 - (0.64 + 0.32k + 0.04k^2) = 2.56$$
+   $$0.16k^2 - 0.32k - 1.60 = 0 \implies k^2 - 2k - 10 = 0 \implies \mathbf{k = 1 \pm \sqrt{11}}$$
+   *(or $k \approx 4.317$ and $k \approx -2.317$)*.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Algebraic Proof of Variance Shift Invariance**
+
+Write out a complete line-by-line algebraic proof to show that adding a constant $b \in \mathbb{R}$ to a random variable leaves its variance completely unchanged:
+$$
+\text{Var}(X + b) = \text{Var}(X)
+$$
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+Let $\mu = \mathbb{E}[X]$. By linearity of expectation, $\mathbb{E}[X + b] = \mu + b$. Substituting into the variance definition cancels $b$:
+$$
+\begin{aligned}
+\text{Var}(X + b) &= \mathbb{E}\Big[\big((X + b) - \mathbb{E}[X + b]\big)^2\Big] \\
+&= \mathbb{E}\Big[\big((X + b) - (\mu + b)\big)^2\Big] \\
+&= \mathbb{E}\big[(X - \mu)^2\big] = \mathbf{\text{Var}(X)}
+\end{aligned}
+$$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: [Advanced Challenge] Sensor Array PMF Bar Chart & Spread**
+
+A computer testing module records data from a custom sensor array. Let $X$ be the random variable representing the sensor scores, as shown on the bar chart below:
+
+1. Read the individual probabilities directly from the vertical heights shown on the chart to create the complete probability distribution table for $X$.
+2. Calculate the exact variance $\text{Var}(X)$ and standard deviation $\sigma$ of the sensor system.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 12px; letter-spacing: 0.4px; text-align: center;">
+    DISCRETE PROBABILITY DISTRIBUTION OF SENSOR SCORES (X)
+  </div>
+  <svg viewBox="-25 -15 270 140" width="100%" style="max-width: 370px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;">
+    <!-- Horizontal Grid Lines (0.1 to 0.4 at 22px per 0.1) -->
+    <line x1="15" y1="78" x2="230" y2="78" stroke="rgba(148, 163, 184, 0.16)" stroke-width="0.8" stroke-dasharray="3,3"/>
+    <line x1="15" y1="56" x2="230" y2="56" stroke="rgba(148, 163, 184, 0.16)" stroke-width="0.8" stroke-dasharray="3,3"/>
+    <line x1="15" y1="34" x2="230" y2="34" stroke="rgba(148, 163, 184, 0.16)" stroke-width="0.8" stroke-dasharray="3,3"/>
+    <line x1="15" y1="12" x2="230" y2="12" stroke="rgba(148, 163, 184, 0.16)" stroke-width="0.8" stroke-dasharray="3,3"/>
+
+    <!-- Axes -->
+    <line x1="12" y1="100" x2="235" y2="100" stroke="#64748b" stroke-width="1.3"/>
+    <text x="240" y="103.5" fill="#94a3b8" font-size="9.5" font-weight="bold">x</text>
+    <line x1="15" y1="4" x2="15" y2="104" stroke="#64748b" stroke-width="1.3"/>
+    <text x="15" y="-2" fill="#94a3b8" font-size="9.5" font-weight="bold" text-anchor="middle">p(x)</text>
+
+    <!-- Y-Axis Labels -->
+    <text x="9" y="81" fill="#94a3b8" font-size="8.5" text-anchor="end">0.1</text>
+    <text x="9" y="59" fill="#94a3b8" font-size="8.5" text-anchor="end">0.2</text>
+    <text x="9" y="37" fill="#94a3b8" font-size="8.5" text-anchor="end">0.3</text>
+    <text x="9" y="15" fill="#94a3b8" font-size="8.5" text-anchor="end">0.4</text>
+
+    <!-- Bars: x=1 (0.3 -> 66px), x=3 (0.4 -> 88px), x=4 (0.3 -> 66px) -->
+    <rect x="40" y="34" width="30" height="66" rx="3" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.5"/>
+    <text x="55" y="113" fill="#e2e8f0" font-size="9" font-weight="bold" text-anchor="middle">1</text>
+
+    <rect x="108" y="12" width="30" height="88" rx="3" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.5"/>
+    <text x="123" y="113" fill="#e2e8f0" font-size="9" font-weight="bold" text-anchor="middle">3</text>
+
+    <rect x="176" y="34" width="30" height="66" rx="3" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.5"/>
+    <text x="191" y="113" fill="#e2e8f0" font-size="9" font-weight="bold" text-anchor="middle">4</text>
+  </svg>
+</div>
+```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. **Distribution Table** *(check sum: $0.3 + 0.4 + 0.3 = 1.0$)*:
+
+   | $x$ | $1$ | $3$ | $4$ |
+   | :--- | :---: | :---: | :---: |
+   | **$\mathbb{P}(X = x)$** | $0.3$ | $0.4$ | $0.3$ |
+
+2. $\mathbb{E}[X] = 1(0.3) + 3(0.4) + 4(0.3) = 0.3 + 1.2 + 1.2 = \mathbf{2.7}$, and $\mathbb{E}[X^2] = 1^2(0.3) + 3^2(0.4) + 4^2(0.3) = 0.3 + 3.6 + 4.8 = \mathbf{8.7}$.  
+   Thus $\text{Var}(X) = 8.7 - (2.7)^2 = 8.7 - 7.29 = \mathbf{1.41}$, and $\sigma = \sqrt{1.41} \approx \mathbf{1.187}$.
+</div>
+</details>
+:::

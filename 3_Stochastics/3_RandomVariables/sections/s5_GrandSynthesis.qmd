@@ -1,0 +1,237 @@
+## 5. Long Probability Problems (Grand Synthesis) {#sec-stoch-cumulative-synthesis}
+
+We conclude our work on probability and statistics by combining our counting, tree diagram, and random variable tools into one unified exam strategy. Under exam conditions, multi-part questions rarely test a single isolated formula—instead, a single scenario requires you to count outcomes, compute conditional or Binomial probabilities, build a distribution table, and evaluate transformed means and variances.
+
+### Exam Strategy: The Flow of a Connected Probability Problem
+
+To solve long, multi-step probability problems without cascading arithmetic errors, treat each part as a connected checkpoint. A single mistake when setting up the initial probabilities will carry through into your distribution table, expected value, and variance:
+
+::: {.block-theorem}
+**The 3 Steps to Analysing a Long Probability Problem**
+
+1. **The Experiment Rules Check:** Before drawing a tree diagram or selecting a formula, verify whether trials are independent (**with replacement** / constant $p \to$ Binomial $\mathcal{B}(n, p)$) or dependent (**without replacement** $\to$ combinations or updated tree branches).
+2. **The Total Probability Double-Check:** Whenever you construct a probability distribution table or tree diagram, verify that all individual probabilities sum to exactly $1$ ($\sum p_i = 1$) before computing $\mathbb{E}[X]$ or $\text{Var}(X)$.
+3. **The Linear Transformation Shortcut:** When asked for the expected value or variance of $aX + b$, apply $\mathbb{E}[aX + b] = a\mathbb{E}[X] + b$ and $\text{Var}(aX + b) = a^2\text{Var}(X)$ directly rather than rebuilding a new table.
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: Never Round Intermediate Probabilities**
+
+Always keep exact fractions or full decimal values during intermediate steps (for example, keep $\frac{1}{7}$ instead of rounding to $0.14$). Early rounding compounds through $\mathbb{E}[X]$, $\mathbb{E}[X^2]$, and $\text{Var}(X)$, leading to inaccurate standard deviations and lost marks.
+:::
+
+::: {.block-example}
+**Example 1: End-to-End Microchip Screening & Cost Analysis**
+
+A factory uses a screening check to filter computer microchips. A large warehouse batch has a defect rate of $10\%$, and a random sample of $3$ independent microchips is selected for validation:
+
+a. Create the complete probability distribution table for the random variable $X$ that counts the number of defective chips found in the sample.
+b. Calculate the exact expected value $\mathbb{E}[X]$ and variance $\text{Var}(X)$ using the Binomial shortcut formulas.
+c. The financial cost of testing and repairing this batch is modeled by $C = 20X + 5\text{ EUR}$. Calculate the expected financial cost $\mathbb{E}[C]$ and its variance $\text{Var}(C)$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Part (a): Construct the probability distribution table**  
+The test consists of $n = 3$ independent trials with constant defect probability $p = 0.10$ ($q = 0.90$), so $X \sim \mathcal{B}(3, \; 0.1)$. Evaluate $\mathbb{P}(X = k) = \binom{3}{k}(0.1)^k(0.9)^{3-k}$ for each $k \in \{0, 1, 2, 3\}$:
+$$
+\begin{aligned}
+\mathbb{P}(X = 0) &= \binom{3}{0}(0.1)^0(0.9)^3 = 1 \cdot 1 \cdot 0.729 = \mathbf{0.729} \\
+\mathbb{P}(X = 1) &= \binom{3}{1}(0.1)^1(0.9)^2 = 3 \cdot 0.1 \cdot 0.81 = \mathbf{0.243} \\
+\mathbb{P}(X = 2) &= \binom{3}{2}(0.1)^2(0.9)^1 = 3 \cdot 0.01 \cdot 0.9 = \mathbf{0.027} \\
+\mathbb{P}(X = 3) &= \binom{3}{3}(0.1)^3(0.9)^0 = 1 \cdot 0.001 \cdot 1 = \mathbf{0.001}
+\end{aligned}
+$$
+Check the Total Probability Rule: $0.729 + 0.243 + 0.027 + 0.001 = 1.000$.
+
+| $x$ | $0$ | $1$ | $2$ | $3$ |
+| :--- | :---: | :---: | :---: | :---: |
+| **$\mathbb{P}(X = x)$** | $0.729$ | $0.243$ | $0.027$ | $0.001$ |
+
+**Part (b): Calculate $\mathbb{E}[X]$ and $\text{Var}(X)$ using Binomial shortcuts**  
+$$
+\mathbb{E}[X] = n \cdot p = 3 \cdot 0.1 = \mathbf{0.3\text{ defective chips}} \qquad \text{and} \qquad \text{Var}(X) = n \cdot p \cdot (1 - p) = 3 \cdot 0.1 \cdot 0.9 = \mathbf{0.27}
+$$
+
+**Part (c): Apply linear transformation rules to $C = 20X + 5$**  
+$$
+\mathbb{E}[C] = \mathbb{E}[20X + 5] = 20\mathbb{E}[X] + 5 = 20(0.3) + 5 = 6 + 5 = \mathbf{11\text{ EUR}}
+$$
+$$
+\text{Var}(C) = \text{Var}(20X + 5) = 20^2 \cdot \text{Var}(X) = 400 \cdot (0.27) = \mathbf{108}
+$$
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Bank Transaction Network Delays**
+
+A bank computer system records transaction failures. In a large batch of requests, $5\%$ experience a network delay. A system inspector checks a random sample of $4$ independent transactions, and $X$ counts the number of delayed requests:
+
+1. State the parameters of the Binomial distribution for $X$.
+2. Calculate the exact probability $\mathbb{P}(X = 0)$.
+3. Calculate the probability that at least one request experiences a delay ($\mathbb{P}(X \geq 1)$).
+4. Find the expected value $\mathbb{E}[X]$ and standard deviation $\sigma$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbf{X \sim \mathcal{B}(4, \; 0.05)}$ ($n = 4, \; p = 0.05$).
+2. $\mathbb{P}(X = 0) = \dbinom{4}{0}(0.05)^0(0.95)^4 = (0.95)^4 = \mathbf{0.81450625}$ ($\approx 0.815$).
+3. $\mathbb{P}(X \geq 1) = 1 - \mathbb{P}(X = 0) = 1 - 0.81450625 = \mathbf{0.18549375}$ ($\approx 0.185$).
+4. $\mathbb{E}[X] = 4 \times 0.05 = \mathbf{0.20}$, and $\text{Var}(X) = 4 \times 0.05 \times 0.95 = 0.19 \implies \sigma = \sqrt{0.19} \approx \mathbf{0.4359}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Hypergeometric Scholarship Committee**
+
+A scholarship panel interviews a group of students consisting of $8$ mathematics students and $4$ history students. A committee of $3$ students is chosen completely at random without replacement, and $Y$ counts the number of history students selected:
+
+1. Create the complete probability distribution table for $Y$.
+2. Calculate the exact expected value $\mathbb{E}[Y]$ from your table.
+3. Calculate the exact variance $\text{Var}(Y)$ using $\text{Var}(Y) = \mathbb{E}[Y^2] - \big(\mathbb{E}[Y]\big)^2$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Total committees: $\dbinom{12}{3} = 220$. Evaluating $\mathbb{P}(Y = y) = \dfrac{\binom{4}{y}\binom{8}{3-y}}{220}$ gives:
+
+   | $y$ | $0$ | $1$ | $2$ | $3$ |
+   | :--- | :---: | :---: | :---: | :---: |
+   | **$\mathbb{P}(Y = y)$** | $\dfrac{56}{220} = \dfrac{14}{55}$ | $\dfrac{112}{220} = \dfrac{28}{55}$ | $\dfrac{48}{220} = \dfrac{12}{55}$ | $\dfrac{4}{220} = \dfrac{1}{55}$ |
+
+2. $\mathbb{E}[Y] = 0\left(\dfrac{14}{55}\right) + 1\left(\dfrac{28}{55}\right) + 2\left(\dfrac{12}{55}\right) + 3\left(\dfrac{1}{55}\right) = \dfrac{28 + 24 + 3}{55} = \dfrac{55}{55} = \mathbf{1}$.
+3. $\mathbb{E}[Y^2] = 0\left(\dfrac{14}{55}\right) + 1\left(\dfrac{28}{55}\right) + 4\left(\dfrac{12}{55}\right) + 9\left(\dfrac{1}{55}\right) = \dfrac{28 + 48 + 9}{55} = \dfrac{85}{55} = \dfrac{17}{11} \implies \text{Var}(Y) = \dfrac{17}{11} - 1^2 = \mathbf{\dfrac{6}{11}}$ ($\approx 0.545$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Linear Transformations & Second Moment Recovery**
+
+An experiment has a random variable $X$ with known mean $\mathbb{E}[X] = 1.5$ and variance $\text{Var}(X) = 1.25$:
+
+1. Calculate $\mathbb{E}[4X - 3]$.
+2. Calculate $\text{Var}(-2X + 8)$.
+3. Find the standard deviation of the transformed variable $Y = 5X - 12$.
+4. Calculate the expected value of $X$ squared, $\mathbb{E}[X^2]$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbb{E}[4X - 3] = 4(1.5) - 3 = 6 - 3 = \mathbf{3}$.
+2. $\text{Var}(-2X + 8) = (-2)^2 \cdot \text{Var}(X) = 4 \times 1.25 = \mathbf{5}$.
+3. $\text{Var}(5X - 12) = 5^2 \cdot 1.25 = 31.25 \implies \sigma_Y = \sqrt{31.25} = 5\sqrt{1.25} = \mathbf{\dfrac{5\sqrt{5}}{2}}$ ($\approx \mathbf{5.590}$).
+4. Rearranging $\text{Var}(X) = \mathbb{E}[X^2] - \big(\mathbb{E}[X]\big)^2 \implies \mathbb{E}[X^2] = 1.25 + (1.5)^2 = 1.25 + 2.25 = \mathbf{3.5}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Rare Machine Error & Bayes' Theorem**
+
+A diagnostic scanner checks for a rare machine error that occurs with probability $\mathbb{P}(E) = 0.005$. The scanner has a true-positive rate of $98\%$ ($\mathbb{P}(+ \mid E) = 0.98$) and a false-positive rate among clean machines of $2\%$ ($\mathbb{P}(+ \mid E') = 0.02$):
+
+1. Sketch a tree diagram showing all four branches and their probabilities.
+2. Calculate the total probability $\mathbb{P}(+)$ that a scanned machine receives a positive alert.
+3. Given that a machine receives a positive alert, calculate the conditional probability $\mathbb{P}(E' \mid +)$ that the machine is actually clean and error-free (a false alarm).
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. **Stage 1:** $\mathbb{P}(E) = 0.005, \; \mathbb{P}(E') = 0.995$; **Stage 2:** $\mathbb{P}(+ \mid E) = 0.98, \; \mathbb{P}(- \mid E) = 0.02$ and $\mathbb{P}(+ \mid E') = 0.02, \; \mathbb{P}(- \mid E') = 0.98$.
+2. $\mathbb{P}(+) = (0.005 \times 0.98) + (0.995 \times 0.02) = 0.0049 + 0.0199 = \mathbf{0.0248}$ ($2.48\%$).
+3. $\mathbb{P}(E' \mid +) = \dfrac{0.995 \times 0.02}{0.0248} = \dfrac{0.0199}{0.0248} = \mathbf{\dfrac{199}{248}}$ ($\approx \mathbf{0.8024}$ or $80.2\%$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: [Advanced Challenge] Full Distribution Recovery from a CDF Graph**
+
+A random variable $X$ has a step-like Cumulative Distribution Function $F(x)$ shown on the graph below:
+
+1. Use the step heights shown on the graph to find the individual probabilities and write down the complete probability distribution table for $X$.
+2. Calculate the exact expected value $\mathbb{E}[X]$, variance $\text{Var}(X)$, and standard deviation $\sigma$ of the random variable.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 12px; letter-spacing: 0.4px; text-align: center;">
+    CUMULATIVE DISTRIBUTION FUNCTION F(x) STEP GRAPH
+  </div>
+  <svg viewBox="-25 -12 270 135" width="100%" style="max-width: 380px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;">
+    <!-- Horizontal Grid Lines (0.3 -> 71, 0.7 -> 39, 1.0 -> 15) -->
+    <line x1="15" y1="71" x2="225" y2="71" stroke="rgba(148, 163, 184, 0.16)" stroke-dasharray="3,3"/>
+    <line x1="15" y1="39" x2="225" y2="39" stroke="rgba(148, 163, 184, 0.16)" stroke-dasharray="3,3"/>
+    <line x1="15" y1="15" x2="225" y2="15" stroke="rgba(148, 163, 184, 0.16)" stroke-dasharray="3,3"/>
+
+    <!-- Axes -->
+    <line x1="10" y1="95" x2="232" y2="95" stroke="#64748b" stroke-width="1.3"/>
+    <text x="237" y="98.5" fill="#94a3b8" font-size="9.5" font-weight="bold">x</text>
+    <line x1="15" y1="8" x2="15" y2="100" stroke="#64748b" stroke-width="1.3"/>
+    <text x="15" y="2" fill="#94a3b8" font-size="9.5" font-weight="bold" text-anchor="middle">F(x)</text>
+
+    <!-- Y Ticks -->
+    <text x="9" y="74" fill="#94a3b8" font-size="8.5" text-anchor="end">0.3</text>
+    <text x="9" y="42" fill="#94a3b8" font-size="8.5" text-anchor="end">0.7</text>
+    <text x="9" y="18" fill="#94a3b8" font-size="8.5" text-anchor="end">1.0</text>
+
+    <!-- X Ticks (2 -> 60, 4 -> 120, 6 -> 180) -->
+    <text x="60" y="108" fill="#e2e8f0" font-size="9" font-weight="bold" text-anchor="middle">2</text>
+    <text x="120" y="108" fill="#e2e8f0" font-size="9" font-weight="bold" text-anchor="middle">4</text>
+    <text x="180" y="108" fill="#e2e8f0" font-size="9" font-weight="bold" text-anchor="middle">6</text>
+
+    <!-- Step 1: x < 2, F = 0 -->
+    <line x1="15" y1="95" x2="60" y2="95" stroke="#06b6d4" stroke-width="2.2"/>
+    <circle cx="60" cy="95" r="3.4" fill="#090d16" stroke="#06b6d4" stroke-width="1.6"/>
+
+    <!-- Step 2: 2 <= x < 4, F = 0.3 -->
+    <line x1="60" y1="71" x2="120" y2="71" stroke="#06b6d4" stroke-width="2.2"/>
+    <circle cx="60" cy="71" r="3.4" fill="#06b6d4"/>
+    <circle cx="120" cy="71" r="3.4" fill="#090d16" stroke="#06b6d4" stroke-width="1.6"/>
+
+    <!-- Step 3: 4 <= x < 6, F = 0.7 -->
+    <line x1="120" y1="39" x2="180" y2="39" stroke="#06b6d4" stroke-width="2.2"/>
+    <circle cx="120" cy="39" r="3.4" fill="#06b6d4"/>
+    <circle cx="180" cy="39" r="3.4" fill="#090d16" stroke="#06b6d4" stroke-width="1.6"/>
+
+    <!-- Step 4: x >= 6, F = 1.0 -->
+    <line x1="180" y1="15" x2="225" y2="15" stroke="#06b6d4" stroke-width="2.2"/>
+    <circle cx="180" cy="15" r="3.4" fill="#06b6d4"/>
+  </svg>
+</div>
+```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Subtracting consecutive jump heights gives $\mathbb{P}(X = 2) = 0.3 - 0 = 0.3$, $\mathbb{P}(X = 4) = 0.7 - 0.3 = 0.4$, and $\mathbb{P}(X = 6) = 1.0 - 0.7 = 0.3$:
+
+   | $x$ | $2$ | $4$ | $6$ |
+   | :--- | :---: | :---: | :---: |
+   | **$\mathbb{P}(X = x)$** | $0.3$ | $0.4$ | $0.3$ |
+
+2. $\mathbb{E}[X] = 2(0.3) + 4(0.4) + 6(0.3) = 0.6 + 1.6 + 1.8 = \mathbf{4.0}$, and $\mathbb{E}[X^2] = 4(0.3) + 16(0.4) + 36(0.3) = 1.2 + 6.4 + 10.8 = 18.4$.  
+   Thus $\text{Var}(X) = 18.4 - 4.0^2 = \mathbf{2.4}$, and $\sigma = \sqrt{2.4} \approx \mathbf{1.549}$.
+</div>
+</details>
+:::

@@ -1,0 +1,257 @@
+## 5. Advanced Counting, Stars-and-Bars, and the Binomial Theorem {#sec-stoch-partitions-theorems}
+
+We conclude our counting module by studying combinations with repetition and algebraic bracket expansions. While standard combinations choose distinct items from a set, many probability problems require distributing **identical** items into distinct groups, or expanding binomial powers $(a + b)^n$. To solve these problems systematically, we introduce the **Stars-and-Bars Method** and the **Binomial Theorem**.
+
+### The Stars-and-Bars Method (Combinations with Repetition)
+
+When distributing $n$ identical items (represented as **stars**, $\star$) into $k$ distinct groups separated by $k - 1$ dividers (represented as **bars**, $\mid$), every arrangement of the $n$ stars and $k - 1$ bars corresponds to a unique distribution:
+
+::: {.block-theorem}
+**The Stars-and-Bars Sharing Formula**
+
+The number of ways to distribute $n$ identical items into $k$ distinct groups (where groups may be left empty, i.e., $x_1 + x_2 + \dots + x_k = n$ with $x_i \geq 0$) is:
+$$
+N = \binom{n + k - 1}{n} = \binom{n + k - 1}{k - 1}
+$$
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: When No Group Can Be Left Empty ($x_i \geq 1$)**
+
+If a problem requires every single group to receive **at least $1$ item** ($x_i \geq 1$), pre-assign $1$ item to each of the $k$ groups first. This leaves $n - k$ remaining identical items to distribute freely among the $k$ groups:
+$$
+N_{\text{positive}} = \binom{(n - k) + k - 1}{k - 1} = \binom{n - 1}{k - 1}
+$$
+:::
+
+
+::: {.block-example}
+**Example 1: Non-Negative Integer Solutions via Stars-and-Bars**
+
+Find the total number of non-negative integer solutions $(x, y, z)$ that satisfy the equation:
+$$
+x + y + z = 7 \qquad \Big(\text{where } x \geq 0, \; y \geq 0, \; z \geq 0\Big)
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Match the parameters to the Stars-and-Bars formula**  
+There are $n = 7$ identical stars to share across $k = 3$ variable groups, requiring $k - 1 = 2$ divider bars ($9$ total slots).
+
+**Step 2: Apply the combination formula with repetition**  
+$$
+N = \binom{n + k - 1}{k - 1} = \binom{7 + 3 - 1}{3 - 1} = \binom{9}{2} = \frac{9!}{2! \cdot 7!} = \frac{9 \cdot 8}{2 \cdot 1} = \mathbf{36}
+$$
+There are **$36$** unique non-negative integer triples $(x, y, z)$ satisfying $x + y + z = 7$.
+:::
+:::
+
+### The Binomial Theorem and Bracket Expansions
+
+Counting rules form the algebraic foundation for expanding powers of a binomial $(a + b)^n$. Each term's coefficient counts the exact number of ways to select $r$ factors of $b$ and $n - r$ factors of $a$ from the $n$ brackets, matching the entries of Pascal's Triangle:
+
+::: {.block-theorem}
+**The Binomial Theorem & General Term Formula**
+
+* **Complete Binomial Expansion ($n \in \mathbb{N}$):**
+  $$
+  (a + b)^n = \sum_{r=0}^{n} \binom{n}{r} a^{n-r} b^r = \binom{n}{0}a^n + \binom{n}{1}a^{n-1}b + \binom{n}{2}a^{n-2}b^2 + \dots + \binom{n}{n}b^n
+  $$
+* **General Term Formula ($T_{r+1}$):** To isolate a single specific term without expanding the entire expression:
+  $$
+  T_{r+1} = \binom{n}{r} a^{n-r} b^r
+  $$
+:::
+
+::: {.block-example}
+**Example 2: Finding a Specific Term Coefficient**
+
+Find the exact numerical coefficient of the $x^3$ term in the expansion of $(2x + 3)^5$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Write down the general term formula $T_{r+1}$**  
+Substitute $n = 5$, $a = 2x$, and $b = 3$ into $T_{r+1} = \binom{n}{r} a^{n-r} b^r$:
+$$
+T_{r+1} = \binom{5}{r} (2x)^{5-r} (3)^r = \binom{5}{r} \cdot 2^{5-r} \cdot 3^r \cdot x^{5-r}
+$$
+
+**Step 2: Solve for $r$ by matching the exponent of $x$**  
+Set the exponent of $x$ equal to $3$:
+$$
+5 - r = 3 \implies \mathbf{r = 2}
+$$
+
+**Step 3: Evaluate the numerical coefficient at $r = 2$**  
+$$
+\text{Coefficient} = \binom{5}{2} \cdot 2^{5-2} \cdot 3^2 = \binom{5}{2} \cdot 2^3 \cdot 3^2 = 10 \cdot 8 \cdot 9 = \mathbf{720}
+$$
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Non-Negative Integer Solutions ($x_i \geq 0$)**
+
+Find the total number of non-negative integer solutions ($x_i \geq 0$) that satisfy each linear equation:
+
+::: {.grid-2}
+1. $x_1 + x_2 + x_3 + x_4 = 6$
+2. $x + y + z = 10$
+3. $a + b + c + d + e = 4$
+4. $x_1 + x_2 = 12$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $\dbinom{6 + 4 - 1}{3} = \dbinom{9}{3} = \mathbf{84}$
+2. $\dbinom{10 + 3 - 1}{2} = \dbinom{12}{2} = \mathbf{66}$
+3. $\dbinom{4 + 5 - 1}{4} = \dbinom{8}{4} = \mathbf{70}$
+4. $\dbinom{12 + 2 - 1}{1} = \dbinom{13}{1} = \mathbf{13}$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Doughnut Selection with Repetition**
+
+A bakery sells $4$ different flavours of doughnut. In how many different ways can a student choose a box of $8$ doughnuts if some flavours may be left out completely?
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+Distributing $n = 8$ identical doughnut choices across $k = 4$ flavours gives:
+$$\binom{8 + 4 - 1}{4 - 1} = \binom{11}{3} = \frac{11 \times 10 \times 9}{3 \times 2 \times 1} = \mathbf{165}$$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Strictly Positive Integer Solutions ($x_i \geq 1$)**
+
+Find the number of strictly positive integer solutions ($x_i \geq 1$) that satisfy the linear equation:
+$$
+x_1 + x_2 + x_3 + x_4 = 9
+$$
+*(Hint: Pre-assign $1$ unit to each of the $4$ variables first before applying the Stars-and-Bars formula.)*
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+Pre-assigning $1$ unit to each of the $k = 4$ variables leaves $9 - 4 = 5$ remaining units to share freely:
+$$\binom{5 + 4 - 1}{4 - 1} = \binom{8}{3} = \frac{8 \times 7 \times 6}{3 \times 2 \times 1} = \mathbf{56}$$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Finding Specific Binomial Coefficients via $T_{r+1}$**
+
+Use the general term formula $T_{r+1} = \dbinom{n}{r} a^{n-r} b^r$ to calculate the exact numerical coefficient of the specified term:
+
+::: {.grid-2}
+1. The term containing $x^4$ in $(x + 2)^6$
+2. The term containing $x^2$ in $(3x - 1)^4$
+3. The term containing $x^5$ in $(2x + 3)^7$
+4. The constant term in $\left(x + \dfrac{2}{x}\right)^4$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $r = 2 \implies \dbinom{6}{2} \cdot 2^2 = 15 \times 4 = \mathbf{60}$.
+2. $r = 2 \implies \dbinom{4}{2} \cdot 3^2 \cdot (-1)^2 = 6 \times 9 \times 1 = \mathbf{54}$.
+3. $r = 2 \implies \dbinom{7}{2} \cdot 2^5 \cdot 3^2 = 21 \times 32 \times 9 = \mathbf{6\,048}$.
+4. $x^{4-2r} = x^0 \implies r = 2 \implies \dbinom{4}{2} \cdot 2^2 = 6 \times 4 = \mathbf{24}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Complete Binomial Expansions**
+
+Using the Binomial Theorem, completely expand and simplify each expression:
+
+::: {.grid-2}
+1. $(x + 2)^4$
+2. $(2x - 3)^3$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $x^4 + 4x^3(2) + 6x^2(4) + 4x(8) + 16 = \mathbf{x^4 + 8x^3 + 24x^2 + 32x + 16}$.
+2. $(2x)^3 + 3(2x)^2(-3) + 3(2x)(-3)^2 + (-3)^3 = \mathbf{8x^3 - 36x^2 + 54x - 27}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 6: [Advanced Challenge] Security Key Distribution Across Channels**
+
+A security system distributes $6$ identical encryption keys across $3$ distinct channels, as illustrated below:
+
+1. Write down the Stars-and-Bars combination formula to calculate the total number of distinct ways these $6$ identical keys can be distributed (allowing empty channels).
+2. Find the number of distinct distributions if every single channel must receive **at least $1$ key**.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 10px; letter-spacing: 0.4px; text-align: center;">
+    DISTRIBUTING 6 IDENTICAL KEYS ACROSS 3 DISTINCT CHANNELS
+  </div>
+  <svg viewBox="0 0 280 95" width="100%" style="max-width: 390px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;">
+    <!-- Baseline -->
+    <line x1="20" y1="72" x2="260" y2="72" stroke="#64748b" stroke-width="1.6"/>
+
+    <!-- Channel 1 Bin (2 keys) -->
+    <polyline points="35,14 35,72 85,72 85,14" fill="none" stroke="#64748b" stroke-width="1.5"/>
+    <circle cx="60" cy="60" r="7" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.3"/>
+    <circle cx="60" cy="42" r="7" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.3"/>
+    <text x="60" y="87" fill="#94a3b8" font-size="9" font-weight="bold" text-anchor="middle">Channel 1</text>
+
+    <!-- Channel 2 Bin (3 keys) -->
+    <polyline points="115,14 115,72 165,72 165,14" fill="none" stroke="#64748b" stroke-width="1.5"/>
+    <circle cx="140" cy="60" r="7" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.3"/>
+    <circle cx="140" cy="42" r="7" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.3"/>
+    <circle cx="140" cy="24" r="7" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.3"/>
+    <text x="140" y="87" fill="#94a3b8" font-size="9" font-weight="bold" text-anchor="middle">Channel 2</text>
+
+    <!-- Channel 3 Bin (1 key) -->
+    <polyline points="195,14 195,72 245,72 245,14" fill="none" stroke="#64748b" stroke-width="1.5"/>
+    <circle cx="220" cy="60" r="7" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.3"/>
+    <text x="220" y="87" fill="#94a3b8" font-size="9" font-weight="bold" text-anchor="middle">Channel 3</text>
+  </svg>
+</div>
+```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Sharing $n = 6$ identical keys into $k = 3$ channels (allowing zeros): $\dbinom{6 + 3 - 1}{3 - 1} = \dbinom{8}{2} = \mathbf{28}$ ways.
+2. Pre-assigning $1$ key to each of the $3$ channels leaves $6 - 3 = 3$ keys to distribute freely: $\dbinom{3 + 3 - 1}{3 - 1} = \dbinom{5}{2} = \mathbf{10}$ ways.
+</div>
+</details>
+:::
+

@@ -1,0 +1,383 @@
+## 7. Intersections of Lines and Circles {#sec-geom-conic-intersections}
+
+We conclude our coordinate geometry chapter by analyzing how straight lines and circles intersect. While two distinct straight lines cross at most once, a circle equation contains squared terms ($x^2$ and $y^2$), so substituting a line into a circle produces a **quadratic equation**. Evaluating the discriminant $\Delta$ of that quadratic tells us immediately whether the line cuts through the circle twice (**secant**), grazes it at one point (**tangent**), or misses it completely (**external**).
+
+### Solving Intersection Problems via Substitution
+
+To find where a parametric line meets a circle, substitute the line's $x(t)$ and $y(t)$ expressions directly into the circle equation and collect like terms into $At^2 + Bt + C = 0$:
+
+::: {.block-theorem}
+**Discriminant Classification for Line–Circle Intersections**
+
+Substituting a line's parametric equations into a circle equation produces a quadratic $At^2 + Bt + C = 0$ with discriminant $\Delta = B^2 - 4AC$:
+
+* **$\Delta > 0$ (Two real roots $t_1 \neq t_2$):** The line crosses the circle at two distinct points — it is a **secant line**.
+* **$\Delta = 0$ (One repeated root $t_1 = t_2$):** The line touches the circle at a single point — it is a **tangent line**.
+* **$\Delta < 0$ (No real roots):** The line misses the circle completely — it is an **external line**.
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: Combine Constants Inside the Brackets Before Squaring**
+
+When substituting $x = 1 + 2t$ into $(x - 3)^2$, always simplify the numbers inside the parentheses *first*:
+$$
+\big((1 + 2t) - 3\big)^2 = (2t - 2)^2 = 4t^2 - 8t + 4
+$$
+Squaring before combining $1 - 3$ almost always introduces sign and cross-term errors that ruin $\Delta$.
+:::
+
+```{=html}
+<!-- 🎯 INTERACTIVE SECANT / TANGENT / EXTERNAL LINE LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    🎯 INTERACTIVE LAB: SECANT (Δ &gt; 0), TANGENT (Δ = 0) &amp; EXTERNAL (Δ &lt; 0)
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Slide the line height <strong style="color: var(--neon-amber);">k</strong> in <strong style="color: var(--neon-cyan);">y = k</strong> across the circle <strong style="color: #a855f7;">x² + y² = 4</strong> (radius 2) to see how the discriminant <strong style="color: var(--neon-green);">Δ = 4(4 − k²)</strong> controls the number of intersections.
+  </div>
+
+  <!-- Preset Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px;">
+    <button class="g1-s7-btn" data-k="1" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">k = 1 (Secant: Δ &gt; 0)</button>
+    <button class="g1-s7-btn" data-k="2" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">k = 2 (Tangent: Δ = 0)</button>
+    <button class="g1-s7-btn" data-k="2.5" style="background: #1e293b; color: #ef4444; border: 1px solid #ef4444; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">k = 2.5 (External: Δ &lt; 0)</button>
+  </div>
+
+  <!-- Slider & Readout Badges -->
+  <div style="width: 100%; max-width: 490px; margin: 0 auto 10px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="g1-s7-kout" class="readout-badge" style="color: var(--neon-amber);">Line y = 1.0</span>
+      <span id="g1-s7-dout" class="readout-badge" style="color: var(--neon-cyan);">Δ = 12.0 &gt; 0</span>
+      <span id="g1-s7-typeout" class="readout-badge" style="color: var(--neon-cyan);">Secant (2 Hits)</span>
+    </div>
+    <input id="g1-s7-slider" class="slider-control" type="range" min="-2.8" max="2.8" step="0.2" value="1.0" />
+  </div>
+
+  <!-- Interactive Line-Circle SVG -->
+  <svg id="g1-s7-svg" viewBox="-120 -105 240 210" width="100%" style="max-width: 340px; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="g1-s7-status" style="margin-top: 8px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 1.5em;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("g1-s7-slider");
+  const kOut = document.getElementById("g1-s7-kout");
+  const dOut = document.getElementById("g1-s7-dout");
+  const typeOut = document.getElementById("g1-s7-typeout");
+  const svg = document.getElementById("g1-s7-svg");
+  const statusEl = document.getElementById("g1-s7-status");
+  const btns = document.querySelectorAll(".g1-s7-btn");
+
+  const sc = 28; // 28px/unit -> r = 2 is 56px
+  const r2 = 4;
+
+  function renderInter() {
+    const k = parseFloat(slider.value);
+    const disc = 4 * (r2 - k * k);
+    const kStr = k < 0 ? `−${Math.abs(k).toFixed(1)}` : k.toFixed(1);
+    const dStr = disc < 0 ? `−${Math.abs(disc).toFixed(2)}` : disc.toFixed(2);
+
+    kOut.textContent = `Line y = ${kStr}`;
+
+    let lineCol = "#06b6d4";
+    let hitsHtml = "";
+
+    if (Math.abs(disc) < 0.01) {
+      lineCol = "#10b981";
+      dOut.style.color = "#10b981";
+      dOut.textContent = "Δ = 0";
+      typeOut.style.color = "#10b981";
+      typeOut.textContent = "Tangent (1 Touch)";
+      statusEl.style.color = "#10b981";
+      statusEl.textContent = `✅ Tangent line (Δ = 0): touches x² + y² = 4 at a single contact point T(0, ${kStr}).`;
+
+      hitsHtml = `<circle cx="0" cy="${(-k * sc).toFixed(1)}" r="4.8" fill="#10b981" stroke="#090d16" stroke-width="1.4"/>`;
+    } else if (disc > 0) {
+      const xHit = Math.sqrt(r2 - k * k);
+      const xPx = (xHit * sc).toFixed(1);
+      const yPx = (-k * sc).toFixed(1);
+      lineCol = "#06b6d4";
+      dOut.style.color = "#06b6d4";
+      dOut.textContent = `Δ = ${dStr} > 0`;
+      typeOut.style.color = "#06b6d4";
+      typeOut.textContent = "Secant (2 Hits)";
+      statusEl.style.color = "#06b6d4";
+      statusEl.textContent = `✅ Secant line (Δ > 0): cuts the circle at two symmetric points (±${xHit.toFixed(2)}, ${kStr}).`;
+
+      hitsHtml = `
+        <circle cx="${xPx}" cy="${yPx}" r="4.5" fill="#ef4444" stroke="#090d16" stroke-width="1.4"/>
+        <circle cx="${-xPx}" cy="${yPx}" r="4.5" fill="#ef4444" stroke="#090d16" stroke-width="1.4"/>
+      `;
+    } else {
+      lineCol = "#ef4444";
+      dOut.style.color = "#ef4444";
+      dOut.textContent = `Δ = ${dStr} < 0`;
+      typeOut.style.color = "#ef4444";
+      typeOut.textContent = "External (0 Hits)";
+      statusEl.style.color = "#ef4444";
+      statusEl.textContent = `🚨 External line (Δ < 0): |y| = ${Math.abs(k).toFixed(1)} > 2, so the line misses the circle completely.`;
+    }
+
+    const yLine = (-k * sc).toFixed(1);
+
+    svg.innerHTML = `
+      <defs>
+        <pattern id="g1-s7-grid" width="28" height="28" patternUnits="userSpaceOnUse" x="-84" y="-84">
+          <path d="M 28 0 L 0 0 0 28" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+        </pattern>
+      </defs>
+
+      <rect x="-84" y="-84" width="168" height="168" fill="url(#g1-s7-grid)" />
+      <line x1="-90" y1="0" x2="92" y2="0" stroke="#64748b" stroke-width="1.2"/>
+      <text x="97" y="4" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+      <line x1="0" y1="-90" x2="0" y2="92" stroke="#64748b" stroke-width="1.2"/>
+      <text x="0" y="-94" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">y</text>
+
+      <!-- Circle x^2 + y^2 = 4 (r = 2) -->
+      <circle cx="0" cy="0" r="${2 * sc}" fill="rgba(168, 85, 247, 0.08)" stroke="#a855f7" stroke-width="2.1"/>
+
+      <!-- Horizontal Line y = k -->
+      <line x1="-88" y1="${yLine}" x2="88" y2="${yLine}" stroke="${lineCol}" stroke-width="2" stroke-dasharray="${disc < 0 ? "5,3" : "none"}"/>
+
+      ${hitsHtml}
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      slider.value = btn.getAttribute("data-k");
+      renderInter();
+    });
+  });
+
+  slider.addEventListener("input", renderInter);
+  renderInter();
+})();
+</script>
+```
+
+::: {.block-example}
+**Example 1: Finding Secant Intersection Points ($\Delta > 0$)**
+
+Find all real intersection coordinates where the straight line $r$ crosses the circle $\mathcal{C}$:
+$$
+r : \begin{cases} x = 1 + t \\ y = 2 + 2t \end{cases} \qquad \text{and} \qquad \mathcal{C} : (x - 2)^2 + (y - 3)^2 = 5
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Substitute $x(t)$ and $y(t)$ into the circle equation**  
+Group the constants inside each bracket before squaring:
+$$
+\big((1 + t) - 2\big)^2 + \big((2 + 2t) - 3\big)^2 = 5 \implies (t - 1)^2 + (2t - 1)^2 = 5
+$$
+
+**Step 2: Expand into standard quadratic form and evaluate $\Delta$**  
+$$
+(t^2 - 2t + 1) + (4t^2 - 4t + 1) = 5 \implies 5t^2 - 6t - 3 = 0
+$$
+Checking the discriminant confirms two distinct intersection points:
+$$
+\Delta = (-6)^2 - 4(5)(-3) = 36 + 60 = \mathbf{96 > 0} \quad (\text{secant line})
+$$
+
+**Step 3: Solve for $t_1, t_2$ and substitute back into line $r$**  
+$$
+t = \frac{6 \pm \sqrt{96}}{10} = \frac{6 \pm 4\sqrt{6}}{10} \implies \mathbf{t_1 \approx 1.58}, \quad \mathbf{t_2 \approx -0.38}
+$$
+Substituting both parameters back into $r$ gives the two intersection coordinates:
+* For $t_1 \approx 1.58$: $x_1 = 1 + 1.58 = 2.58, \; y_1 = 2 + 2(1.58) = 5.16 \implies \mathbf{I_1(2.58, \; 5.16)}$
+* For $t_2 \approx -0.38$: $x_2 = 1 - 0.38 = 0.62, \; y_2 = 2 + 2(-0.38) = 1.24 \implies \mathbf{I_2(0.62, \; 1.24)}$
+:::
+:::
+
+::: {.block-example}
+**Example 2: Proving a Tangent Line ($\Delta = 0$)**
+
+Prove that the straight line $s : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 0 \\ 2 \end{pmatrix} + t \begin{pmatrix} 1 \\ -1 \end{pmatrix}$ touches the circle $\mathcal{C} : x^2 + y^2 = 2$ at exactly one point as a tangent line, and find the coordinates of this contact point $T$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Substitute parametric equations into the circle equation**  
+From line $s$, we have $x = t$ and $y = 2 - t$. Substituting into $x^2 + y^2 = 2$ gives:
+$$
+t^2 + (2 - t)^2 = 2 \implies t^2 + (4 - 4t + t^2) = 2 \implies \mathbf{2t^2 - 4t + 2 = 0}
+$$
+
+**Step 2: Simplify and check the discriminant $\Delta$**  
+Dividing through by $2$ yields $t^2 - 2t + 1 = 0$:
+$$
+\Delta = (-2)^2 - 4(1)(1) = 4 - 4 = \mathbf{0}
+$$
+Because $\Delta = 0$, the quadratic has a single repeated root, proving that line $s$ is **tangent** to circle $\mathcal{C}$.
+
+**Step 3: Solve for $t$ and find the contact point $T$**  
+Factoring $(t - 1)^2 = 0$ gives $\mathbf{t = 1}$. Substituting $t = 1$ back into line $s$:
+$$
+x_T = 1 \qquad \text{and} \qquad y_T = 2 - 1 = \mathbf{1} \implies \mathbf{T(1, \; 1)}
+$$
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Classifying Lines via the Discriminant**
+
+Substitute each line equation into the given circle formula, expand into standard quadratic form $At^2 + Bt + C = 0$, calculate $\Delta$, and classify the line as **secant**, **tangent**, or **external**:
+
+::: {.grid-2}
+1. $r: \begin{cases} x = t \\ y = t \end{cases} \text{ and } \mathcal{C}: (x - 3)^2 + y^2 = 2$
+2. $r: \begin{cases} x = 1 + 2t \\ y = 2 - t \end{cases} \text{ and } \mathcal{C}: x^2 + y^2 = 5$
+3. $r: \begin{cases} x = t \\ y = 4 \end{cases} \text{ and } \mathcal{C}: x^2 + (y - 1)^2 = 4$
+4. $r: \begin{cases} x = 2 + t \\ y = 1 + t \end{cases} \text{ and } \mathcal{C}: x^2 + y^2 = 1$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $2t^2 - 6t + 7 = 0 \implies \Delta = 36 - 56 = \mathbf{-20 < 0}$ (**External line**)
+2. $5t^2 = 0 \implies \Delta = \mathbf{0}$ (**Tangent line** at $(1, 2)$)
+3. $t^2 + 5 = 0 \implies \Delta = \mathbf{-20 < 0}$ (**External line**)
+4. $2t^2 + 6t + 4 = 0 \implies \Delta = 36 - 32 = \mathbf{4 > 0}$ (**Secant line**)
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Finding Secant Intersection Points**
+
+Consider the circle $\mathcal{C}: (x - 1)^2 + (y - 2)^2 = 10$ and the line $r: \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 0 \\ 4 \end{pmatrix} + t \begin{pmatrix} 1 \\ 1 \end{pmatrix}$:
+
+1. Substitute line $r$ into circle $\mathcal{C}$ to form a quadratic equation and show that $\Delta > 0$.
+2. Solve for both parameter values $t_1$ and $t_2$, and calculate the exact coordinates of both intersection points $I_1$ and $I_2$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $(t - 1)^2 + (t + 2)^2 = 10 \implies 2t^2 + 2t - 5 = 0 \implies \Delta = 4 - 4(2)(-5) = \mathbf{44 > 0}$.
+2. $t = \dfrac{-2 \pm \sqrt{44}}{4} = \dfrac{-1 \pm \sqrt{11}}{2} \implies \mathbf{I_1\!\left(\dfrac{-1 + \sqrt{11}}{2}, \; \dfrac{7 + \sqrt{11}}{2}\right)}$ and $\mathbf{I_2\!\left(\dfrac{-1 - \sqrt{11}}{2}, \; \dfrac{7 - \sqrt{11}}{2}\right)}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Proving Tangency and Finding the Contact Point**
+
+Consider the circle $\mathcal{C}: (x - 2)^2 + (y - 3)^2 = 8$ and the straight line $s: \begin{cases} x = t \\ y = t + 5 \end{cases}$:
+
+1. Expand the substituted equation into standard quadratic form and prove that $\Delta = 0$, confirming that $s$ is tangent to $\mathcal{C}$.
+2. Find the unique parameter $t$ and calculate the exact coordinates of the single tangent point $T(x, y)$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $(t - 2)^2 + (t + 2)^2 = 8 \implies 2t^2 + 8 = 8 \implies 2t^2 = 0 \implies \Delta = \mathbf{0}$.
+2. $t = 0 \implies \mathbf{T(0, \; 5)}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Finding Tangent and Secant Parameter Ranges**
+
+Consider a horizontal line $r: \begin{cases} x = t \\ y = k \end{cases}$ where $k \in \mathbb{R}$ is an unknown constant, and a circle centered at the origin $\mathcal{C}: x^2 + y^2 = 9$:
+
+1. Substitute line $r$ into circle $\mathcal{C}$ to form a quadratic equation in $t$, and write an expression for the discriminant $\Delta$ in terms of $k$.
+2. Solve $\Delta > 0$ to find the range of values of $k$ for which $r$ is a **secant line**, and find the two exact values of $k$ for which $r$ is a **tangent line**.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $t^2 + (k^2 - 9) = 0 \implies \Delta = 0^2 - 4(1)(k^2 - 9) = \mathbf{36 - 4k^2}$.
+2. **Secant ($\Delta > 0$):** $36 - 4k^2 > 0 \implies k^2 < 9 \implies \mathbf{-3 < k < 3}$. **Tangent ($\Delta = 0$):** $\mathbf{k = 3}$ and $\mathbf{k = -3}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: [Advanced Challenge] Ray Intersection with a Circular Region**
+
+A ray of light travels along the line $\ell: \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -3 \\ 1 \end{pmatrix} + t \begin{pmatrix} 3 \\ 1 \end{pmatrix}$ and crosses a circular radar zone $\mathcal{C}: x^2 + y^2 = 10$, as shown on the grid below:
+
+1. Substitute the parametric equations of $\ell$ into $\mathcal{C}$ and solve the resulting quadratic equation to find both parameter values $t_1$ and $t_2$ where the ray crosses the boundary.
+2. Calculate the exact coordinates of both intersection points $I_1$ and $I_2$, and verify that they match the crossing points highlighted on the grid.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px; text-align: center;">
+    RAY ℓ CROSSING CIRCULAR RADAR ZONE 𝒞 (x² + y² = 10)
+  </div>
+  <svg viewBox="-115 -115 230 230" width="100%" style="max-width: 340px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="g1-s7-ex5-grid" width="22" height="22" patternUnits="userSpaceOnUse" x="-88" y="-88">
+        <path d="M 22 0 L 0 0 0 22" fill="none" stroke="rgba(6, 182, 212, 0.16)" stroke-width="0.7"/>
+      </pattern>
+    </defs>
+
+    <!-- Grid: 22px/unit -> [-4..4] (-88..88) -->
+    <rect x="-88" y="-88" width="176" height="176" fill="url(#g1-s7-ex5-grid)" />
+
+    <!-- Axes -->
+    <line x1="-94" y1="0" x2="96" y2="0" stroke="#64748b" stroke-width="1.2"/>
+    <text x="101" y="4" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+    <line x1="0" y1="-94" x2="0" y2="96" stroke="#64748b" stroke-width="1.2"/>
+    <text x="0" y="-98" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">y</text>
+
+    <!-- X Ticks (-4, -2, 2, 4) -->
+    <text x="-88" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">−4</text>
+    <text x="-44" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">−2</text>
+    <text x="44" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">2</text>
+    <text x="88" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">4</text>
+
+    <!-- Y Ticks (-2, 2, 4) -->
+    <text x="-6" y="47" fill="#94a3b8" font-size="8.5" text-anchor="end">−2</text>
+    <text x="-6" y="-41" fill="#94a3b8" font-size="8.5" text-anchor="end">2</text>
+    <text x="-6" y="-85" fill="#94a3b8" font-size="8.5" text-anchor="end">4</text>
+
+    <!-- Circle x^2 + y^2 = 10 -> r = sqrt(10)*22 ≈ 69.57px -->
+    <circle cx="0" cy="0" r="69.6" fill="rgba(6, 182, 212, 0.08)" stroke="#06b6d4" stroke-width="2.1"/>
+    <text x="-52" y="-56" fill="#06b6d4" font-size="9" font-weight="bold" text-anchor="end">Radar 𝒞</text>
+
+    <!-- Line l: y = 1/3 x + 2 from x = -4 (-88, -14.7) to x = 4 (88, -73.3) -->
+    <line x1="-88" y1="-14.7" x2="88" y2="-73.3" stroke="#a855f7" stroke-width="2.1"/>
+    <text x="86" y="-80" fill="#a855f7" font-size="9" font-weight="bold" text-anchor="end">Ray ℓ</text>
+
+    <!-- True Intersection Points: I1(-3, 1) -> (-66, -22) and I2(1.8, 2.6) -> (39.6, -57.2) -->
+    <circle cx="-66" cy="-22" r="4" fill="#ef4444" stroke="#090d16" stroke-width="1.3"/>
+    <text x="-71" y="-28" fill="#ef4444" font-size="8.8" font-weight="bold" text-anchor="end">I₁</text>
+
+    <circle cx="39.6" cy="-57.2" r="4" fill="#ef4444" stroke="#090d16" stroke-width="1.3"/>
+    <text x="45" y="-63" fill="#ef4444" font-size="8.8" font-weight="bold">I₂</text>
+  </svg>
+</div>
+```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $(-3 + 3t)^2 + (1 + t)^2 = 10 \implies (9 - 18t + 9t^2) + (1 + 2t + t^2) = 10 \implies 10t^2 - 16t = 0 \implies 2t(5t - 8) = 0 \implies \mathbf{t_1 = 0}$ and $\mathbf{t_2 = 1.6}$ *(or $\frac{8}{5}$)*.
+2. Substituting back into $\ell$:
+   * $t_1 = 0 \implies \mathbf{I_1(-3, \; 1)}$
+   * $t_2 = 1.6 \implies \mathbf{I_2(1.8, \; 2.6)}$ *(or $\left(\frac{9}{5}, \; \frac{13}{5}\right)$)*
+</div>
+</details>
+:::

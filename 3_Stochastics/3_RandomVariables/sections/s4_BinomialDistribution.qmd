@@ -1,0 +1,354 @@
+## 4. Bernoulli Trials and the Binomial Distribution {#sec-stoch-binomial-engine}
+
+We complete our work on discrete probability distributions by combining sequential probability paths with group counting rules. When an experiment consists of independent, repeated trials with only two possible outcomes, drawing a full tree diagram quickly becomes too large to fit on a page. To express these multi-stage experiments in one compact formula, we introduce **Bernoulli trials** and the **Binomial Distribution**.
+
+### Two-Outcome Trials and the Binomial Formula
+
+A Bernoulli process relies on a sequence of identical, independent trials where each single trial has exactly two possible outcomes:
+
+* **Success ($S$):** The target event occurs, with constant probability $\mathbb{P}(S) = p$.
+* **Failure ($F$):** The target event does not occur, with complementary probability $\mathbb{P}(F) = 1 - p = q$.
+
+When repeating a fixed number $n$ of independent Bernoulli trials, let $X$ count the total number of successes ($X \sim \mathcal{B}(n, p)$). Multiplying the single-path probability $p^k(1 - p)^{n-k}$ by the number of matching paths $\binom{n}{k}$ yields the Binomial formula:
+
+::: {.block-theorem}
+**The Binomial Distribution Formula & Mean/Variance Shortcuts**
+
+* **Probability Mass Function ($X \sim \mathcal{B}(n, p)$):**
+  $$
+  \mathbb{P}(X = k) = \binom{n}{k} p^k (1 - p)^{n - k} \qquad \Big(\text{for } k \in \{0, 1, 2, \dots, n\}\Big)
+  $$
+* **Direct Mean & Variance Shortcuts:** Whenever $X \sim \mathcal{B}(n, p)$, you do not need a full distribution table to compute the center or spread:
+  $$
+  \mathbb{E}[X] = n \cdot p \qquad \text{and} \qquad \text{Var}(X) = n \cdot p \cdot (1 - p) \implies \sigma = \sqrt{n \cdot p \cdot (1 - p)}
+  $$
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: Verify the 4 BINS Conditions Before Using $\mathcal{B}(n, p)$**
+
+Never apply the Binomial formula blindly—check all four **BINS** requirements first:
+
+1. **Binary:** Each trial has only two outcomes (Success or Failure).
+2. **Independent:** Trials do not affect one another (drawing **without replacement** from a small bag breaks independence and is *not* Binomial).
+3. **Number ($n$):** The total number of trials $n$ is fixed in advance.
+4. **Same Probability ($p$):** The probability of success $p$ stays constant on every trial.
+:::
+
+```{=html}
+<!-- 🎲 INTERACTIVE BINOMIAL DISTRIBUTION B(n, p) LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    🎲 INTERACTIVE LAB: BINOMIAL DISTRIBUTION ℬ(n, p) SHAPE, MEAN &amp; SPREAD
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Select the number of trials <strong style="color: var(--neon-cyan);">n</strong> and slide the success probability <strong style="color: var(--neon-amber);">p</strong> to watch how the probability bars skew and how <strong style="color: var(--neon-green);">μ = np</strong> and <strong style="color: #a855f7;">σ = √(npq)</strong> respond.
+  </div>
+
+  <!-- Trial Count n Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px;">
+    <button class="u2-s4-btn" data-n="4" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">n = 4 trials</button>
+    <button class="u2-s4-btn" data-n="6" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">n = 6 trials</button>
+    <button class="u2-s4-btn" data-n="8" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">n = 8 trials</button>
+  </div>
+
+  <!-- Slider & Readout Badges -->
+  <div style="width: 100%; max-width: 500px; margin: 0 auto 8px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="u2-s4-parmout" class="readout-badge" style="color: var(--neon-amber);">X ~ ℬ(6, 0.50)</span>
+      <span id="u2-s4-meanout" class="readout-badge" style="color: var(--neon-green);">𝔼[X] = np = 3.00</span>
+      <span id="u2-s4-varout" class="readout-badge" style="color: #a855f7;">Var(X) = 1.50 (σ = 1.22)</span>
+    </div>
+    <input id="u2-s4-slider" class="slider-control" type="range" min="0.1" max="0.9" step="0.1" value="0.5" />
+  </div>
+
+  <!-- Interactive Binomial Bar Chart SVG -->
+  <svg id="u2-s4-svg" viewBox="0 0 360 118" width="100%" style="max-width: 480px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="u2-s4-status" style="margin-top: 6px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 2.2em;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("u2-s4-slider");
+  const parmOut = document.getElementById("u2-s4-parmout");
+  const meanOut = document.getElementById("u2-s4-meanout");
+  const varOut = document.getElementById("u2-s4-varout");
+  const svg = document.getElementById("u2-s4-svg");
+  const statusEl = document.getElementById("u2-s4-status");
+  const btns = document.querySelectorAll(".u2-s4-btn");
+
+  let n = 6;
+  function fact(x) {
+    let r = 1;
+    for (let i = 2; i <= x; i++) r *= i;
+    return r;
+  }
+  function comb(nn, kk) {
+    return fact(nn) / (fact(kk) * fact(nn - kk));
+  }
+
+  function renderBinom() {
+    const p = parseFloat(slider.value);
+    const q = 1 - p;
+    const mean = n * p;
+    const variance = n * p * q;
+    const sd = Math.sqrt(variance);
+
+    parmOut.textContent = `X ~ ℬ(${n}, ${p.toFixed(1)})`;
+    meanOut.textContent = `𝔼[X] = np = ${mean.toFixed(2)}`;
+    varOut.textContent = `Var(X) = ${variance.toFixed(2)} (σ = ${sd.toFixed(2)})`;
+
+    if (Math.abs(p - 0.5) < 1e-6) {
+      statusEl.style.color = "#10b981";
+      statusEl.textContent = `⚖️ Symmetric bell shape at p = 0.5: probabilities mirror around the peak μ = ${mean.toFixed(1)}.`;
+    } else if (p < 0.5) {
+      statusEl.style.color = "#06b6d4";
+      statusEl.textContent = `📉 Low success chance (p = ${p.toFixed(1)}): tall bars cluster on the left near k = 0, 1.`;
+    } else {
+      statusEl.style.color = "#a855f7";
+      statusEl.textContent = `📈 High success chance (p = ${p.toFixed(1)}): tall bars cluster on the right near k = ${n}.`;
+    }
+
+    const probs = [];
+    let maxP = 0;
+    for (let k = 0; k <= n; k++) {
+      const pk = comb(n, k) * Math.pow(p, k) * Math.pow(q, n - k);
+      probs.push(pk);
+      if (pk > maxP) maxP = pk;
+    }
+
+    const baseLine = 94;
+    const maxH = 70;
+    const colW = Math.min(34, Math.floor(270 / (n + 1)));
+    const gap = Math.max(6, Math.floor((310 - (n + 1) * colW) / (n + 2)));
+    const totalW = (n + 1) * colW + n * gap;
+    const startX = (360 - totalW) / 2;
+
+    let bars = `<line x1="16" y1="${baseLine}" x2="344" y2="${baseLine}" stroke="#64748b" stroke-width="1.3"/>`;
+
+    probs.forEach((pk, k) => {
+      const h = Math.max(2, (pk / maxP) * maxH);
+      const x = startX + k * (colW + gap);
+      const y = baseLine - h;
+      const isPeak = Math.abs(pk - maxP) < 1e-6;
+      const col = isPeak ? "#10b981" : "#06b6d4";
+
+      bars += `
+        <rect x="${x}" y="${y.toFixed(1)}" width="${colW}" height="${h.toFixed(1)}" rx="3" fill="${col}" fill-opacity="0.3" stroke="${col}" stroke-width="1.5"/>
+        <text x="${x + colW / 2}" y="${(y - 4).toFixed(1)}" fill="${col}" font-size="8" font-weight="bold" text-anchor="middle">${pk.toFixed(2)}</text>
+        <text x="${x + colW / 2}" y="${baseLine + 13}" fill="#e2e8f0" font-size="8.5" font-weight="bold" text-anchor="middle">${k}</text>
+      `;
+    });
+
+    svg.innerHTML = bars;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      n = parseInt(btn.getAttribute("data-n"), 10);
+      renderBinom();
+    });
+  });
+
+  slider.addEventListener("input", renderBinom);
+  renderBinom();
+})();
+</script>
+```
+
+::: {.block-example}
+**Example 1: Sensor Quality Testing with the Binomial Formula**
+
+A factory tests a batch of high-precision sensors. The probability that a single sensor passes the quality check is always $p = 0.8$. A technician chooses a random sample of $5$ independent sensors to test:
+
+a. State the parameters of the Binomial distribution for the random variable $X$ that counts the number of successful tests.
+b. Calculate the exact probability that exactly $3$ sensors pass the test.
+c. Calculate the long-term expected average and the variance of this test sample.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Part (a): Identify the distribution parameters**  
+The test consists of $n = 5$ independent trials with a constant success probability $p = 0.8$. The variable follows a standard Binomial distribution:
+$$
+X \sim \mathcal{B}(5, \; 0.8) \qquad \Big(\text{with possible values } X(\Omega) = \{0, 1, 2, 3, 4, 5\}\Big)
+$$
+
+**Part (b): Apply the Binomial distribution formula**  
+Substitute $k = 3$ into $\mathbb{P}(X = k) = \binom{n}{k} p^k (1 - p)^{n - k}$:
+
+$$
+\mathbb{P}(X = 3) = \binom{5}{3} (0.8)^3 (1 - 0.8)^{5 - 3} = \binom{5}{3} (0.8)^3 (0.2)^2
+$$
+Evaluate the binomial coefficient and multiply the decimals:
+
+$$
+\mathbb{P}(X = 3) = 10 \cdot (0.512) \cdot (0.04) = 10 \cdot 0.02048 = \mathbf{0.2048}
+$$
+There is an exact **$20.48\%$** chance that precisely $3$ sensors pass the quality check.
+
+**Part (c): Calculate the mean and variance using shortcuts**  
+$$
+\mathbb{E}[X] = n \cdot p = 5 \cdot 0.8 = \mathbf{4.0\text{ sensors}} \qquad \text{and} \qquad \text{Var}(X) = n \cdot p \cdot (1 - p) = 5 \cdot 0.8 \cdot 0.2 = \mathbf{0.8}
+$$
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Evaluating Binomial Probabilities, Mean & Variance**
+
+A random variable $X$ follows a standard Binomial distribution given by $X \sim \mathcal{B}(6, \; 0.3)$:
+
+1. Calculate the probability value $\mathbb{P}(X = 2)$.
+2. Calculate the probability value $\mathbb{P}(X = 0)$.
+3. Calculate the expected value (mean) $\mathbb{E}[X]$.
+4. Find the exact variance $\text{Var}(X)$ using the shortcut formula.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbb{P}(X = 2) = \dbinom{6}{2}(0.3)^2(0.7)^4 = 15 \times 0.09 \times 0.2401 = \mathbf{0.324135}$ ($\approx 0.324$).
+2. $\mathbb{P}(X = 0) = \dbinom{6}{0}(0.3)^0(0.7)^6 = 1 \times 1 \times 0.117649 = \mathbf{0.117649}$ ($\approx 0.118$).
+3. $\mathbb{E}[X] = n \cdot p = 6 \times 0.3 = \mathbf{1.8}$.
+4. $\text{Var}(X) = n \cdot p \cdot (1 - p) = 6 \times 0.3 \times 0.7 = \mathbf{1.26}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Network Data Packet Failure Rate**
+
+A computer server records that the probability of an internet data packet failing to send is always $p = 0.05$. A network engineer checks a random group of $20$ independent data packets:
+
+1. Find the long-term expected average number of failed data packets across the group.
+2. Calculate the exact probability that exactly $2$ data packets fail to send.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Defining a "success" as a failed packet ($X \sim \mathcal{B}(20, 0.05)$): $\mathbb{E}[X] = 20 \times 0.05 = \mathbf{1.0\text{ packet}}$.
+2. $\mathbb{P}(X = 2) = \dbinom{20}{2}(0.05)^2(0.95)^{18} = 190 \times 0.0025 \times 0.95^{18} = 0.475 \times 0.95^{18} \approx \mathbf{0.1887}$ ($18.87\%$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Archer Target Hits & Complement Rule**
+
+An archer hits the centre of a target with a constant probability $p = 0.75$ on any single shot. If the archer shoots a fixed sequence of $4$ independent arrows:
+
+1. Create the complete probability distribution table for the number of successful hits ($X \sim \mathcal{B}(4, \; 0.75)$).
+2. Use the complement rule to calculate the probability that the archer hits the centre at least once across the sequence ($\mathbb{P}(X \geq 1)$).
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. **Distribution Table** *(using $\mathbb{P}(X = k) = \binom{4}{k}(0.75)^k(0.25)^{4-k}$)*:
+
+   | $k$ | $0$ | $1$ | $2$ | $3$ | $4$ |
+   | :--- | :---: | :---: | :---: | :---: | :---: |
+   | **$\mathbb{P}(X = k)$** | $\dfrac{1}{256}$ ($0.0039$) | $\dfrac{12}{256}$ ($0.0469$) | $\dfrac{54}{256}$ ($0.2109$) | $\dfrac{108}{256}$ ($0.4219$) | $\dfrac{81}{256}$ ($0.3164$) |
+
+2. $\mathbb{P}(X \geq 1) = 1 - \mathbb{P}(X = 0) = 1 - (0.25)^4 = 1 - \dfrac{1}{256} = \mathbf{\dfrac{255}{256}}$ ($\approx \mathbf{0.9961}$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Algebraic Proof of $\mathbb{E}[X] = 0.5n$**
+
+A fair coin is tossed $n$ independent times. Let the random variable $X$ count the total number of Heads obtained ($X \sim \mathcal{B}(n, \; 0.5)$). Prove step by step using binomial coefficient formulas that the expected value shortcut rule holds for all $n \geq 1$:
+$$
+\mathbb{E}[X] = n \cdot 0.5 = 0.5n
+$$
+*(Hint: Use the absorption identity $k \binom{n}{k} = n \binom{n-1}{k-1}$ and the Binomial Theorem $\sum_{j=0}^{m} \binom{m}{j} = 2^m$.)*
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+$$
+\begin{aligned}
+\mathbb{E}[X] &= \sum_{k=0}^{n} k \cdot \binom{n}{k} (0.5)^k (0.5)^{n-k} = \left(\frac{1}{2}\right)^n \sum_{k=1}^{n} k \binom{n}{k} \\
+&= \left(\frac{1}{2}\right)^n \sum_{k=1}^{n} n \binom{n-1}{k-1} = n \left(\frac{1}{2}\right)^n \sum_{j=0}^{n-1} \binom{n-1}{j} \\
+&= n \left(\frac{1}{2}\right)^n \cdot 2^{n-1} = n \cdot \frac{1}{2} = \mathbf{0.5n}
+\end{aligned}
+$$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: [Advanced Challenge] Recovering Parameters from a Binomial PMF Bar Chart**
+
+A factory quality check monitors the success rate of building components. Let $X$ be the random variable following a Binomial distribution $X \sim \mathcal{B}(4, \; p)$ shown on the bar chart below:
+
+1. Read the height of the bar at $k = 0$ to find the exact value of the failure probability $q$, and calculate the matching success probability $p$.
+2. Verify your parameters by calculating the standard deviation $\sigma$ of the component batch.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 12px; letter-spacing: 0.4px; text-align: center;">
+    BINOMIAL DISTRIBUTION ℬ(4, p) OF COMPONENT SUCCESSES (k)
+  </div>
+  <svg viewBox="-35 -15 290 140" width="100%" style="max-width: 390px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;">
+    <!-- Horizontal Grid Lines (0.0625, 0.2500, 0.3750) -->
+    <line x1="15" y1="86" x2="235" y2="86" stroke="rgba(148, 163, 184, 0.16)" stroke-width="0.8" stroke-dasharray="3,3"/>
+    <line x1="15" y1="44" x2="235" y2="44" stroke="rgba(148, 163, 184, 0.16)" stroke-width="0.8" stroke-dasharray="3,3"/>
+    <line x1="15" y1="16" x2="235" y2="16" stroke="rgba(148, 163, 184, 0.16)" stroke-width="0.8" stroke-dasharray="3,3"/>
+
+    <!-- Axes -->
+    <line x1="12" y1="100" x2="240" y2="100" stroke="#64748b" stroke-width="1.3"/>
+    <text x="245" y="103.5" fill="#94a3b8" font-size="9.5" font-weight="bold">k</text>
+    <line x1="15" y1="4" x2="15" y2="104" stroke="#64748b" stroke-width="1.3"/>
+    <text x="15" y="-2" fill="#94a3b8" font-size="9.5" font-weight="bold" text-anchor="middle">p(k)</text>
+
+    <!-- Y-Axis Labels -->
+    <text x="9" y="89" fill="#94a3b8" font-size="8" text-anchor="end">0.0625</text>
+    <text x="9" y="47" fill="#94a3b8" font-size="8" text-anchor="end">0.2500</text>
+    <text x="9" y="19" fill="#94a3b8" font-size="8" text-anchor="end">0.3750</text>
+
+    <!-- Bars for B(4, 0.5): 0.0625, 0.2500, 0.3750, 0.2500, 0.0625 -->
+    <rect x="28" y="86" width="24" height="14" rx="3" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.5"/>
+    <text x="40" y="113" fill="#e2e8f0" font-size="9" font-weight="bold" text-anchor="middle">0</text>
+
+    <rect x="70" y="44" width="24" height="56" rx="3" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.5"/>
+    <text x="82" y="113" fill="#e2e8f0" font-size="9" font-weight="bold" text-anchor="middle">1</text>
+
+    <rect x="112" y="16" width="24" height="84" rx="3" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.5"/>
+    <text x="124" y="113" fill="#e2e8f0" font-size="9" font-weight="bold" text-anchor="middle">2</text>
+
+    <rect x="154" y="44" width="24" height="56" rx="3" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.5"/>
+    <text x="166" y="113" fill="#e2e8f0" font-size="9" font-weight="bold" text-anchor="middle">3</text>
+
+    <rect x="196" y="86" width="24" height="14" rx="3" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.5"/>
+    <text x="208" y="113" fill="#e2e8f0" font-size="9" font-weight="bold" text-anchor="middle">4</text>
+  </svg>
+</div>
+```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. At $k = 0$, $\mathbb{P}(X = 0) = \dbinom{4}{0}p^0 q^4 = q^4 = 0.0625 = \dfrac{1}{16} \implies \mathbf{q = 0.5}$ and $\mathbf{p = 1 - 0.5 = 0.5}$ *(confirmed by the symmetric bell shape)*.
+2. Using the Binomial variance shortcut: $\text{Var}(X) = n \cdot p \cdot q = 4 \times 0.5 \times 0.5 = 1.0 \implies \sigma = \sqrt{1.0} = \mathbf{1.0}$.
+</div>
+</details>
+:::

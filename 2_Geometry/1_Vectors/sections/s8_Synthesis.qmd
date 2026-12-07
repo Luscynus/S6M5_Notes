@@ -1,0 +1,187 @@
+## 8. Long Geometric Problems (Grand Synthesis) {#sec-geom-grand-synthesis}
+
+We conclude our coordinate geometry module by combining all our rules for lines, vectors, magnitudes, and circles into a complete exam preparation review. In the problems below, you will connect perpendicular projections, dot products, and quadratic substitutions to solve multi-part problems in the official European Baccalaureate style.
+
+### Exam Strategy: The Step-by-Step Flow of a Geometry Problem
+
+Multi-part geometry questions are designed as a connected chain of steps: a single sign or arithmetic slip early on will carry through into your dot products, intersection points, and final circle equations. Follow these three checkpoints under exam conditions:
+
+::: {.block-theorem}
+**The 3 Checkpoints for Multi-Step Geometry Problems**
+
+1. **The Direction Vector Rule:** Always compute displacement vectors as "End minus Start" ($\vec{AB} = B - A$) before building line equations.
+2. **The Orthogonal Check:** Whenever finding a shortest distance, perpendicular bisector, or tangent radius, verify that $\vec{v} \cdot \vec{u} = x_1x_2 + y_1y_2 = 0$ before moving on.
+3. **The Back-Substitution Check:** Verify every calculated intersection point or circle radius by substituting the coordinates back into the original line and circle equations.
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: Keep Exact Fractions — Never Round Mid-Problem**
+
+When solving for a line parameter $t$ via substitution, never round fractions to decimals partway through a multi-step problem. Replacing $t = \frac{2}{3}$ with $0.67$ introduces rounding drift that distorts subsequent coordinates, vector lengths, and tangency checks.
+:::
+
+::: {.block-example}
+**Example 1: Tangent Circle via Perpendicular Projection**
+
+A straight line is given by $\ell: \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -1 \\ 0 \end{pmatrix} + t \begin{pmatrix} 2 \\ 1 \end{pmatrix}$ and an external point is located at $P(4, \; 5)$. Find the coordinates of the perpendicular projection point $Q \in \ell$, and write down the standard equation of the circle centered at $P$ that is tangent to line $\ell$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Parameterize $Q \in \ell$ and form $\vec{PQ}$**  
+Any point $Q$ on line $\ell$ has coordinates $Q(-1 + 2t, \; t)$. Subtracting $P(4, 5)$ gives:
+$$
+\vec{PQ} = \begin{pmatrix} (-1 + 2t) - 4 \\ t - 5 \end{pmatrix} = \mathbf{\begin{pmatrix} 2t - 5 \\ t - 5 \end{pmatrix}}
+$$
+
+**Step 2: Enforce $\vec{PQ} \perp \ell$ via the dot product**  
+Set $\vec{PQ} \cdot \vec{v}_\ell = 0$ using $\vec{v}_\ell = \begin{pmatrix} 2 \\ 1 \end{pmatrix}$:
+$$
+(2t - 5) \cdot 2 + (t - 5) \cdot 1 = 0 \implies 4t - 10 + t - 5 = 0 \implies 5t = 15 \implies \mathbf{t = 3}
+$$
+
+**Step 3: Compute $Q$ and the squared radius $R^2 = \|\vec{PQ}\|^2$**  
+Substitute $t = 3$ back into $Q$ and $\vec{PQ}$:
+$$
+Q = \begin{pmatrix} -1 + 2(3) \\ 3 \end{pmatrix} = \mathbf{(5, \; 3)} \qquad \text{and} \qquad \vec{PQ} = \begin{pmatrix} 2(3) - 5 \\ 3 - 5 \end{pmatrix} = \begin{pmatrix} 1 \\ -2 \end{pmatrix}
+$$
+$$
+R = \|\vec{PQ}\| = \sqrt{1^2 + (-2)^2} = \mathbf{\sqrt{5}} \implies R^2 = \mathbf{5}
+$$
+
+**Step 4: Write the standard equation of the tangent circle**  
+Using center $P(4, 5)$ and $R^2 = 5$, the circle touches line $\ell$ at the single contact point $Q(5, 3)$:
+$$
+\mathbf{(x - 4)^2 + (y - 5)^2 = 5}
+$$
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Perpendicular Bisector Intersecting a Circle**
+
+Consider two fixed points $A(1, \; 2)$ and $B(5, \; 4)$ in the plane:
+
+1. Find the exact coordinates of the midpoint $M$ of segment $AB$, and calculate the components of $\vec{AB}$.
+2. Find a perpendicular direction vector $\vec{v}_{\perp}$ satisfying $\vec{AB} \cdot \vec{v}_{\perp} = 0$.
+3. Write down the parametric equations for the line $\ell$ passing through $M$ parallel to $\vec{v}_{\perp}$ *(the perpendicular bisector of $AB$)*.
+4. Substitute the equations of $\ell$ into the circle $\mathcal{C}: x^2 + y^2 = 13$ to find the exact coordinates of both points where the perpendicular bisector cuts through the circle.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $M = \left(\dfrac{1+5}{2}, \; \dfrac{2+4}{2}\right) = \mathbf{(3, \; 3)}$ and $\vec{AB} = \mathbf{\begin{pmatrix} 4 \\ 2 \end{pmatrix}}$.
+2. Using the Swap &amp; Flip rule gives $\vec{v}_{\perp} = \mathbf{\begin{pmatrix} -1 \\ 2 \end{pmatrix}}$ *(or $\begin{pmatrix} -2 \\ 4 \end{pmatrix}$)*.
+3. $\ell : \begin{cases} x = 3 - t \\ y = 3 + 2t \end{cases}$.
+4. Substituting into $x^2 + y^2 = 13$ gives $(3 - t)^2 + (3 + 2t)^2 = 13 \implies 5t^2 + 6t + 5 = 13 \implies 5t^2 + 6t - 8 = 0 \implies (5t - 4)(t + 2) = 0$:
+   * $t_1 = \dfrac{4}{5} \implies \mathbf{I_1\!\left(\dfrac{11}{5}, \; \dfrac{23}{5}\right)}$ *(or $(2.2, \; 4.6)$)*
+   * $t_2 = -2 \implies \mathbf{I_2(5, \; -1)}$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Inscribed Right Triangle & Thales' Theorem**
+
+A circle is defined by $\mathcal{C}: (x - 3)^2 + (y - 2)^2 = 25$, and three points are located at $A(-1, \; -1)$, $B(7, \; 5)$, and $C(0, \; 6)$:
+
+1. Substitute the coordinates of $A$, $B$, and $C$ into the circle equation to prove that all three points lie on $\mathcal{C}$.
+2. Compute the column vectors $\vec{CA}$ and $\vec{CB}$, and use the dot product rule to prove that $\vec{CA} \perp \vec{CB}$.
+3. Use Thales' Theorem to explain why segment $AB$ must be a diameter of circle $\mathcal{C}$, and verify this by calculating $\|\vec{AB}\|$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. All three satisfy $(x - 3)^2 + (y - 2)^2 = 25$:
+   * $A(-1, -1): (-4)^2 + (-3)^2 = 25$; $B(7, 5): 4^2 + 3^2 = 25$; $C(0, 6): (-3)^2 + 4^2 = 25$.
+2. $\vec{CA} = \begin{pmatrix} -1 \\ -7 \end{pmatrix}$ and $\vec{CB} = \begin{pmatrix} 7 \\ -1 \end{pmatrix} \implies \vec{CA} \cdot \vec{CB} = (-1)(7) + (-7)(-1) = -7 + 7 = \mathbf{0} \implies \vec{CA} \perp \vec{CB}$.
+3. By Thales' Theorem, an inscribed angle of $90^\circ$ ($\angle ACB = 90^\circ$) always subtends a diameter, so $AB$ is a diameter. Checking its length confirms $\|\vec{AB}\| = \sqrt{8^2 + 6^2} = \mathbf{10} = 2r$ (since $r = \sqrt{25} = 5$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: [Advanced Challenge] Proving Tangency & Contact Point Verification**
+
+A straight line $\ell$ passes through $P(1, \; 3)$ parallel to $\vec{v} = \begin{pmatrix} 2 \\ -1 \end{pmatrix}$ and meets the circle $\mathcal{C}: x^2 + (y - 1)^2 = 5$ centered at $O(0, \; 1)$, as shown on the grid below:
+
+1. Write down the parametric equations for line $\ell$, and substitute them into circle $\mathcal{C}$ to prove that $\ell$ touches the circle at a single point ($\Delta = 0$).
+2. Calculate the exact coordinates of the tangent contact point $T$, and verify that $T$ matches the perpendicular contact point marked on the graph.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px; text-align: center;">
+    TANGENT LINE ℓ GRAZING CIRCLE 𝒞 AT RIGHT ANGLE
+  </div>
+  <svg viewBox="-85 -115 215 195" width="100%" style="max-width: 350px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="g1-s8-ex3-grid" width="22" height="22" patternUnits="userSpaceOnUse" x="-66" y="-88">
+        <path d="M 22 0 L 0 0 0 22" fill="none" stroke="rgba(6, 182, 212, 0.16)" stroke-width="0.7"/>
+      </pattern>
+    </defs>
+
+    <!-- Grid: 22px/unit -> x in [-3..5] (-66..110), y in [-3..4] (-88..66) -->
+    <rect x="-66" y="-88" width="176" height="154" fill="url(#g1-s8-ex3-grid)" />
+
+    <!-- Axes -->
+    <line x1="-72" y1="0" x2="116" y2="0" stroke="#64748b" stroke-width="1.2"/>
+    <text x="121" y="4" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+    <line x1="0" y1="-92" x2="0" y2="70" stroke="#64748b" stroke-width="1.2"/>
+    <text x="0" y="-96" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">y</text>
+
+    <!-- X Ticks (-2, 2, 4) -->
+    <text x="-44" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">−2</text>
+    <text x="44" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">2</text>
+    <text x="88" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">4</text>
+
+    <!-- Y Ticks (-2, 2, 4) -->
+    <text x="-6" y="47" fill="#94a3b8" font-size="8.5" text-anchor="end">−2</text>
+    <text x="-6" y="-41" fill="#94a3b8" font-size="8.5" text-anchor="end">2</text>
+    <text x="-6" y="-85" fill="#94a3b8" font-size="8.5" text-anchor="end">4</text>
+
+    <!-- Circle O(0, 1) -> (0, -22), r = sqrt(5)*22 ≈ 49.19px -->
+    <circle cx="0" cy="-22" r="49.2" fill="rgba(6, 182, 212, 0.08)" stroke="#06b6d4" stroke-width="2.1"/>
+    <text x="-38" y="-62" fill="#06b6d4" font-size="9" font-weight="bold" text-anchor="end">Circle 𝒞</text>
+
+    <!-- Tangent Line l: y = -0.5x + 3.5 from x = -2 (-44, -99) to x = 5 (110, -22) -->
+    <line x1="-30" y1="-92" x2="110" y2="-22" stroke="#a855f7" stroke-width="2.1"/>
+    <text x="92" y="-12" fill="#a855f7" font-size="9" font-weight="bold">Line ℓ</text>
+
+    <!-- Radius Vector OT from O(0, 1)->(0,-22) to T(1, 3)->(22,-66) -->
+    <line x1="0" y1="-22" x2="22" y2="-66" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="4,2"/>
+
+    <!-- Right-Angle Marker at T(1, 3) -> (22, -66), slope -0.5 -> +26.565 deg in SVG -->
+    <g transform="translate(22, -66) rotate(26.565)">
+      <polyline points="0,8 8,8 8,0" fill="none" stroke="#10b981" stroke-width="1.5"/>
+    </g>
+
+    <!-- Center O(0, 1) -->
+    <circle cx="0" cy="-22" r="3.8" fill="#10b981" stroke="#090d16" stroke-width="1.2"/>
+    <text x="-6" y="-13" fill="#10b981" font-size="8.8" font-weight="bold" text-anchor="end">O(0, 1)</text>
+
+    <!-- Tangent Contact Point T (Unlabeled coordinates so student verifies from grid) -->
+    <circle cx="22" cy="-66" r="4.2" fill="#ef4444" stroke="#090d16" stroke-width="1.4"/>
+    <text x="27" y="-71" fill="#ef4444" font-size="9" font-weight="bold">T</text>
+  </svg>
+</div>
+```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\ell : \begin{cases} x = 1 + 2t \\ y = 3 - t \end{cases}$. Substituting into $x^2 + (y - 1)^2 = 5$ gives $(1 + 2t)^2 + (2 - t)^2 = 5 \implies (1 + 4t + 4t^2) + (4 - 4t + t^2) = 5 \implies 5t^2 = 0 \implies \Delta = 0^2 - 4(5)(0) = \mathbf{0}$ (tangent line).
+2. Solving $5t^2 = 0$ gives $t = 0 \implies \mathbf{T(1, \; 3)}$, matching the red contact point $T$ one unit right and three units up from the origin.
+</div>
+</details>
+:::

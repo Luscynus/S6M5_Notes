@@ -1,0 +1,431 @@
+## 3. Angles Between Lines and Intersection Points {#sec-geom-intersections-angles}
+
+We complete our introductory section on vectors by learning how to find where straight lines cross and the exact angle between them. When two lines intersect at a non-right angle, we combine their direction vectors using the dot product to compute the acute angle between them. To find the exact coordinates of their intersection point, we equate their parametric equations and solve a system of two simultaneous equations.
+
+### Formula for the Angle Between Two Vectors
+
+The geometric form of the dot product links two vectors directly to their magnitudes and the cosine of the angle $\theta$ between them:
+
+$$
+\vec{v} \cdot \vec{u} = \|\vec{v}\| \cdot \|\vec{u}\| \cdot \cos(\theta)
+$$
+Rearranging for $\cos(\theta)$ and wrapping the numerator in absolute value bars yields the standard formula for the **acute angle** ($0^\circ \leq \theta \leq 90^\circ$) between two intersecting lines:
+
+::: {.block-theorem}
+**The Formula for the Acute Angle Between Two Lines**
+
+For two lines with direction vectors $\vec{v} = \begin{pmatrix} x_1 \\ y_1 \end{pmatrix}$ and $\vec{u} = \begin{pmatrix} x_2 \\ y_2 \end{pmatrix}$, the acute angle $\theta \in [0^\circ, 90^\circ]$ between them satisfies:
+$$
+\cos(\theta) = \frac{|\vec{v} \cdot \vec{u}|}{\|\vec{v}\| \cdot \|\vec{u}\|} = \frac{|x_1x_2 + y_1y_2|}{\sqrt{x_1^2 + y_1^2} \cdot \sqrt{x_2^2 + y_2^2}}
+$$
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: Always Keep the Absolute Value Bars $|\vec{v} \cdot \vec{u}|$**
+
+Two crossing lines form two pairs of vertical angles—one **acute** ($\theta \le 90^\circ$) and one **obtuse** ($180^\circ - \theta$). Depending on which way the direction vectors point, $\vec{v} \cdot \vec{u}$ can be negative, which would return the obtuse angle. Taking $|\vec{v} \cdot \vec{u}| > 0$ guarantees you always get the **acute** angle required in exams.
+:::
+
+::: {.block-example}
+**Example 1: Finding the Exact Acute Angle Between Two Vectors**
+
+Calculate the exact acute angle $\theta$ between the two lines given by the direction vectors:
+$$
+\vec{v} = \begin{pmatrix} 3 \\ 1 \end{pmatrix} \qquad \text{and} \qquad \vec{u} = \begin{pmatrix} 2 \\ 4 \end{pmatrix}
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Compute the absolute value of the dot product**  
+$$
+
+|\vec{v} \cdot \vec{u}| = |(3) \cdot (2) + (1) \cdot (4)| = |6 + 4| = \mathbf{10}
+$$
+**Step 2: Calculate the magnitudes of both vectors**  
+
+$$
+\|\vec{v}\| = \sqrt{3^2 + 1^2} = \mathbf{\sqrt{10}} \qquad \text{and} \qquad \|\vec{u}\| = \sqrt{2^2 + 4^2} = \sqrt{20} = \mathbf{2\sqrt{5}}
+$$
+
+**Step 3: Substitute into the angle formula and solve for $\theta$**  
+$$
+\cos(\theta) = \frac{10}{\sqrt{10} \cdot \sqrt{20}} = \frac{10}{\sqrt{200}} = \frac{10}{10\sqrt{2}} = \frac{1}{\sqrt{2}} = \mathbf{\frac{\sqrt{2}}{2}}
+$$
+Taking the inverse cosine gives the exact angle in degrees and radians:
+$$
+\theta = \arccos\left(\frac{\sqrt{2}}{2}\right) = \mathbf{45^\circ} \quad \left(\mathbf{\frac{\pi}{4} \text{ rad}}\right)
+$$
+:::
+:::
+
+```{=html}
+<!-- 📐 INTERACTIVE ACUTE ANGLE BETWEEN LINES LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    📐 INTERACTIVE LAB: WHY ABSOLUTE VALUES GIVE THE ACUTE ANGLE
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Rotate the direction vector <strong style="color: #a855f7;">u⃗</strong> of line <strong style="color: #a855f7;">s</strong> against horizontal line <strong style="color: var(--neon-cyan);">r (v⃗ = (1, 0))</strong> to see how <strong style="color: var(--neon-green);">|v⃗ · u⃗|</strong> always selects the acute angle <strong style="color: var(--neon-green);">θ ≤ 90°</strong>.
+  </div>
+
+  <!-- Preset Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px;">
+    <button class="g1-s3-btn" data-ang="30" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">30° (v⃗·u⃗ &gt; 0)</button>
+    <button class="g1-s3-btn" data-ang="60" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">60° (v⃗·u⃗ &gt; 0)</button>
+    <button class="g1-s3-btn" data-ang="120" style="background: #1e293b; color: #f59e0b; border: 1px solid #f59e0b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">120° Vector → 60° Line</button>
+    <button class="g1-s3-btn" data-ang="150" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">150° Vector → 30° Line</button>
+  </div>
+
+  <!-- Slider & Readout Badges -->
+  <div style="width: 100%; max-width: 490px; margin: 0 auto 10px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="g1-s3-vecout" class="readout-badge" style="color: #a855f7;">Vector Angle: 120°</span>
+      <span id="g1-s3-dotout" class="readout-badge" style="color: var(--neon-amber);">v⃗ · u⃗ = −0.50</span>
+      <span id="g1-s3-angout" class="readout-badge" style="color: var(--neon-green);">Acute Line θ = 60°</span>
+    </div>
+    <input id="g1-s3-slider" class="slider-control" type="range" min="10" max="170" step="5" value="120" />
+  </div>
+
+  <!-- Interactive Crossing Lines SVG -->
+  <svg id="g1-s3-svg" viewBox="-120 -85 240 170" width="100%" style="max-width: 350px; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="g1-s3-status" style="margin-top: 8px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 2.3em;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("g1-s3-slider");
+  const vecOut = document.getElementById("g1-s3-vecout");
+  const dotOut = document.getElementById("g1-s3-dotout");
+  const angOut = document.getElementById("g1-s3-angout");
+  const svg = document.getElementById("g1-s3-svg");
+  const statusEl = document.getElementById("g1-s3-status");
+  const btns = document.querySelectorAll(".g1-s3-btn");
+
+  function renderAngle() {
+    const phi = parseInt(slider.value, 10);
+    const rad = (phi * Math.PI) / 180;
+    const ux = Math.cos(rad);
+    const uy = Math.sin(rad);
+    const acute = phi <= 90 ? phi : 180 - phi;
+
+    vecOut.textContent = `Vector Angle: ${phi}°`;
+    dotOut.textContent = `v⃗ · u⃗ = ${ux >= 0 ? "" : "−"}${Math.abs(ux).toFixed(2)}`;
+    angOut.textContent = `Acute Line θ = ${acute}°`;
+
+    if (phi === 90) {
+      dotOut.style.color = "#10b981";
+      statusEl.style.color = "#10b981";
+      statusEl.textContent = "✅ Orthogonal (90°): v⃗ · u⃗ = 0, so both angles equal 90°.";
+    } else if (phi < 90) {
+      dotOut.style.color = "#06b6d4";
+      statusEl.style.color = "#06b6d4";
+      statusEl.textContent = `✅ Acute vector orientation (v⃗ · u⃗ > 0): vector angle and acute line angle match at θ = ${acute}°.`;
+    } else {
+      dotOut.style.color = "#f59e0b";
+      statusEl.style.color = "#10b981";
+      statusEl.textContent = `✅ Obtuse vector orientation (${phi}°): v⃗ · u⃗ < 0, so taking |v⃗ · u⃗| flips to the acute angle θ = 180° − ${phi}° = ${acute}°!`;
+    }
+
+    const rLine = 95;
+    const lx = rLine * ux;
+    const ly = -rLine * uy;
+
+    const rVec = 58;
+    const vxPx = rVec * ux;
+    const vyPx = -rVec * uy;
+
+    // Acute arc from 0° to acute° (if phi <= 90) or from (180 - acute)° to 180° (if phi > 90)
+    const arcR = 26;
+    let arcPath = "";
+    let lblX = 36, lblY = -10;
+    if (phi <= 90) {
+      const ax = (arcR * Math.cos(rad)).toFixed(1);
+      const ay = (-arcR * Math.sin(rad)).toFixed(1);
+      arcPath = `M ${arcR} 0 A ${arcR} ${arcR} 0 0 0 ${ax} ${ay}`;
+      const mid = rad / 2;
+      lblX = ((arcR + 14) * Math.cos(mid)).toFixed(1);
+      lblY = (-(arcR + 14) * Math.sin(mid) + 3).toFixed(1);
+    } else {
+      const ax = (arcR * Math.cos(rad)).toFixed(1);
+      const ay = (-arcR * Math.sin(rad)).toFixed(1);
+      arcPath = `M ${ax} ${ay} A ${arcR} ${arcR} 0 0 0 ${-arcR} 0`;
+      const mid = (rad + Math.PI) / 2;
+      lblX = ((arcR + 15) * Math.cos(mid)).toFixed(1);
+      lblY = (-(arcR + 15) * Math.sin(mid) + 3).toFixed(1);
+    }
+
+    svg.innerHTML = `
+      <defs>
+        <marker id="g1-s3-ac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#06b6d4"/>
+        </marker>
+        <marker id="g1-s3-ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7"/>
+        </marker>
+      </defs>
+
+      <!-- Full Infinite Lines r and s -->
+      <line x1="-100" y1="0" x2="100" y2="0" stroke="rgba(6, 182, 212, 0.35)" stroke-width="1.6" stroke-dasharray="4,3"/>
+      <line x1="${(-lx).toFixed(1)}" y1="${(-ly).toFixed(1)}" x2="${lx.toFixed(1)}" y2="${ly.toFixed(1)}" stroke="rgba(168, 85, 247, 0.35)" stroke-width="1.6" stroke-dasharray="4,3"/>
+
+      <!-- Acute Angle Highlight Arc -->
+      <path d="${arcPath}" fill="none" stroke="#10b981" stroke-width="2"/>
+      <text x="${lblX}" y="${lblY}" fill="#10b981" font-size="9.5" font-weight="bold" text-anchor="middle">θ = ${acute}°</text>
+
+      <!-- Direction Vector v on Line r -->
+      <line x1="0" y1="0" x2="${rVec}" y2="0" stroke="#06b6d4" stroke-width="2.6" marker-end="url(#g1-s3-ac)"/>
+      <text x="${rVec + 6}" y="13" fill="#06b6d4" font-size="9.5" font-weight="bold">v⃗</text>
+
+      <!-- Direction Vector u on Line s -->
+      <line x1="0" y1="0" x2="${vxPx.toFixed(1)}" y2="${vyPx.toFixed(1)}" stroke="#a855f7" stroke-width="2.6" marker-end="url(#g1-s3-ap)"/>
+      <text x="${(vxPx * 1.16).toFixed(1)}" y="${(vyPx * 1.16).toFixed(1)}" fill="#a855f7" font-size="9.5" font-weight="bold" text-anchor="middle">u⃗</text>
+
+      <!-- Intersection Center -->
+      <circle cx="0" cy="0" r="3.8" fill="#ef4444" stroke="#090d16" stroke-width="1.2"/>
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      slider.value = btn.getAttribute("data-ang");
+      renderAngle();
+    });
+  });
+
+  slider.addEventListener("input", renderAngle);
+  renderAngle();
+})();
+</script>
+```
+
+### Finding the Coordinates of an Intersection Point
+
+To find the exact coordinates of the point $I(x, y)$ where two straight lines cross, we set their parametric equations equal to each other. This produces a system of two simultaneous linear equations in the two line parameters $\lambda$ and $\kappa$:
+
+::: {.block-example}
+**Example 2: Solving for an Intersection Point**
+
+Find the exact coordinates of the intersection point $I(x, y)$ for the two crossing lines:
+$$
+r : \begin{cases} x = 1 + 2\lambda \\ y = 5 - 3\lambda \end{cases} \qquad \text{and} \qquad s : \begin{cases} x = 5 + \kappa \\ y = -1 + 2\kappa \end{cases}
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Equate the $x$- and $y$-parametric equations**  
+Because $I(x, y)$ lies on both lines simultaneously, its coordinates must match for a single pair $(\lambda, \kappa)$:
+$$
+\begin{cases}
+1 + 2\lambda = 5 + \kappa & \implies \mathbf{2\lambda - \kappa = 4} \\
+5 - 3\lambda = -1 + 2\kappa & \implies \mathbf{-3\lambda - 2\kappa = -6}
+\end{cases}
+$$
+
+**Step 2: Solve the simultaneous system for $\lambda$ and $\kappa$**  
+Isolate $\kappa = 2\lambda - 4$ from the first equation and substitute into the second:
+
+$$
+-3\lambda - 2(2\lambda - 4) = -6 \implies -7\lambda + 8 = -6 \implies -7\lambda = -14 \implies \mathbf{\lambda = 2}
+$$
+Substituting back gives $\kappa = 2(2) - 4 = \mathbf{0}$.
+
+**Step 3: Substitute back into the parametric equations to find $I(x, y)$**  
+Using $\lambda = 2$ in line $r$:
+
+$$
+x_I = 1 + 2(2) = \mathbf{5} \qquad \text{and} \qquad y_I = 5 - 3(2) = \mathbf{-1}
+$$
+*(Quick check with $\kappa = 0$ in line $s$: $x_I = 5 + 0 = 5$ and $y_I = -1 + 0 = -1$.)* Thus, the lines cross at $\mathbf{I(5, \; -1)}$.
+
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Exact Acute Angle Between Vectors**
+
+Use the angle formula to find the exact acute angle $\theta$ (in degrees and radians) between each pair of vectors:
+
+::: {.grid-2}
+1. $\vec{v} = \begin{pmatrix} 1 \\ 0 \end{pmatrix} \text{ and } \vec{u} = \begin{pmatrix} 1 \\ \sqrt{3} \end{pmatrix}$
+2. $\vec{v} = \begin{pmatrix} 0 \\ 4 \end{pmatrix} \text{ and } \vec{u} = \begin{pmatrix} -3 \\ 3 \end{pmatrix}$
+3. $\vec{v} = \begin{pmatrix} 2 \\ 2 \end{pmatrix} \text{ and } \vec{u} = \begin{pmatrix} 0 \\ -5 \end{pmatrix}$
+4. $\vec{v} = \begin{pmatrix} -1 \\ 3 \end{pmatrix} \text{ and } \vec{u} = \begin{pmatrix} 2 \\ 1 \end{pmatrix}$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $\cos(\theta) = \dfrac{1}{1 \cdot 2} = \dfrac{1}{2} \implies 60^\circ \; (\frac{\pi}{3}\text{ rad})$
+2. $\cos(\theta) = \dfrac{12}{4 \cdot 3\sqrt{2}} = \dfrac{\sqrt{2}}{2} \implies 45^\circ \; (\frac{\pi}{4}\text{ rad})$
+3. $\cos(\theta) = \dfrac{|-10|}{2\sqrt{2} \cdot 5} = \dfrac{\sqrt{2}}{2} \implies 45^\circ \; (\frac{\pi}{4}\text{ rad})$
+4. $\cos(\theta) = \dfrac{|-2 + 3|}{\sqrt{10} \cdot \sqrt{5}} = \dfrac{1}{5\sqrt{2}} = \dfrac{\sqrt{2}}{10} \implies \arccos\left(\dfrac{\sqrt{2}}{10}\right) \approx 81.9^\circ$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Approximate Acute Angle Between Lines**
+
+Extract the direction vectors of both lines and calculate the acute angle $\theta$ rounded to the nearest tenth of a degree:
+
+1. $r : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 1 \\ 5 \end{pmatrix} + \lambda \begin{pmatrix} 4 \\ 2 \end{pmatrix} \quad \text{and} \quad s : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -3 \\ 0 \end{pmatrix} + \kappa \begin{pmatrix} 1 \\ 3 \end{pmatrix}$
+2. $r : \begin{cases} x = 2 - \lambda \\ y = 4 + 3\lambda \end{cases} \quad \text{and} \quad s : \begin{cases} x = 5 + 2\kappa \\ y = -1 + \kappa \end{cases}$
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\cos(\theta) = \dfrac{|4(1) + 2(3)|}{\sqrt{20} \cdot \sqrt{10}} = \dfrac{10}{10\sqrt{2}} = \dfrac{\sqrt{2}}{2} \implies 45.0^\circ$ *(exact)*
+2. $\vec{v}_r = \begin{pmatrix} -1 \\ 3 \end{pmatrix}, \; \vec{v}_s = \begin{pmatrix} 2 \\ 1 \end{pmatrix} \implies \cos(\theta) = \dfrac{|-2 + 3|}{\sqrt{10} \cdot \sqrt{5}} = \dfrac{1}{\sqrt{50}} \implies 81.9^\circ$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Solving Parametric Systems for Intersection Points**
+
+Set the parametric equations equal to form a simultaneous system, solve for $\lambda$ and $\kappa$, and find the exact intersection point $I(x, y)$:
+
+1. $r : \begin{cases} x = 2 + 3\lambda \\ y = 1 - \lambda \end{cases} \quad \text{and} \quad s : \begin{cases} x = -1 + \kappa \\ y = 4 + 2\kappa \end{cases}$
+2. $r : \begin{cases} x = \lambda \\ y = 3 - 2\lambda \end{cases} \quad \text{and} \quad s : \begin{cases} x = 4 - 3\kappa \\ y = -1 + \kappa \end{cases}$
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\lambda = -1, \; \kappa = 0 \implies I(-1, \; 4)$
+2. $\lambda = 1, \; \kappa = 1 \implies I(1, \; 1)$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Intersections from Cartesian Equations**
+
+Convert each Cartesian equation into parametric form (or rearrange directly) to find the exact coordinates of the shared intersection point:
+
+1. $\ell_1 : \dfrac{x - 1}{2} = y - 3 \quad \text{and} \quad \ell_2 : x + 2 = \dfrac{y - 1}{-2}$
+2. $\ell_1 : x - 4 = \dfrac{y + 2}{3} \quad \text{and} \quad \ell_2 : \dfrac{x + 1}{2} = \dfrac{y - 5}{-1}$
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\ell_1 : y = \frac{1}{2}x + \frac{5}{2}$ and $\ell_2 : y = -2x - 3 \implies I\!\left(-\dfrac{11}{5}, \; \dfrac{7}{5}\right)$ *(or $(-2.2, \; 1.4)$)*
+2. $\ell_1 : y = 3x - 14$ and $\ell_2 : y = -\frac{1}{2}x + \frac{9}{2} \implies I\!\left(\dfrac{37}{7}, \; \dfrac{13}{7}\right)$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: [Advanced Challenge] Parallel vs. Orthogonal Line Systems**
+
+Consider the line given by:
+$$
+r : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 3 \\ 1 \end{pmatrix} + \lambda \begin{pmatrix} 1 \\ 2 \end{pmatrix}
+$$
+
+1. Prove that a second line $s : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -1 \\ 5 \end{pmatrix} + \kappa \begin{pmatrix} -2 \\ -4 \end{pmatrix}$ is parallel ($\parallel$) to line $r$, and state how many intersection points exist between $r$ and $s$.
+2. A third line $t$ crosses line $r$ at a right angle ($\perp$) at the point where $\lambda = 0$. Find the Vector Equation of line $t$ and state the exact coordinates of this intersection point.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\vec{v}_s = \begin{pmatrix} -2 \\ -4 \end{pmatrix} = -2\begin{pmatrix} 1 \\ 2 \end{pmatrix} = -2\vec{v}_r \implies r \parallel s$. Testing $(-1, 5)$ in $r$ gives $\lambda = -4 \implies y = 1 + 2(-4) = -7 \neq 5$, so the lines are **distinct parallel lines** with **0 intersection points**.
+2. At $\lambda = 0$, the intersection point on $r$ is $I(3, \; 1)$. Using the Swap &amp; Flip rule on $\vec{v}_r = \begin{pmatrix} 1 \\ 2 \end{pmatrix}$ gives $\vec{v}_t = \begin{pmatrix} -2 \\ 1 \end{pmatrix}$, so:
+   $$t : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 3 \\ 1 \end{pmatrix} + \mu \begin{pmatrix} -2 \\ 1 \end{pmatrix}$$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 6: [Advanced Challenge] Intersection & Acute Angle Verification**
+
+Two straight lines given by:
+
+$$
+r : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 0 \\ 2 \end{pmatrix} + \lambda \begin{pmatrix} 3 \\ -1 \end{pmatrix} \qquad \text{and} \qquad s : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 4 \\ 3 \end{pmatrix} + \kappa \begin{pmatrix} -1 \\ -2 \end{pmatrix}
+$$
+cross each other on the coordinate grid below:
+
+1. Set up and solve simultaneous equations to prove that $r$ and $s$ intersect at $I(3, \; 1)$.
+2. Calculate the exact value of $\cos(\theta)$ for the acute angle $\theta$ between their direction vectors, and verify that $\theta$ matches the acute angle marked on the graph.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px; text-align: center;">
+    INTERSECTION OF LINES r AND s WITH ACUTE ANGLE θ
+  </div>
+  <svg viewBox="-35 -125 205 165" width="100%" style="max-width: 350px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="g1-s3-ex6-grid" width="22" height="22" patternUnits="userSpaceOnUse">
+        <path d="M 22 0 L 0 0 0 22" fill="none" stroke="rgba(6, 182, 212, 0.16)" stroke-width="0.7"/>
+      </pattern>
+    </defs>
+
+    <!-- Grid: x in [-1..6] (-22..132), y in [-1..5] (-110..22) -->
+    <rect x="-22" y="-110" width="154" height="132" fill="url(#g1-s3-ex6-grid)" />
+
+    <!-- Axes -->
+    <line x1="-26" y1="0" x2="138" y2="0" stroke="#64748b" stroke-width="1.2"/>
+    <text x="143" y="4" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+    <line x1="0" y1="-114" x2="0" y2="26" stroke="#64748b" stroke-width="1.2"/>
+    <text x="0" y="-119" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">y</text>
+
+    <!-- X Ticks (2, 4, 6) -->
+    <text x="44" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">2</text>
+    <text x="88" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">4</text>
+    <text x="132" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">6</text>
+
+    <!-- Y Ticks (2, 4) -->
+    <text x="-8" y="-41" fill="#94a3b8" font-size="8.5" text-anchor="end">2</text>
+    <text x="-8" y="-85" fill="#94a3b8" font-size="8.5" text-anchor="end">4</text>
+
+    <!-- Line r: y = -1/3 x + 2 -->
+    <line x1="-22" y1="-51.3" x2="132" y2="0" stroke="#06b6d4" stroke-width="2.1"/>
+    <text x="136" y="-6" fill="#06b6d4" font-size="9.5" font-weight="bold" text-anchor="start">Line r</text>
+
+    <!-- Line s: y = 2x - 5 (passes through (3,1) and (5,5)) -->
+    <line x1="44" y1="22" x2="110" y2="-110" stroke="#a855f7" stroke-width="2.1"/>
+    <text x="115" y="-98" fill="#a855f7" font-size="9.5" font-weight="bold">Line s</text>
+
+    <!-- Acute Angle Arc at I(3, 1) -> (66, -22) -->
+    <path d="M 73.2 -36.3 A 16 16 0 0 1 81.2 -16.9" fill="none" stroke="#10b981" stroke-width="1.6"/>
+    <text x="85" y="-25" fill="#10b981" font-size="9.5" font-weight="bold">θ</text>
+
+    <!-- Intersection Point I(3, 1) -> (66, -22) -->
+    <circle cx="66" cy="-22" r="4.2" fill="#ef4444" stroke="#090d16" stroke-width="1.4"/>
+    <text x="60" y="-15" fill="#ef4444" font-size="9" font-weight="bold" text-anchor="end">I(3, 1)</text>
+
+  </svg>
+</div>
+```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Equating coordinates gives $\begin{cases} 3\lambda = 4 - \kappa \\ 2 - \lambda = 4 - 2\kappa \end{cases} \implies \lambda = 1, \; \kappa = 1 \implies I(3, \; 1)$.
+2. $\cos(\theta) = \dfrac{|3(-1) + (-1)(-2)|}{\sqrt{10} \cdot \sqrt{5}} = \dfrac{|-3 + 2|}{\sqrt{50}} = \dfrac{1}{5\sqrt{2}} = \dfrac{\sqrt{2}}{10}$ ($\theta \approx 81.9^\circ < 90^\circ$, matching the marked acute angle).
+</div>
+</details>
+:::

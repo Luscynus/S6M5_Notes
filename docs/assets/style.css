@@ -550,6 +550,24 @@ strong {
   color: var(--neon-amber) !important;
 }
 
+/* Numbered Lists Sizing */
+.block-example ol,
+.block-example ol li,
+.block-solution ol,
+.block-solution ol li,
+.block-exercise ol,
+.block-exercise ol li,
+.block-theorem ol,
+.block-theorem ol li,
+.block-definition ol,
+.block-definition ol li,
+.block-attention ol,
+.block-attention ol li,
+.block-preview ol,
+.block-preview ol li {
+  font-size: 0.88rem !important;
+}
+
 
 
 /* ==========================================================================

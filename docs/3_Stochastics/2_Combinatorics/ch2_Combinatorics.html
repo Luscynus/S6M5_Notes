@@ -1,0 +1,2301 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Combinatorics – Mathematics — S6M5</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../3_Stochastics/3_RandomVariables/ch3_RandomVariables.html" rel="next">
+<link href="../../3_Stochastics/1_Probability/ch1_Probability.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-21e47eb8cda4ba76cb6ca935b31e0e96.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+</head><body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><div style="display:none;">
+$$
+\let\oldmathbf\mathbf
+\renewcommand{\mathbf}[1]{\class{math-bold}{\oldmathbf{#1}}}
+$$
+</div>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../assets/style.css">
+
+
+
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../3_Stochastics/1_Probability/ch1_Probability.html">Part III: Stochastics</a></li><li class="breadcrumb-item"><a href="../../3_Stochastics/2_Combinatorics/ch2_Combinatorics.html"><span class="chapter-title">Combinatorics</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Mathematics — S6M5</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Course Overview</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I: Algebra &amp; Analysis</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../1_Algebra/1_Complex_Sequences/ch1_ComplexSequences.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Complex Numbers and Sequences</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../1_Algebra/2_Analysis_Foundation/ch2_Analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Analysis Foundations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../1_Algebra/3_Exp_Log_Functions/ch3_ExpLogCalculus.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Exponential and Logarithmic Calculus</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II: Geometry</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../2_Geometry/1_Vectors/ch1_Vectors.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Vectors</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III: Stochastics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../3_Stochastics/1_Probability/ch1_Probability.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../3_Stochastics/2_Combinatorics/ch2_Combinatorics.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Combinatorics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../3_Stochastics/3_RandomVariables/ch3_RandomVariables.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Random Variables</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../3_Stochastics/1_Probability/ch1_Probability.html">Part III: Stochastics</a></li><li class="breadcrumb-item"><a href="../../3_Stochastics/2_Combinatorics/ch2_Combinatorics.html"><span class="chapter-title">Combinatorics</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Combinatorics</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+<nav id="TOC" role="doc-toc" aria-labelledby="toc-title">
+    <h2 id="toc-title">Chapter Contents</h2>
+   
+  <ul>
+  <li><a href="#sec-stoch-permutations-core" id="toc-sec-stoch-permutations-core">1. Permutations and Arrangements</a></li>
+  <li><a href="#sec-stoch-permutations-constraints" id="toc-sec-stoch-permutations-constraints">2. Arrangements with Restrictions and Counting the Opposite</a></li>
+  <li><a href="#sec-stoch-combinations" id="toc-sec-stoch-combinations">3. Combinations and Selection Groups</a></li>
+  <li><a href="#sec-stoch-mixed-combinatorics" id="toc-sec-stoch-mixed-combinatorics">4. Choosing Between Permutations and Combinations</a></li>
+  <li><a href="#sec-stoch-partitions-theorems" id="toc-sec-stoch-partitions-theorems">5. Advanced Counting, Stars-and-Bars, and the Binomial Theorem</a></li>
+  </ul>
+</nav>
+<section id="sec-stoch-permutations-core" class="level2">
+<h2 class="anchored" data-anchor-id="sec-stoch-permutations-core">1. Permutations and Arrangements</h2>
+<p>We launch our combinatorics module by establishing the fundamental rules of counting. In advanced probability, finding the total number of possibilities by listing every option manually becomes impossible. To count large groups of items quickly without listing them, we introduce the <strong>Fundamental Counting Principle</strong>, <strong>factorials</strong>, and <strong>permutations</strong>. This section focuses on ordered arrangements where the specific sequence of items matters, covering both distinct objects and groups with repeated items.</p>
+<section id="the-multiplication-principle-and-factorials" class="level3">
+<h3 class="anchored" data-anchor-id="the-multiplication-principle-and-factorials">The Multiplication Principle and Factorials</h3>
+<p>Every counting formula builds on a step-by-step multiplication rule. If a task breaks down into separate, sequential choices, the total number of unique outcomes is the product of the choices available at each step:</p>
+<div class="block-theorem">
+<p><strong>Fundamental Counting Principle, Factorials &amp; Permutations</strong></p>
+<ul>
+<li><strong>Fundamental Counting Principle:</strong> If a process consists of <span class="math inline">\(k\)</span> steps with <span class="math inline">\(n_1, n_2, \dots, n_k\)</span> choices at each step, the total number of outcomes is: <span class="math display">\[
+N = n_1 \cdot n_2 \cdot n_3 \cdot \dots \cdot n_k
+\]</span></li>
+<li><strong>Factorial Notation (<span class="math inline">\(n!\)</span>):</strong> For any natural number <span class="math inline">\(n \in \mathbb{N}\)</span>, the number of ways to arrange <span class="math inline">\(n\)</span> distinct objects in a row is: <span class="math display">\[
+n! = n \cdot (n - 1) \cdot (n - 2) \cdot \dots \cdot 3 \cdot 2 \cdot 1 \qquad \Big(\text{with } 0! = 1\Big)
+\]</span></li>
+<li><strong>Ordered Selections (<span class="math inline">\(_{n}P_{k}\)</span>):</strong> The number of ways to arrange <span class="math inline">\(k\)</span> distinct items chosen from <span class="math inline">\(n\)</span> available items without repetition is: <span class="math display">\[
+_{n}P_{k} = \frac{n!}{(n - k)!} = n \cdot (n - 1) \cdot \dots \cdot (n - k + 1)
+\]</span></li>
+</ul>
+</div>
+<div class="block-attention">
+<p><strong>🚨 Common Trap: Always Check Whether Order Matters</strong></p>
+<p>Before applying a factorial or permutation formula, ask: <em>“Does swapping two items create a different outcome?”</em></p>
+<ul>
+<li><strong>Order Matters (Permutation):</strong> Passwords, PIN codes, podium rankings (1st, 2nd, 3rd), and seating rows—swapping two items creates a <strong>new</strong> outcome.</li>
+<li><strong>Order Does Not Matter (Combination):</strong> Choosing a committee or lottery numbers—swapping two selected items gives the <strong>exact same</strong> group, so using factorials alone will overcount.</li>
+</ul>
+</div>
+<!-- 🎰 INTERACTIVE SLOT-FILLING PERMUTATION LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    🎰 INTERACTIVE LAB: SLOT-FILLING &amp; PERMUTATION PIPELINE (ₙPₖ)
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Select a pool size <strong style="color: var(--neon-cyan);">n</strong> and slide the number of ordered slots <strong style="color: var(--neon-amber);">k</strong> (without repetition) to watch how each filled slot reduces the remaining choices by 1.
+  </div>
+
+  <!-- Pool Size n Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px;">
+    <button class="s6-st-btn" data-n="4" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Pool n = 4 items</button>
+    <button class="s6-st-btn" data-n="5" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Pool n = 5 items</button>
+    <button class="s6-st-btn" data-n="6" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Pool n = 6 items</button>
+  </div>
+
+  <!-- Slider & Readout Badges -->
+  <div style="width: 100%; max-width: 500px; margin: 0 auto 8px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="s6-st-parmout" class="readout-badge" style="color: var(--neon-cyan);">Pool n = 5 · Slots k = 3</span>
+      <span id="s6-st-formout" class="readout-badge" style="color: var(--neon-amber);">₅P₃ = 5! / 2! = 60</span>
+    </div>
+    <input id="s6-st-slider" class="slider-control" type="range" min="1" max="5" step="1" value="3">
+  </div>
+
+  <!-- Interactive Slots SVG -->
+  <svg id="s6-st-svg" viewbox="0 0 350 78" width="100%" style="max-width: 470px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="s6-st-status" style="margin-top: 6px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 2.2em;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("s6-st-slider");
+  const parmOut = document.getElementById("s6-st-parmout");
+  const formOut = document.getElementById("s6-st-formout");
+  const svg = document.getElementById("s6-st-svg");
+  const statusEl = document.getElementById("s6-st-status");
+  const btns = document.querySelectorAll(".s6-st-btn");
+
+  let n = 5;
+  const subDigits = ["₀","₁","₂","₃","₄","₅","₆"];
+
+  function renderPerm() {
+    if (parseInt(slider.value, 10) > n) slider.value = n;
+    slider.max = n;
+    const k = parseInt(slider.value, 10);
+
+    let prod = 1;
+    const factors = [];
+    for (let i = 0; i < k; i++) {
+      prod *= (n - i);
+      factors.push(n - i);
+    }
+
+    parmOut.textContent = `Pool n = ${n} · Slots k = ${k}`;
+    formOut.textContent = `${subDigits[n]}P${subDigits[k]} = ${n}! / ${n - k}! = ${prod}`;
+
+    statusEl.style.color = k === n ? "#10b981" : "#06b6d4";
+    statusEl.textContent = k === n
+      ? `✅ Full arrangement (k = n = ${n}): ${factors.join(" × ")} = ${n}! = ${prod} total orderings.`
+      : `🔢 Multiplying the ${k} slots: ${factors.join(" × ")} = ${prod} ordered arrangements.`;
+
+    const boxW = 44;
+    const gap = 12;
+    const totalW = n * boxW + (n - 1) * gap;
+    const startX = (350 - totalW) / 2;
+
+    let slotsHtml = "";
+    for (let i = 0; i < n; i++) {
+      const x = startX + i * (boxW + gap);
+      const active = i < k;
+      const val = n - i;
+      slotsHtml += `
+        <rect x="${x}" y="12" width="${boxW}" height="38" rx="6"
+          fill="${active ? "rgba(6, 182, 212, 0.16)" : "rgba(15, 23, 42, 0.55)"}"
+          stroke="${active ? "#06b6d4" : "#334155"}"
+          stroke-width="${active ? "1.8" : "1.1"}"
+          stroke-dasharray="${active ? "none" : "3,2"}"/>
+        <text x="${x + boxW / 2}" y="35" fill="${active ? "#e2e8f0" : "#475569"}" font-size="13" font-weight="bold" text-anchor="middle">${active ? val : "—"}</text>
+        <text x="${x + boxW / 2}" y="64" fill="${active ? "#94a3b8" : "#475569"}" font-size="8.5" text-anchor="middle">Slot ${i + 1}</text>
+      `;
+      if (i > 0 && active) {
+        slotsHtml += `<text x="${x - gap / 2}" y="35" fill="#f59e0b" font-size="12" font-weight="bold" text-anchor="middle">×</text>`;
+      }
+    }
+
+    svg.innerHTML = slotsHtml;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      n = parseInt(btn.getAttribute("data-n"), 10);
+      renderPerm();
+    });
+  });
+
+  slider.addEventListener("input", renderPerm);
+  renderPerm();
+})();
+</script>
+<div class="block-example">
+<p><strong>Example 1: Counting Passwords Without Repetition</strong></p>
+<p>A password is created by choosing four letters from the <span class="math inline">\(26\)</span>-letter alphabet, with the condition that no letter can be used more than once. Calculate the total number of unique passwords that can be formed.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Multiply choices across the four slots</strong><br>
+Because letters cannot repeat, the available pool drops by <span class="math inline">\(1\)</span> at each subsequent position: <span class="math display">\[
+N = \underbrace{26}_{\text{Letter 1}} \cdot \underbrace{25}_{\text{Letter 2}} \cdot \underbrace{24}_{\text{Letter 3}} \cdot \underbrace{23}_{\text{Letter 4}} = \mathbf{358\,800}
+\]</span></p>
+<p><strong>Step 2: Verify using permutation notation (<span class="math inline">\(_{26}P_{4}\)</span>)</strong><br>
+<span class="math display">\[
+_{26}P_{4} = \frac{26!}{(26 - 4)!} = \frac{26!}{22!} = 26 \cdot 25 \cdot 24 \cdot 23 = \mathbf{358\,800}
+\]</span></p>
+</div>
+</div>
+</section>
+<section id="arrangements-with-repeated-items" class="level3">
+<h3 class="anchored" data-anchor-id="arrangements-with-repeated-items">Arrangements with Repeated Items</h3>
+<p>When arranging a collection where some items are identical, standard factorials overcount. Swapping two identical items changes their internal labels without creating a new visible sequence. Dividing <span class="math inline">\(n!\)</span> by the factorial of each repeated group size removes those duplicate orderings:</p>
+<div class="block-theorem">
+<p><strong>Formula for Arrangements with Repeated Items</strong></p>
+<p>If a collection of <span class="math inline">\(n\)</span> total objects contains <span class="math inline">\(n_1\)</span> identical items of type <span class="math inline">\(1\)</span>, <span class="math inline">\(n_2\)</span> identical items of type <span class="math inline">\(2\)</span>, <span class="math inline">\(\dots\)</span>, and <span class="math inline">\(n_t\)</span> identical items of type <span class="math inline">\(t\)</span> (with <span class="math inline">\(n_1 + n_2 + \dots + n_t = n\)</span>), the number of distinct arrangements is: <span class="math display">\[
+N = \frac{n!}{n_1! \cdot n_2! \cdot \dots \cdot n_t!}
+\]</span></p>
+</div>
+<div class="block-example">
+<p><strong>Example 2: Distinct Letter Arrangements of CALCULUS</strong></p>
+<p>Find the total number of distinct letter arrangements that can be formed using all the letters of the word <strong>CALCULUS</strong>.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Count the total letters and group repeated letters</strong><br>
+* Total number of letters: <span class="math inline">\(n = 8\)</span> * Letter <strong>C</strong> appears <span class="math inline">\(n_1 = 2\)</span> times * Letter <strong>L</strong> appears <span class="math inline">\(n_2 = 2\)</span> times * Letter <strong>U</strong> appears <span class="math inline">\(n_3 = 2\)</span> times * Remaining single letters (<strong>A</strong>, <strong>S</strong>) appear once each (<span class="math inline">\(1! \cdot 1! = 1\)</span>)</p>
+<p><strong>Step 2: Apply the repeated-items permutation formula</strong><br>
+<span class="math display">\[
+N = \frac{8!}{2! \cdot 2! \cdot 2!} = \frac{40\,320}{2 \cdot 2 \cdot 2} = \frac{40\,320}{8} = \mathbf{5\,040}
+\]</span> There are <strong><span class="math inline">\(5\,040\)</span></strong> unique arrangements of the letters in CALCULUS.</p>
+</div>
+</div>
+</section>
+<section id="practice" class="level3">
+<h3 class="anchored" data-anchor-id="practice">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Fundamental Counting Principle</strong></p>
+<p>Use the fundamental counting principle to calculate the total number of possible outcomes for each step-by-step scenario:</p>
+<ol type="1">
+<li>A set menu lets you choose one starter from <span class="math inline">\(4\)</span> options, one main dish from <span class="math inline">\(6\)</span> options, and one dessert from <span class="math inline">\(3\)</span> options.</li>
+<li>A bicycle lock requires a three-digit code chosen from <span class="math inline">\(0\)</span> to <span class="math inline">\(9\)</span>, where digits may repeat freely.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(4 \times 6 \times 3 = \mathbf{72}\)</span> complete meals.</li>
+<li><span class="math inline">\(10 \times 10 \times 10 = 10^3 = \mathbf{1\,000}\)</span> possible codes.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Full Factorial Arrangements (<span class="math inline">\(n!\)</span>)</strong></p>
+<p>Calculate each arrangement using factorial multiplication:</p>
+<ol type="1">
+<li>In how many different seating orders can a group of <span class="math inline">\(6\)</span> students sit in a row of <span class="math inline">\(6\)</span> classroom chairs?</li>
+<li>An encyclopedia set consists of <span class="math inline">\(7\)</span> distinct volumes. In how many different ways can they be arranged from left to right on a shelf?</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(6! = 6 \times 5 \times 4 \times 3 \times 2 \times 1 = \mathbf{720}\)</span> seating orders.</li>
+<li><span class="math inline">\(7! = 7 \times 6! = \mathbf{5\,040}\)</span> shelf arrangements.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Ordered Selections Without Repetition (<span class="math inline">\(_{n}P_{k}\)</span>)</strong></p>
+<p>Find the total number of unique outcomes when items are selected from a larger group without repetition using the permutation formula <span class="math inline">\(_{n}P_{k} = \frac{n!}{(n-k)!}\)</span>:</p>
+<ol type="1">
+<li>In a running race with <span class="math inline">\(12\)</span> runners, in how many different ways can the gold, silver, and bronze medals be awarded?</li>
+<li>A classroom contains <span class="math inline">\(8\)</span> students but only <span class="math inline">\(3\)</span> available chairs standing in a single row. How many different seating arrangements can be made?</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(_{12}P_{3} = \dfrac{12!}{9!} = 12 \times 11 \times 10 = \mathbf{1\,320}\)</span> podium outcomes.</li>
+<li><span class="math inline">\(_{8}P_{3} = \dfrac{8!}{5!} = 8 \times 7 \times 6 = \mathbf{336}\)</span> seating arrangements.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: Arrangements of Words with Repeated Letters</strong></p>
+<p>Count the total letters and repeated letters to calculate the number of distinct arrangements that can be formed using all the letters of each word:</p>
+<div class="grid-2">
+<ol type="1">
+<li><strong>ALGEBRA</strong></li>
+<li><strong>SUCCESS</strong></li>
+<li><strong>COMBINATION</strong></li>
+<li><strong>PERMUTATION</strong></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\dfrac{7!}{2!} = \mathbf{2\,520}\)</span> <em>(two <strong>A</strong>’s)</em></li>
+<li><span class="math inline">\(\dfrac{7!}{3! \cdot 2!} = \mathbf{420}\)</span> <em>(three <strong>S</strong>’s, two <strong>C</strong>’s)</em></li>
+<li><span class="math inline">\(\dfrac{11!}{2! \cdot 2! \cdot 2!} = \mathbf{4\,989\,600}\)</span> <em>(two <strong>O</strong>’s, two <strong>I</strong>’s, two <strong>N</strong>’s)</em></li>
+<li><span class="math inline">\(\dfrac{11!}{2!} = \mathbf{19\,958\,400}\)</span> <em>(two <strong>T</strong>’s)</em></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: [Advanced Challenge] Random Block Arrangements &amp; Probability</strong></p>
+<p>Five objects must be placed in a row: <span class="math inline">\(3\)</span> identical blue blocks and <span class="math inline">\(2\)</span> identical green boxes:</p>
+<ol type="1">
+<li>Find the total number of objects and repeated counts to calculate how many distinct layout orderings can be formed.</li>
+<li>If the <span class="math inline">\(5\)</span> objects are placed in a row completely at random, find the exact probability that the <span class="math inline">\(3\)</span> blue blocks end up occupying the first <span class="math inline">\(3\)</span> left-most positions.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(N = \dfrac{5!}{3! \cdot 2!} = \dfrac{120}{6 \times 2} = \mathbf{10}\)</span> distinct layouts.</li>
+<li>Only <strong><span class="math inline">\(1\)</span></strong> single layout (<span class="math inline">\(B, B, B, G, G\)</span>) places all three blue blocks in the first three positions, so <span class="math inline">\(\mathbb{P}(BBBGG) = \mathbf{\dfrac{1}{10}} = \mathbf{0.10}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+</section>
+</section>
+<section id="sec-stoch-permutations-constraints" class="level2">
+<h2 class="anchored" data-anchor-id="sec-stoch-permutations-constraints">2. Arrangements with Restrictions and Counting the Opposite</h2>
+<p>We expand our counting skills by handling positional rules when arranging items in a row. In exam questions, objects are rarely arranged with complete freedom—instead, specific items must sit together as a single block, remain separated, or occupy fixed end positions. To solve these restricted counting problems systematically under exam conditions, we use the <strong>Grouping Method</strong>, <strong>slot-first placement</strong>, and <strong>Counting the Opposite</strong> (the Complement Rule).</p>
+<section id="the-grouping-method-for-keeping-items-together" class="level3">
+<h3 class="anchored" data-anchor-id="the-grouping-method-for-keeping-items-together">The Grouping Method for Keeping Items Together</h3>
+<p>When a problem requires a specific subset of <span class="math inline">\(m\)</span> items to sit next to each other in a row, we use the <strong>Grouping Method</strong>, gluing those <span class="math inline">\(m\)</span> items together into one combined “super-block”:</p>
+<div class="block-theorem">
+<p><strong>The Grouping Method Formula</strong></p>
+<p>To arrange <span class="math inline">\(n\)</span> total items where a specific group of <span class="math inline">\(m\)</span> items must stay adjacent:</p>
+<ol type="1">
+<li><strong>Arrange External Units:</strong> Treat the <span class="math inline">\(m\)</span> grouped items as <span class="math inline">\(1\)</span> single combined unit, leaving <span class="math inline">\((n - m + 1)\)</span> units to arrange: <span class="math display">\[
+N_{\text{external}} = (n - m + 1)!
+\]</span></li>
+<li><strong>Arrange Internal Items:</strong> Count the internal orderings within the grouped block itself: <span class="math display">\[
+N_{\text{internal}} = m! \quad \text{(or } 1 \text{ if all } m \text{ items are identical)}
+\]</span></li>
+<li><strong>Multiply Together:</strong> <span class="math display">\[
+N_{\text{Together}} = (n - m + 1)! \cdot m!
+\]</span></li>
+</ol>
+</div>
+<div class="block-attention">
+<p><strong>🚨 Common Trap: Never Forget Internal Arrangements (<span class="math inline">\(m!\)</span>)</strong></p>
+<p>A frequent exam mistake is treating <span class="math inline">\([AB]\)</span> as a frozen unit and stopping at <span class="math inline">\((n - m + 1)!\)</span>. Although <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> travel together as one block along the row, swapping their internal order (<span class="math inline">\([AB]\)</span> vs.&nbsp;<span class="math inline">\([BA]\)</span>) produces a <strong>distinct</strong> seating arrangement. Always multiply by <span class="math inline">\(m!\)</span> whenever the grouped items are distinguishable.</p>
+</div>
+<!-- 🧩 INTERACTIVE "SUPER-BLOCK" GROUPING LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    🧩 INTERACTIVE LAB: THE "SUPER-BLOCK" GROUPING METHOD
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Select total items <strong style="color: var(--neon-cyan);">n</strong> and glued group size <strong style="color: #a855f7;">m</strong> to see how gluing <strong style="color: #a855f7;">m</strong> items into <strong style="color: #a855f7;">1 super-block</strong> shrinks the external units to <strong style="color: var(--neon-cyan);">(n − m + 1)</strong> while adding <strong style="color: var(--neon-amber);">m!</strong> internal swaps.
+  </div>
+
+  <!-- Mode Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px;">
+    <button class="s7-st-btn" data-n="4" data-m="2" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">n = 4, Group m = 2</button>
+    <button class="s7-st-btn" data-n="5" data-m="2" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">n = 5, Group m = 2</button>
+    <button class="s7-st-btn" data-n="5" data-m="3" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">n = 5, Group m = 3</button>
+  </div>
+
+  <!-- Live Readout Badges -->
+  <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 8px; flex-wrap: wrap;">
+    <span id="s7-st-extout" class="readout-badge" style="color: var(--neon-cyan);">External: (5 − 2 + 1)! = 4! = 24</span>
+    <span id="s7-st-intout" class="readout-badge" style="color: var(--neon-amber);">Internal: 2! = 2</span>
+    <span id="s7-st-totout" class="readout-badge" style="color: var(--neon-green);">Total = 24 × 2 = 48</span>
+  </div>
+
+  <!-- Interactive Super-Block SVG -->
+  <svg id="s7-st-svg" viewbox="0 0 360 88" width="100%" style="max-width: 480px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="s7-st-status" style="margin-top: 6px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 2.2em;"></div>
+</div>
+
+<script>
+(function() {
+  const extOut = document.getElementById("s7-st-extout");
+  const intOut = document.getElementById("s7-st-intout");
+  const totOut = document.getElementById("s7-st-totout");
+  const svg = document.getElementById("s7-st-svg");
+  const statusEl = document.getElementById("s7-st-status");
+  const btns = document.querySelectorAll(".s7-st-btn");
+
+  const letters = ["A", "B", "C", "D", "E"];
+  function fact(k) {
+    let r = 1;
+    for (let i = 2; i <= k; i++) r *= i;
+    return r;
+  }
+
+  function renderGroup(n, m) {
+    const extUnits = n - m + 1;
+    const extWays = fact(extUnits);
+    const intWays = fact(m);
+    const total = extWays * intWays;
+
+    extOut.textContent = `External: (${n} − ${m} + 1)! = ${extUnits}! = ${extWays}`;
+    intOut.textContent = `Internal: ${m}! = ${intWays}`;
+    totOut.textContent = `Total = ${extWays} × ${intWays} = ${total}`;
+
+    statusEl.style.color = "#10b981";
+    statusEl.textContent = `✅ Gluing [${letters.slice(0, m).join("")}] into 1 super-block creates ${extUnits} movable units (${extWays} orders) × ${intWays} internal swaps = ${total}.`;
+
+    const tileW = 36;
+    const innerGap = 4;
+    const unitGap = 14;
+    const blockW = m * tileW + (m - 1) * innerGap + 12;
+    const freeCount = n - m;
+    const totalW = blockW + freeCount * (tileW + unitGap);
+    let curX = (360 - totalW) / 2;
+
+    let html = `
+      <!-- Super-Block Outer Frame -->
+      <rect x="${curX}" y="12" width="${blockW}" height="44" rx="8" fill="rgba(168, 85, 247, 0.14)" stroke="#a855f7" stroke-width="1.8"/>
+      <text x="${curX + blockW / 2}" y="70" fill="#a855f7" font-size="8.5" font-weight="bold" text-anchor="middle">Unit 1 (${m}! internal)</text>
+    `;
+
+    for (let i = 0; i < m; i++) {
+      const tx = curX + 6 + i * (tileW + innerGap);
+      html += `
+        <rect x="${tx}" y="18" width="${tileW}" height="32" rx="5" fill="rgba(168, 85, 247, 0.25)" stroke="#c084fc" stroke-width="1.1"/>
+        <text x="${tx + tileW / 2}" y="38" fill="#f3e8ff" font-size="12" font-weight="bold" text-anchor="middle">${letters[i]}</text>
+      `;
+    }
+
+    curX += blockW + unitGap;
+
+    for (let j = 0; j < freeCount; j++) {
+      html += `
+        <rect x="${curX}" y="15" width="${tileW}" height="38" rx="6" fill="rgba(6, 182, 212, 0.14)" stroke="#06b6d4" stroke-width="1.5"/>
+        <text x="${curX + tileW / 2}" y="38" fill="#e2e8f0" font-size="12" font-weight="bold" text-anchor="middle">${letters[m + j]}</text>
+        <text x="${curX + tileW / 2}" y="70" fill="#94a3b8" font-size="8.5" text-anchor="middle">Unit ${j + 2}</text>
+      `;
+      curX += tileW + unitGap;
+    }
+
+    svg.innerHTML = html;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      renderGroup(parseInt(btn.getAttribute("data-n"), 10), parseInt(btn.getAttribute("data-m"), 10));
+    });
+  });
+
+  renderGroup(5, 2);
+})();
+</script>
+<div class="block-example">
+<p><strong>Example 1: Seating Two Students Together</strong></p>
+<p>A group of <span class="math inline">\(6\)</span> students—labeled <span class="math inline">\(A, B, C, D, E,\)</span> and <span class="math inline">\(F\)</span>—are to be seated in a single row of <span class="math inline">\(6\)</span> chairs. Calculate the total number of different seating arrangements if students <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> must sit next to each other.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Treat the restricted pair as a single combined block</strong><br>
+Glue students <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> into a single unit <span class="math inline">\([AB]\)</span>. Instead of <span class="math inline">\(6\)</span> separate students, there are now <span class="math inline">\(5\)</span> units to arrange: <span class="math inline">\([AB], C, D, E,\)</span> and <span class="math inline">\(F\)</span>: <span class="math display">\[
+N_{\text{external}} = 5! = 120
+\]</span></p>
+<p><strong>Step 2: Count the internal arrangements inside the block</strong><br>
+Inside the pair <span class="math inline">\([AB]\)</span>, students <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> can switch seats in <span class="math inline">\(2!\)</span> ways (<span class="math inline">\(AB\)</span> or <span class="math inline">\(BA\)</span>): <span class="math display">\[
+N_{\text{internal}} = 2! = 2
+\]</span></p>
+<p><strong>Step 3: Multiply external and internal counts together</strong><br>
+<span class="math display">\[
+N_{\text{Together}} = 5! \cdot 2! = 120 \cdot 2 = \mathbf{240}
+\]</span></p>
+</div>
+</div>
+</section>
+<section id="the-complement-rule-and-separating-items" class="level3">
+<h3 class="anchored" data-anchor-id="the-complement-rule-and-separating-items">The Complement Rule and Separating Items</h3>
+<p>When a problem states that two items can <strong>never</strong> sit next to each other, listing every separated layout directly is tedious. Instead, subtract the invalid grouped arrangements from the total number of unrestricted arrangements:</p>
+<div class="block-theorem">
+<p><strong>Counting the Opposite (Complement Rule for Separation)</strong></p>
+<p>To find the number of arrangements where two specific items are <strong>never</strong> adjacent: <span class="math display">\[
+N_{\text{Separated}} = N_{\text{Total}} - N_{\text{Together}}
+\]</span></p>
+</div>
+<div class="block-example">
+<p><strong>Example 2: Keeping Two Students Apart</strong></p>
+<p>Using the <span class="math inline">\(6\)</span> students from Example 1 (<span class="math inline">\(A, B, C, D, E, F\)</span>), calculate the number of unique seating arrangements where students <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are <strong>not</strong> sitting next to each other.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Calculate the total number of unrestricted arrangements</strong><br>
+With no seating restrictions on the <span class="math inline">\(6\)</span> students: <span class="math display">\[
+N_{\text{Total}} = 6! = \mathbf{720}
+\]</span></p>
+<p><strong>Step 2: Subtract the adjacent arrangements from Example 1</strong><br>
+Subtract the <span class="math inline">\(240\)</span> arrangements where <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> sit together: <span class="math display">\[
+N_{\text{Separated}} = N_{\text{Total}} - N_{\text{Together}} = 720 - 240 = \mathbf{480}
+\]</span> There are <strong><span class="math inline">\(480\)</span></strong> valid seating arrangements where <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> remain apart.</p>
+</div>
+</div>
+</section>
+<section id="practice-1" class="level3">
+<h3 class="anchored" data-anchor-id="practice-1">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Grouping Items Together</strong></p>
+<p>Use the grouping method (<span class="math inline">\(N = (n - m + 1)! \cdot m!\)</span>) to calculate the number of unique arrangements under each adjacency rule:</p>
+<ol type="1">
+<li>Five different books are arranged on a shelf. Two specific volumes must always sit next to each other.</li>
+<li>A group of <span class="math inline">\(6\)</span> students (<span class="math inline">\(A, B, C, D, E, F\)</span>) sit in a row. The three students <span class="math inline">\(D, E,\)</span> and <span class="math inline">\(F\)</span> must sit together in a single group.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(4! \cdot 2! = 24 \times 2 = \mathbf{48}\)</span> shelf arrangements.</li>
+<li>Gluing <span class="math inline">\([DEF]\)</span> leaves <span class="math inline">\(4\)</span> units (<span class="math inline">\([DEF], A, B, C\)</span>), giving <span class="math inline">\(4! \cdot 3! = 24 \times 6 = \mathbf{144}\)</span> seating orders.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Keeping Items Apart via Counting the Opposite</strong></p>
+<p>Use the complement rule (<span class="math inline">\(N_{\text{Separated}} = N_{\text{Total}} - N_{\text{Together}}\)</span>) to calculate the number of separated arrangements:</p>
+<ol type="1">
+<li>The letters of the word <strong>FORMULAS</strong> are rearranged. Find the number of patterns where the letters <strong>F</strong> and <strong>S</strong> are <strong>not</strong> next to each other.</li>
+<li>Five different books sit on a shelf. The volumes titled <em>Algebra</em> and <em>Geometry</em> cannot sit next to each other.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li>All <span class="math inline">\(8\)</span> letters in FORMULAS are distinct: <span class="math inline">\(N_{\text{Total}} = 8! = 40\,320\)</span>, and <span class="math inline">\(N_{\text{Together}} = 7! \cdot 2! = 10\,080 \implies N_{\text{Separated}} = 40\,320 - 10\,080 = \mathbf{30\,240}\)</span>.</li>
+<li><span class="math inline">\(N_{\text{Total}} = 5! = 120\)</span>, and <span class="math inline">\(N_{\text{Together}} = 4! \cdot 2! = 48 \implies N_{\text{Separated}} = 120 - 48 = \mathbf{72}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Filling Restricted End Positions First</strong></p>
+<p>Fill the restricted outer positions first, then calculate the number of arrangements for the remaining middle positions:</p>
+<ol type="1">
+<li>Six students sit in a row. Students <span class="math inline">\(A\)</span> and <span class="math inline">\(F\)</span> must sit at the two outer ends of the row.</li>
+<li>Rearrange the letters of the word <strong>COMBINATION</strong> such that the letters <strong>C</strong> and <strong>N</strong> occupy the outer ends.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li>Ends (<span class="math inline">\(A, F\)</span>): <span class="math inline">\(2!\)</span> ways; middle <span class="math inline">\(4\)</span> seats: <span class="math inline">\(4!\)</span> ways <span class="math inline">\(\implies 2! \cdot 4! = 2 \times 24 = \mathbf{48}\)</span> arrangements.</li>
+<li>Ends (<strong>C</strong>, <strong>N</strong>): <span class="math inline">\(2!\)</span> ways; remaining <span class="math inline">\(9\)</span> middle letters (<strong>O, M, B, I, N, A, T, I, O</strong> with two <strong>O</strong>’s and two <strong>I</strong>’s): <span class="math inline">\(\dfrac{9!}{2! \cdot 2!} = 90\,720 \implies 2 \times 90\,720 = \mathbf{181\,440}\)</span> arrangements.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: Place-by-Place Digit Restrictions</strong></p>
+<p>Find the total number of valid numbers place-by-place based on digit rules and repetition restrictions:</p>
+<ol type="1">
+<li>How many different <span class="math inline">\(4\)</span>-digit numbers greater than <span class="math inline">\(6\,000\)</span> can be made from the digits <span class="math inline">\(\{1, 2, 4, 5, 6, 7\}\)</span> if no digit can be repeated?</li>
+<li>How many different <span class="math inline">\(5\)</span>-digit numbers can be formed from the digits <span class="math inline">\(\{1, 2, 3, 4, 5\}\)</span> if the number must be odd and no repetitions are allowed?</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li>First digit must be <span class="math inline">\(6\)</span> or <span class="math inline">\(7\)</span> (<span class="math inline">\(2\)</span> choices); remaining <span class="math inline">\(3\)</span> places choose from <span class="math inline">\(5, 4, 3\)</span> remaining digits <span class="math inline">\(\implies 2 \times 5 \times 4 \times 3 = \mathbf{120}\)</span> numbers.</li>
+<li>Last digit must be odd (<span class="math inline">\(\{1, 3, 5\} \to 3\)</span> choices); remaining <span class="math inline">\(4\)</span> places arrange the other <span class="math inline">\(4\)</span> digits in <span class="math inline">\(4!\)</span> ways <span class="math inline">\(\implies 4! \times 3 = 24 \times 3 = \mathbf{72}\)</span> odd numbers.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: [Advanced Challenge] Multi-Slot Code Constraints &amp; Probability</strong></p>
+<p>A <span class="math inline">\(5\)</span>-character code is formed by arranging the distinct letters <span class="math inline">\(\{A, B, C, D, E\}\)</span> such that <span class="math inline">\(A\)</span> is fixed into the second position and <span class="math inline">\(B\)</span> cannot be placed in the final fifth position, as shown below:</p>
+<ol type="1">
+<li>Use your counting rules to calculate the total number of unique valid codes that satisfy both restrictions.</li>
+<li>Find the exact probability that a random <span class="math inline">\(5\)</span>-letter arrangement of <span class="math inline">\(\{A, B, C, D, E\}\)</span> satisfies both rules simultaneously.</li>
+</ol>
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 10px; letter-spacing: 0.4px; text-align: center;">
+    5-SLOT CODE CONSTRAINT BLUEPRINT
+  </div>
+  <svg viewbox="0 0 280 72" width="100%" style="max-width: 390px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;">
+    <!-- Slot 1 -->
+    <rect x="10" y="10" width="44" height="38" rx="6" fill="rgba(15, 23, 42, 0.75)" stroke="#64748b" stroke-width="1.3"></rect>
+    <text x="32" y="33" fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="middle">?</text>
+    <text x="32" y="61" fill="#64748b" font-size="8.5" text-anchor="middle">Pos 1</text>
+
+    <!-- Slot 2: Fixed A -->
+    <rect x="64" y="10" width="44" height="38" rx="6" fill="rgba(16, 185, 129, 0.16)" stroke="#10b981" stroke-width="1.8"></rect>
+    <text x="86" y="34" fill="#10b981" font-size="13" font-weight="bold" text-anchor="middle">A</text>
+    <text x="86" y="61" fill="#10b981" font-size="8.5" font-weight="bold" text-anchor="middle">Pos 2</text>
+
+    <!-- Slot 3 -->
+    <rect x="118" y="10" width="44" height="38" rx="6" fill="rgba(15, 23, 42, 0.75)" stroke="#64748b" stroke-width="1.3"></rect>
+    <text x="140" y="33" fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="middle">?</text>
+    <text x="140" y="61" fill="#64748b" font-size="8.5" text-anchor="middle">Pos 3</text>
+
+    <!-- Slot 4 -->
+    <rect x="172" y="10" width="44" height="38" rx="6" fill="rgba(15, 23, 42, 0.75)" stroke="#64748b" stroke-width="1.3"></rect>
+    <text x="194" y="33" fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="middle">?</text>
+    <text x="194" y="61" fill="#64748b" font-size="8.5" text-anchor="middle">Pos 4</text>
+
+    <!-- Slot 5: Not B -->
+    <rect x="226" y="10" width="44" height="38" rx="6" fill="rgba(239, 68, 68, 0.14)" stroke="#ef4444" stroke-width="1.8"></rect>
+    <text x="248" y="33" fill="#ef4444" font-size="11" font-weight="bold" text-anchor="middle">≠ B</text>
+    <text x="248" y="61" fill="#ef4444" font-size="8.5" font-weight="bold" text-anchor="middle">Pos 5</text>
+  </svg>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><strong>Fix Position 2 (<span class="math inline">\(A\)</span>):</strong> <span class="math inline">\(1\)</span> choice. <strong>Fill Position 5 (<span class="math inline">\(\neq B\)</span>):</strong> <span class="math inline">\(3\)</span> choices (<span class="math inline">\(\{C, D, E\}\)</span>). <strong>Fill Positions 1, 3, 4:</strong> <span class="math inline">\(3! = 6\)</span> ways <span class="math inline">\(\implies 1 \times 3 \times 3! = \mathbf{18}\)</span> valid codes.</li>
+<li>Out of <span class="math inline">\(|\Omega| = 5! = 120\)</span> total arrangements, <span class="math inline">\(\mathbb{P}(\text{Valid}) = \dfrac{18}{120} = \mathbf{\dfrac{3}{20}} = \mathbf{0.15}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+</section>
+</section>
+<section id="sec-stoch-combinations" class="level2">
+<h2 class="anchored" data-anchor-id="sec-stoch-combinations">3. Combinations and Selection Groups</h2>
+<p>We complete our counting sections by moving from ordered sequences to unordered groups: <strong>Combinations</strong>. In many probability problems, the order in which items are selected has no meaning at all—only which items end up in the final group matters. By dividing out the <span class="math inline">\(k!\)</span> internal rearrangements of the chosen items, we obtain the binomial coefficient <span class="math inline">\(\binom{n}{k}\)</span>, allowing us to solve large selection probability problems without drawing massive tree diagrams.</p>
+<section id="the-formula-for-choosing-groups-where-order-does-not-matter" class="level3">
+<h3 class="anchored" data-anchor-id="the-formula-for-choosing-groups-where-order-does-not-matter">The Formula for Choosing Groups Where Order Does Not Matter</h3>
+<p>When selecting <span class="math inline">\(k\)</span> items from <span class="math inline">\(n\)</span> distinct objects where order does not matter, the permutation formula <span class="math inline">\(_{n}P_{k}\)</span> counts every <span class="math inline">\(k\)</span>-item subset <span class="math inline">\(k!\)</span> times. Dividing by <span class="math inline">\(k!\)</span> eliminates those duplicate orderings:</p>
+<div class="block-theorem">
+<p><strong>The Binomial Coefficient Formula (“<span class="math inline">\(n\)</span>-choose-<span class="math inline">\(k\)</span>”)</strong></p>
+<p>For integers <span class="math inline">\(0 \leq k \leq n\)</span>, the number of unordered subsets of size <span class="math inline">\(k\)</span> chosen from <span class="math inline">\(n\)</span> distinct objects is: <span class="math display">\[
+\binom{n}{k} = \frac{_{n}P_{k}}{k!} = \frac{n!}{k! \cdot (n - k)!}
+\]</span></p>
+<ul>
+<li><strong>Symmetry Property:</strong> Choosing <span class="math inline">\(k\)</span> items to include automatically leaves behind <span class="math inline">\(n - k\)</span> items, so: <span class="math display">\[
+\binom{n}{k} = \binom{n}{n - k}
+\]</span></li>
+</ul>
+</div>
+<div class="block-attention">
+<p><strong>🚨 Common Trap: Use Symmetry to Save Time on Large <span class="math inline">\(k\)</span></strong></p>
+<p>Never expand <span class="math inline">\(18\)</span> factors in the numerator and denominator when computing <span class="math inline">\(\binom{20}{18}\)</span>. Apply the symmetry rule <span class="math inline">\(\binom{n}{k} = \binom{n}{n-k}\)</span> first: <span class="math display">\[
+\binom{20}{18} = \binom{20}{2} = \frac{20 \cdot 19}{2 \cdot 1} = 190
+\]</span> Similarly, always remember the boundary values <span class="math inline">\(\binom{n}{0} = \binom{n}{n} = 1\)</span> (since <span class="math inline">\(0! = 1\)</span>).</p>
+</div>
+<!-- 🔺 INTERACTIVE COMBINATIONS & SYMMETRY LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    🔺 INTERACTIVE LAB: COMBINATIONS (ₙCₖ), PERMUTATIONS (ₙPₖ) &amp; SYMMETRY
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Choose pool size <strong style="color: var(--neon-cyan);">n</strong> and slide selection size <strong style="color: var(--neon-amber);">k</strong> to see how <strong style="color: var(--neon-green);">C(n, k) = ₙPₖ / k!</strong> divides out internal orderings and mirrors across <strong style="color: #a855f7;">k ↔ n − k</strong>.
+  </div>
+
+  <!-- Pool Size Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px;">
+    <button class="s8-st-btn" data-n="4" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Pool n = 4</button>
+    <button class="s8-st-btn" data-n="5" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Pool n = 5</button>
+    <button class="s8-st-btn" data-n="6" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Pool n = 6</button>
+  </div>
+
+  <!-- Slider & Readout Badges -->
+  <div style="width: 100%; max-width: 500px; margin: 0 auto 8px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="s8-st-permout" class="readout-badge" style="color: var(--neon-cyan);">Ordered ₅P₂ = 20</span>
+      <span id="s8-st-combout" class="readout-badge" style="color: var(--neon-green);">Unordered C(5, 2) = 20 / 2! = 10</span>
+      <span id="s8-st-symout" class="readout-badge" style="color: #a855f7;">Mirror: C(5, 3) = 10</span>
+    </div>
+    <input id="s8-st-slider" class="slider-control" type="range" min="0" max="5" step="1" value="2">
+  </div>
+
+  <!-- Interactive Row Bar Chart SVG -->
+  <svg id="s8-st-svg" viewbox="0 0 350 96" width="100%" style="max-width: 470px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="s8-st-status" style="margin-top: 6px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 2.2em;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("s8-st-slider");
+  const permOut = document.getElementById("s8-st-permout");
+  const combOut = document.getElementById("s8-st-combout");
+  const symOut = document.getElementById("s8-st-symout");
+  const svg = document.getElementById("s8-st-svg");
+  const statusEl = document.getElementById("s8-st-status");
+  const btns = document.querySelectorAll(".s8-st-btn");
+
+  let n = 5;
+  const sub = ["₀","₁","₂","₃","₄","₅","₆"];
+  function fact(x) {
+    let r = 1;
+    for (let i = 2; i <= x; i++) r *= i;
+    return r;
+  }
+  function comb(nn, kk) {
+    return fact(nn) / (fact(kk) * fact(nn - kk));
+  }
+
+  function renderComb() {
+    if (parseInt(slider.value, 10) > n) slider.value = n;
+    slider.max = n;
+    const k = parseInt(slider.value, 10);
+    const mirror = n - k;
+    const pVal = fact(n) / fact(n - k);
+    const cVal = comb(n, k);
+
+    permOut.textContent = `Ordered ${sub[n]}P${sub[k]} = ${pVal}`;
+    combOut.textContent = `C(${n}, ${k}) = ${pVal} / ${k}! = ${cVal}`;
+    symOut.textContent = `Mirror: C(${n}, ${mirror}) = ${cVal}`;
+
+    statusEl.style.color = "#10b981";
+    statusEl.textContent = `✅ Choosing ${k} items from ${n} leaves ${mirror} behind → C(${n}, ${k}) = C(${n}, ${mirror}) = ${cVal}.`;
+
+    const maxC = comb(n, Math.floor(n / 2));
+    const colW = 38;
+    const gap = 10;
+    const totalW = (n + 1) * colW + n * gap;
+    const startX = (350 - totalW) / 2;
+
+    let bars = "";
+    for (let i = 0; i <= n; i++) {
+      const val = comb(n, i);
+      const h = Math.max(8, (val / maxC) * 48);
+      const x = startX + i * (colW + gap);
+      const y = 66 - h;
+      const isSelected = i === k;
+      const isMirror = i === mirror && mirror !== k;
+      const fill = isSelected ? "#10b981" : (isMirror ? "#a855f7" : "#334155");
+      const txtCol = isSelected ? "#10b981" : (isMirror ? "#c084fc" : "#94a3b8");
+
+      bars += `
+        <rect x="${x}" y="${y.toFixed(1)}" width="${colW}" height="${h.toFixed(1)}" rx="4" fill="${fill}" fill-opacity="${isSelected || isMirror ? "0.85" : "0.6"}"/>
+        <text x="${x + colW / 2}" y="${(y - 4).toFixed(1)}" fill="${txtCol}" font-size="9.5" font-weight="bold" text-anchor="middle">${val}</text>
+        <text x="${x + colW / 2}" y="81" fill="${txtCol}" font-size="8.5" font-weight="bold" text-anchor="middle">k = ${i}</text>
+      `;
+    }
+
+    svg.innerHTML = bars;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      n = parseInt(btn.getAttribute("data-n"), 10);
+      renderComb();
+    });
+  });
+
+  slider.addEventListener("input", renderComb);
+  renderComb();
+})();
+</script>
+<div class="block-example">
+<p><strong>Example 1: Committee Selections with Inclusion &amp; Exclusion Rules</strong></p>
+<p>A committee must choose a team of <span class="math inline">\(4\)</span> people out of a group of <span class="math inline">\(10\)</span> candidates. Find the number of different groups that can be formed if:</p>
+<ol type="a">
+<li>There are no restrictions on the candidates.</li>
+<li>One specific candidate must be included in the team.</li>
+<li>One specific candidate must be completely excluded from the team.</li>
+</ol>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Part (a): Unrestricted Selection</strong><br>
+Choose <span class="math inline">\(4\)</span> people from all <span class="math inline">\(10\)</span> candidates: <span class="math display">\[
+N = \binom{10}{4} = \frac{10!}{4! \cdot (10 - 4)!} = \frac{10 \cdot 9 \cdot 8 \cdot 7}{4 \cdot 3 \cdot 2 \cdot 1} = \mathbf{210}
+\]</span></p>
+<p><strong>Part (b): One Specific Candidate Must Be Included</strong><br>
+Fixing that candidate into the team fills <span class="math inline">\(1\)</span> spot, leaving <span class="math inline">\(3\)</span> spots to fill from the remaining <span class="math inline">\(9\)</span> candidates: <span class="math display">\[
+N = \binom{9}{3} = \frac{9!}{3! \cdot (9 - 3)!} = \frac{9 \cdot 8 \cdot 7}{3 \cdot 2 \cdot 1} = \mathbf{84}
+\]</span></p>
+<p><strong>Part (c): One Specific Candidate Must Be Excluded</strong><br>
+Removing that candidate leaves <span class="math inline">\(9\)</span> candidates from whom all <span class="math inline">\(4\)</span> team members must be chosen: <span class="math display">\[
+N = \binom{9}{4} = \frac{9!}{4! \cdot (9 - 4)!} = \frac{9 \cdot 8 \cdot 7 \cdot 6}{4 \cdot 3 \cdot 2 \cdot 1} = \mathbf{126}
+\]</span> <em>(Check: <span class="math inline">\(84 + 126 = 210\)</span>, confirming Pascal’s identity <span class="math inline">\(\binom{9}{3} + \binom{9}{4} = \binom{10}{4}\)</span> because every committee either includes or excludes that person.)</em></p>
+</div>
+</div>
+</section>
+<section id="calculating-probabilities-using-combinations" class="level3">
+<h3 class="anchored" data-anchor-id="calculating-probabilities-using-combinations">Calculating Probabilities Using Combinations</h3>
+<p>Combinatorics provides a fast way to compute classical probabilities for large groups without drawing massive tree diagrams:</p>
+<div class="block-theorem">
+<p><strong>Hypergeometric Probability via Combinations</strong></p>
+<p>When choosing a group at random from two distinct sub-pools (such as <span class="math inline">\(a\)</span> items of Type 1 and <span class="math inline">\(b\)</span> items of Type 2): <span class="math display">\[
+\mathbb{P}(E) = \frac{\text{Number of combinations matching the rule}}{\text{Total number of unrestricted combinations}} = \frac{\binom{a}{k_1} \cdot \binom{b}{k_2}}{\binom{a + b}{k_1 + k_2}}
+\]</span></p>
+</div>
+<div class="block-example">
+<p><strong>Example 2: Team Composition Probability</strong></p>
+<p>A sports team of <span class="math inline">\(6\)</span> players is chosen completely at random from a club group containing <span class="math inline">\(4\)</span> girls and <span class="math inline">\(6\)</span> boys. Calculate the exact probability that the chosen team contains <strong>exactly <span class="math inline">\(2\)</span> girls and <span class="math inline">\(4\)</span> boys</strong>.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Find the total number of unrestricted teams</strong><br>
+Count all ways to choose any <span class="math inline">\(6\)</span> players from the <span class="math inline">\(10\)</span> club members: <span class="math display">\[
+|\Omega| = \binom{10}{6} = \binom{10}{4} = \mathbf{210}
+\]</span></p>
+<p><strong>Step 2: Count the combinations matching <span class="math inline">\(2\)</span> girls AND <span class="math inline">\(4\)</span> boys</strong><br>
+Multiply the ways to select <span class="math inline">\(2\)</span> girls from <span class="math inline">\(4\)</span> by the ways to select <span class="math inline">\(4\)</span> boys from <span class="math inline">\(6\)</span>: <span class="math display">\[
+|E| = \binom{4}{2} \cdot \binom{6}{4} = 6 \cdot 15 = \mathbf{90}
+\]</span></p>
+<p><strong>Step 3: Divide to find the exact probability</strong><br>
+<span class="math display">\[
+\mathbb{P}(\text{2 Girls, 4 Boys}) = \frac{\binom{4}{2} \cdot \binom{6}{4}}{\binom{10}{6}} = \frac{90}{210} = \mathbf{\frac{3}{7}} \quad (\approx 0.429)
+\]</span></p>
+</div>
+</div>
+</section>
+<section id="practice-2" class="level3">
+<h3 class="anchored" data-anchor-id="practice-2">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Evaluating Binomial Coefficients</strong></p>
+<p>Calculate each value using the binomial coefficient formula <span class="math inline">\(\binom{n}{k} = \frac{n!}{k!(n-k)!}\)</span> and symmetry properties:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(\dbinom{5}{2}\)</span></li>
+<li><span class="math inline">\(\dbinom{8}{3}\)</span></li>
+<li><span class="math inline">\(\dbinom{10}{0}\)</span></li>
+<li><span class="math inline">\(\dbinom{20}{18}\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\dfrac{5 \times 4}{2 \times 1} = \mathbf{10}\)</span></li>
+<li><span class="math inline">\(\dfrac{8 \times 7 \times 6}{3 \times 2 \times 1} = \mathbf{56}\)</span></li>
+<li><span class="math inline">\(\dfrac{10!}{0! \cdot 10!} = \mathbf{1}\)</span></li>
+<li><span class="math inline">\(\dbinom{20}{2} = \dfrac{20 \times 19}{2 \times 1} = \mathbf{190}\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Forming an Unrestricted Committee</strong></p>
+<p>In how many different ways can a group of <span class="math inline">\(5\)</span> students be chosen to form a committee from a class containing <span class="math inline">\(12\)</span> students?</p>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<p><span class="math inline">\(\dbinom{12}{5} = \dfrac{12 \times 11 \times 10 \times 9 \times 8}{5 \times 4 \times 3 \times 2 \times 1} = \mathbf{792}\)</span> different committees.</p>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Committee Selections with Inclusion &amp; Exclusion Constraints</strong></p>
+<p>A committee of <span class="math inline">\(6\)</span> children must be chosen from a group of <span class="math inline">\(10\)</span> candidates. Find the total number of different selections that can be made if:</p>
+<div class="grid-2">
+<ol type="1">
+<li>Any child can be chosen without any rules.</li>
+<li>The oldest child is left out completely.</li>
+<li>The youngest child must be included in the group.</li>
+<li>Both the oldest and youngest child must be included.</li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\dbinom{10}{6} = \dbinom{10}{4} = \mathbf{210}\)</span></li>
+<li><span class="math inline">\(\dbinom{9}{6} = \dbinom{9}{3} = \mathbf{84}\)</span></li>
+<li><span class="math inline">\(\dbinom{9}{5} = \dbinom{9}{4} = \mathbf{126}\)</span></li>
+<li><span class="math inline">\(\dbinom{8}{4} = \mathbf{70}\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: Debate Team Selection Probabilities</strong></p>
+<p>A school debate team of <span class="math inline">\(5\)</span> students is chosen at random from a group containing <span class="math inline">\(8\)</span> medical students and <span class="math inline">\(3\)</span> law students. Calculate the exact probability that:</p>
+<div class="grid-2">
+<ol type="1">
+<li>Only medical students are chosen.</li>
+<li>All three law students are chosen.</li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<p>Total teams: <span class="math inline">\(|\Omega| = \dbinom{11}{5} = \mathbf{462}\)</span>. 1. <span class="math inline">\(\mathbb{P}(\text{5 Medical}) = \dfrac{\binom{8}{5} \cdot \binom{3}{0}}{\binom{11}{5}} = \dfrac{56 \times 1}{462} = \mathbf{\dfrac{4}{33}}\)</span> (<span class="math inline">\(\approx 0.121\)</span>). 2. <span class="math inline">\(\mathbb{P}(\text{All 3 Law}) = \dfrac{\binom{3}{3} \cdot \binom{8}{2}}{\binom{11}{5}} = \dfrac{1 \times 28}{462} = \mathbf{\dfrac{2}{33}}\)</span> (<span class="math inline">\(\approx 0.061\)</span>).</p>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: Algebraic Proof of the Absorption Identity</strong></p>
+<p>Write out a complete line-by-line algebraic proof using factorial definitions to show that for all integers <span class="math inline">\(1 \leq k \leq n\)</span>: <span class="math display">\[
+k \cdot \binom{n}{k} = n \cdot \binom{n - 1}{k - 1}
+\]</span></p>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<p>Expanding the left-hand side using <span class="math inline">\(k! = k \cdot (k - 1)!\)</span> and <span class="math inline">\(n! = n \cdot (n - 1)!\)</span>: <span class="math display">\[
+\begin{aligned}
+k \cdot \binom{n}{k} &amp;= k \cdot \frac{n!}{k! \cdot (n - k)!} \\
+&amp;= k \cdot \frac{n \cdot (n - 1)!}{k \cdot (k - 1)! \cdot \big((n - 1) - (k - 1)\big)!} \\
+&amp;= n \cdot \frac{(n - 1)!}{(k - 1)! \cdot \big((n - 1) - (k - 1)\big)!} = \mathbf{n \cdot \binom{n - 1}{k - 1}}
+\end{aligned}
+\]</span></p>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 6: [Advanced Challenge] Random Library Book Selection</strong></p>
+<p>A library shelf holds <span class="math inline">\(10\)</span> different books, and a student selects a group of <span class="math inline">\(4\)</span> books at random to borrow, as shown below:</p>
+<ol type="1">
+<li>Write down the binomial coefficient formula to calculate the total number of unique <span class="math inline">\(4\)</span>-book groups that can be borrowed.</li>
+<li>If the shelf contains <span class="math inline">\(4\)</span> mathematics books and <span class="math inline">\(6\)</span> humanities books, find the exact probability that the chosen group contains <strong>exactly <span class="math inline">\(2\)</span> mathematics books</strong>.</li>
+</ol>
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 10px; letter-spacing: 0.4px; text-align: center;">
+    RANDOM SELECTION OF 4 BOOKS FROM A 10-BOOK SHELF
+  </div>
+  <svg viewbox="0 0 280 95" width="100%" style="max-width: 390px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;">
+    <!-- Shelf Base -->
+    <line x1="16" y1="68" x2="264" y2="68" stroke="#64748b" stroke-width="1.6"></line>
+
+    <!-- Dashed Selection Bracket around first 4 books -->
+    <rect x="22" y="8" width="96" height="64" rx="5" fill="none" stroke="#10b981" stroke-width="1.3" stroke-dasharray="4,3"></rect>
+
+    <!-- 4 Selected Books -->
+    <rect x="28" y="14" width="16" height="53" rx="2" fill="rgba(16, 185, 129, 0.25)" stroke="#10b981" stroke-width="1.3"></rect>
+    <rect x="50" y="14" width="16" height="53" rx="2" fill="rgba(16, 185, 129, 0.25)" stroke="#10b981" stroke-width="1.3"></rect>
+    <rect x="72" y="14" width="16" height="53" rx="2" fill="rgba(16, 185, 129, 0.25)" stroke="#10b981" stroke-width="1.3"></rect>
+    <rect x="94" y="14" width="16" height="53" rx="2" fill="rgba(16, 185, 129, 0.25)" stroke="#10b981" stroke-width="1.3"></rect>
+
+    <!-- 6 Unselected Books -->
+    <rect x="126" y="14" width="16" height="53" rx="2" fill="rgba(100, 116, 139, 0.16)" stroke="#64748b" stroke-width="1.1"></rect>
+    <rect x="148" y="14" width="16" height="53" rx="2" fill="rgba(100, 116, 139, 0.16)" stroke="#64748b" stroke-width="1.1"></rect>
+    <rect x="170" y="14" width="16" height="53" rx="2" fill="rgba(100, 116, 139, 0.16)" stroke="#64748b" stroke-width="1.1"></rect>
+    <rect x="192" y="14" width="16" height="53" rx="2" fill="rgba(100, 116, 139, 0.16)" stroke="#64748b" stroke-width="1.1"></rect>
+    <rect x="214" y="14" width="16" height="53" rx="2" fill="rgba(100, 116, 139, 0.16)" stroke="#64748b" stroke-width="1.1"></rect>
+    <rect x="236" y="14" width="16" height="53" rx="2" fill="rgba(100, 116, 139, 0.16)" stroke="#64748b" stroke-width="1.1"></rect>
+
+    <!-- Labels -->
+    <text x="70" y="84" fill="#10b981" font-size="9" font-weight="bold" text-anchor="middle">Selected: 4</text>
+    <text x="189" y="84" fill="#94a3b8" font-size="9" font-weight="bold" text-anchor="middle">Remaining Pool: 6</text>
+  </svg>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li>Total groups: <span class="math inline">\(|\Omega| = \dbinom{10}{4} = \dfrac{10 \times 9 \times 8 \times 7}{4 \times 3 \times 2 \times 1} = \mathbf{210}\)</span>.</li>
+<li>Selecting <span class="math inline">\(2\)</span> of the <span class="math inline">\(4\)</span> mathematics books AND <span class="math inline">\(2\)</span> of the <span class="math inline">\(6\)</span> humanities books gives <span class="math inline">\(|E| = \dbinom{4}{2} \cdot \dbinom{6}{2} = 6 \times 15 = 90 \implies \mathbb{P}(\text{2 Math}) = \dfrac{90}{210} = \mathbf{\dfrac{3}{7}}\)</span> (<span class="math inline">\(\approx 0.429\)</span>).</li>
+</ol>
+</div>
+</details>
+</div>
+</section>
+</section>
+<section id="sec-stoch-mixed-combinatorics" class="level2">
+<h2 class="anchored" data-anchor-id="sec-stoch-mixed-combinatorics">4. Choosing Between Permutations and Combinations</h2>
+<p>We combine all our counting tools together by establishing a clear framework to decide when to use permutations and when to use combinations. In exam probability problems, questions rarely state which formula to apply—a small change in wording can turn an ordered sequence into an unordered group. To ensure complete accuracy under exam conditions, we diagnose each counting problem step by step.</p>
+<section id="the-decision-tree-for-counting-problems" class="level3">
+<h3 class="anchored" data-anchor-id="the-decision-tree-for-counting-problems">The Decision Tree for Counting Problems</h3>
+<p>Before writing down any factorial or fraction formula, ask whether changing the order of the chosen items changes the final outcome:</p>
+<div class="block-theorem">
+<p><strong>Decision Tree: Permutations vs.&nbsp;Combinations</strong></p>
+<div style="margin: 8px 0 4px 0;">
+  <svg viewbox="0 0 380 165" width="100%" style="max-width: 470px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <marker id="s9-st-arr-c" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="5" markerheight="5" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#06b6d4"></path>
+      </marker>
+      <marker id="s9-st-arr-p" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="5" markerheight="5" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7"></path>
+      </marker>
+    </defs>
+
+    <!-- Root Question -->
+    <rect x="75" y="6" width="230" height="30" rx="6" fill="rgba(15, 23, 42, 0.85)" stroke="#64748b" stroke-width="1.4"></rect>
+    <text x="190" y="25" fill="#e2e8f0" font-size="10.5" font-weight="bold" text-anchor="middle">Does the order of elements matter?</text>
+
+    <!-- Left Branch: YES -->
+    <line x1="145" y1="36" x2="95" y2="62" stroke="#06b6d4" stroke-width="1.6" marker-end="url(#s9-st-arr-c)"></line>
+    <rect x="65" y="64" width="60" height="22" rx="5" fill="rgba(6, 182, 212, 0.16)" stroke="#06b6d4" stroke-width="1.4"></rect>
+    <text x="95" y="78.5" fill="#06b6d4" font-size="10" font-weight="bold" text-anchor="middle">YES</text>
+
+    <line x1="95" y1="86" x2="95" y2="108" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#s9-st-arr-c)"></line>
+    <rect x="16" y="110" width="158" height="48" rx="6" fill="rgba(6, 182, 212, 0.1)" stroke="#06b6d4" stroke-width="1.3"></rect>
+    <text x="95" y="127" fill="#06b6d4" font-size="10" font-weight="bold" text-anchor="middle">Permutations</text>
+    <text x="95" y="146" fill="#e2e8f0" font-size="10.5" font-weight="bold" text-anchor="middle">ₙPₖ = n! / (n − k)!</text>
+
+    <!-- Right Branch: NO -->
+    <line x1="235" y1="36" x2="285" y2="62" stroke="#a855f7" stroke-width="1.6" marker-end="url(#s9-st-arr-p)"></line>
+    <rect x="255" y="64" width="60" height="22" rx="5" fill="rgba(168, 85, 247, 0.16)" stroke="#a855f7" stroke-width="1.4"></rect>
+    <text x="285" y="78.5" fill="#a855f7" font-size="10" font-weight="bold" text-anchor="middle">NO</text>
+
+    <line x1="285" y1="86" x2="285" y2="108" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#s9-st-arr-p)"></line>
+    <rect x="206" y="110" width="158" height="48" rx="6" fill="rgba(168, 85, 247, 0.1)" stroke="#a855f7" stroke-width="1.3"></rect>
+    <text x="285" y="127" fill="#a855f7" font-size="10" font-weight="bold" text-anchor="middle">Combinations</text>
+    <text x="285" y="146" fill="#e2e8f0" font-size="10.5" font-weight="bold" text-anchor="middle">C(n, k) = n! / [k!(n − k)!]</text>
+  </svg>
+</div>
+</div>
+<div class="block-attention">
+<p><strong>🚨 Common Trap: The Alphabetical / Ascending Order Exception</strong></p>
+<p>Watch out for rules that force the chosen items into a <strong>single mandatory ordering</strong>, such as writing chosen letters in strict alphabetical order or arranging chosen digits from smallest to largest. Even though a code usually implies that order matters, forcing a single fixed sequence means there is only <strong><span class="math inline">\(1\)</span> valid arrangement</strong> for each chosen subset—turning the problem directly into a <strong>combination</strong> <span class="math inline">\(\binom{n}{k}\)</span>.</p>
+</div>
+<div class="block-example">
+<p><strong>Example 1: Unrestricted vs.&nbsp;Alphabetical Codes</strong></p>
+<p>A system generates <span class="math inline">\(5\)</span>-letter codes from the <span class="math inline">\(26\)</span>-letter lowercase alphabet without using any letter more than once. Calculate the total number of unique codes that can be made if:</p>
+<ol type="a">
+<li>The letters can be placed in any order.</li>
+<li>The chosen letters must be written in strict alphabetical order from left to right.</li>
+</ol>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Part (a): Any Order Allowed (Permutation)</strong><br>
+Because switching the position of any two letters creates a new code, order matters: <span class="math display">\[
+N = {}_{26}P_{5} = \frac{26!}{(26 - 5)!} = 26 \cdot 25 \cdot 24 \cdot 23 \cdot 22 = \mathbf{7\,893\,600}
+\]</span></p>
+<p><strong>Part (b): Strict Alphabetical Order Required (Combination)</strong><br>
+For any group of <span class="math inline">\(5\)</span> distinct letters chosen, there is only <strong><span class="math inline">\(1\)</span></strong> way to arrange them in alphabetical order from left to right. The problem reduces to choosing which <span class="math inline">\(5\)</span> letters are used: <span class="math display">\[
+N = \binom{26}{5} = \frac{26!}{5! \cdot 21!} = \frac{26 \cdot 25 \cdot 24 \cdot 23 \cdot 22}{5 \cdot 4 \cdot 3 \cdot 2 \cdot 1} = \mathbf{65\,780}
+\]</span></p>
+</div>
+</div>
+</section>
+<section id="practice-3" class="level3">
+<h3 class="anchored" data-anchor-id="practice-3">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Exam Schedule Slot Probability</strong></p>
+<p>An exam period distributes tests over <span class="math inline">\(6\)</span> days with <span class="math inline">\(3\)</span> different exam slots per day, giving <span class="math inline">\(18\)</span> total slots. A student takes <span class="math inline">\(5\)</span> separate classes, each requiring a final exam. If all <span class="math inline">\(5\)</span> exams are placed into distinct slots completely at random, calculate the exact probability that the <span class="math inline">\(5\)</span> finals fall on entirely different days.</p>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ul>
+<li><strong>Unrestricted ordered assignments:</strong> Placing <span class="math inline">\(5\)</span> distinct exams into <span class="math inline">\(18\)</span> slots gives <span class="math inline">\(_{18}P_{5} = 18 \times 17 \times 16 \times 15 \times 14 = 1\,028\,160\)</span>.</li>
+<li><strong>Favourable assignments (5 different days):</strong> Choose which <span class="math inline">\(5\)</span> of the <span class="math inline">\(6\)</span> days are used (<span class="math inline">\(\binom{6}{5} = 6\)</span>), arrange the <span class="math inline">\(5\)</span> exams across those <span class="math inline">\(5\)</span> days (<span class="math inline">\(5! = 120\)</span>), and pick <span class="math inline">\(1\)</span> of the <span class="math inline">\(3\)</span> slots on each day (<span class="math inline">\(3^5 = 243\)</span>), giving <span class="math inline">\(6 \times 120 \times 243 = 174\,960\)</span> <em>(or directly slot-by-slot: <span class="math inline">\(\frac{18}{18} \cdot \frac{15}{17} \cdot \frac{12}{16} \cdot \frac{9}{15} \cdot \frac{6}{14}\)</span>)</em>.</li>
+<li><strong>Probability:</strong> <span class="math inline">\(\mathbb{P}(\text{All Different Days}) = \dfrac{174\,960}{1\,028\,160} = \mathbf{\dfrac{243}{1\,428}} = \mathbf{\dfrac{81}{476}}\)</span> (<span class="math inline">\(\approx 0.170\)</span>).</li>
+</ul>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Comparing Repetition, Permutation, and Alphabetical Codes</strong></p>
+<p>A password system generates <span class="math inline">\(10\)</span>-letter codes using the <span class="math inline">\(26\)</span> lowercase letters of the alphabet. Find the number of unique codes available under each rule:</p>
+<ol type="1">
+<li>Letters can be repeated freely across all positions.</li>
+<li>Letters must be completely different with no repetition allowed.</li>
+<li>Every letter must be different and written in strict alphabetical order.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><strong>With repetition:</strong> <span class="math inline">\(\mathbf{26^{10}}\)</span> (<span class="math inline">\(\approx 1.41 \times 10^{14}\)</span>).</li>
+<li><strong>Without repetition (order matters):</strong> <span class="math inline">\(_{26}P_{10} = \mathbf{\dfrac{26!}{16!}}\)</span> (<span class="math inline">\(\approx 1.93 \times 10^{13}\)</span>).</li>
+<li><strong>Strict alphabetical order (only <span class="math inline">\(1\)</span> ordering per subset):</strong> <span class="math inline">\(\dbinom{26}{10} = \mathbf{\dfrac{26!}{10! \cdot 16!}} = \mathbf{5\,311\,735}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Group Photo Separation Rule</strong></p>
+<p>A photographer must arrange a group of <span class="math inline">\(12\)</span> friends in a single straight row for a group photo. Two specific members of the group refuse to stand directly next to each other. Calculate the total number of valid seating orderings that can be made.</p>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<p>Use the complement rule (<span class="math inline">\(N_{\text{Separated}} = N_{\text{Total}} - N_{\text{Together}}\)</span>): <span class="math display">\[N_{\text{Separated}} = 12! - (11! \cdot 2!) = 12 \cdot 11! - 2 \cdot 11! = 10 \cdot 11! = \mathbf{399\,168\,000}\]</span></p>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: Awarding Distinct Prizes</strong></p>
+<p>A prize draw awards <span class="math inline">\(4\)</span> different prizes (1st, 2nd, 3rd, and 4th place) to a group of <span class="math inline">\(7\)</span> top students. Calculate the total number of unique prize distributions that can be made if no student can receive more than one award.</p>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<p>Because the <span class="math inline">\(4\)</span> prizes are distinct, order matters: <span class="math display">\[_{7}P_{4} = \frac{7!}{3!} = 7 \times 6 \times 5 \times 4 = \mathbf{840}\]</span></p>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: Selecting Unordered Textbook Groups</strong></p>
+<p>A box holds <span class="math inline">\(10\)</span> different textbooks. A student must choose a group of <span class="math inline">\(4\)</span> books to borrow from the collection. Find the total number of unique ways to choose these books where order does not matter.</p>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<p>Order does not matter, so use combinations: <span class="math display">\[\binom{10}{4} = \frac{10 \times 9 \times 8 \times 7}{4 \times 3 \times 2 \times 1} = \mathbf{210}\]</span></p>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 6: [Advanced Challenge] Seating Married Couples Together</strong></p>
+<p>A group of <span class="math inline">\(10\)</span> different people consisting of <span class="math inline">\(5\)</span> married couples must be arranged in a single row of <span class="math inline">\(10\)</span> chairs:</p>
+<ol type="1">
+<li>Calculate the total number of unrestricted arrangements available if seats are assigned completely at random.</li>
+<li>Use the grouping method to find the number of unique seating arrangements where every single couple sits directly next to their partner.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><strong>Unrestricted:</strong> <span class="math inline">\(10! = \mathbf{3\,628\,800}\)</span> arrangements.</li>
+<li><strong>Each couple glued together:</strong> Treat the <span class="math inline">\(5\)</span> couples as <span class="math inline">\(5\)</span> super-blocks (<span class="math inline">\(5!\)</span> external orders), and multiply by <span class="math inline">\(2!\)</span> internal swaps for <em>each</em> of the <span class="math inline">\(5\)</span> couples: <span class="math display">\[N = 5! \cdot (2!)^5 = 120 \times 32 = \mathbf{3\,840}\]</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 7: Alternating Alphanumeric Security Codes</strong></p>
+<p>A security code consists of <span class="math inline">\(10\)</span> characters formed from the <span class="math inline">\(26\)</span> lowercase letters of the alphabet and the <span class="math inline">\(10\)</span> digits <span class="math inline">\(\{0, 1, 2, \dots, 9\}\)</span>. Calculate the total number of unique valid codes that can be made under each rule:</p>
+<ol type="1">
+<li>Every character must be a lowercase letter, and letters can be repeated freely across all positions.</li>
+<li>The characters must consist of <span class="math inline">\(5\)</span> lowercase letters and <span class="math inline">\(5\)</span> digits alternating in a row, with the condition that all <span class="math inline">\(10\)</span> characters are completely different.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><strong>10 lowercase letters with repetition:</strong> <span class="math inline">\(\mathbf{26^{10}}\)</span> (<span class="math inline">\(\approx 1.41 \times 10^{14}\)</span>).</li>
+<li><strong>Alternating 5 letters and 5 digits without repetition:</strong> The code can start with either a letter (<span class="math inline">\(L\,D\,L\,D\,L\,D\,L\,D\,L\,D\)</span>) or a digit (<span class="math inline">\(D\,L\,D\,L\,D\,L\,D\,L\,D\,L\)</span>)—giving <span class="math inline">\(2\)</span> alternating patterns—multiplied by <span class="math inline">\(_{26}P_{5}\)</span> letter arrangements and <span class="math inline">\(_{10}P_{5}\)</span> digit arrangements: <span class="math display">\[N = 2 \cdot {}_{26}P_{5} \cdot {}_{10}P_{5} = 2 \cdot \frac{26!}{21!} \cdot \frac{10!}{5!} = 2 \times 7\,893\,600 \times 30\,240 = \mathbf{477\,404\,928\,000}\]</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 8: Labelled vs.&nbsp;Unlabelled Study Group Splits</strong></p>
+<p>A class of <span class="math inline">\(18\)</span> students must be split into two study groups to prepare for upcoming exams. Calculate the number of different ways to form the groups under each situation:</p>
+<ol type="1">
+<li>The class is divided into two teams of <span class="math inline">\(9\)</span> students each, where the teams are completely unlabelled and have the exact same purpose.</li>
+<li>The class is divided into two teams of <span class="math inline">\(9\)</span> students each, but the groups are clearly labelled (<strong>Team Alpha</strong> and <strong>Team Beta</strong>).</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><strong>Unlabelled equal teams:</strong> Choosing <span class="math inline">\(9\)</span> students automatically forms the second group of <span class="math inline">\(9\)</span>, counting every split twice (Group <span class="math inline">\(A\)</span> vs.&nbsp;Group <span class="math inline">\(B\)</span> is identical to Group <span class="math inline">\(B\)</span> vs.&nbsp;Group <span class="math inline">\(A\)</span>), so divide by <span class="math inline">\(2!\)</span>: <span class="math display">\[N = \frac{1}{2}\binom{18}{9} = \frac{48\,620}{2} = \mathbf{24\,310}\]</span></li>
+<li><strong>Labelled teams (Team Alpha &amp; Team Beta):</strong> Swapping which group gets which label produces a distinct assignment, so do <strong>not</strong> divide by <span class="math inline">\(2\)</span>: <span class="math display">\[N = \binom{18}{9} = \mathbf{48\,620}\]</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 9: Row Seating with Boys Together vs.&nbsp;Separated</strong></p>
+<p>A row of <span class="math inline">\(6\)</span> classroom seats is to be taken by <span class="math inline">\(3\)</span> girls and <span class="math inline">\(3\)</span> boys. Calculate the number of unique seating arrangements that satisfy each rule:</p>
+<ol type="1">
+<li>The <span class="math inline">\(3\)</span> boys are required to sit directly next to each other as a single group.</li>
+<li>No two boys are allowed to sit next to each other anywhere along the row of chairs.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><strong>All 3 boys together:</strong> Glue <span class="math inline">\([B_1B_2B_3]\)</span> into <span class="math inline">\(1\)</span> super-block alongside the <span class="math inline">\(3\)</span> girls (<span class="math inline">\(4\)</span> external units <span class="math inline">\(\to 4!\)</span>), and arrange the <span class="math inline">\(3\)</span> boys internally (<span class="math inline">\(3!\)</span>): <span class="math display">\[N = 4! \cdot 3! = 24 \times 6 = \mathbf{144}\]</span></li>
+<li><strong>No two boys adjacent (Gap Method):</strong> Seat the <span class="math inline">\(3\)</span> girls first (<span class="math inline">\(3! = 6\)</span> ways), creating <span class="math inline">\(4\)</span> gaps around and between them (<span class="math inline">\(\_ \, G_1 \, \_ \, G_2 \, \_ \, G_3 \, \_\)</span>). Choose <span class="math inline">\(3\)</span> of those <span class="math inline">\(4\)</span> gaps for the boys (<span class="math inline">\(\binom{4}{3} = 4\)</span>) and arrange the <span class="math inline">\(3\)</span> boys in those chosen gaps (<span class="math inline">\(3! = 6\)</span>): <span class="math display">\[N = 3! \cdot \binom{4}{3} \cdot 3! = 6 \times 4 \times 6 = \mathbf{144}\]</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 10: Balanced Committee Selection Probability</strong></p>
+<p>A committee of <span class="math inline">\(10\)</span> members must be chosen from a large group of <span class="math inline">\(100\)</span> candidates, where exactly <span class="math inline">\(40\)</span> are men and <span class="math inline">\(60\)</span> are women. If the selection is made completely at random, determine:</p>
+<ol type="1">
+<li>The total number of unrestricted committee groups available to be chosen from the entire group.</li>
+<li>The number of different ways to choose the committee members such that the group has exactly <span class="math inline">\(5\)</span> men and <span class="math inline">\(5\)</span> women.</li>
+<li>The exact probability (in combination notation and rounded to <span class="math inline">\(3\)</span> decimal places) that a randomly chosen committee consists of exactly <span class="math inline">\(5\)</span> men and <span class="math inline">\(5\)</span> women.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><strong>Total unrestricted committees:</strong> <span class="math inline">\(\mathbf{\dbinom{100}{10}}\)</span> (<span class="math inline">\(\approx 1.731 \times 10^{13}\)</span>).</li>
+<li><strong>Committees with 5 men and 5 women:</strong> <span class="math inline">\(\mathbf{\dbinom{40}{5} \cdot \dbinom{60}{5}}\)</span> (<span class="math inline">\(658\,008 \times 5\,461\,512 \approx 3.594 \times 10^{12}\)</span>).</li>
+<li><strong>Probability:</strong> <span class="math display">\[\mathbb{P}(\text{5 Men, 5 Women}) = \mathbf{\frac{\binom{40}{5} \cdot \binom{60}{5}}{\binom{100}{10}}} \approx \mathbf{0.208} \quad (20.8\%)\]</span></li>
+</ol>
+</div>
+</details>
+</div>
+</section>
+</section>
+<section id="sec-stoch-partitions-theorems" class="level2">
+<h2 class="anchored" data-anchor-id="sec-stoch-partitions-theorems">5. Advanced Counting, Stars-and-Bars, and the Binomial Theorem</h2>
+<p>We conclude our counting module by studying combinations with repetition and algebraic bracket expansions. While standard combinations choose distinct items from a set, many probability problems require distributing <strong>identical</strong> items into distinct groups, or expanding binomial powers <span class="math inline">\((a + b)^n\)</span>. To solve these problems systematically, we introduce the <strong>Stars-and-Bars Method</strong> and the <strong>Binomial Theorem</strong>.</p>
+<section id="the-stars-and-bars-method-combinations-with-repetition" class="level3">
+<h3 class="anchored" data-anchor-id="the-stars-and-bars-method-combinations-with-repetition">The Stars-and-Bars Method (Combinations with Repetition)</h3>
+<p>When distributing <span class="math inline">\(n\)</span> identical items (represented as <strong>stars</strong>, <span class="math inline">\(\star\)</span>) into <span class="math inline">\(k\)</span> distinct groups separated by <span class="math inline">\(k - 1\)</span> dividers (represented as <strong>bars</strong>, <span class="math inline">\(\mid\)</span>), every arrangement of the <span class="math inline">\(n\)</span> stars and <span class="math inline">\(k - 1\)</span> bars corresponds to a unique distribution:</p>
+<div class="block-theorem">
+<p><strong>The Stars-and-Bars Sharing Formula</strong></p>
+<p>The number of ways to distribute <span class="math inline">\(n\)</span> identical items into <span class="math inline">\(k\)</span> distinct groups (where groups may be left empty, i.e., <span class="math inline">\(x_1 + x_2 + \dots + x_k = n\)</span> with <span class="math inline">\(x_i \geq 0\)</span>) is: <span class="math display">\[
+N = \binom{n + k - 1}{n} = \binom{n + k - 1}{k - 1}
+\]</span></p>
+</div>
+<div class="block-attention">
+<p><strong>🚨 Common Trap: When No Group Can Be Left Empty (<span class="math inline">\(x_i \geq 1\)</span>)</strong></p>
+<p>If a problem requires every single group to receive <strong>at least <span class="math inline">\(1\)</span> item</strong> (<span class="math inline">\(x_i \geq 1\)</span>), pre-assign <span class="math inline">\(1\)</span> item to each of the <span class="math inline">\(k\)</span> groups first. This leaves <span class="math inline">\(n - k\)</span> remaining identical items to distribute freely among the <span class="math inline">\(k\)</span> groups: <span class="math display">\[
+N_{\text{positive}} = \binom{(n - k) + k - 1}{k - 1} = \binom{n - 1}{k - 1}
+\]</span></p>
+</div>
+<div class="block-example">
+<p><strong>Example 1: Non-Negative Integer Solutions via Stars-and-Bars</strong></p>
+<p>Find the total number of non-negative integer solutions <span class="math inline">\((x, y, z)\)</span> that satisfy the equation: <span class="math display">\[
+x + y + z = 7 \qquad \Big(\text{where } x \geq 0, \; y \geq 0, \; z \geq 0\Big)
+\]</span></p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Match the parameters to the Stars-and-Bars formula</strong><br>
+There are <span class="math inline">\(n = 7\)</span> identical stars to share across <span class="math inline">\(k = 3\)</span> variable groups, requiring <span class="math inline">\(k - 1 = 2\)</span> divider bars (<span class="math inline">\(9\)</span> total slots).</p>
+<p><strong>Step 2: Apply the combination formula with repetition</strong><br>
+<span class="math display">\[
+N = \binom{n + k - 1}{k - 1} = \binom{7 + 3 - 1}{3 - 1} = \binom{9}{2} = \frac{9!}{2! \cdot 7!} = \frac{9 \cdot 8}{2 \cdot 1} = \mathbf{36}
+\]</span> There are <strong><span class="math inline">\(36\)</span></strong> unique non-negative integer triples <span class="math inline">\((x, y, z)\)</span> satisfying <span class="math inline">\(x + y + z = 7\)</span>.</p>
+</div>
+</div>
+</section>
+<section id="the-binomial-theorem-and-bracket-expansions" class="level3">
+<h3 class="anchored" data-anchor-id="the-binomial-theorem-and-bracket-expansions">The Binomial Theorem and Bracket Expansions</h3>
+<p>Counting rules form the algebraic foundation for expanding powers of a binomial <span class="math inline">\((a + b)^n\)</span>. Each term’s coefficient counts the exact number of ways to select <span class="math inline">\(r\)</span> factors of <span class="math inline">\(b\)</span> and <span class="math inline">\(n - r\)</span> factors of <span class="math inline">\(a\)</span> from the <span class="math inline">\(n\)</span> brackets, matching the entries of Pascal’s Triangle:</p>
+<div class="block-theorem">
+<p><strong>The Binomial Theorem &amp; General Term Formula</strong></p>
+<ul>
+<li><strong>Complete Binomial Expansion (<span class="math inline">\(n \in \mathbb{N}\)</span>):</strong> <span class="math display">\[
+(a + b)^n = \sum_{r=0}^{n} \binom{n}{r} a^{n-r} b^r = \binom{n}{0}a^n + \binom{n}{1}a^{n-1}b + \binom{n}{2}a^{n-2}b^2 + \dots + \binom{n}{n}b^n
+\]</span></li>
+<li><strong>General Term Formula (<span class="math inline">\(T_{r+1}\)</span>):</strong> To isolate a single specific term without expanding the entire expression: <span class="math display">\[
+T_{r+1} = \binom{n}{r} a^{n-r} b^r
+\]</span></li>
+</ul>
+</div>
+<div class="block-example">
+<p><strong>Example 2: Finding a Specific Term Coefficient</strong></p>
+<p>Find the exact numerical coefficient of the <span class="math inline">\(x^3\)</span> term in the expansion of <span class="math inline">\((2x + 3)^5\)</span>.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Write down the general term formula <span class="math inline">\(T_{r+1}\)</span></strong><br>
+Substitute <span class="math inline">\(n = 5\)</span>, <span class="math inline">\(a = 2x\)</span>, and <span class="math inline">\(b = 3\)</span> into <span class="math inline">\(T_{r+1} = \binom{n}{r} a^{n-r} b^r\)</span>: <span class="math display">\[
+T_{r+1} = \binom{5}{r} (2x)^{5-r} (3)^r = \binom{5}{r} \cdot 2^{5-r} \cdot 3^r \cdot x^{5-r}
+\]</span></p>
+<p><strong>Step 2: Solve for <span class="math inline">\(r\)</span> by matching the exponent of <span class="math inline">\(x\)</span></strong><br>
+Set the exponent of <span class="math inline">\(x\)</span> equal to <span class="math inline">\(3\)</span>: <span class="math display">\[
+5 - r = 3 \implies \mathbf{r = 2}
+\]</span></p>
+<p><strong>Step 3: Evaluate the numerical coefficient at <span class="math inline">\(r = 2\)</span></strong><br>
+<span class="math display">\[
+\text{Coefficient} = \binom{5}{2} \cdot 2^{5-2} \cdot 3^2 = \binom{5}{2} \cdot 2^3 \cdot 3^2 = 10 \cdot 8 \cdot 9 = \mathbf{720}
+\]</span></p>
+</div>
+</div>
+</section>
+<section id="practice-4" class="level3">
+<h3 class="anchored" data-anchor-id="practice-4">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Non-Negative Integer Solutions (<span class="math inline">\(x_i \geq 0\)</span>)</strong></p>
+<p>Find the total number of non-negative integer solutions (<span class="math inline">\(x_i \geq 0\)</span>) that satisfy each linear equation:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(x_1 + x_2 + x_3 + x_4 = 6\)</span></li>
+<li><span class="math inline">\(x + y + z = 10\)</span></li>
+<li><span class="math inline">\(a + b + c + d + e = 4\)</span></li>
+<li><span class="math inline">\(x_1 + x_2 = 12\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\dbinom{6 + 4 - 1}{3} = \dbinom{9}{3} = \mathbf{84}\)</span></li>
+<li><span class="math inline">\(\dbinom{10 + 3 - 1}{2} = \dbinom{12}{2} = \mathbf{66}\)</span></li>
+<li><span class="math inline">\(\dbinom{4 + 5 - 1}{4} = \dbinom{8}{4} = \mathbf{70}\)</span></li>
+<li><span class="math inline">\(\dbinom{12 + 2 - 1}{1} = \dbinom{13}{1} = \mathbf{13}\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Doughnut Selection with Repetition</strong></p>
+<p>A bakery sells <span class="math inline">\(4\)</span> different flavours of doughnut. In how many different ways can a student choose a box of <span class="math inline">\(8\)</span> doughnuts if some flavours may be left out completely?</p>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<p>Distributing <span class="math inline">\(n = 8\)</span> identical doughnut choices across <span class="math inline">\(k = 4\)</span> flavours gives: <span class="math display">\[\binom{8 + 4 - 1}{4 - 1} = \binom{11}{3} = \frac{11 \times 10 \times 9}{3 \times 2 \times 1} = \mathbf{165}\]</span></p>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Strictly Positive Integer Solutions (<span class="math inline">\(x_i \geq 1\)</span>)</strong></p>
+<p>Find the number of strictly positive integer solutions (<span class="math inline">\(x_i \geq 1\)</span>) that satisfy the linear equation: <span class="math display">\[
+x_1 + x_2 + x_3 + x_4 = 9
+\]</span> <em>(Hint: Pre-assign <span class="math inline">\(1\)</span> unit to each of the <span class="math inline">\(4\)</span> variables first before applying the Stars-and-Bars formula.)</em></p>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<p>Pre-assigning <span class="math inline">\(1\)</span> unit to each of the <span class="math inline">\(k = 4\)</span> variables leaves <span class="math inline">\(9 - 4 = 5\)</span> remaining units to share freely: <span class="math display">\[\binom{5 + 4 - 1}{4 - 1} = \binom{8}{3} = \frac{8 \times 7 \times 6}{3 \times 2 \times 1} = \mathbf{56}\]</span></p>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: Finding Specific Binomial Coefficients via <span class="math inline">\(T_{r+1}\)</span></strong></p>
+<p>Use the general term formula <span class="math inline">\(T_{r+1} = \dbinom{n}{r} a^{n-r} b^r\)</span> to calculate the exact numerical coefficient of the specified term:</p>
+<div class="grid-2">
+<ol type="1">
+<li>The term containing <span class="math inline">\(x^4\)</span> in <span class="math inline">\((x + 2)^6\)</span></li>
+<li>The term containing <span class="math inline">\(x^2\)</span> in <span class="math inline">\((3x - 1)^4\)</span></li>
+<li>The term containing <span class="math inline">\(x^5\)</span> in <span class="math inline">\((2x + 3)^7\)</span></li>
+<li>The constant term in <span class="math inline">\(\left(x + \dfrac{2}{x}\right)^4\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(r = 2 \implies \dbinom{6}{2} \cdot 2^2 = 15 \times 4 = \mathbf{60}\)</span>.</li>
+<li><span class="math inline">\(r = 2 \implies \dbinom{4}{2} \cdot 3^2 \cdot (-1)^2 = 6 \times 9 \times 1 = \mathbf{54}\)</span>.</li>
+<li><span class="math inline">\(r = 2 \implies \dbinom{7}{2} \cdot 2^5 \cdot 3^2 = 21 \times 32 \times 9 = \mathbf{6\,048}\)</span>.</li>
+<li><span class="math inline">\(x^{4-2r} = x^0 \implies r = 2 \implies \dbinom{4}{2} \cdot 2^2 = 6 \times 4 = \mathbf{24}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: Complete Binomial Expansions</strong></p>
+<p>Using the Binomial Theorem, completely expand and simplify each expression:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\((x + 2)^4\)</span></li>
+<li><span class="math inline">\((2x - 3)^3\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(x^4 + 4x^3(2) + 6x^2(4) + 4x(8) + 16 = \mathbf{x^4 + 8x^3 + 24x^2 + 32x + 16}\)</span>.</li>
+<li><span class="math inline">\((2x)^3 + 3(2x)^2(-3) + 3(2x)(-3)^2 + (-3)^3 = \mathbf{8x^3 - 36x^2 + 54x - 27}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 6: [Advanced Challenge] Security Key Distribution Across Channels</strong></p>
+<p>A security system distributes <span class="math inline">\(6\)</span> identical encryption keys across <span class="math inline">\(3\)</span> distinct channels, as illustrated below:</p>
+<ol type="1">
+<li>Write down the Stars-and-Bars combination formula to calculate the total number of distinct ways these <span class="math inline">\(6\)</span> identical keys can be distributed (allowing empty channels).</li>
+<li>Find the number of distinct distributions if every single channel must receive <strong>at least <span class="math inline">\(1\)</span> key</strong>.</li>
+</ol>
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 10px; letter-spacing: 0.4px; text-align: center;">
+    DISTRIBUTING 6 IDENTICAL KEYS ACROSS 3 DISTINCT CHANNELS
+  </div>
+  <svg viewbox="0 0 280 95" width="100%" style="max-width: 390px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;">
+    <!-- Baseline -->
+    <line x1="20" y1="72" x2="260" y2="72" stroke="#64748b" stroke-width="1.6"></line>
+
+    <!-- Channel 1 Bin (2 keys) -->
+    <polyline points="35,14 35,72 85,72 85,14" fill="none" stroke="#64748b" stroke-width="1.5"></polyline>
+    <circle cx="60" cy="60" r="7" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.3"></circle>
+    <circle cx="60" cy="42" r="7" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.3"></circle>
+    <text x="60" y="87" fill="#94a3b8" font-size="9" font-weight="bold" text-anchor="middle">Channel 1</text>
+
+    <!-- Channel 2 Bin (3 keys) -->
+    <polyline points="115,14 115,72 165,72 165,14" fill="none" stroke="#64748b" stroke-width="1.5"></polyline>
+    <circle cx="140" cy="60" r="7" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.3"></circle>
+    <circle cx="140" cy="42" r="7" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.3"></circle>
+    <circle cx="140" cy="24" r="7" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.3"></circle>
+    <text x="140" y="87" fill="#94a3b8" font-size="9" font-weight="bold" text-anchor="middle">Channel 2</text>
+
+    <!-- Channel 3 Bin (1 key) -->
+    <polyline points="195,14 195,72 245,72 245,14" fill="none" stroke="#64748b" stroke-width="1.5"></polyline>
+    <circle cx="220" cy="60" r="7" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.3"></circle>
+    <text x="220" y="87" fill="#94a3b8" font-size="9" font-weight="bold" text-anchor="middle">Channel 3</text>
+  </svg>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li>Sharing <span class="math inline">\(n = 6\)</span> identical keys into <span class="math inline">\(k = 3\)</span> channels (allowing zeros): <span class="math inline">\(\dbinom{6 + 3 - 1}{3 - 1} = \dbinom{8}{2} = \mathbf{28}\)</span> ways.</li>
+<li>Pre-assigning <span class="math inline">\(1\)</span> key to each of the <span class="math inline">\(3\)</span> channels leaves <span class="math inline">\(6 - 3 = 3\)</span> keys to distribute freely: <span class="math inline">\(\dbinom{3 + 3 - 1}{3 - 1} = \dbinom{5}{2} = \mathbf{10}\)</span> ways.</li>
+</ol>
+</div>
+</details>
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<aside id="active-section-nav"></aside>
+
+<style>
+  #active-section-nav .toc-jump-wrap {
+    width: 100%;
+  }
+  #active-section-nav .toc-dropdown {
+    max-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    opacity: 0;
+    margin-top: 0;
+    padding: 0;
+    border-top: 1px solid transparent;
+    transition: max-height 0.25s ease, opacity 0.2s ease, margin-top 0.2s ease, padding-top 0.2s ease;
+  }
+  #active-section-nav .toc-jump-wrap:hover .toc-dropdown,
+  #active-section-nav .toc-jump-wrap.open .toc-dropdown {
+    max-height: 240px;
+    opacity: 1;
+    margin-top: 0.45rem;
+    padding-top: 0.45rem;
+    border-top-color: #1e293b;
+  }
+  #active-section-nav .toc-dropdown a {
+    display: block;
+    padding: 4px 6px;
+    margin: 2px 0;
+    font-size: 0.76rem;
+    line-height: 1.3;
+    border-radius: 4px;
+    color: #94a3b8;
+    text-decoration: none;
+  }
+  #active-section-nav .toc-dropdown a:hover {
+    background: rgba(59, 130, 246, 0.14);
+    color: #f8fafc;
+  }
+  #active-section-nav .toc-dropdown a.is-active {
+    color: var(--neon-cyan);
+    font-weight: 700;
+    background: rgba(6, 182, 212, 0.1);
+  }
+</style>
+
+
+<script>
+(function() {
+  const sections = [];
+  const h2List = Array.from(document.querySelectorAll("h2")).filter(h => !h.closest("#TOC"));
+
+  h2List.forEach((h2) => {
+    const wrapper = h2.closest("section.level2");
+    const secId = h2.id || (wrapper && wrapper.id) || "";
+    let subLinks = [];
+    let lastEl = h2;
+
+    if (wrapper) {
+      lastEl = wrapper.lastElementChild || h2;
+      subLinks = Array.from(wrapper.querySelectorAll("h3")).map(h3 => {
+        const sec3 = h3.closest("section.level3");
+        const id = h3.id || (sec3 && sec3.id);
+        return id ? { id, text: h3.textContent.trim() } : null;
+      }).filter(Boolean);
+    } else {
+      let el = h2.nextElementSibling;
+      while (el && el.tagName !== "H2" && el.tagName !== "H1") {
+        if (el.tagName === "H3" && el.id) {
+          subLinks.push({ id: el.id, text: el.textContent.trim() });
+        }
+        lastEl = el;
+        el = el.nextElementSibling;
+      }
+    }
+
+    const footer = document.createElement("div");
+    footer.className = "section-footer";
+
+    const backLink = document.createElement("a");
+    backLink.href = "#TOC";
+    backLink.className = "back-toc";
+    backLink.textContent = "↑ Back to Contents";
+
+    footer.appendChild(backLink);
+    lastEl.insertAdjacentElement("afterend", footer);
+
+    sections.push({ h2, id: secId, title: h2.textContent.trim(), subLinks });
+  });
+
+  const sideNav = document.getElementById("active-section-nav");
+  let lastRenderedIndex = -1;
+
+  function updateSideNav() {
+    if (!sections.length || window.innerWidth < 1250) {
+      sideNav.style.display = "none";
+      return;
+    }
+
+
+    if (sections.at(0).h2.getBoundingClientRect().top > 260) {
+      sideNav.style.opacity = "0";
+      sideNav.style.pointerEvents = "none";
+      return;
+    }
+
+    let currentIndex = 0;
+    const atBottom = (window.innerHeight + window.scrollY) >= (document.body.offsetHeight - 40);
+
+    if (atBottom) {
+      currentIndex = sections.length - 1;
+    } else {
+      sections.forEach((sec, idx) => {
+        if (sec.h2.getBoundingClientRect().top <= 260) {
+          currentIndex = idx;
+        }
+      });
+    }
+
+    const current = sections[currentIndex];
+
+    if (current.subLinks.length) {
+      sideNav.style.display = "block";
+      sideNav.style.opacity = "1";
+      sideNav.style.pointerEvents = "auto";
+
+      // Only rebuild DOM when switching sections so hover state stays rock-solid
+      if (currentIndex === lastRenderedIndex) return;
+      lastRenderedIndex = currentIndex;
+
+      const prevSec = currentIndex > 0 ? sections[currentIndex - 1] : null;
+      const nextSec = currentIndex < sections.length - 1 ? sections[currentIndex + 1] : null;
+
+      const items = current.subLinks
+        .map(l => '<a href="#' + l.id + '">' + l.text + '</a>')
+        .join("");
+
+      const allSectionsList = sections
+        .filter(s => s.id)
+        .map((s, idx) => '<a href="#' + s.id + '" class="' + (idx === currentIndex ? 'is-active' : '') + '">' + s.title + '</a>')
+        .join("");
+
+      const prevHtml = prevSec && prevSec.id
+        ? '<a href="#' + prevSec.id + '" title="Previous Section" style="flex:1; text-align:center; padding:2px 4px; color:var(--neon-blue); font-weight:600; margin:0; font-size:0.8rem;">← Prev</a>'
+        : '<span style="flex:1; text-align:center; padding:2px 4px; color:#475569; font-size:0.8rem; opacity:0.45; cursor:default;">← Prev</span>';
+
+      const nextHtml = nextSec && nextSec.id
+        ? '<a href="#' + nextSec.id + '" title="Next Section" style="flex:1; text-align:center; padding:2px 4px; color:var(--neon-blue); font-weight:600; margin:0; font-size:0.8rem;">Next →</a>'
+        : '<span style="flex:1; text-align:center; padding:2px 4px; color:#475569; font-size:0.8rem; opacity:0.45; cursor:default;">Next →</span>';
+
+      sideNav.innerHTML =
+        '<div class="side-title" style="line-height:1.35; margin-bottom:0.55rem;">' + current.title + '</div>' +
+        items +
+        '<div style="margin-top:0.6rem; padding-top:0.5rem; border-top:1px solid #1e293b;">' +
+        '<div style="display:flex; align-items:center; margin-bottom:0.35rem;">' +
+        prevHtml +
+        '<span style="color:#334155; font-size:0.75rem;">|</span>' +
+        nextHtml +
+        '</div>' +
+        '<div class="toc-jump-wrap">' +
+        '<a href="#TOC" style="display:block; text-align:center; color:var(--neon-blue); font-weight:600; margin:0; font-size:0.82rem;">↑ Chapter Contents ▾</a>' +
+        '<div class="toc-dropdown">' +
+        allSectionsList +
+        '</div>' +
+        '</div>' +
+        '</div>';
+
+    } else {
+      sideNav.style.opacity = "0";
+      sideNav.style.pointerEvents = "none";
+    }
+  }
+
+  window.addEventListener("scroll", updateSideNav, { passive: true });
+  window.addEventListener("resize", updateSideNav, { passive: true });
+  updateSideNav();
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../../3_Stochastics/1_Probability/ch1_Probability.html" class="pagination-link" aria-label="Probability">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Probability</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../3_Stochastics/3_RandomVariables/ch3_RandomVariables.html" class="pagination-link" aria-label="Random Variables">
+        <span class="nav-page-text"><span class="chapter-title">Random Variables</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

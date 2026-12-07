@@ -1,0 +1,335 @@
+## 2. Arrangements with Restrictions and Counting the Opposite {#sec-stoch-permutations-constraints}
+
+We expand our counting skills by handling positional rules when arranging items in a row. In exam questions, objects are rarely arranged with complete freedom—instead, specific items must sit together as a single block, remain separated, or occupy fixed end positions. To solve these restricted counting problems systematically under exam conditions, we use the **Grouping Method**, **slot-first placement**, and **Counting the Opposite** (the Complement Rule).
+
+### The Grouping Method for Keeping Items Together
+
+When a problem requires a specific subset of $m$ items to sit next to each other in a row, we use the **Grouping Method**, gluing those $m$ items together into one combined "super-block":
+
+::: {.block-theorem}
+**The Grouping Method Formula**
+
+To arrange $n$ total items where a specific group of $m$ items must stay adjacent:
+
+1. **Arrange External Units:** Treat the $m$ grouped items as $1$ single combined unit, leaving $(n - m + 1)$ units to arrange:
+   $$
+   N_{\text{external}} = (n - m + 1)!
+   $$
+2. **Arrange Internal Items:** Count the internal orderings within the grouped block itself:
+   $$
+   N_{\text{internal}} = m! \quad \text{(or } 1 \text{ if all } m \text{ items are identical)}
+   $$
+3. **Multiply Together:**
+   $$
+   N_{\text{Together}} = (n - m + 1)! \cdot m!
+   $$
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: Never Forget Internal Arrangements ($m!$)**
+
+A frequent exam mistake is treating $[AB]$ as a frozen unit and stopping at $(n - m + 1)!$. Although $A$ and $B$ travel together as one block along the row, swapping their internal order ($[AB]$ vs. $[BA]$) produces a **distinct** seating arrangement. Always multiply by $m!$ whenever the grouped items are distinguishable.
+:::
+
+```{=html}
+<!-- 🧩 INTERACTIVE "SUPER-BLOCK" GROUPING LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    🧩 INTERACTIVE LAB: THE "SUPER-BLOCK" GROUPING METHOD
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Select total items <strong style="color: var(--neon-cyan);">n</strong> and glued group size <strong style="color: #a855f7;">m</strong> to see how gluing <strong style="color: #a855f7;">m</strong> items into <strong style="color: #a855f7;">1 super-block</strong> shrinks the external units to <strong style="color: var(--neon-cyan);">(n − m + 1)</strong> while adding <strong style="color: var(--neon-amber);">m!</strong> internal swaps.
+  </div>
+
+  <!-- Mode Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px;">
+    <button class="s7-st-btn" data-n="4" data-m="2" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">n = 4, Group m = 2</button>
+    <button class="s7-st-btn" data-n="5" data-m="2" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">n = 5, Group m = 2</button>
+    <button class="s7-st-btn" data-n="5" data-m="3" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">n = 5, Group m = 3</button>
+  </div>
+
+  <!-- Live Readout Badges -->
+  <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 8px; flex-wrap: wrap;">
+    <span id="s7-st-extout" class="readout-badge" style="color: var(--neon-cyan);">External: (5 − 2 + 1)! = 4! = 24</span>
+    <span id="s7-st-intout" class="readout-badge" style="color: var(--neon-amber);">Internal: 2! = 2</span>
+    <span id="s7-st-totout" class="readout-badge" style="color: var(--neon-green);">Total = 24 × 2 = 48</span>
+  </div>
+
+  <!-- Interactive Super-Block SVG -->
+  <svg id="s7-st-svg" viewBox="0 0 360 88" width="100%" style="max-width: 480px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="s7-st-status" style="margin-top: 6px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 2.2em;"></div>
+</div>
+
+<script>
+(function() {
+  const extOut = document.getElementById("s7-st-extout");
+  const intOut = document.getElementById("s7-st-intout");
+  const totOut = document.getElementById("s7-st-totout");
+  const svg = document.getElementById("s7-st-svg");
+  const statusEl = document.getElementById("s7-st-status");
+  const btns = document.querySelectorAll(".s7-st-btn");
+
+  const letters = ["A", "B", "C", "D", "E"];
+  function fact(k) {
+    let r = 1;
+    for (let i = 2; i <= k; i++) r *= i;
+    return r;
+  }
+
+  function renderGroup(n, m) {
+    const extUnits = n - m + 1;
+    const extWays = fact(extUnits);
+    const intWays = fact(m);
+    const total = extWays * intWays;
+
+    extOut.textContent = `External: (${n} − ${m} + 1)! = ${extUnits}! = ${extWays}`;
+    intOut.textContent = `Internal: ${m}! = ${intWays}`;
+    totOut.textContent = `Total = ${extWays} × ${intWays} = ${total}`;
+
+    statusEl.style.color = "#10b981";
+    statusEl.textContent = `✅ Gluing [${letters.slice(0, m).join("")}] into 1 super-block creates ${extUnits} movable units (${extWays} orders) × ${intWays} internal swaps = ${total}.`;
+
+    const tileW = 36;
+    const innerGap = 4;
+    const unitGap = 14;
+    const blockW = m * tileW + (m - 1) * innerGap + 12;
+    const freeCount = n - m;
+    const totalW = blockW + freeCount * (tileW + unitGap);
+    let curX = (360 - totalW) / 2;
+
+    let html = `
+      <!-- Super-Block Outer Frame -->
+      <rect x="${curX}" y="12" width="${blockW}" height="44" rx="8" fill="rgba(168, 85, 247, 0.14)" stroke="#a855f7" stroke-width="1.8"/>
+      <text x="${curX + blockW / 2}" y="70" fill="#a855f7" font-size="8.5" font-weight="bold" text-anchor="middle">Unit 1 (${m}! internal)</text>
+    `;
+
+    for (let i = 0; i < m; i++) {
+      const tx = curX + 6 + i * (tileW + innerGap);
+      html += `
+        <rect x="${tx}" y="18" width="${tileW}" height="32" rx="5" fill="rgba(168, 85, 247, 0.25)" stroke="#c084fc" stroke-width="1.1"/>
+        <text x="${tx + tileW / 2}" y="38" fill="#f3e8ff" font-size="12" font-weight="bold" text-anchor="middle">${letters[i]}</text>
+      `;
+    }
+
+    curX += blockW + unitGap;
+
+    for (let j = 0; j < freeCount; j++) {
+      html += `
+        <rect x="${curX}" y="15" width="${tileW}" height="38" rx="6" fill="rgba(6, 182, 212, 0.14)" stroke="#06b6d4" stroke-width="1.5"/>
+        <text x="${curX + tileW / 2}" y="38" fill="#e2e8f0" font-size="12" font-weight="bold" text-anchor="middle">${letters[m + j]}</text>
+        <text x="${curX + tileW / 2}" y="70" fill="#94a3b8" font-size="8.5" text-anchor="middle">Unit ${j + 2}</text>
+      `;
+      curX += tileW + unitGap;
+    }
+
+    svg.innerHTML = html;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      renderGroup(parseInt(btn.getAttribute("data-n"), 10), parseInt(btn.getAttribute("data-m"), 10));
+    });
+  });
+
+  renderGroup(5, 2);
+})();
+</script>
+```
+::: {.block-example}
+**Example 1: Seating Two Students Together**
+
+A group of $6$ students—labeled $A, B, C, D, E,$ and $F$—are to be seated in a single row of $6$ chairs. Calculate the total number of different seating arrangements if students $A$ and $B$ must sit next to each other.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Treat the restricted pair as a single combined block**  
+Glue students $A$ and $B$ into a single unit $[AB]$. Instead of $6$ separate students, there are now $5$ units to arrange: $[AB], C, D, E,$ and $F$:
+$$
+N_{\text{external}} = 5! = 120
+$$
+
+**Step 2: Count the internal arrangements inside the block**  
+Inside the pair $[AB]$, students $A$ and $B$ can switch seats in $2!$ ways ($AB$ or $BA$):
+$$
+N_{\text{internal}} = 2! = 2
+$$
+
+**Step 3: Multiply external and internal counts together**  
+$$
+N_{\text{Together}} = 5! \cdot 2! = 120 \cdot 2 = \mathbf{240}
+$$
+:::
+:::
+
+### The Complement Rule and Separating Items
+
+When a problem states that two items can **never** sit next to each other, listing every separated layout directly is tedious. Instead, subtract the invalid grouped arrangements from the total number of unrestricted arrangements:
+
+::: {.block-theorem}
+**Counting the Opposite (Complement Rule for Separation)**
+
+To find the number of arrangements where two specific items are **never** adjacent:
+$$
+N_{\text{Separated}} = N_{\text{Total}} - N_{\text{Together}}
+$$
+:::
+
+::: {.block-example}
+**Example 2: Keeping Two Students Apart**
+
+Using the $6$ students from Example 1 ($A, B, C, D, E, F$), calculate the number of unique seating arrangements where students $A$ and $B$ are **not** sitting next to each other.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Calculate the total number of unrestricted arrangements**  
+With no seating restrictions on the $6$ students:
+$$
+N_{\text{Total}} = 6! = \mathbf{720}
+$$
+
+**Step 2: Subtract the adjacent arrangements from Example 1**  
+Subtract the $240$ arrangements where $A$ and $B$ sit together:
+$$
+N_{\text{Separated}} = N_{\text{Total}} - N_{\text{Together}} = 720 - 240 = \mathbf{480}
+$$
+There are **$480$** valid seating arrangements where $A$ and $B$ remain apart.
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Grouping Items Together**
+
+Use the grouping method ($N = (n - m + 1)! \cdot m!$) to calculate the number of unique arrangements under each adjacency rule:
+
+1. Five different books are arranged on a shelf. Two specific volumes must always sit next to each other.
+2. A group of $6$ students ($A, B, C, D, E, F$) sit in a row. The three students $D, E,$ and $F$ must sit together in a single group.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $4! \cdot 2! = 24 \times 2 = \mathbf{48}$ shelf arrangements.
+2. Gluing $[DEF]$ leaves $4$ units ($[DEF], A, B, C$), giving $4! \cdot 3! = 24 \times 6 = \mathbf{144}$ seating orders.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Keeping Items Apart via Counting the Opposite**
+
+Use the complement rule ($N_{\text{Separated}} = N_{\text{Total}} - N_{\text{Together}}$) to calculate the number of separated arrangements:
+
+1. The letters of the word **FORMULAS** are rearranged. Find the number of patterns where the letters **F** and **S** are **not** next to each other.
+2. Five different books sit on a shelf. The volumes titled *Algebra* and *Geometry* cannot sit next to each other.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. All $8$ letters in FORMULAS are distinct: $N_{\text{Total}} = 8! = 40\,320$, and $N_{\text{Together}} = 7! \cdot 2! = 10\,080 \implies N_{\text{Separated}} = 40\,320 - 10\,080 = \mathbf{30\,240}$.
+2. $N_{\text{Total}} = 5! = 120$, and $N_{\text{Together}} = 4! \cdot 2! = 48 \implies N_{\text{Separated}} = 120 - 48 = \mathbf{72}$.
+</div>
+</details>
+:::
+::: {.block-exercise}
+**Exercise 3: Filling Restricted End Positions First**
+
+Fill the restricted outer positions first, then calculate the number of arrangements for the remaining middle positions:
+
+1. Six students sit in a row. Students $A$ and $F$ must sit at the two outer ends of the row.
+2. Rearrange the letters of the word **COMBINATION** such that the letters **C** and **N** occupy the outer ends.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Ends ($A, F$): $2!$ ways; middle $4$ seats: $4!$ ways $\implies 2! \cdot 4! = 2 \times 24 = \mathbf{48}$ arrangements.
+2. Ends (**C**, **N**): $2!$ ways; remaining $9$ middle letters (**O, M, B, I, N, A, T, I, O** with two **O**'s and two **I**'s): $\dfrac{9!}{2! \cdot 2!} = 90\,720 \implies 2 \times 90\,720 = \mathbf{181\,440}$ arrangements.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Place-by-Place Digit Restrictions**
+
+Find the total number of valid numbers place-by-place based on digit rules and repetition restrictions:
+
+1. How many different $4$-digit numbers greater than $6\,000$ can be made from the digits $\{1, 2, 4, 5, 6, 7\}$ if no digit can be repeated?
+2. How many different $5$-digit numbers can be formed from the digits $\{1, 2, 3, 4, 5\}$ if the number must be odd and no repetitions are allowed?
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. First digit must be $6$ or $7$ ($2$ choices); remaining $3$ places choose from $5, 4, 3$ remaining digits $\implies 2 \times 5 \times 4 \times 3 = \mathbf{120}$ numbers.
+2. Last digit must be odd ($\{1, 3, 5\} \to 3$ choices); remaining $4$ places arrange the other $4$ digits in $4!$ ways $\implies 4! \times 3 = 24 \times 3 = \mathbf{72}$ odd numbers.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: [Advanced Challenge] Multi-Slot Code Constraints & Probability**
+
+A $5$-character code is formed by arranging the distinct letters $\{A, B, C, D, E\}$ such that $A$ is fixed into the second position and $B$ cannot be placed in the final fifth position, as shown below:
+
+1. Use your counting rules to calculate the total number of unique valid codes that satisfy both restrictions.
+2. Find the exact probability that a random $5$-letter arrangement of $\{A, B, C, D, E\}$ satisfies both rules simultaneously.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 10px; letter-spacing: 0.4px; text-align: center;">
+    5-SLOT CODE CONSTRAINT BLUEPRINT
+  </div>
+  <svg viewBox="0 0 280 72" width="100%" style="max-width: 390px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;">
+    <!-- Slot 1 -->
+    <rect x="10" y="10" width="44" height="38" rx="6" fill="rgba(15, 23, 42, 0.75)" stroke="#64748b" stroke-width="1.3"/>
+    <text x="32" y="33" fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="middle">?</text>
+    <text x="32" y="61" fill="#64748b" font-size="8.5" text-anchor="middle">Pos 1</text>
+
+    <!-- Slot 2: Fixed A -->
+    <rect x="64" y="10" width="44" height="38" rx="6" fill="rgba(16, 185, 129, 0.16)" stroke="#10b981" stroke-width="1.8"/>
+    <text x="86" y="34" fill="#10b981" font-size="13" font-weight="bold" text-anchor="middle">A</text>
+    <text x="86" y="61" fill="#10b981" font-size="8.5" font-weight="bold" text-anchor="middle">Pos 2</text>
+
+    <!-- Slot 3 -->
+    <rect x="118" y="10" width="44" height="38" rx="6" fill="rgba(15, 23, 42, 0.75)" stroke="#64748b" stroke-width="1.3"/>
+    <text x="140" y="33" fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="middle">?</text>
+    <text x="140" y="61" fill="#64748b" font-size="8.5" text-anchor="middle">Pos 3</text>
+
+    <!-- Slot 4 -->
+    <rect x="172" y="10" width="44" height="38" rx="6" fill="rgba(15, 23, 42, 0.75)" stroke="#64748b" stroke-width="1.3"/>
+    <text x="194" y="33" fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="middle">?</text>
+    <text x="194" y="61" fill="#64748b" font-size="8.5" text-anchor="middle">Pos 4</text>
+
+    <!-- Slot 5: Not B -->
+    <rect x="226" y="10" width="44" height="38" rx="6" fill="rgba(239, 68, 68, 0.14)" stroke="#ef4444" stroke-width="1.8"/>
+    <text x="248" y="33" fill="#ef4444" font-size="11" font-weight="bold" text-anchor="middle">≠ B</text>
+    <text x="248" y="61" fill="#ef4444" font-size="8.5" font-weight="bold" text-anchor="middle">Pos 5</text>
+  </svg>
+</div>
+```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. **Fix Position 2 ($A$):** $1$ choice. **Fill Position 5 ($\neq B$):** $3$ choices ($\{C, D, E\}$). **Fill Positions 1, 3, 4:** $3! = 6$ ways $\implies 1 \times 3 \times 3! = \mathbf{18}$ valid codes.
+2. Out of $|\Omega| = 5! = 120$ total arrangements, $\mathbb{P}(\text{Valid}) = \dfrac{18}{120} = \mathbf{\dfrac{3}{20}} = \mathbf{0.15}$.
+</div>
+</details>
+:::

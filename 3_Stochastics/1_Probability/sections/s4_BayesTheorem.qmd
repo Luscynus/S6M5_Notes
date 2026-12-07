@@ -1,0 +1,356 @@
+## 4. Bayes' Theorem & False Positives {#sec-stoch-bayes-theorem}
+
+We conclude our work on conditional probability by reversing the direction of a multi-stage experiment. In standard tree diagrams, we compute forward probabilities where an initial condition leads to a subsequent result. However, critical real-world decisions—such as medical screening and factory fault diagnosis—ask the inverse question: given that a specific final result occurred, what is the probability that it came from a particular initial cause? To answer this accurately, we use **Bayes' Theorem**.
+
+### Reversing Conditional Probabilities
+
+Bayes' Theorem connects a forward conditional probability $\mathbb{P}(B \mid A)$ to its reversed form $\mathbb{P}(A \mid B)$. Substituting $\mathbb{P}(A \cap B) = \mathbb{P}(A) \cdot \mathbb{P}(B \mid A)$ into the conditional probability definition gives:
+
+::: {.block-theorem}
+**Bayes' Theorem (Two-State & General Partition Forms)**
+
+* **Two-State Formula:** For any two events $A$ and $B$ with $\mathbb{P}(A) > 0$ and $\mathbb{P}(B) > 0$:
+  $$
+  \mathbb{P}(A \mid B) = \frac{\mathbb{P}(A) \cdot \mathbb{P}(B \mid A)}{\mathbb{P}(B)}
+  $$
+* **Expanded Partition Form:** When the sample space splits into mutually exclusive states $A_1, A_2, \dots, A_n$, expand $\mathbb{P}(B)$ using the Law of Total Probability:
+  $$
+  \mathbb{P}(A_k \mid B) = \frac{\mathbb{P}(A_k) \cdot \mathbb{P}(B \mid A_k)}{\mathbb{P}(A_1)\mathbb{P}(B \mid A_1) + \mathbb{P}(A_2)\mathbb{P}(B \mid A_2) + \dots + \mathbb{P}(A_n)\mathbb{P}(B \mid A_n)}
+  $$
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: The False-Positive Paradox**
+
+When a screening test is $95\%$ or $99\%$ accurate, it is tempting to assume that testing positive means a $95\%$ or $99\%$ chance of having the condition. **This is false whenever the condition is rare.** Because the healthy group $V'$ is vastly larger than the infected group $V$, even a tiny false-positive rate generates far more false alarms than true positives. Always compute the full denominator $\mathbb{P}(+)$ before dividing.
+:::
+
+```{=html}
+<!-- 🧬 INTERACTIVE BAYES FALSE-POSITIVE PARADOX LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    🧬 INTERACTIVE LAB: WHY RARE DISEASES CREATE MANY FALSE POSITIVES
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Suppose a screening test has <strong style="color: var(--neon-green);">96% true-positive accuracy</strong> and only a <strong style="color: #ef4444;">4% false-positive rate</strong>. Slide the population prevalence <strong style="color: var(--neon-amber);">ℙ(V)</strong> across <strong style="color: var(--neon-cyan);">10,000 people</strong> to watch <strong style="color: var(--neon-cyan);">ℙ(V | +)</strong> change.
+  </div>
+
+  <!-- Preset Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px;">
+    <button class="s4-st-btn" data-p="0.5" style="background: #1e293b; color: #ef4444; border: 1px solid #ef4444; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">0.5% Infected (Rare)</button>
+    <button class="s4-st-btn" data-p="2" style="background: #1e293b; color: #f59e0b; border: 1px solid #f59e0b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">2% Infected (Low)</button>
+    <button class="s4-st-btn" data-p="10" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">10% Infected (Outbreak)</button>
+    <button class="s4-st-btn" data-p="25" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">25% Infected (High Risk)</button>
+  </div>
+
+
+  <!-- Slider & Readouts -->
+  <div style="width: 100%; max-width: 500px; margin: 0 auto 8px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="s4-st-prevout" class="readout-badge" style="color: var(--neon-amber);">Prevalence ℙ(V) = 2.0%</span>
+      <span id="s4-st-cntout" class="readout-badge" style="color: #a855f7;">192 True+ vs 392 False+</span>
+      <span id="s4-st-postout" class="readout-badge" style="color: var(--neon-cyan);">ℙ(V | +) = 32.9%</span>
+    </div>
+    <input id="s4-st-slider" class="slider-control" type="range" min="0.5" max="25" step="0.5" value="2" />
+  </div>
+
+  <!-- Two-Stage Population Split & Positive Bar SVG -->
+  <svg id="s4-st-svg" viewBox="0 0 340 165" width="100%" style="max-width: 470px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="s4-st-status" style="margin-top: 6px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 2.3em;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("s4-st-slider");
+  const prevOut = document.getElementById("s4-st-prevout");
+  const cntOut = document.getElementById("s4-st-cntout");
+  const postOut = document.getElementById("s4-st-postout");
+  const svg = document.getElementById("s4-st-svg");
+  const statusEl = document.getElementById("s4-st-status");
+  const btns = document.querySelectorAll(".s4-st-btn");
+
+  const pop = 10000;
+  const sens = 0.96; // P(+ | V)
+  const fpr = 0.04;  // P(+ | V')
+
+  function renderBayes() {
+    const pct = parseFloat(slider.value);
+    const pV = pct / 100;
+    const inf = Math.round(pop * pV);
+    const hlth = pop - inf;
+    const tp = Math.round(inf * sens);
+    const fp = Math.round(hlth * fpr);
+    const totPos = tp + fp;
+    const postPct = (tp / totPos) * 100;
+
+    prevOut.textContent = `Prevalence ℙ(V) = ${pct.toFixed(1)}%`;
+    cntOut.textContent = `${tp} True+ vs ${fp} False+`;
+    postOut.style.color = postPct >= 50 ? "#10b981" : "#f59e0b";
+    postOut.textContent = `ℙ(V | +) = ${postPct.toFixed(1)}%`;
+
+    statusEl.style.color = postPct >= 50 ? "#10b981" : "#f59e0b";
+    statusEl.textContent = `Out of ${totPos} positive tests, only ${tp} come from the infected group → ℙ(V | +) = ${tp} / ${totPos} = ${postPct.toFixed(1)}%.`;
+
+    const barW = 300;
+    const tpW = Math.max(4, (tp / totPos) * barW);
+    const fpW = barW - tpW;
+
+    svg.innerHTML = `
+      <defs>
+        <marker id="s4-st-arrg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+        </marker>
+        <marker id="s4-st-arrr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+        </marker>
+      </defs>
+
+      <!-- Step 1: Total Population Header -->
+      <rect x="95" y="4" width="150" height="22" rx="5" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>
+      <text x="170" y="18.5" fill="#e2e8f0" font-size="9.5" font-weight="bold" text-anchor="middle">10,000 People Tested</text>
+
+      <!-- Split Arrows to Infected vs Healthy -->
+      <line x1="135" y1="26" x2="85" y2="46" stroke="#10b981" stroke-width="1.4"/>
+      <line x1="205" y1="26" x2="255" y2="46" stroke="#94a3b8" stroke-width="1.4"/>
+
+      <!-- Left Box: Infected V -->
+      <rect x="18" y="46" width="134" height="32" rx="5" fill="rgba(16, 185, 129, 0.12)" stroke="#10b981" stroke-width="1.3"/>
+      <text x="85" y="60" fill="#10b981" font-size="9" font-weight="bold" text-anchor="middle">Infected (V): ${inf}</text>
+      <text x="85" y="72" fill="#94a3b8" font-size="8.2" text-anchor="middle">96% test + → ${tp} True+</text>
+
+      <!-- Right Box: Healthy V' -->
+      <rect x="188" y="46" width="134" height="32" rx="5" fill="rgba(239, 68, 68, 0.1)" stroke="#ef4444" stroke-width="1.3"/>
+      <text x="255" y="60" fill="#ef4444" font-size="9" font-weight="bold" text-anchor="middle">Healthy (V′): ${hlth}</text>
+      <text x="255" y="72" fill="#94a3b8" font-size="8.2" text-anchor="middle">4% test + → ${fp} False+</text>
+
+      <!-- Arrows Merging into Positive Pool -->
+      <line x1="85" y1="78" x2="85" y2="106" stroke="#10b981" stroke-width="1.6" marker-end="url(#s4-st-arrg)"/>
+      <line x1="255" y1="78" x2="255" y2="106" stroke="#ef4444" stroke-width="1.6" marker-end="url(#s4-st-arrr)"/>
+
+      <!-- Step 2: Combined Positive Tests Bar (Centered label between arrows) -->
+      <text x="170" y="99" fill="#94a3b8" font-size="8.6" font-weight="bold" text-anchor="middle">${totPos} POSITIVE TESTS (+)</text>
+      <rect x="20" y="111" width="${tpW.toFixed(1)}" height="22" rx="4" fill="#10b981"/>
+      <rect x="${(20 + tpW).toFixed(1)}" y="111" width="${fpW.toFixed(1)}" height="22" rx="4" fill="#ef4444" fill-opacity="0.85"/>
+
+      <!-- Legend -->
+      <circle cx="26" cy="149" r="4.2" fill="#10b981"/>
+      <text x="35" y="152.5" fill="#10b981" font-size="9" font-weight="bold">True+: ${tp} (${postPct.toFixed(1)}%)</text>
+
+      <circle cx="180" cy="149" r="4.2" fill="#ef4444"/>
+      <text x="189" y="152.5" fill="#ef4444" font-size="9" font-weight="bold">False+: ${fp} (${(100 - postPct).toFixed(1)}%)</text>
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      slider.value = btn.getAttribute("data-p");
+      renderBayes();
+    });
+  });
+
+  slider.addEventListener("input", renderBayes);
+  renderBayes();
+})();
+</script>
+
+```
+::: {.block-example}
+**Example 1: Medical Screening & False Positives**
+
+A virus affects exactly $1\%$ of the population in a region ($V$). A medical screening test has a correct positive rate of $95\%$ ($\mathbb{P}(+ \mid V) = 0.95$), while its false-positive rate among the healthy population is $5\%$ ($\mathbb{P}(+ \mid V') = 0.05$):
+
+a) Calculate the total probability $\mathbb{P}(+)$ that a randomly selected person tests positive.
+b) Apply Bayes' Theorem to calculate the exact probability that a person who tests positive actually has the virus.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Part (a): Calculate the Total Probability of a Positive Result**  
+Use the Law of Total Probability to combine both paths leading to a positive result—an infected person testing positive ($V \cap +$) and a healthy person testing positive ($V' \cap +$):
+
+$$
+\mathbb{P}(+) = \mathbb{P}(V) \cdot \mathbb{P}(+ \mid V) + \mathbb{P}(V') \cdot \mathbb{P}(+ \mid V')
+$$
+$$
+\mathbb{P}(+) = (0.01) \cdot (0.95) + (0.99) \cdot (0.05) = 0.0095 + 0.0495 = \mathbf{0.059}
+$$
+Exactly **$5.9\%$** of the population receives a positive test result.
+
+**Part (b): Apply Bayes' Theorem to Find the Reversed Probability**  
+Divide the true-positive path probability by the total positive probability:
+$$
+\mathbb{P}(V \mid +) = \frac{\mathbb{P}(V) \cdot \mathbb{P}(+ \mid V)}{\mathbb{P}(+)} = \frac{0.01 \cdot 0.95}{0.059} = \frac{0.0095}{0.059} = \frac{95}{590} \approx \mathbf{0.161}
+$$
+Even though the test is $95\%$ accurate, a person receiving a positive result has only a **$16.1\%$ actual chance** of having the virus because false positives among the $99\%$ healthy group heavily outnumber true positives.
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Direct Bayes' Theorem Calculations**
+
+Apply Bayes' Theorem to find each reversed conditional probability:
+
+1. Given $\mathbb{P}(A) = 0.3$, $\mathbb{P}(B \mid A) = 0.8$, and the total probability $\mathbb{P}(B) = 0.4$, calculate the exact conditional probability $\mathbb{P}(A \mid B)$.
+2. Given $\mathbb{P}(X) = 0.6$, $\mathbb{P}(Y \mid X) = 0.2$, and $\mathbb{P}(Y \mid X') = 0.5$, calculate the total probability $\mathbb{P}(Y)$ and find the conditional probability $\mathbb{P}(X \mid Y)$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbb{P}(A \mid B) = \dfrac{0.3 \times 0.8}{0.4} = \dfrac{0.24}{0.4} = \mathbf{0.6}$ ($\frac{3}{5}$).
+2. $\mathbb{P}(Y) = (0.6 \times 0.2) + (0.4 \times 0.5) = 0.12 + 0.20 = \mathbf{0.32}$, so $\mathbb{P}(X \mid Y) = \dfrac{0.12}{0.32} = \mathbf{0.375}$ ($\frac{3}{8}$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Multi-Machine Factory Fault Diagnosis**
+
+A printing facility uses three independent machines for production: Machine 1 handles $50\%$ of total output, Machine 2 processes $30\%$, and Machine 3 handles the remaining $20\%$. Quality records show that the defect rates for each machine are $1\%$, $2\%$, and $4\%$, respectively:
+
+1. Apply the Law of Total Probability to calculate the total probability $\mathbb{P}(D)$ that a randomly selected printed item is defective.
+2. An inspector selects a completed item and confirms it is defective. Calculate the exact probability that this item was manufactured by Machine 3.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbb{P}(D) = (0.50 \times 0.01) + (0.30 \times 0.02) + (0.20 \times 0.04) = 0.005 + 0.006 + 0.008 = \mathbf{0.019}$ ($1.9\%$).
+2. $\mathbb{P}(M_3 \mid D) = \dfrac{0.008}{0.019} = \mathbf{\dfrac{8}{19}}$ ($\approx 0.421$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: [Advanced Challenge] Spam Filter False Positives**
+
+An email server uses an automated filter to flag spam messages. Records confirm that $40\%$ of all incoming emails are spam ($S$), while the remaining $60\%$ are legitimate messages ($S'$). The filter correctly flags $90\%$ of spam emails ($\mathbb{P}(\text{Flag} \mid S) = 0.90$), but has a false-positive rate of $5\%$ among legitimate emails ($\mathbb{P}(\text{Flag} \mid S') = 0.05$):
+
+1. Calculate the total probability $\mathbb{P}(\text{Flag})$ that an incoming email is flagged by the filter.
+2. Calculate the exact conditional probability that an email flagged by the server is actually a legitimate message.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbb{P}(\text{Flag}) = (0.40 \times 0.90) + (0.60 \times 0.05) = 0.36 + 0.03 = \mathbf{0.39}$ ($39\%$).
+2. $\mathbb{P}(S' \mid \text{Flag}) = \dfrac{0.60 \times 0.05}{0.39} = \dfrac{0.03}{0.39} = \mathbf{\dfrac{1}{13}}$ ($\approx 0.0769$ or $7.7\%$).
+</div>
+</details>
+:::
+::: {.block-exercise}
+**Exercise 4: Rare Condition Medical Screening**
+
+A medical clinic screens individuals for a very rare condition that affects $0.1\%$ of the local population ($D$). A blood test has a correct positive rate of $99\%$ ($\mathbb{P}(+ \mid D) = 0.99$) and a correct negative rate of $98\%$ ($\mathbb{P}(- \mid D') = 0.98$):
+
+1. Sketch a complete tree diagram showing how the population splits across the true-positive, false-positive, true-negative, and false-negative branches.
+2. Calculate the total probability that a randomly tested person receives a positive test result.
+3. Calculate the conditional probability that a person who tests positive actually has the condition, and explain how false positives drive this result.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. **Stage 1:** $\mathbb{P}(D) = 0.001, \; \mathbb{P}(D') = 0.999$; **Stage 2:** $\mathbb{P}(+ \mid D) = 0.99, \; \mathbb{P}(- \mid D) = 0.01$ and $\mathbb{P}(+ \mid D') = 0.02, \; \mathbb{P}(- \mid D') = 0.98$.
+2. $\mathbb{P}(+) = (0.001 \times 0.99) + (0.999 \times 0.02) = 0.00099 + 0.01998 = \mathbf{0.02097}$ ($2.097\%$).
+3. $\mathbb{P}(D \mid +) = \dfrac{0.00099}{0.02097} = \dfrac{99}{2097} = \mathbf{\dfrac{11}{233}}$ ($\approx \mathbf{0.0472}$ or $4.7\%$). Because $99.9\%$ of the population is healthy, a $2\%$ false-positive rate produces roughly $20$ times more false alarms ($0.01998$) than true positives ($0.00099$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Flight Cancellations During Winter Snowstorms**
+
+A study monitors flight cancellations due to winter snowstorms using the tree diagram shown below:
+
+1. Multiply along the relevant branches and apply the Law of Total Probability to find the total probability $\mathbb{P}(C)$ that a randomly selected flight is cancelled.
+2. Given that a flight is known to be cancelled ($C$), calculate the reversed conditional probability $\mathbb{P}(S \mid C)$ that there was a snowstorm on that day.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px; text-align: center;">
+    WINTER SNOWSTORM &amp; FLIGHT CANCELLATION TREE
+  </div>
+  <svg viewBox="-10 -5 320 185" width="100%" style="max-width: 420px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;">
+    <!-- Root to Stage 1 -->
+    <line x1="14" y1="90" x2="105" y2="48" stroke="#06b6d4" stroke-width="1.8"/>
+    <text x="56" y="61" fill="#06b6d4" font-size="9.5" font-weight="bold" text-anchor="middle">0.15</text>
+
+    <line x1="14" y1="90" x2="105" y2="132" stroke="#a855f7" stroke-width="1.8"/>
+    <text x="56" y="125" fill="#a855f7" font-size="9.5" font-weight="bold" text-anchor="middle">0.85</text>
+
+    <!-- Stage 1 Nodes -->
+    <circle cx="14" cy="90" r="3.5" fill="#94a3b8"/>
+    <text x="112" y="51" fill="#06b6d4" font-size="10" font-weight="bold">Storm (S)</text>
+    <text x="112" y="135" fill="#a855f7" font-size="10" font-weight="bold">No Storm (S′)</text>
+
+    <!-- Stage 1 to Stage 2 (Storm S) -->
+    <line x1="168" y1="48" x2="255" y2="24" stroke="#ef4444" stroke-width="1.7"/>
+    <text x="210" y="29" fill="#ef4444" font-size="9.5" font-weight="bold" text-anchor="middle">0.70</text>
+
+    <line x1="168" y1="48" x2="255" y2="70" stroke="#94a3b8" stroke-width="1.7"/>
+    <text x="210" y="69" fill="#94a3b8" font-size="9.5" font-weight="bold" text-anchor="middle">0.30</text>
+
+    <!-- Stage 1 to Stage 2 (No Storm S') -->
+    <line x1="184" y1="132" x2="255" y2="110" stroke="#ef4444" stroke-width="1.7"/>
+    <text x="218" y="114" fill="#ef4444" font-size="9.5" font-weight="bold" text-anchor="middle">0.04</text>
+
+    <line x1="184" y1="132" x2="255" y2="156" stroke="#94a3b8" stroke-width="1.7"/>
+    <text x="218" y="155" fill="#94a3b8" font-size="9.5" font-weight="bold" text-anchor="middle">0.96</text>
+
+    <!-- Leaves (Unspoiled) -->
+    <text x="263" y="27" fill="#ef4444" font-size="10" font-weight="bold">C</text>
+    <text x="263" y="73" fill="#94a3b8" font-size="10" font-weight="bold">C′</text>
+    <text x="263" y="113" fill="#ef4444" font-size="10" font-weight="bold">C</text>
+    <text x="263" y="159" fill="#94a3b8" font-size="10" font-weight="bold">C′</text>
+  </svg>
+</div>
+```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbb{P}(C) = \mathbb{P}(S \cap C) + \mathbb{P}(S' \cap C) = (0.15 \times 0.70) + (0.85 \times 0.04) = 0.1050 + 0.0340 = \mathbf{0.139}$ ($13.9\%$).
+2. $\mathbb{P}(S \mid C) = \dfrac{0.1050}{0.1390} = \mathbf{\dfrac{105}{139}}$ ($\approx \mathbf{0.755}$ or $75.5\%$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 6: Insurance Risk Categories & Claim Attribution**
+
+An insurance firm classifies its car insurance clients into three risk categories: Low Risk ($L$) accounts for $60\%$ of clients, Medium Risk ($M$) accounts for $30\%$, and High Risk ($H$) accounts for the remaining $10\%$. Records show that the probability of a client filing a high-value claim ($C$) within their first year varies by category:
+$$
+\mathbb{P}(C \mid L) = 0.02, \qquad \mathbb{P}(C \mid M) = 0.08, \qquad \mathbb{P}(C \mid H) = 0.30
+$$
+
+1. Apply the Law of Total Probability to calculate the exact total probability $\mathbb{P}(C)$ that a randomly selected client files a high-value claim.
+2. A claims manager reviews a newly submitted file and confirms it is a high-value claim. Calculate the exact conditional probability that this claim was filed by a client in the Low Risk category.
+3. Calculate the conditional probability that the claim was filed by a client in the High Risk category, and explain how the initial distribution of clients affects these results.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbb{P}(C) = (0.60 \times 0.02) + (0.30 \times 0.08) + (0.10 \times 0.30) = 0.012 + 0.024 + 0.030 = \mathbf{0.066}$ ($6.6\%$).
+2. $\mathbb{P}(L \mid C) = \dfrac{0.012}{0.066} = \mathbf{\dfrac{2}{11}}$ ($\approx \mathbf{0.182}$ or $18.2\%$).
+3. $\mathbb{P}(H \mid C) = \dfrac{0.030}{0.066} = \mathbf{\dfrac{5}{11}}$ ($\approx \mathbf{0.455}$ or $45.5\%$). Even though High Risk drivers make up only $10\%$ of clients, their $30\%$ claim rate produces more total claims ($3.0\%$) than the $60\%$ Low Risk group ($1.2\%$).
+</div>
+</details>
+:::

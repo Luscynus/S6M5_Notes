@@ -1,0 +1,362 @@
+## 3. Tree Diagrams & The Law of Total Probability {#sec-stoch-tree-diagrams}
+
+We extend our work with conditional probability by modeling multi-stage random experiments. When an experiment unfolds across several sequential steps, listing every outcome manually becomes error-prone. To organize these branching paths clearly, we draw chronological **Tree Diagrams** from left to right. By labeling each branch with its step probability, we turn complex multi-stage problems into straightforward multiplication and addition.
+
+### Calculating Probabilities along Tree Branches
+
+A tree diagram reads chronologically from left to right. Each node splits into mutually exclusive branches whose probabilities **must always sum to $1$**:
+
+::: {.block-theorem}
+**Rules for Tree Diagram Calculations**
+
+1. **The Multiplication Rule (Along a Branch):** To find the probability of a single combined path (an intersection), multiply the probabilities along that path from left to right:
+   $$
+   \mathbb{P}(A \cap B) = \mathbb{P}(A) \cdot \mathbb{P}(B \mid A)
+   $$
+2. **The Law of Total Probability (Across Multiple Branches):** To find the total probability of an outcome appearing at the end of multiple separate paths, compute each path's product and **add** those products together:
+   $$
+   \mathbb{P}(B) = \mathbb{P}(A \cap B) + \mathbb{P}(A' \cap B) = \mathbb{P}(A)\cdot\mathbb{P}(B \mid A) + \mathbb{P}(A')\cdot\mathbb{P}(B \mid A')
+   $$
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: With Replacement vs. Without Replacement**
+
+Always check whether selected items are returned before the next draw:
+
+* **With Replacement:** The bag resets after each draw—denominators and numerators stay **constant** at every stage.
+* **Without Replacement:** One item is removed—the denominator **drops by $1$** on the second draw, and the numerator drops by $1$ along the branch matching the first item drawn.
+:::
+
+```{=html}
+<!-- 🌳 INTERACTIVE TREE DIAGRAM & REPLACEMENT LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    🌳 INTERACTIVE LAB: WITH VS. WITHOUT REPLACEMENT TREE
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    A pouch holds <strong style="color: var(--neon-amber);">3 Gold (G)</strong> and <strong style="color: var(--neon-cyan);">2 Silver (S)</strong> tokens. Switch between <strong style="color: var(--neon-green);">With Replacement</strong> and <strong style="color: #a855f7;">Without Replacement</strong> to watch how the second-stage fractions and total <strong style="color: var(--neon-amber);">ℙ(2nd is G)</strong> shift.
+  </div>
+
+  <!-- Mode Toggle Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px;">
+    <button class="s3-st-btn" data-rep="with" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">With Replacement (Reset)</button>
+    <button class="s3-st-btn" data-rep="without" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Without Replacement (Drops by 1)</button>
+  </div>
+
+  <!-- Live Readout Badges -->
+  <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 8px; flex-wrap: wrap;">
+    <span id="s3-st-ggout" class="readout-badge" style="color: var(--neon-amber);">ℙ(G ∩ G) = 6/20</span>
+    <span id="s3-st-sgout" class="readout-badge" style="color: var(--neon-cyan);">ℙ(S ∩ G) = 6/20</span>
+    <span id="s3-st-totout" class="readout-badge" style="color: #a855f7;">Total ℙ(2nd G) = 12/20 = 3/5</span>
+  </div>
+
+  <!-- Interactive Tree SVG -->
+  <svg id="s3-st-svg" viewBox="-10 -5 360 185" width="100%" style="max-width: 470px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="s3-st-status" style="margin-top: 8px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 2.3em;"></div>
+</div>
+
+<script>
+(function() {
+  const ggOut = document.getElementById("s3-st-ggout");
+  const sgOut = document.getElementById("s3-st-sgout");
+  const totOut = document.getElementById("s3-st-totout");
+  const svg = document.getElementById("s3-st-svg");
+  const statusEl = document.getElementById("s3-st-status");
+  const btns = document.querySelectorAll(".s3-st-btn");
+
+  const data = {
+    with: {
+      col: "#10b981",
+      b1: ["3/5", "2/5"],
+      b2: ["3/5", "2/5", "3/5", "2/5"],
+      paths: ["9/25", "6/25", "6/25", "4/25"],
+      gg: "ℙ(G ∩ G) = 9/25",
+      sg: "ℙ(S ∩ G) = 6/25",
+      tot: "Total ℙ(2nd G) = 15/25 = 3/5",
+      msg: "✅ With replacement: all second-stage denominators stay 5, and Total ℙ(2nd is G) = 9/25 + 6/25 = 15/25 = 3/5."
+    },
+    without: {
+      col: "#a855f7",
+      b1: ["3/5", "2/5"],
+      b2: ["2/4", "2/4", "3/4", "1/4"],
+      paths: ["6/20", "6/20", "6/20", "2/20"],
+      gg: "ℙ(G ∩ G) = 6/20",
+      sg: "ℙ(S ∩ G) = 6/20",
+      tot: "Total ℙ(2nd G) = 12/20 = 3/5",
+      msg: "✅ Without replacement: denominators drop from 5 to 4! Notice Total ℙ(2nd is G) = 6/20 + 6/20 = 12/20 = 3/5 (symmetry!)."
+    }
+  };
+
+  function renderTree(mode) {
+    const d = data[mode];
+    ggOut.textContent = d.gg;
+    sgOut.textContent = d.sg;
+    totOut.style.color = d.col;
+    totOut.textContent = d.tot;
+    statusEl.style.color = d.col;
+    statusEl.textContent = d.msg;
+
+    svg.innerHTML = `
+      <!-- Root to Stage 1 -->
+      <line x1="14" y1="90" x2="105" y2="48" stroke="#f59e0b" stroke-width="1.8"/>
+      <text x="56" y="61" fill="#f59e0b" font-size="9.5" font-weight="bold" text-anchor="middle">${d.b1[0]}</text>
+
+      <line x1="14" y1="90" x2="105" y2="132" stroke="#06b6d4" stroke-width="1.8"/>
+      <text x="56" y="125" fill="#06b6d4" font-size="9.5" font-weight="bold" text-anchor="middle">${d.b1[1]}</text>
+
+      <!-- Stage 1 Nodes -->
+      <circle cx="14" cy="90" r="3.5" fill="#94a3b8"/>
+      <text x="114" y="51" fill="#f59e0b" font-size="10.5" font-weight="bold">G</text>
+      <text x="114" y="135" fill="#06b6d4" font-size="10.5" font-weight="bold">S</text>
+
+      <!-- Stage 1 to Stage 2 (Top G) -->
+      <line x1="128" y1="48" x2="215" y2="24" stroke="#f59e0b" stroke-width="1.7"/>
+      <text x="170" y="29" fill="${d.col}" font-size="9.5" font-weight="bold" text-anchor="middle">${d.b2[0]}</text>
+
+      <line x1="128" y1="48" x2="215" y2="70" stroke="#06b6d4" stroke-width="1.7"/>
+      <text x="170" y="69" fill="${d.col}" font-size="9.5" font-weight="bold" text-anchor="middle">${d.b2[1]}</text>
+
+      <!-- Stage 1 to Stage 2 (Bottom S) -->
+      <line x1="128" y1="132" x2="215" y2="110" stroke="#f59e0b" stroke-width="1.7"/>
+      <text x="170" y="114" fill="${d.col}" font-size="9.5" font-weight="bold" text-anchor="middle">${d.b2[2]}</text>
+
+      <line x1="128" y1="132" x2="215" y2="156" stroke="#06b6d4" stroke-width="1.7"/>
+      <text x="170" y="155" fill="${d.col}" font-size="9.5" font-weight="bold" text-anchor="middle">${d.b2[3]}</text>
+
+      <!-- Leaves & Path Products -->
+      <text x="223" y="27" fill="#f59e0b" font-size="9.5" font-weight="bold">G → ℙ(G∩G) = ${d.paths[0]}</text>
+      <text x="223" y="73" fill="#94a3b8" font-size="9.5" font-weight="bold">S → ℙ(G∩S) = ${d.paths[1]}</text>
+      <text x="223" y="113" fill="#f59e0b" font-size="9.5" font-weight="bold">G → ℙ(S∩G) = ${d.paths[2]}</text>
+      <text x="223" y="159" fill="#94a3b8" font-size="9.5" font-weight="bold">S → ℙ(S∩S) = ${d.paths[3]}</text>
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => renderTree(btn.getAttribute("data-rep")));
+  });
+
+  renderTree("without");
+})();
+</script>
+```
+
+::: {.block-example}
+**Example 1: Drawing Without Replacement**
+
+An urn contains $6$ red marbles and $4$ blue marbles. Two marbles are drawn one after the other at random from the urn without replacement:
+
+a) Construct a complete tree diagram for this experiment.
+b) Calculate the exact probability that both drawn marbles are red.
+c) Calculate the total probability that exactly one marble of each colour is selected.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Part (a): Construct the Tree Diagram**  
+At the first draw, there are $10$ marbles total. Because there is no replacement, the denominator drops to $9$ on the second draw, and the numerator drops by $1$ for whichever colour was taken first:
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px; text-align: center;">
+    TWO-STAGE TREE DIAGRAM WITHOUT REPLACEMENT (6 RED, 4 BLUE)
+  </div>
+  <svg viewBox="-10 -5 365 185" width="100%" style="max-width: 470px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;">
+    <!-- Root to Stage 1 -->
+    <line x1="14" y1="90" x2="105" y2="48" stroke="#ef4444" stroke-width="1.8"/>
+    <text x="56" y="61" fill="#ef4444" font-size="9.5" font-weight="bold" text-anchor="middle">6/10</text>
+
+    <line x1="14" y1="90" x2="105" y2="132" stroke="#06b6d4" stroke-width="1.8"/>
+    <text x="56" y="125" fill="#06b6d4" font-size="9.5" font-weight="bold" text-anchor="middle">4/10</text>
+
+    <!-- Stage 1 Nodes -->
+    <circle cx="14" cy="90" r="3.5" fill="#94a3b8"/>
+    <text x="114" y="51" fill="#ef4444" font-size="10.5" font-weight="bold">R</text>
+    <text x="114" y="135" fill="#06b6d4" font-size="10.5" font-weight="bold">B</text>
+
+    <!-- Stage 1 to Stage 2 (Top R) -->
+    <line x1="128" y1="48" x2="215" y2="24" stroke="#ef4444" stroke-width="1.7"/>
+    <text x="170" y="29" fill="#ef4444" font-size="9.5" font-weight="bold" text-anchor="middle">5/9</text>
+
+    <line x1="128" y1="48" x2="215" y2="70" stroke="#06b6d4" stroke-width="1.7"/>
+    <text x="170" y="69" fill="#06b6d4" font-size="9.5" font-weight="bold" text-anchor="middle">4/9</text>
+
+    <!-- Stage 1 to Stage 2 (Bottom B) -->
+    <line x1="128" y1="132" x2="215" y2="110" stroke="#ef4444" stroke-width="1.7"/>
+    <text x="170" y="114" fill="#ef4444" font-size="9.5" font-weight="bold" text-anchor="middle">6/9</text>
+
+    <line x1="128" y1="132" x2="215" y2="156" stroke="#06b6d4" stroke-width="1.7"/>
+    <text x="170" y="155" fill="#06b6d4" font-size="9.5" font-weight="bold" text-anchor="middle">3/9</text>
+
+    <!-- Leaves & Path Products -->
+    <text x="223" y="27" fill="#ef4444" font-size="9.5" font-weight="bold">R → ℙ(R ∩ R) = 30/90</text>
+    <text x="223" y="73" fill="#10b981" font-size="9.5" font-weight="bold">B → ℙ(R ∩ B) = 24/90</text>
+    <text x="223" y="113" fill="#10b981" font-size="9.5" font-weight="bold">R → ℙ(B ∩ R) = 24/90</text>
+    <text x="223" y="159" fill="#06b6d4" font-size="9.5" font-weight="bold">B → ℙ(B ∩ B) = 12/90</text>
+  </svg>
+</div>
+```
+
+**Part (b): Calculate the Double Red Path Intersection**  
+Multiply the probabilities along the top branch sequence ($R \rightarrow R$):
+$$
+\mathbb{P}(R \cap R) = \mathbb{P}(R) \cdot \mathbb{P}(R \mid R) = \frac{6}{10} \cdot \frac{5}{9} = \frac{30}{90} = \mathbf{\frac{1}{3}}
+$$
+
+**Part (c): Apply the Law of Total Probability for Mixed Colours**  
+The event *"exactly one marble of each colour"* occurs along two separate paths: $(R \cap B)$ or $(B \cap R)$. Add their individual path products:
+$$
+\mathbb{P}(\text{Mixed}) = \mathbb{P}(R \cap B) + \mathbb{P}(B \cap R) = \left(\frac{6}{10} \cdot \frac{4}{9}\right) + \left(\frac{4}{10} \cdot \frac{6}{9}\right) = \frac{24}{90} + \frac{24}{90} = \frac{48}{90} = \mathbf{\frac{8}{15}}
+$$
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Independent Coin Tosses Tree**
+
+A fair coin is tossed three times in a row. Because the tosses are completely independent, the branch probabilities remain constant at every stage:
+
+1. Construct a complete three-step tree diagram showing all $8$ individual outcomes of the sample space $\Omega$.
+2. Calculate the exact probability of obtaining the specific sequence $\text{Heads} \rightarrow \text{Tails} \rightarrow \text{Heads}$.
+3. Use the Law of Total Probability to find the total probability of obtaining **exactly two Heads** across the experiment.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Each branch has probability $\frac{1}{2}$, leading to $8$ equally likely paths of probability $\left(\frac{1}{2}\right)^3 = \frac{1}{8}$: $\{HHH, HHT, HTH, HTT, THH, THT, TTH, TTT\}$.
+2. $\mathbb{P}(H \cap T \cap H) = \frac{1}{2} \cdot \frac{1}{2} \cdot \frac{1}{2} = \mathbf{\dfrac{1}{8}}$.
+3. Three paths contain exactly two Heads ($HHT, \; HTH, \; THH$), so $\mathbb{P}(\text{2 Heads}) = \frac{1}{8} + \frac{1}{8} + \frac{1}{8} = \mathbf{\dfrac{3}{8}}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Drawing Marbles Without Replacement**
+
+An urn contains $5$ green marbles and $3$ purple marbles. Two marbles are drawn one after the other at random without replacement:
+
+1. Calculate the exact probability that both drawn marbles are green.
+2. Calculate the exact probability that both drawn marbles are purple.
+3. Find the total probability that the second marble drawn is green.
+4. Find the total probability that the two marbles are different colours.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbb{P}(G \cap G) = \dfrac{5}{8} \cdot \dfrac{4}{7} = \dfrac{20}{56} = \mathbf{\dfrac{5}{14}}$.
+2. $\mathbb{P}(P \cap P) = \dfrac{3}{8} \cdot \dfrac{2}{7} = \dfrac{6}{56} = \mathbf{\dfrac{3}{28}}$.
+3. $\mathbb{P}(\text{2nd } G) = \mathbb{P}(G \cap G) + \mathbb{P}(P \cap G) = \dfrac{20}{56} + \left(\dfrac{3}{8} \cdot \dfrac{5}{7}\right) = \dfrac{35}{56} = \mathbf{\dfrac{5}{8}}$.
+4. $\mathbb{P}(\text{Different}) = \mathbb{P}(G \cap P) + \mathbb{P}(P \cap G) = \dfrac{15}{56} + \dfrac{15}{56} = \dfrac{30}{56} = \mathbf{\dfrac{15}{28}}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Factory Quality Control Tree**
+
+A factory uses two assembly lines to produce microchips: Line $A$ handles $60\%$ of total production, while Line $B$ processes the remaining $40\%$. Quality control records show that $3\%$ of chips from Line $A$ are defective, while $5\%$ of chips from Line $B$ are defective:
+
+1. Sketch a two-step tree diagram representing this process, treating the choice of assembly line as the first step and the defect status ($D$ vs. $D'$) as the second step.
+2. Apply the Law of Total Probability to calculate the exact total probability that a randomly selected microchip from the warehouse is defective.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. **Stage 1:** $\mathbb{P}(A) = 0.60, \; \mathbb{P}(B) = 0.40$; **Stage 2:** $\mathbb{P}(D \mid A) = 0.03, \; \mathbb{P}(D' \mid A) = 0.97$ and $\mathbb{P}(D \mid B) = 0.05, \; \mathbb{P}(D' \mid B) = 0.95$.
+2. $\mathbb{P}(D) = \mathbb{P}(A \cap D) + \mathbb{P}(B \cap D) = (0.60 \times 0.03) + (0.40 \times 0.05) = 0.018 + 0.020 = \mathbf{0.038}$ ($3.8\%$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Weather-Dependent Flight Delays**
+
+A local airline reports that on any given day, the probability of a heavy storm hitting the airport is $0.20$. If a storm occurs, the probability of a flight delay is $0.75$. If the weather remains clear, the probability of a flight delay drops to $0.10$:
+
+1. State the probability that a flight is delayed given that the day is stormy.
+2. Find the total probability that a flight experiences a delay on a randomly chosen day.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Read directly from the problem statement: $\mathbb{P}(\text{Delay} \mid \text{Storm}) = \mathbf{0.75}$.
+2. Since $\mathbb{P}(\text{Clear}) = 1 - 0.20 = 0.80$, $\mathbb{P}(\text{Delay}) = (0.20 \times 0.75) + (0.80 \times 0.10) = 0.15 + 0.08 = \mathbf{0.23}$ ($23\%$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: [Advanced Challenge] Two-Urn Selection Tree**
+
+An experiment first selects an urn at random and then draws a ball, as modeled by the tree diagram below:
+
+1. Multiply along the relevant branches and apply the Law of Total Probability to find the exact total probability of selecting a white ball ($\mathbb{P}(W)$).
+2. Use the Law of Complements to deduce the total probability of selecting a black ball ($\mathbb{P}(B)$), and verify your answer by summing the remaining two paths.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px; text-align: center;">
+    TWO-URN PROBABILITY TREE DIAGRAM
+  </div>
+  <svg viewBox="-10 -5 290 185" width="100%" style="max-width: 390px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;">
+    <!-- Root to Stage 1 -->
+    <line x1="14" y1="90" x2="105" y2="48" stroke="#06b6d4" stroke-width="1.8"/>
+    <text x="56" y="61" fill="#06b6d4" font-size="9.5" font-weight="bold" text-anchor="middle">2/3</text>
+
+    <line x1="14" y1="90" x2="105" y2="132" stroke="#a855f7" stroke-width="1.8"/>
+    <text x="56" y="125" fill="#a855f7" font-size="9.5" font-weight="bold" text-anchor="middle">1/3</text>
+
+    <!-- Stage 1 Nodes -->
+    <circle cx="14" cy="90" r="3.5" fill="#94a3b8"/>
+    <text x="112" y="51" fill="#06b6d4" font-size="10" font-weight="bold">Urn 1</text>
+    <text x="112" y="135" fill="#a855f7" font-size="10" font-weight="bold">Urn 2</text>
+
+    <!-- Stage 1 to Stage 2 (Urn 1) -->
+    <line x1="146" y1="48" x2="230" y2="24" stroke="#10b981" stroke-width="1.7"/>
+    <text x="186" y="29" fill="#10b981" font-size="9.5" font-weight="bold" text-anchor="middle">3/5</text>
+
+    <line x1="146" y1="48" x2="230" y2="70" stroke="#94a3b8" stroke-width="1.7"/>
+    <text x="186" y="69" fill="#94a3b8" font-size="9.5" font-weight="bold" text-anchor="middle">2/5</text>
+
+    <!-- Stage 1 to Stage 2 (Urn 2) -->
+    <line x1="146" y1="132" x2="230" y2="110" stroke="#10b981" stroke-width="1.7"/>
+    <text x="186" y="114" fill="#10b981" font-size="9.5" font-weight="bold" text-anchor="middle">3/8</text>
+
+    <line x1="146" y1="132" x2="230" y2="156" stroke="#94a3b8" stroke-width="1.7"/>
+    <text x="186" y="155" fill="#94a3b8" font-size="9.5" font-weight="bold" text-anchor="middle">5/8</text>
+
+    <!-- Leaves (Unspoiled) -->
+    <text x="238" y="27" fill="#10b981" font-size="10" font-weight="bold">W</text>
+    <text x="238" y="73" fill="#94a3b8" font-size="10" font-weight="bold">B</text>
+    <text x="238" y="113" fill="#10b981" font-size="10" font-weight="bold">W</text>
+    <text x="238" y="159" fill="#94a3b8" font-size="10" font-weight="bold">B</text>
+  </svg>
+</div>
+```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbb{P}(W) = \mathbb{P}(\text{Urn 1} \cap W) + \mathbb{P}(\text{Urn 2} \cap W) = \left(\dfrac{2}{3} \cdot \dfrac{3}{5}\right) + \left(\dfrac{1}{3} \cdot \dfrac{3}{8}\right) = \dfrac{2}{5} + \dfrac{1}{8} = \mathbf{\dfrac{21}{40}}$ ($0.525$).
+2. By the Law of Complements: $\mathbb{P}(B) = 1 - \dfrac{21}{40} = \mathbf{\dfrac{19}{40}}$. Checking the two $B$ branches confirms: $\left(\dfrac{2}{3} \cdot \dfrac{2}{5}\right) + \left(\dfrac{1}{3} \cdot \dfrac{5}{8}\right) = \dfrac{4}{15} + \dfrac{5}{24} = \dfrac{32 + 25}{120} = \dfrac{57}{120} = \dfrac{19}{40}$.
+</div>
+</details>
+:::

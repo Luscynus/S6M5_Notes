@@ -28,6 +28,7 @@ Geometrically, every vector has both a **length** (called its **magnitude**) and
 **🚨 Common Trap: Always Subtract "End Minus Start"**
 
 When computing the displacement vector $\vec{AB}$ from $A$ to $B$, you **must** subtract the coordinates of the starting point $A$ from the ending point $B$:
+
 $$
 \vec{AB} = B - A = \begin{pmatrix} x_B - x_A \\ y_B - y_A \end{pmatrix}
 $$
@@ -421,7 +422,7 @@ A straight line $\ell$ with parameter $\lambda \in \mathbb{R}$ is shown on the g
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
 1. Starting point $P_0(5, \; -4)$ and direction vector $\vec{v} = \begin{pmatrix} -1 \\ 2 \end{pmatrix}$.
-2. **Cartesian Equation:** $\dfrac{x - 5}{-1} = \dfrac{y + 4}{2}$ *(or $2x + y = 6$)*; points: $\lambda = 0 \to (5, -4)$, $\lambda = 1 \to (4, -2)$, $\lambda = 2 \to (3, 0)$.
+2. **Cartesian Equation:** $\dfrac{x - 5}{-1} = \dfrac{y + 4}{2}$ *(or $y =-2x + 6$)*; points: $\lambda = 0 \to (5, -4)$, $\lambda = 1 \to (4, -2)$, $\lambda = 2 \to (3, 0)$.
 </div>
 </details>
 :::

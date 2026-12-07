@@ -1,0 +1,421 @@
+## 2. Cumulative Probability, Expected Value, and Linear Changes {#sec-stoch-expectation-cdf}
+
+We expand our work on discrete random variables by introducing cumulative probabilities and long-term averages. While the probability mass function $p(x)$ assigns probabilities to individual outcomes separately, summarizing an entire distribution requires tracking running totals up to a cutoff and computing a weighted center. In this section, we define the **Cumulative Distribution Function (CDF)**, calculate the **Expected Value ($\mathbb{E}[X]$)**, and apply the **Linearity of Expectation** to shifted and scaled data.
+
+### Cumulative Probabilities and Long-Term Averages
+
+The Cumulative Distribution Function, denoted by capital $F(x)$, tracks the total running probability up to and including a value $x$:
+
+::: {.block-theorem}
+**The Cumulative Distribution Function (CDF) & Expected Value ($\mathbb{E}[X]$)**
+
+* **Cumulative Distribution Function ($F(x)$):** For a discrete random variable $X$, the function $F: \mathbb{R} \to [0, 1]$ is defined by:
+  $$
+  F(x) = \mathbb{P}(X \leq x) = \sum_{x_i \leq x} \mathbb{P}(X = x_i)
+  $$
+  On a graph, $F(x)$ forms a right-continuous step function starting at $0$ on the far left and climbing to $1$ on the far right.
+* **Expected Value ($\mu = \mathbb{E}[X]$):** The theoretical long-term mean of $X$ is the probability-weighted sum of all possible values:
+  $$
+  \mu = \mathbb{E}[X] = \sum_{\text{all } x_i} x_i \cdot \mathbb{P}(X = x_i)
+  $$
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: Expected Value Is a Long-Term Average, Not a Single Outcome**
+
+The expected value $\mathbb{E}[X]$ represents the theoretical average over infinitely many repetitions—it does **not** need to be a possible outcome of a single trial. For example, rolling a fair six-sided die yields $\mu = 3.5$, even though $3.5$ can never appear on a single roll.
+:::
+
+```{=html}
+<!-- 📈 INTERACTIVE CDF STEP-FUNCTION & EXPECTED VALUE LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    📈 INTERACTIVE LAB: CUMULATIVE STEP FUNCTION F(x) &amp; EXPECTED VALUE μ
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Slide the cutoff <strong style="color: var(--neon-amber);">x</strong> across a discrete variable (<strong style="color: var(--neon-cyan);">p = [0.2, 0.3, 0.3, 0.2]</strong> at <strong style="color: var(--neon-cyan);">x = 1, 2, 3, 4</strong>) to trace the right-continuous step function <strong style="color: var(--neon-green);">F(x) = ℙ(X ≤ x)</strong> and compare it with the mean <strong style="color: #a855f7;">μ = 2.5</strong>.
+  </div>
+
+  <!-- Preset Cutoff Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px;">
+    <button class="u2-s2-btn" data-x="0.5" style="background: #1e293b; color: #94a3b8; border: 1px solid #64748b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">x = 0.5 (F = 0)</button>
+    <button class="u2-s2-btn" data-x="2.0" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">x = 2.0 (Closed Dot)</button>
+    <button class="u2-s2-btn" data-x="2.6" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">x = 2.6 (Flat Step)</button>
+    <button class="u2-s2-btn" data-x="4.2" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">x = 4.2 (F = 1.0)</button>
+  </div>
+
+  <!-- Slider & Readout Badges -->
+  <div style="width: 100%; max-width: 500px; margin: 0 auto 8px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="u2-s2-xout" class="readout-badge" style="color: var(--neon-amber);">Cutoff x = 2.6</span>
+      <span id="u2-s2-fout" class="readout-badge" style="color: var(--neon-green);">F(2.6) = ℙ(X ≤ 2.6) = 0.50</span>
+      <span class="readout-badge" style="color: #a855f7;">Mean μ = 𝔼[X] = 2.50</span>
+    </div>
+    <input id="u2-s2-slider" class="slider-control" type="range" min="0.4" max="4.6" step="0.1" value="2.6" />
+  </div>
+
+  <!-- Interactive CDF Step SVG -->
+  <svg id="u2-s2-svg" viewBox="-25 -12 310 135" width="100%" style="max-width: 430px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="u2-s2-status" style="margin-top: 6px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 2.2em;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("u2-s2-slider");
+  const xOut = document.getElementById("u2-s2-xout");
+  const fOut = document.getElementById("u2-s2-fout");
+  const svg = document.getElementById("u2-s2-svg");
+  const statusEl = document.getElementById("u2-s2-status");
+  const btns = document.querySelectorAll(".u2-s2-btn");
+
+  // Support x = 1, 2, 3, 4 with p = [0.2, 0.3, 0.3, 0.2] -> cum = [0.2, 0.5, 0.8, 1.0]
+  const pts = [
+    { x: 1, p: 0.2, F: 0.2 },
+    { x: 2, p: 0.3, F: 0.5 },
+    { x: 3, p: 0.3, F: 0.8 },
+    { x: 4, p: 0.2, F: 1.0 }
+  ];
+
+  function evalCDF(xv) {
+    let sum = 0;
+    for (const item of pts) {
+      if (item.x <= xv + 1e-9) sum += item.p;
+    }
+    return Math.round(sum * 100) / 100;
+  }
+
+  function renderCDF() {
+    const xv = parseFloat(slider.value);
+    const fv = evalCDF(xv);
+
+    xOut.textContent = `Cutoff x = ${xv.toFixed(1)}`;
+    fOut.textContent = `F(${xv.toFixed(1)}) = ℙ(X ≤ ${xv.toFixed(1)}) = ${fv.toFixed(2)}`;
+
+    const included = pts.filter(d => d.x <= xv + 1e-9).map(d => d.x);
+    statusEl.style.color = "#10b981";
+    statusEl.textContent = included.length === 0
+      ? `✅ No support points ≤ ${xv.toFixed(1)}, so F(${xv.toFixed(1)}) = 0.`
+      : `✅ Includes X ∈ {${included.join(", ")}}: F(${xv.toFixed(1)}) = ${fv.toFixed(2)} (solid dot = included at jump!).`;
+
+    // Map x in [0..5] -> px in [15..265] (50px/unit), y in [0..1] -> py in [95..15] (80px)
+    const mapX = v => 15 + v * 50;
+    const mapY = f => 95 - f * 80;
+
+    let stepsHtml = "";
+    const segs = [
+      { x1: 0.2, x2: 1, f: 0, openRight: true, closedLeft: false },
+      { x1: 1, x2: 2, f: 0.2, openRight: true, closedLeft: true },
+      { x1: 2, x2: 3, f: 0.5, openRight: true, closedLeft: true },
+      { x1: 3, x2: 4, f: 0.8, openRight: true, closedLeft: true },
+      { x1: 4, x2: 4.8, f: 1.0, openRight: false, closedLeft: true }
+    ];
+
+    segs.forEach(s => {
+      const xA = mapX(s.x1), xB = mapX(s.x2), y = mapY(s.f);
+      stepsHtml += `<line x1="${xA}" y1="${y}" x2="${xB}" y2="${y}" stroke="#06b6d4" stroke-width="2.2"/>`;
+      if (s.closedLeft) {
+        stepsHtml += `<circle cx="${xA}" cy="${y}" r="3.4" fill="#06b6d4"/>`;
+      }
+      if (s.openRight) {
+        stepsHtml += `<circle cx="${xB}" cy="${y}" r="3.4" fill="#090d16" stroke="#06b6d4" stroke-width="1.6"/>`;
+      }
+    });
+
+    const curPx = mapX(xv);
+    const curPy = mapY(fv);
+    const muPx = mapX(2.5);
+
+    svg.innerHTML = `
+      <!-- Grid lines -->
+      <line x1="15" y1="${mapY(0.2)}" x2="260" y2="${mapY(0.2)}" stroke="rgba(148, 163, 184, 0.14)" stroke-dasharray="3,3"/>
+      <line x1="15" y1="${mapY(0.5)}" x2="260" y2="${mapY(0.5)}" stroke="rgba(148, 163, 184, 0.14)" stroke-dasharray="3,3"/>
+      <line x1="15" y1="${mapY(0.8)}" x2="260" y2="${mapY(0.8)}" stroke="rgba(148, 163, 184, 0.14)" stroke-dasharray="3,3"/>
+      <line x1="15" y1="${mapY(1.0)}" x2="260" y2="${mapY(1.0)}" stroke="rgba(148, 163, 184, 0.14)" stroke-dasharray="3,3"/>
+
+      <!-- Axes -->
+      <line x1="10" y1="95" x2="270" y2="95" stroke="#64748b" stroke-width="1.3"/>
+      <text x="275" y="98.5" fill="#94a3b8" font-size="9.5" font-weight="bold">x</text>
+      <line x1="15" y1="8" x2="15" y2="100" stroke="#64748b" stroke-width="1.3"/>
+      <text x="15" y="2" fill="#94a3b8" font-size="9.5" font-weight="bold" text-anchor="middle">F(x)</text>
+
+      <!-- Y Ticks -->
+      <text x="9" y="${mapY(0.2) + 3}" fill="#94a3b8" font-size="8" text-anchor="end">0.2</text>
+      <text x="9" y="${mapY(0.5) + 3}" fill="#94a3b8" font-size="8" text-anchor="end">0.5</text>
+      <text x="9" y="${mapY(0.8) + 3}" fill="#94a3b8" font-size="8" text-anchor="end">0.8</text>
+      <text x="9" y="${mapY(1.0) + 3}" fill="#94a3b8" font-size="8" text-anchor="end">1.0</text>
+
+      <!-- X Ticks -->
+      ${[1, 2, 3, 4].map(k => `<text x="${mapX(k)}" y="108" fill="#e2e8f0" font-size="8.5" font-weight="bold" text-anchor="middle">${k}</text>`).join("")}
+
+      <!-- Mean Marker -->
+      <line x1="${muPx}" y1="14" x2="${muPx}" y2="95" stroke="#a855f7" stroke-width="1.3" stroke-dasharray="3,3"/>
+      <text x="${muPx}" y="11" fill="#a855f7" font-size="8" font-weight="bold" text-anchor="middle">μ = 2.5</text>
+
+      <!-- CDF Steps -->
+      ${stepsHtml}
+
+      <!-- Active Cutoff Vertical Guide & Point -->
+      <line x1="${curPx.toFixed(1)}" y1="95" x2="${curPx.toFixed(1)}" y2="${curPy.toFixed(1)}" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="3,2"/>
+      <circle cx="${curPx.toFixed(1)}" cy="${curPy.toFixed(1)}" r="4.5" fill="#10b981" stroke="#090d16" stroke-width="1.4"/>
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      slider.value = btn.getAttribute("data-x");
+      renderCDF();
+    });
+  });
+
+  slider.addEventListener("input", renderCDF);
+  renderCDF();
+})();
+</script>
+```
+
+::: {.block-example}
+**Example 1: Computing Cumulative Steps and Expected Value**
+
+A random variable $X$ has the following probability distribution:
+
+| $x$ | $1$ | $2$ | $3$ | $4$ |
+| :--- | :---: | :---: | :---: | :---: |
+| **$\mathbb{P}(X = x)$** | $0.1$ | $0.4$ | $0.3$ | $0.2$ |
+
+Find the step-by-step values for the cumulative distribution function $F(x)$, and calculate the exact expected value $\mathbb{E}[X]$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Calculate the running cumulative totals for $F(x)$**  
+Sum the probabilities sequentially across the intervals:
+
+* For $x < 1 \implies F(x) = \mathbf{0}$
+* For $1 \leq x < 2 \implies F(x) = \mathbb{P}(X = 1) = \mathbf{0.1}$
+* For $2 \leq x < 3 \implies F(x) = 0.1 + \mathbb{P}(X = 2) = 0.1 + 0.4 = \mathbf{0.5}$
+* For $3 \leq x < 4 \implies F(x) = 0.5 + \mathbb{P}(X = 3) = 0.5 + 0.3 = \mathbf{0.8}$
+* For $x \geq 4 \implies F(x) = 0.8 + \mathbb{P}(X = 4) = 0.8 + 0.2 = \mathbf{1.0}$
+
+**Step 2: Multiply each value by its probability and add them together**  
+$$
+\mathbb{E}[X] = \sum x_i \cdot \mathbb{P}(X = x_i) = (1 \cdot 0.1) + (2 \cdot 0.4) + (3 \cdot 0.3) + (4 \cdot 0.2)
+$$
+$$
+\mathbb{E}[X] = 0.1 + 0.8 + 0.9 + 0.8 = \mathbf{2.6}
+$$
+:::
+:::
+
+### The Linearity Properties of Expected Value
+
+When an entire dataset is scaled by a constant factor $a$ and shifted by adding or subtracting a constant $b$, you do not need to rebuild a new probability table from scratch:
+
+::: {.block-theorem}
+**The Linearity of Expected Value Theorem**
+
+For any random variable $X$ and any real constants $a, b \in \mathbb{R}$:
+$$
+\mathbb{E}[aX + b] = a\mathbb{E}[X] + b
+$$
+:::
+
+::: {.block-example}
+**Example 2: Proving and Applying Linearity of Expectation**
+
+Using the random variable $X$ from Example 1 where $\mathbb{E}[X] = 2.6$, prove the linearity rule step by step for the transformed variable $Y = 3X - 4$ and evaluate $\mathbb{E}[Y]$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Expand $\mathbb{E}[3X - 4]$ using the expected value definition**  
+$$
+\mathbb{E}[3X - 4] = \sum (3x_i - 4) \cdot \mathbb{P}(X = x_i) = \sum 3x_i \cdot \mathbb{P}(X = x_i) - \sum 4 \cdot \mathbb{P}(X = x_i)
+$$
+Factoring out the constants and using the Total Probability Rule ($\sum \mathbb{P}(X = x_i) = 1$) gives:
+$$
+\mathbb{E}[3X - 4] = 3 \left(\sum x_i \cdot \mathbb{P}(X = x_i)\right) - 4(1) = 3\mathbb{E}[X] - 4
+$$
+
+**Step 2: Substitute $\mathbb{E}[X] = 2.6$ to evaluate $\mathbb{E}[Y]$**  
+$$
+\mathbb{E}[3X - 4] = 3(2.6) - 4 = 7.8 - 4 = \mathbf{3.8}
+$$
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: CDF Inequalities, Expected Value & Linear Scaling**
+
+A random variable $X$ has a probability distribution given by the table below:
+
+| $x$ | $-1$ | $0$ | $2$ | $5$ |
+| :--- | :---: | :---: | :---: | :---: |
+| **$\mathbb{P}(X = x)$** | $0.15$ | $0.35$ | $0.40$ | $0.10$ |
+
+1. Calculate the exact expected value $\mathbb{E}[X]$.
+2. Write down the step-by-step inequalities for the cumulative distribution function $F(x)$.
+3. Find the cumulative value $F(2.5)$.
+4. Find the value of $\mathbb{E}[5X + 2]$ using the linearity rule.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbb{E}[X] = (-1)(0.15) + 0(0.35) + 2(0.40) + 5(0.10) = -0.15 + 0 + 0.80 + 0.50 = \mathbf{1.15}$.
+2. $F(x) = 0$ for $x < -1$; $F(x) = 0.15$ for $-1 \leq x < 0$; $F(x) = 0.50$ for $0 \leq x < 2$; $F(x) = 0.90$ for $2 \leq x < 5$; $F(x) = 1.00$ for $x \geq 5$.
+3. Since $2 \leq 2.5 < 5$, $F(2.5) = \mathbf{0.90}$.
+4. $\mathbb{E}[5X + 2] = 5\mathbb{E}[X] + 2 = 5(1.15) + 2 = 5.75 + 2 = \mathbf{7.75}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Charity Raffle Expected Payout & Net Profit**
+
+A charity raffle sells tickets where a player can win cash prizes. Let $X$ be the random variable representing the payout values, with its probability distribution table given by:
+
+| $x$ (in €) | $0$ | $10$ | $50$ |
+| :--- | :---: | :---: | :---: |
+| **$\mathbb{P}(X = x)$** | $0.85$ | $0.12$ | $0.03$ |
+
+1. Calculate the expected prize payout value $\mathbb{E}[X]$ for a single ticket.
+2. If each raffle ticket costs exactly $3\text{ €}$, calculate the net expected financial outcome for a player who buys one ticket, and state whether the game is profitable for the player.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbb{E}[X] = (0 \cdot 0.85) + (10 \cdot 0.12) + (50 \cdot 0.03) = 0 + 1.20 + 1.50 = \mathbf{2.70\text{ €}}$.
+2. Net gain $G = X - 3 \implies \mathbb{E}[G] = \mathbb{E}[X] - 3 = 2.70 - 3.00 = \mathbf{-0.30\text{ €}}$. Because the expected net gain is negative, the game is **not profitable** for the player (on average, the player loses $30\text{ cents}$ per ticket).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Solving for an Unknown Value from Expected Value**
+
+An experiment has a random variable $Y$ containing an unknown number $a \in \mathbb{R}$. The distribution table is shown below:
+
+| $y$ | $2$ | $a$ | $6$ |
+| :--- | :---: | :---: | :---: |
+| **$\mathbb{P}(Y = y)$** | $0.3$ | $0.5$ | $0.2$ |
+
+1. Write down an algebraic expression for $\mathbb{E}[Y]$ in terms of the unknown variable $a$.
+2. Given that the long-term expected average of the experiment is exactly $4.3$, find the exact numerical value of $a$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbb{E}[Y] = (2 \cdot 0.3) + (a \cdot 0.5) + (6 \cdot 0.2) = 0.6 + 0.5a + 1.2 = \mathbf{0.5a + 1.8}$.
+2. $0.5a + 1.8 = 4.3 \implies 0.5a = 2.5 \implies \mathbf{a = 5}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Algebraic Proof of Expected Value Shift**
+
+Write out a complete line-by-line algebraic proof to show that adding a constant $b \in \mathbb{R}$ to a random variable $X$ simply adds $b$ to its expected value:
+$$
+\mathbb{E}[X + b] = \mathbb{E}[X] + b
+$$
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+$$
+\begin{aligned}
+\mathbb{E}[X + b] &= \sum_{\text{all } x_i} (x_i + b) \cdot \mathbb{P}(X = x_i) \\
+&= \sum_{\text{all } x_i} x_i \cdot \mathbb{P}(X = x_i) + b \sum_{\text{all } x_i} \mathbb{P}(X = x_i) \\
+&= \mathbb{E}[X] + b(1) = \mathbf{\mathbb{E}[X] + b}
+\end{aligned}
+$$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: [Advanced Challenge] Recovering a PMF from a CDF Step Graph**
+
+A discrete random variable $X$ has a step-like Cumulative Distribution Function $F(x)$ shown on the graph below:
+
+1. Use the jump heights shown on the graph to determine the individual probabilities and write down the complete probability distribution table for $X$.
+2. Calculate the exact expected value $\mathbb{E}[X]$ of the random variable.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 12px; letter-spacing: 0.4px; text-align: center;">
+    CUMULATIVE DISTRIBUTION FUNCTION F(x) STEP GRAPH
+  </div>
+  <svg viewBox="-25 -12 270 135" width="100%" style="max-width: 380px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;">
+    <!-- Horizontal Grid Lines -->
+    <line x1="15" y1="79" x2="225" y2="79" stroke="rgba(148, 163, 184, 0.16)" stroke-dasharray="3,3"/>
+    <line x1="15" y1="47" x2="225" y2="47" stroke="rgba(148, 163, 184, 0.16)" stroke-dasharray="3,3"/>
+    <line x1="15" y1="15" x2="225" y2="15" stroke="rgba(148, 163, 184, 0.16)" stroke-dasharray="3,3"/>
+
+    <!-- Axes -->
+    <line x1="10" y1="95" x2="232" y2="95" stroke="#64748b" stroke-width="1.3"/>
+    <text x="237" y="98.5" fill="#94a3b8" font-size="9.5" font-weight="bold">x</text>
+    <line x1="15" y1="8" x2="15" y2="100" stroke="#64748b" stroke-width="1.3"/>
+    <text x="15" y="2" fill="#94a3b8" font-size="9.5" font-weight="bold" text-anchor="middle">F(x)</text>
+
+    <!-- Y Ticks (0.2 -> 79, 0.6 -> 47, 1.0 -> 15) -->
+    <text x="9" y="82" fill="#94a3b8" font-size="8.5" text-anchor="end">0.2</text>
+    <text x="9" y="50" fill="#94a3b8" font-size="8.5" text-anchor="end">0.6</text>
+    <text x="9" y="18" fill="#94a3b8" font-size="8.5" text-anchor="end">1.0</text>
+
+    <!-- X Ticks (1 -> 60, 2 -> 120, 3 -> 180) -->
+    <text x="60" y="108" fill="#e2e8f0" font-size="9" font-weight="bold" text-anchor="middle">1</text>
+    <text x="120" y="108" fill="#e2e8f0" font-size="9" font-weight="bold" text-anchor="middle">2</text>
+    <text x="180" y="108" fill="#e2e8f0" font-size="9" font-weight="bold" text-anchor="middle">3</text>
+
+    <!-- Step 1: x < 1, F = 0 -->
+    <line x1="15" y1="95" x2="60" y2="95" stroke="#06b6d4" stroke-width="2.2"/>
+    <circle cx="60" cy="95" r="3.4" fill="#090d16" stroke="#06b6d4" stroke-width="1.6"/>
+
+    <!-- Step 2: 1 <= x < 2, F = 0.2 -->
+    <line x1="60" y1="79" x2="120" y2="79" stroke="#06b6d4" stroke-width="2.2"/>
+    <circle cx="60" cy="79" r="3.4" fill="#06b6d4"/>
+    <circle cx="120" cy="79" r="3.4" fill="#090d16" stroke="#06b6d4" stroke-width="1.6"/>
+
+    <!-- Step 3: 2 <= x < 3, F = 0.6 -->
+    <line x1="120" y1="47" x2="180" y2="47" stroke="#06b6d4" stroke-width="2.2"/>
+    <circle cx="120" cy="47" r="3.4" fill="#06b6d4"/>
+    <circle cx="180" cy="47" r="3.4" fill="#090d16" stroke="#06b6d4" stroke-width="1.6"/>
+
+    <!-- Step 4: x >= 3, F = 1.0 -->
+    <line x1="180" y1="15" x2="225" y2="15" stroke="#06b6d4" stroke-width="2.2"/>
+    <circle cx="180" cy="15" r="3.4" fill="#06b6d4"/>
+  </svg>
+</div>
+```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Subtracting consecutive step heights ($\mathbb{P}(X = x_i) = F(x_i) - F(x_{i-1})$) gives $\mathbb{P}(X = 1) = 0.2 - 0 = 0.2$, $\mathbb{P}(X = 2) = 0.6 - 0.2 = 0.4$, and $\mathbb{P}(X = 3) = 1.0 - 0.6 = 0.4$:
+
+   | $x$ | $1$ | $2$ | $3$ |
+   | :--- | :---: | :---: | :---: |
+   | **$\mathbb{P}(X = x)$** | $0.2$ | $0.4$ | $0.4$ |
+
+2. $\mathbb{E}[X] = (1 \cdot 0.2) + (2 \cdot 0.4) + (3 \cdot 0.4) = 0.2 + 0.8 + 1.2 = \mathbf{2.2}$.
+</div>
+</details>
+:::

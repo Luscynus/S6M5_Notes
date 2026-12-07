@@ -23,7 +23,9 @@ book:
         - 2_Geometry/1_Vectors/ch1_Vectors.qmd
     - part: "Part III: Stochastics"
       chapters:
-        - 3_Stochastics/ch1_StochasticsIntro.qmd
+        - 3_Stochastics/1_Probability/ch1_Probability.qmd
+        - 3_Stochastics/2_Combinatorics/ch2_Combinatorics.qmd
+        - 3_Stochastics/3_RandomVariables/ch3_RandomVariables.qmd
 
 format:
   html:

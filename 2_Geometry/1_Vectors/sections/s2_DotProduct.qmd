@@ -1,0 +1,461 @@
+## 2. The Dot Product and Line Relationships {#sec-geom-dot-product}
+
+We expand our vector toolkit by introducing a multiplication rule called the **dot product** (or **scalar product**). Unlike vector addition or scalar multiplication—which produce a new vector—the dot product combines two vectors to output a **single real number**. That single number gives us an immediate algebraic test to check whether two lines are parallel or meet at a right angle ($90^\circ$).
+
+### Calculating the Dot Product
+
+The dot product of two vectors $\vec{v}$ and $\vec{u}$ multiplies their corresponding coordinates and adds the results together:
+
+::: {.block-theorem}
+**The Dot Product Formula & Self-Product Property**
+
+For any two vectors $\vec{v} = \begin{pmatrix} x_1 \\ y_1 \end{pmatrix}$ and $\vec{u} = \begin{pmatrix} x_2 \\ y_2 \end{pmatrix}$:
+$$
+\vec{v} \cdot \vec{u} = \begin{pmatrix} x_1 \\ y_1 \end{pmatrix} \cdot \begin{pmatrix} x_2 \\ y_2 \end{pmatrix} = x_1 \cdot x_2 + y_1 \cdot y_2
+$$
+
+* **Connection to Magnitude:** Multiplying a vector by itself gives the square of its length:
+  $$
+  \vec{v} \cdot \vec{v} = x^2 + y^2 = \|\vec{v}\|^2 \geq 0
+  $$
+  *(with $\vec{v} \cdot \vec{v} = 0$ if and only if $\vec{v} = \vec{0}$).*
+:::
+
+
+::: {.block-attention}
+**🚨 Common Trap: Always Output a Single Number (Scalar), Never a Vector**
+
+The dot product turns two vectors into **one single number**. Do **not** leave the answer as a coordinate pair like $(x_1x_2, \; y_1y_2)$—always add the two products together into a single scalar value $x_1x_2 + y_1y_2$.
+:::
+
+::: {.block-example}
+**Example 1: Computing a Dot Product**
+
+Calculate the exact dot product $\vec{v} \cdot \vec{u}$ for the two vectors:
+$$
+\vec{v} = \begin{pmatrix} -3 \\ 2 \end{pmatrix} \qquad \text{and} \qquad \vec{u} = \begin{pmatrix} 4 \\ 5 \end{pmatrix}
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Multiply corresponding components**  
+Multiply the horizontal components together and the vertical components together:
+$$
+x_1 \cdot x_2 = (-3) \cdot (4) = -12 \qquad \text{and} \qquad y_1 \cdot y_2 = (2) \cdot (5) = 10
+$$
+
+**Step 2: Add the products into a single scalar**  
+$$
+\vec{v} \cdot \vec{u} = -12 + 10 = \mathbf{-2}
+$$
+:::
+:::
+
+### Parallel and Perpendicular Lines
+
+Determining the relative position of two lines in the plane reduces entirely to comparing their **direction vectors** $\vec{v}_r$ and $\vec{v}_s$:
+
+::: {.block-theorem}
+**Geometric Relationships via Direction Vectors**
+
+* **Parallel Lines ($r \parallel s$):** Two lines run in the same (or exact opposite) direction if and only if one direction vector is a non-zero scalar multiple of the other:
+  $$
+  \vec{v}_r = k \cdot \vec{v}_s \quad (k \in \mathbb{R} \setminus \{0\})
+  $$
+* **Perpendicular Lines ($r \perp s$):** Two lines meet at a right angle ($90^\circ$) if and only if the dot product of their direction vectors is zero:
+  $$
+  \vec{v}_r \perp \vec{v}_s \iff \vec{v}_r \cdot \vec{v}_s = 0
+  $$
+:::
+
+::: {.block-preview}
+**💡 Pro-Tip: The Instant $90^\circ$ "Swap & Flip" Trick**
+
+Need a vector perpendicular to $\vec{v} = \begin{pmatrix} a \\ b \end{pmatrix}$? **Swap the two coordinates and flip one sign**:
+
+$$
+\vec{u} = \begin{pmatrix} -b \\ a \end{pmatrix} \quad \text{or} \quad \begin{pmatrix} b \\ -a \end{pmatrix}
+$$
+Checking the dot product proves it immediately: $a(-b) + b(a) = -ab + ab = 0$!
+:::
+
+```{=html}
+<!-- 📐 INTERACTIVE DOT PRODUCT & ORTHOGONALITY LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    📐 INTERACTIVE LAB: DOT PRODUCT &amp; PERPENDICULARITY TEST
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Fix <strong style="color: var(--neon-cyan);">v⃗ = (2, 1)</strong> and vary <strong style="color: #a855f7;">u⃗ = (x₂, y₂)</strong> to see when <strong style="color: var(--neon-amber);">v⃗ · u⃗ = 0</strong> locks the two vectors into a <strong style="color: var(--neon-green);">90° right angle</strong>.
+  </div>
+
+  <!-- Preset Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px;">
+    <button class="g1-s2-btn" data-x="2" data-y="3" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Acute (v⃗·u⃗ &gt; 0)</button>
+    <button class="g1-s2-btn" data-x="-1" data-y="2" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">90° Swap &amp; Flip (−1, 2)</button>
+    <button class="g1-s2-btn" data-x="1" data-y="-2" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">90° Opposite (1, −2)</button>
+    <button class="g1-s2-btn" data-x="-3" data-y="1" style="background: #1e293b; color: #f59e0b; border: 1px solid #f59e0b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Obtuse (v⃗·u⃗ &lt; 0)</button>
+  </div>
+
+  <!-- Dual Sliders & Readout Badges -->
+  <div style="width: 100%; max-width: 480px; margin: 0 auto 10px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 8px; flex-wrap: wrap;">
+      <span class="readout-badge" style="color: var(--neon-cyan);">v⃗ = (2, 1)</span>
+      <span id="g1-s2-uout" class="readout-badge" style="color: #a855f7;">u⃗ = (−1, 2)</span>
+      <span id="g1-s2-dotout" class="readout-badge" style="color: var(--neon-green);">v⃗ · u⃗ = 0</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+      <div>
+        <div style="display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--text-muted); margin-bottom: 3px;">
+          <span>Component <strong style="color: #a855f7;">x₂</strong></span>
+          <span id="g1-s2-xlbl" style="color: #a855f7; font-weight: 700;">−1</span>
+        </div>
+        <input id="g1-s2-xslider" class="slider-control" type="range" min="-3" max="3" step="1" value="-1" />
+      </div>
+      <div>
+        <div style="display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--text-muted); margin-bottom: 3px;">
+          <span>Component <strong style="color: #a855f7;">y₂</strong></span>
+          <span id="g1-s2-ylbl" style="color: #a855f7; font-weight: 700;">2</span>
+        </div>
+        <input id="g1-s2-yslider" class="slider-control" type="range" min="-3" max="3" step="1" value="2" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Vector Plane SVG -->
+  <svg id="g1-s2-svg" viewBox="-115 -105 230 210" width="100%" style="max-width: 340px; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="g1-s2-status" style="margin-top: 8px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 1.5em;"></div>
+</div>
+
+<script>
+(function() {
+  const xSlider = document.getElementById("g1-s2-xslider");
+  const ySlider = document.getElementById("g1-s2-yslider");
+  const xLbl = document.getElementById("g1-s2-xlbl");
+  const yLbl = document.getElementById("g1-s2-ylbl");
+  const uOut = document.getElementById("g1-s2-uout");
+  const dotOut = document.getElementById("g1-s2-dotout");
+  const svg = document.getElementById("g1-s2-svg");
+  const statusEl = document.getElementById("g1-s2-status");
+  const btns = document.querySelectorAll(".g1-s2-btn");
+
+  const s = 26;
+  const vx = 2, vy = 1;
+
+  function fmt(n) {
+    return n < 0 ? `−${Math.abs(n)}` : `${n}`;
+  }
+
+  function renderDot() {
+    const ux = parseInt(xSlider.value, 10);
+    const uy = parseInt(ySlider.value, 10);
+    const dot = vx * ux + vy * uy;
+
+    xLbl.textContent = fmt(ux);
+    yLbl.textContent = fmt(uy);
+    uOut.textContent = `u⃗ = (${fmt(ux)}, ${fmt(uy)})`;
+    dotOut.textContent = `v⃗ · u⃗ = ${fmt(dot)}`;
+
+    const isZeroVec = ux === 0 && uy === 0;
+    const isPerp = !isZeroVec && dot === 0;
+
+    if (isZeroVec) {
+      dotOut.style.color = "#94a3b8";
+      statusEl.style.color = "#94a3b8";
+      statusEl.textContent = "⚪ Zero vector u⃗ = (0, 0): dot product is 0, but direction is undefined.";
+    } else if (isPerp) {
+      dotOut.style.color = "#10b981";
+      statusEl.style.color = "#10b981";
+      statusEl.textContent = `✅ Perpendicular (90°): 2(${fmt(ux)}) + 1(${fmt(uy)}) = 0!`;
+    } else if (dot > 0) {
+      dotOut.style.color = "#06b6d4";
+      statusEl.style.color = "#06b6d4";
+      statusEl.textContent = `📐 Acute angle (< 90°): v⃗ · u⃗ = 2(${fmt(ux)}) + 1(${fmt(uy)}) = ${fmt(dot)} > 0.`;
+    } else {
+      dotOut.style.color = "#f59e0b";
+      statusEl.style.color = "#f59e0b";
+      statusEl.textContent = `📐 Obtuse angle (> 90°): v⃗ · u⃗ = 2(${fmt(ux)}) + 1(${fmt(uy)}) = ${fmt(dot)} < 0.`;
+    }
+
+    const pvx = vx * s, pvy = -vy * s;
+    const pux = ux * s, puy = -uy * s;
+
+    // Right-angle marker box when perpendicular
+    let perpBox = "";
+    if (isPerp) {
+      const lenV = Math.hypot(pvx, pvy);
+      const lenU = Math.hypot(pux, puy);
+      const sz = 11;
+      const uvx = (pvx / lenV) * sz, uvy = (pvy / lenV) * sz;
+      const uux = (pux / lenU) * sz, uuy = (puy / lenU) * sz;
+      perpBox = `<polyline points="${uvx.toFixed(1)},${uvy.toFixed(1)} ${(uvx + uux).toFixed(1)},${(uvy + uuy).toFixed(1)} ${uux.toFixed(1)},${uuy.toFixed(1)}" fill="none" stroke="#10b981" stroke-width="1.6"/>`;
+    }
+
+    const uAnchor = ux >= 0 ? "start" : "end";
+    const uDx = ux >= 0 ? 7 : -7;
+    const uDy = uy >= 0 ? -6 : 12;
+
+    svg.innerHTML = `
+      <defs>
+        <pattern id="g1-s2-grid" width="26" height="26" patternUnits="userSpaceOnUse" x="-78" y="-78">
+          <path d="M 26 0 L 0 0 0 26" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+        </pattern>
+        <marker id="g1-s2-ac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#06b6d4"/>
+        </marker>
+        <marker id="g1-s2-ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7"/>
+        </marker>
+      </defs>
+
+      <rect x="-78" y="-78" width="156" height="156" fill="url(#g1-s2-grid)" />
+      <line x1="-84" y1="0" x2="86" y2="0" stroke="#64748b" stroke-width="1.2"/>
+      <text x="91" y="4" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+      <line x1="0" y1="-84" x2="0" y2="86" stroke="#64748b" stroke-width="1.2"/>
+      <text x="0" y="-89" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">y</text>
+
+      ${perpBox}
+
+      <!-- Fixed Vector v = (2, 1) -->
+      <line x1="0" y1="0" x2="${pvx}" y2="${pvy}" stroke="#06b6d4" stroke-width="2.5" marker-end="url(#g1-s2-ac)"/>
+      <text x="${pvx + 7}" y="${pvy - 5}" fill="#06b6d4" font-size="9.5" font-weight="bold">v⃗(2, 1)</text>
+
+      <!-- Adjustable Vector u -->
+      ${!isZeroVec ? `
+        <line x1="0" y1="0" x2="${pux}" y2="${puy}" stroke="#a855f7" stroke-width="2.5" marker-end="url(#g1-s2-ap)"/>
+        <text x="${pux + uDx}" y="${puy + uDy}" fill="#a855f7" font-size="9.5" font-weight="bold" text-anchor="${uAnchor}">u⃗(${fmt(ux)}, ${fmt(uy)})</text>
+      ` : `<circle cx="0" cy="0" r="4.5" fill="#a855f7"/>`}
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      xSlider.value = btn.getAttribute("data-x");
+      ySlider.value = btn.getAttribute("data-y");
+      renderDot();
+    });
+  });
+
+  xSlider.addEventListener("input", renderDot);
+  ySlider.addEventListener("input", renderDot);
+  renderDot();
+})();
+</script>
+```
+
+::: {.block-example}
+**Example 2: Proving Two Lines Are Perpendicular**
+
+Prove that the two lines given below cross each other at a right angle ($90^\circ$):
+$$
+r : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 4 \\ -2 \end{pmatrix} + \lambda \begin{pmatrix} -3 \\ 6 \end{pmatrix} \qquad \text{and} \qquad s : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 2 \\ 5 \end{pmatrix} + \kappa \begin{pmatrix} 8 \\ 4 \end{pmatrix}
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Extract the direction vectors of both lines**  
+Read the vectors multiplied by the parameters $\lambda$ and $\kappa$:
+$$
+\vec{v}_r = \begin{pmatrix} -3 \\ 6 \end{pmatrix} \qquad \text{and} \qquad \vec{v}_s = \begin{pmatrix} 8 \\ 4 \end{pmatrix}
+$$
+
+**Step 2: Compute their dot product**  
+$$
+\vec{v}_r \cdot \vec{v}_s = (-3) \cdot (8) + (6) \cdot (4) = -24 + 24 = \mathbf{0}
+$$
+Because $\vec{v}_r \cdot \vec{v}_s = 0$, the two lines are proven to be **perpendicular** ($r \perp s$).
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Computing Dot Products**
+
+Calculate the exact dot product $\vec{v} \cdot \vec{u}$ for each pair of vectors:
+
+::: {.grid-2}
+1. $\vec{v} = \begin{pmatrix} 1 \\ 3 \end{pmatrix} \text{ and } \vec{u} = \begin{pmatrix} -5 \\ -4 \end{pmatrix}$
+2. $\vec{v} = \begin{pmatrix} -2 \\ 7 \end{pmatrix} \text{ and } \vec{u} = \begin{pmatrix} 3 \\ 1 \end{pmatrix}$
+3. $\vec{v} = \begin{pmatrix} 6 \\ -1 \end{pmatrix} \text{ and } \vec{u} = \begin{pmatrix} 2 \\ 12 \end{pmatrix}$
+4. $\vec{v} = \begin{pmatrix} 0 \\ 5 \end{pmatrix} \text{ and } \vec{u} = \begin{pmatrix} -4 \\ 0 \end{pmatrix}$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $1(-5) + 3(-4) = -17$
+2. $(-2)(3) + 7(1) = 1$
+3. $6(2) + (-1)(12) = 0$
+4. $0(-4) + 5(0) = 0$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Testing for Parallel Lines**
+
+Check the direction vectors to determine whether the given pairs of lines are parallel ($\parallel$):
+
+1. $r : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 6 \\ -5 \end{pmatrix} + \lambda \begin{pmatrix} 2 \\ 7 \end{pmatrix} \quad \text{and} \quad s : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 7 \\ 4 \end{pmatrix} + \kappa \begin{pmatrix} -6 \\ -21 \end{pmatrix}$
+2. $r : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 1 \\ 4 \end{pmatrix} + \lambda \begin{pmatrix} 2 \\ 5 \end{pmatrix} \quad \text{and} \quad s : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 7 \\ 1 \end{pmatrix} + \kappa \begin{pmatrix} 6 \\ 12 \end{pmatrix}$
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. **Yes ($r \parallel s$):** $\vec{v}_s = \begin{pmatrix} -6 \\ -21 \end{pmatrix} = -3 \cdot \begin{pmatrix} 2 \\ 7 \end{pmatrix} = -3\vec{v}_r$.
+2. **No ($r \nparallel s$):** $\frac{6}{2} = 3$ while $\frac{12}{5} = 2.4 \neq 3$, so no single scalar $k$ relates the two vectors.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Proving Perpendicularity**
+
+Calculate the dot product $\vec{v}_r \cdot \vec{v}_s$ to determine whether the given lines meet at a right angle ($\perp$):
+
+1. $r : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -10 \\ 22 \end{pmatrix} + \lambda \begin{pmatrix} 5 \\ 12 \end{pmatrix} \quad \text{and} \quad s : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -3.4 \\ 1.6 \end{pmatrix} + \kappa \begin{pmatrix} -6 \\ 3 \end{pmatrix}$
+2. $r : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 4 \\ -2 \end{pmatrix} + \lambda \begin{pmatrix} -3 \\ 6 \end{pmatrix} \quad \text{and} \quad s : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 2 \\ 5 \end{pmatrix} + \kappa \begin{pmatrix} 8 \\ 4 \end{pmatrix}$
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. **No:** $\vec{v}_r \cdot \vec{v}_s = 5(-6) + 12(3) = -30 + 36 = 6 \neq 0$.
+2. **Yes ($r \perp s$):** $\vec{v}_r \cdot \vec{v}_s = (-3)(8) + 6(4) = -24 + 24 = 0$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Constructing Parallel and Perpendicular Lines**
+
+Consider the line given by:
+$$
+r : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -5 \\ 7 \end{pmatrix} + \lambda \begin{pmatrix} 2 \\ 1 \end{pmatrix}
+$$
+
+1. Find the Vector Equation of a new line $\ell_1$ passing through $P(-1, \; 4)$ and parallel ($\parallel$) to $r$.
+2. Find the Vector Equation of a second line $\ell_2$ passing through $P(-1, \; 4)$ and perpendicular ($\perp$) to $r$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\ell_1 : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -1 \\ 4 \end{pmatrix} + \lambda \begin{pmatrix} 2 \\ 1 \end{pmatrix}$
+2. $\ell_2 : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -1 \\ 4 \end{pmatrix} + \kappa \begin{pmatrix} -1 \\ 2 \end{pmatrix}$ *(or any non-zero multiple of $\begin{pmatrix} -1 \\ 2 \end{pmatrix}$)*
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Algebraic Proofs of Vector Properties**
+
+Write out complete algebraic proofs to verify the vector rules below:
+
+1. Prove that if two vectors are perpendicular ($\vec{v} \perp \vec{u}$), then $\vec{v}$ remains perpendicular to any scalar multiple of $\vec{u}$, meaning $\vec{v} \perp (k \cdot \vec{u})$ for all $k \in \mathbb{R}$.
+2. Prove the identity $\vec{v} \cdot \vec{v} = \|\vec{v}\|^2$ for any vector $\vec{v} = \begin{pmatrix} x \\ y \end{pmatrix}$, and explain why $\vec{v} \cdot \vec{v}$ can never be negative.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Let $\vec{v} = \begin{pmatrix} x_1 \\ y_1 \end{pmatrix}$ and $\vec{u} = \begin{pmatrix} x_2 \\ y_2 \end{pmatrix}$ with $\vec{v} \cdot \vec{u} = x_1x_2 + y_1y_2 = 0$. Then:
+   $$\vec{v} \cdot (k\vec{u}) = x_1(kx_2) + y_1(ky_2) = k(x_1x_2 + y_1y_2) = k(0) = 0 \implies \vec{v} \perp (k\vec{u})$$
+2. $\vec{v} \cdot \vec{v} = x \cdot x + y \cdot y = x^2 + y^2 = \left(\sqrt{x^2 + y^2}\right)^2 = \|\vec{v}\|^2$. <br> Since $x^2 \ge 0$ and $y^2 \ge 0$ for all $x, y \in \mathbb{R}$, their sum is always $\ge 0$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 6: [Advanced Challenge] Constructing and Verifying a Perpendicular Line**
+
+A straight line $s$ passes through the point $P(8, \; 2)$ and is perpendicular ($\perp$) to the given line:
+$$
+r : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 1 \\ 4 \end{pmatrix} + \lambda \begin{pmatrix} 2 \\ 5 \end{pmatrix}
+$$
+
+1. Find a perpendicular direction vector $\vec{v}_s$ satisfying $\vec{v}_r \cdot \vec{v}_s = 0$, and write down the complete Vector Equation for line $s$.
+2. Verify your equation by checking the path of line $s$ and its $90^\circ$ intersection with line $r$ on the grid below.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px; text-align: center;">
+    PERPENDICULAR LINE s THROUGH P(8, 2)
+  </div>
+  <svg viewBox="-35 -125 225 165" width="100%" style="max-width: 380px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="g1-s2-ex6-grid" width="18" height="18" patternUnits="userSpaceOnUse">
+        <path d="M 18 0 L 0 0 0 18" fill="none" stroke="rgba(6, 182, 212, 0.16)" stroke-width="0.7"/>
+      </pattern>
+    </defs>
+
+    <!-- Grid: x in [-1..9] (-18..162), y in [-1..6] (-108..18) -->
+    <rect x="-18" y="-108" width="180" height="126" fill="url(#g1-s2-ex6-grid)" />
+
+    <!-- Axes -->
+    <line x1="-22" y1="0" x2="168" y2="0" stroke="#64748b" stroke-width="1.2"/>
+    <text x="174" y="4" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+    <line x1="0" y1="-112" x2="0" y2="22" stroke="#64748b" stroke-width="1.2"/>
+    <text x="0" y="-117" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">y</text>
+
+    <!-- X Ticks (2, 4, 6, 8) -->
+    <text x="36" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">2</text>
+    <text x="72" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">4</text>
+    <text x="108" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">6</text>
+    <text x="144" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">8</text>
+
+    <!-- Y Ticks (2, 4, 6) -->
+    <text x="-6" y="-33" fill="#94a3b8" font-size="8.5" text-anchor="end">2</text>
+    <text x="-6" y="-69" fill="#94a3b8" font-size="8.5" text-anchor="end">4</text>
+    <text x="-6" y="-105" fill="#94a3b8" font-size="8.5" text-anchor="end">6</text>
+
+    <!-- Line r: y = 2.5x + 1.5 from x = -1 (-18, 18) to x = 1.8 (32.4, -108) -->
+    <line x1="-18" y1="18" x2="32.4" y2="-108" stroke="#a855f7" stroke-width="2.1"/>
+    <text x="38" y="-98" fill="#a855f7" font-size="9.5" font-weight="bold">Line r</text>
+
+    <!-- Line s: y = -0.4x + 5.2 from x = -1 (-18, -100.8) to x = 9 (162, -28.8) -->
+    <line x1="-18" y1="-100.8" x2="162" y2="-28.8" stroke="#06b6d4" stroke-width="2.1" stroke-dasharray="5,3"/>
+    <text x="115" y="-58" fill="#06b6d4" font-size="9.5" font-weight="bold">Line s</text>
+
+    <!-- Right-Angle Marker at Intersection (1.28, 4.69) -> (22.96, -84.41) -->
+    <g transform="translate(22.96, -84.41) rotate(-68.2)">
+      <polyline points="0,8 8,8 8,0" fill="none" stroke="#10b981" stroke-width="1.4"/>
+    </g>
+    <circle cx="22.96" cy="-84.41" r="3.6" fill="#10b981"/>
+
+    <!-- Anchor Point P(8, 2) -> (144, -36) -->
+    <circle cx="144" cy="-36" r="4.5" fill="#ef4444" stroke="#090d16" stroke-width="1.4"/>
+    <text x="148" y="-23" fill="#ef4444" font-size="9" font-weight="bold" text-anchor="middle">P(8, 2)</text>
+  </svg>
+</div>
+```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Using the Swap &amp; Flip rule on $\vec{v}_r = \begin{pmatrix} 2 \\ 5 \end{pmatrix}$ gives $\vec{v}_s = \begin{pmatrix} -5 \\ 2 \end{pmatrix}$ *(or $\begin{pmatrix} 5 \\ -2 \end{pmatrix}$)*, giving:
+   $$s : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 8 \\ 2 \end{pmatrix} + \kappa \begin{pmatrix} -5 \\ 2 \end{pmatrix}$$
+2. At $\kappa = 1$, $s$ passes through $(3, 4)$; at $\kappa = 1.6$, it reaches $(0, 5.2)$, matching the dashed cyan line $s$ crossing $r$ at $90^\circ$.
+</div>
+</details>
+:::

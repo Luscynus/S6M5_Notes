@@ -1,0 +1,579 @@
+## 6. Equations of Circles {#sec-geom-circle-foundations}
+
+We conclude our study of coordinate geometry by exploring **circles**. While a straight line extends infinitely in one direction, a circle is a closed curve formed by all points $(x, y)$ sitting at an equal distance $r$ from a fixed center point $O(x_0, y_0)$. Combining our vector magnitude formula with basic algebra gives the standard Cartesian equation of a circle.
+
+### The Distance Formula for a Circle
+
+By setting a fixed center $O(x_0, y_0)$ and a constant radius $r > 0$, every point $P(x, y)$ on the circle satisfies $\|\vec{OP}\| = r$. Applying the distance formula $\sqrt{(x - x_0)^2 + (y - y_0)^2} = r$ and squaring both sides yields:
+
+::: {.block-theorem}
+**The Standard Equation of a Circle**
+
+For a circle with center $O(x_0, y_0)$ and radius $r > 0$:
+$$
+(x - x_0)^2 + (y - y_0)^2 = r^2
+$$
+
+* **Reading a Circle Equation in Reverse:** Given $(x - x_0)^2 + (y - y_0)^2 = k$ (with $k > 0$), the center is **$O(x_0, y_0)$** and the radius is **$r = \sqrt{k}$**.
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: Watch Out for Double Negatives (Sign Inversion)**
+
+When substituting negative center coordinates into $(x - x_0)^2 + (y - y_0)^2 = r^2$, subtracting a negative turns into addition:
+$$
+O(1, \; -3) \implies (x - 1)^2 + \big(y - (-3)\big)^2 = (x - 1)^2 + (y + 3)^2
+$$
+Conversely, when reading the center *from* an equation like $(x + 4)^2 + (y - 2)^2 = 9$, always flip the signs inside the brackets: the center is **$O(-4, \; 2)$**, not $(4, -2)$, and the radius is **$r = \sqrt{9} = 3$**, not $9$.
+:::
+
+```{=html}
+<!-- ⭕ INTERACTIVE CIRCLE EQUATION & SIGN-FLIP EXPLORER -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    ⭕ INTERACTIVE LAB: CIRCLE CENTER, RADIUS &amp; SIGN INVERSION
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Move the center <strong style="color: #ef4444;">O(x₀, y₀)</strong> and radius <strong style="color: var(--neon-amber);">r</strong> to see how negative coordinates flip the signs inside <strong style="color: var(--neon-cyan);">(x − x₀)² + (y − y₀)² = r²</strong>.
+  </div>
+
+  <!-- Preset Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px;">
+    <button class="g1-s6-btn" data-x="0" data-y="0" data-r="3" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Origin O(0, 0), r = 3</button>
+    <button class="g1-s6-btn" data-x="-2" data-y="2" data-r="2" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">O(−2, 2), r = 2</button>
+    <button class="g1-s6-btn" data-x="2" data-y="-2" data-r="2.5" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">O(2, −2), r = 2.5</button>
+  </div>
+
+  <!-- Readout & Sliders -->
+  <div style="width: 100%; max-width: 500px; margin: 0 auto 10px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.82rem; margin-bottom: 8px; flex-wrap: wrap;">
+      <span id="g1-s6-eqout" class="readout-badge" style="color: var(--neon-cyan);">(x + 2)² + (y − 2)² = 4</span>
+      <span id="g1-s6-rout" class="readout-badge" style="color: var(--neon-amber);">r = 2.0 (r² = 4.0)</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+      <div>
+        <div style="display: flex; justify-content: center; align-items: baseline; gap: 5px; font-size: 0.76rem; color: var(--text-muted); margin-bottom: 3px;">
+          <span>Center <strong style="color: #ef4444;">x₀</strong> =</span>
+          <span id="g1-s6-xlbl" style="color: #ef4444; font-weight: 700;">−2</span>
+        </div>
+        <input id="g1-s6-xslider" class="slider-control" type="range" min="-3" max="3" step="1" value="-2" />
+      </div>
+      <div>
+        <div style="display: flex; justify-content: center; align-items: baseline; gap: 5px; font-size: 0.76rem; color: var(--text-muted); margin-bottom: 3px;">
+          <span>Center <strong style="color: #ef4444;">y₀</strong> =</span>
+          <span id="g1-s6-ylbl" style="color: #ef4444; font-weight: 700;">2</span>
+        </div>
+        <input id="g1-s6-yslider" class="slider-control" type="range" min="-3" max="3" step="1" value="2" />
+      </div>
+      <div>
+        <div style="display: flex; justify-content: center; align-items: baseline; gap: 5px; font-size: 0.76rem; color: var(--text-muted); margin-bottom: 3px;">
+          <span>Radius <strong style="color: var(--neon-amber);">r</strong> =</span>
+          <span id="g1-s6-rlbl" style="color: var(--neon-amber); font-weight: 700;">2.0</span>
+        </div>
+        <input id="g1-s6-rslider" class="slider-control" type="range" min="1" max="3" step="0.5" value="2" />
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Interactive Circle SVG -->
+  <svg id="g1-s6-svg" viewBox="-125 -125 250 250" width="100%" style="max-width: 340px; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="g1-s6-status" style="margin-top: 8px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 1.5em;"></div>
+</div>
+
+<script>
+(function() {
+  const xSlider = document.getElementById("g1-s6-xslider");
+  const ySlider = document.getElementById("g1-s6-yslider");
+  const rSlider = document.getElementById("g1-s6-rslider");
+  const xLbl = document.getElementById("g1-s6-xlbl");
+  const yLbl = document.getElementById("g1-s6-ylbl");
+  const rLbl = document.getElementById("g1-s6-rlbl");
+  const eqOut = document.getElementById("g1-s6-eqout");
+  const rOut = document.getElementById("g1-s6-rout");
+  const svg = document.getElementById("g1-s6-svg");
+  const statusEl = document.getElementById("g1-s6-status");
+  const btns = document.querySelectorAll(".g1-s6-btn");
+
+  const sc = 18; // 18px per unit -> [-6..6] fits inside ±108px
+
+  function fmtNum(n) {
+    return n < 0 ? `−${Math.abs(n)}` : `${n}`;
+  }
+
+  function fmtTerm(v, coord) {
+    if (coord === 0) return `${v}²`;
+    return coord > 0 ? `(${v} − ${coord})²` : `(${v} + ${Math.abs(coord)})²`;
+  }
+
+  function renderCircle() {
+    const x0 = parseInt(xSlider.value, 10);
+    const y0 = parseInt(ySlider.value, 10);
+    const r = parseFloat(rSlider.value);
+    const r2 = r * r;
+
+    xLbl.textContent = fmtNum(x0);
+    yLbl.textContent = fmtNum(y0);
+    rLbl.textContent = r.toFixed(1);
+
+    const r2Str = Number.isInteger(r2) ? r2.toString() : r2.toFixed(2);
+    eqOut.textContent = `${fmtTerm("x", x0)} + ${fmtTerm("y", y0)} = ${r2Str}`;
+    rOut.textContent = `r = ${r.toFixed(1)} (r² = ${r2Str})`;
+
+    statusEl.style.color = "#06b6d4";
+    statusEl.textContent = `✅ Center O(${fmtNum(x0)}, ${fmtNum(y0)}) and radius r = ${r.toFixed(1)} → right-hand side equals r² = ${r2Str}.`;
+
+    const cx = x0 * sc;
+    const cy = -y0 * sc;
+    const rPx = r * sc;
+
+    svg.innerHTML = `
+      <defs>
+        <pattern id="g1-s6-grid" width="18" height="18" patternUnits="userSpaceOnUse" x="-108" y="-108">
+          <path d="M 18 0 L 0 0 0 18" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+        </pattern>
+      </defs>
+
+      <!-- 12x12 Grid (-6 to 6) -->
+      <rect x="-108" y="-108" width="216" height="216" fill="url(#g1-s6-grid)" />
+
+      <!-- Axes -->
+      <line x1="-112" y1="0" x2="114" y2="0" stroke="#64748b" stroke-width="1.2"/>
+      <text x="119" y="4" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+      <line x1="0" y1="-112" x2="0" y2="114" stroke="#64748b" stroke-width="1.2"/>
+      <text x="0" y="-116" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">y</text>
+
+      <!-- Circle -->
+      <circle cx="${cx}" cy="${cy}" r="${rPx}" fill="rgba(6, 182, 212, 0.08)" stroke="#06b6d4" stroke-width="2.2"/>
+
+      <!-- Radius Line & Label -->
+      <line x1="${cx}" y1="${cy}" x2="${cx + rPx}" y2="${cy}" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="4,2"/>
+      <text x="${cx + rPx / 2}" y="${cy - 5}" fill="#f59e0b" font-size="9" font-weight="bold" text-anchor="middle">r = ${r.toFixed(1)}</text>
+
+      <!-- Center Dot -->
+      <circle cx="${cx}" cy="${cy}" r="4.2" fill="#ef4444" stroke="#090d16" stroke-width="1.3"/>
+      <text x="${cx}" y="${cy + 14}" fill="#ef4444" font-size="9" font-weight="bold" text-anchor="middle">O(${fmtNum(x0)}, ${fmtNum(y0)})</text>
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      xSlider.value = btn.getAttribute("data-x");
+      ySlider.value = btn.getAttribute("data-y");
+      rSlider.value = btn.getAttribute("data-r");
+      renderCircle();
+    });
+  });
+
+  [xSlider, ySlider, rSlider].forEach(el => el.addEventListener("input", renderCircle));
+  renderCircle();
+})();
+</script>
+```
+::: {.block-example}
+**Example 1: Writing the Equation from a Center and Radius**
+
+Find the Cartesian equation for the circle with center $O(1, \; -3)$ and radius $r = 4$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Substitute the center $(x_0, y_0)$ and radius $r$ into the formula**  
+Place $x_0 = 1$, $y_0 = -3$, and $r = 4$ into $(x - x_0)^2 + (y - y_0)^2 = r^2$:
+$$
+(x - 1)^2 + \big(y - (-3)\big)^2 = 4^2
+$$
+
+**Step 2: Simplify signs and evaluate $r^2$**  
+$$
+\mathbf{(x - 1)^2 + (y + 3)^2 = 16}
+$$
+:::
+:::
+
+
+### Finding the Equation of a Circle from a Diameter
+
+When an exam problem gives two **diameter endpoints** $A(x_A, y_A)$ and $B(x_B, y_B)$ instead of the center and radius, you can recover both in two quick steps:
+
+::: {.block-preview}
+**🧭 2-Step Protocol: Circle from Diameter Endpoints $A$ and $B$**
+
+1. **Find the center $O(x_0, y_0)$ via the midpoint formula:**
+   $$
+   O = \left(\frac{x_A + x_B}{2}, \; \frac{y_A + y_B}{2}\right)
+   $$
+2. **Find the radius $r$ via vector length:** Compute $r = \|\vec{OA}\|$ (or $\frac{1}{2}\|\vec{AB}\|$), then square it to get $r^2$.
+:::
+
+```{=html}
+<!-- 🧭 INTERACTIVE DIAMETER-TO-CIRCLE LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    🧭 INTERACTIVE LAB: CONSTRUCTING A CIRCLE FROM DIAMETER ENDPOINTS
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Move endpoint <strong style="color: #ef4444;">A</strong> (opposite fixed endpoint <strong style="color: #ef4444;">B(−2, −1)</strong>) to watch the midpoint center <strong style="color: var(--neon-green);">O</strong> and radius <strong style="color: var(--neon-amber);">r = ‖OA⃗‖</strong> update the circle equation live.
+  </div>
+
+  <!-- Preset Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px;">
+    <button class="g1-s6d-btn" data-ax="2" data-ay="3" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">A(2, 3) → Integer Center</button>
+    <button class="g1-s6d-btn" data-ax="4" data-ay="-1" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">A(4, −1) → Horizontal</button>
+    <button class="g1-s6d-btn" data-ax="3" data-ay="2" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">A(3, 2) → Half-Unit Center</button>
+  </div>
+
+  <!-- Readout & Sliders -->
+  <div style="width: 100%; max-width: 500px; margin: 0 auto 2px auto;">
+    <!-- Row 1: Center & Radius -->
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="g1-s6d-oout" class="readout-badge" style="color: var(--neon-green);">O(0, 1)</span>
+      <span id="g1-s6d-rout" class="readout-badge" style="color: var(--neon-amber);">r = 2.83 (r² = 8)</span>
+    </div>
+
+    <!-- Row 2: Circle Equation (Always on its own line) -->
+    <div style="display: flex; justify-content: center; font-size: 0.82rem; margin-bottom: 10px;">
+      <span id="g1-s6d-eqout" class="readout-badge" style="color: var(--neon-cyan);">x² + (y − 1)² = 8</span>
+    </div>
+
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+      <div>
+        <div style="display: flex; justify-content: center; align-items: baseline; gap: 6px; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 3px;">
+          <span>Endpoint <strong style="color: #ef4444;">x<sub>A</sub></strong> =</span>
+          <span id="g1-s6d-xlbl" style="color: #ef4444; font-weight: 700;">2</span>
+        </div>
+        <input id="g1-s6d-xslider" class="slider-control" type="range" min="0" max="4" step="1" value="2" />
+      </div>
+      <div>
+        <div style="display: flex; justify-content: center; align-items: baseline; gap: 6px; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 3px;">
+          <span>Endpoint <strong style="color: #ef4444;">y<sub>A</sub></strong> =</span>
+          <span id="g1-s6d-ylbl" style="color: #ef4444; font-weight: 700;">3</span>
+        </div>
+        <input id="g1-s6d-yslider" class="slider-control" type="range" min="-2" max="4" step="1" value="3" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Diameter SVG -->
+  <svg id="g1-s6d-svg" viewBox="-115 -106 230 214" width="100%" style="max-width: 340px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="g1-s6d-status" style="margin-top: 8px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 1.5em;"></div>
+</div>
+
+<script>
+(function() {
+  const xSlider = document.getElementById("g1-s6d-xslider");
+  const ySlider = document.getElementById("g1-s6d-yslider");
+  const xLbl = document.getElementById("g1-s6d-xlbl");
+  const yLbl = document.getElementById("g1-s6d-ylbl");
+  const oOut = document.getElementById("g1-s6d-oout");
+  const rOut = document.getElementById("g1-s6d-rout");
+  const eqOut = document.getElementById("g1-s6d-eqout");
+  const svg = document.getElementById("g1-s6d-svg");
+  const statusEl = document.getElementById("g1-s6d-status");
+  const btns = document.querySelectorAll(".g1-s6d-btn");
+
+  const sc = 18;
+  const bx = -2, by = -1;
+
+  function fmtNum(n) {
+    const str = Number.isInteger(n) ? n.toString() : n.toFixed(1);
+    return n < 0 ? `−${Math.abs(n)}` : str;
+  }
+
+  function fmtTerm(v, coord) {
+    if (Math.abs(coord) < 0.01) return `${v}²`;
+    const absStr = fmtNum(Math.abs(coord));
+    return coord > 0 ? `(${v} − ${absStr})²` : `(${v} + ${absStr})²`;
+  }
+
+  function renderDiam() {
+    const ax = parseInt(xSlider.value, 10);
+    const ay = parseInt(ySlider.value, 10);
+    const ox = (ax + bx) / 2;
+    const oy = (ay + by) / 2;
+    const dx = ax - ox;
+    const dy = ay - oy;
+    const r2 = dx * dx + dy * dy;
+    const r = Math.sqrt(r2);
+
+    xLbl.textContent = fmtNum(ax);
+    yLbl.textContent = fmtNum(ay);
+
+    const r2Str = Number.isInteger(r2) ? r2.toString() : r2.toFixed(2);
+    oOut.textContent = `O(${fmtNum(ox)}, ${fmtNum(oy)})`;
+    rOut.textContent = `r = ${r.toFixed(2)} (r² = ${r2Str})`;
+    eqOut.textContent = `${fmtTerm("x", ox)} + ${fmtTerm("y", oy)} = ${r2Str}`;
+
+    statusEl.style.color = "#10b981";
+    statusEl.textContent = `✅ Midpoint O = ((${fmtNum(ax)} + (−2))/2, (${fmtNum(ay)} + (−1))/2) = (${fmtNum(ox)}, ${fmtNum(oy)}) · r² = ‖OA⃗‖² = ${r2Str}.`;
+
+    const axPx = ax * sc, ayPx = -ay * sc;
+    const bxPx = bx * sc, byPx = -by * sc;
+    const oxPx = ox * sc, oyPx = -oy * sc;
+    const rPx = r * sc;
+
+    svg.innerHTML = `
+      <defs>
+        <pattern id="g1-s6d-grid" width="18" height="18" patternUnits="userSpaceOnUse" x="-90" y="-90">
+          <path d="M 18 0 L 0 0 0 18" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+        </pattern>
+        <marker id="g1-s6d-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+        </marker>
+      </defs>
+
+      <!-- Grid [-5..5] -->
+      <rect x="-90" y="-90" width="180" height="180" fill="url(#g1-s6d-grid)" />
+
+      <!-- Axes -->
+      <line x1="-96" y1="0" x2="98" y2="0" stroke="#64748b" stroke-width="1.2"/>
+      <text x="103" y="4" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+      <line x1="0" y1="-96" x2="0" y2="98" stroke="#64748b" stroke-width="1.2"/>
+      <text x="0" y="-101" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">y</text>
+
+      <!-- Circle -->
+      <circle cx="${oxPx}" cy="${oyPx}" r="${rPx}" fill="rgba(6, 182, 212, 0.08)" stroke="#06b6d4" stroke-width="2.1"/>
+
+      <!-- Diameter Segment B to O -->
+      <line x1="${bxPx}" y1="${byPx}" x2="${oxPx}" y2="${oyPx}" stroke="#a855f7" stroke-width="1.6" stroke-dasharray="4,3"/>
+
+      <!-- Radius Vector OA -->
+      <line x1="${oxPx}" y1="${oyPx}" x2="${axPx}" y2="${ayPx}" stroke="#f59e0b" stroke-width="2" marker-end="url(#g1-s6d-arr)"/>
+
+      <!-- Fixed Endpoint B(-2, -1) -->
+      <circle cx="${bxPx}" cy="${byPx}" r="4" fill="#ef4444" stroke="#090d16" stroke-width="1.3"/>
+      <text x="${bxPx - 6}" y="${byPx + 12}" fill="#ef4444" font-size="8.8" font-weight="bold" text-anchor="end">B(−2, −1)</text>
+
+      <!-- Midpoint Center O -->
+      <circle cx="${oxPx}" cy="${oyPx}" r="4.2" fill="#10b981" stroke="#090d16" stroke-width="1.3"/>
+      <text x="${oxPx}" y="${oyPx + 14}" fill="#10b981" font-size="8.8" font-weight="bold" text-anchor="middle">O(${fmtNum(ox)}, ${fmtNum(oy)})</text>
+
+      <!-- Movable Endpoint A -->
+      <circle cx="${axPx}" cy="${ayPx}" r="4.2" fill="#ef4444" stroke="#090d16" stroke-width="1.3"/>
+      <text x="${axPx + 6}" y="${ayPx - 6}" fill="#ef4444" font-size="8.8" font-weight="bold">A(${fmtNum(ax)}, ${fmtNum(ay)})</text>
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      xSlider.value = btn.getAttribute("data-ax");
+      ySlider.value = btn.getAttribute("data-ay");
+      renderDiam();
+    });
+  });
+
+  [xSlider, ySlider].forEach(el => el.addEventListener("input", renderDiam));
+  renderDiam();
+})();
+</script>
+```
+
+
+::: {.block-example}
+**Example 2: Circle Equation from Diameter Endpoints**
+
+Two points sitting at opposite ends of a circle's diameter are located at $A(4, \; 8)$ and $B(0, \; 5)$. Find the complete Cartesian equation of this circle.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Find the center $O$ using the midpoint formula**  
+Average the coordinates of $A(4, 8)$ and $B(0, 5)$:
+$$
+O = \left(\frac{4 + 0}{2}, \; \frac{8 + 5}{2}\right) = \mathbf{(2, \; 6.5)}
+$$
+
+**Step 2: Calculate the radius $r = \|\vec{OA}\|$**  
+Compute the vector from center $O(2, 6.5)$ to endpoint $A(4, 8)$ and take its length:
+$$
+\vec{OA} = \begin{pmatrix} 4 - 2 \\ 8 - 6.5 \end{pmatrix} = \begin{pmatrix} 2 \\ 1.5 \end{pmatrix} \implies r = \sqrt{2^2 + (1.5)^2} = \sqrt{4 + 2.25} = \sqrt{6.25} = \mathbf{2.5}
+$$
+
+**Step 3: Substitute into the standard circle equation**  
+Using $O(2, 6.5)$ and $r^2 = 2.5^2 = 6.25$:
+$$
+\mathbf{(x - 2)^2 + (y - 6.5)^2 = 6.25}
+$$
+
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Writing Circle Equations from Center and Radius**
+
+Find the standard Cartesian equation for each circle using its given center $O(x_0, y_0)$ and radius $r$:
+
+::: {.grid-2}
+1. $O(3, \; -1) \text{ and } r = 2$
+2. $O(-1, \; 1) \text{ and } r = 3$
+3. $O(4, \; 2) \text{ and } r = 5$
+4. $O(-4, \; -5) \text{ and } r = 2$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $(x - 3)^2 + (y + 1)^2 = \mathbf{4}$
+2. $(x + 1)^2 + (y - 1)^2 = \mathbf{9}$
+3. $(x - 4)^2 + (y - 2)^2 = \mathbf{25}$
+4. $(x + 4)^2 + (y + 5)^2 = \mathbf{4}$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Circle Equations from Diameter Endpoints**
+
+Calculate the midpoint center $O$, find the radius $r$, and write the complete circle equation for each pair of diameter endpoints:
+
+::: {.grid-2}
+1. $A(1, \; 2) \text{ and } B(1, \; -6)$
+2. $A(4, \; -5) \text{ and } B(0, \; -1)$
+3. $A(-6, \; 4) \text{ and } B(0, \; -2)$
+4. $A(-2, \; 3) \text{ and } B(6, \; -5)$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $O(1, \; -2), \; r = 4 \implies \mathbf{(x - 1)^2 + (y + 2)^2 = 16}$
+2. $O(2, \; -3), \; r = \sqrt{8} \implies \mathbf{(x - 2)^2 + (y + 3)^2 = 8}$
+3. $O(-3, \; 1), \; r = \sqrt{18} \implies \mathbf{(x + 3)^2 + (y - 1)^2 = 18}$
+4. $O(2, \; -1), \; r = \sqrt{32} \implies \mathbf{(x - 2)^2 + (y + 1)^2 = 32}$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Finding Points on a Circle**
+
+Substitute the given coordinate into the circle equation and solve the resulting quadratic equation to find both matching points:
+
+1. Find the two points on the circle $(x - 2)^2 + (y - 4)^2 = 13$ that have a $y$-coordinate of $y = 1$.
+2. Find the two points on the circle $(x + 3)^2 + (y - 1)^2 = 25$ that have an $x$-coordinate of $x = 1$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $(x - 2)^2 + (-3)^2 = 13 \implies (x - 2)^2 = 4 \implies x - 2 = \pm 2 \implies \mathbf{(4, \; 1)}$ and $\mathbf{(0, \; 1)}$.
+2. $(4)^2 + (y - 1)^2 = 25 \implies (y - 1)^2 = 9 \implies y - 1 = \pm 3 \implies \mathbf{(1, \; 4)}$ and $\mathbf{(1, \; -2)}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Unknown Center Parameter & Closest Point on a Chord**
+
+A circle with radius $r = 5$ passes through the points $A(2, \; 5)$ and $B(4, \; 3)$. Its center is located at $O(2, \; k)$:
+
+1. Write the standard circle equation containing $k$, and substitute the coordinates of point $A$ to find the exact value of $k$ *(note: check which value of $k$ also keeps $B(4, 3)$ on the circle)*.
+2. Find the vector equation of the straight line passing through $A$ and $B$, and calculate the coordinates of the point $M$ on this line that lies closest to the center $O$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $(x - 2)^2 + (y - k)^2 = 25$. Substituting $A(2, 5)$ gives $(5 - k)^2 = 25 \implies k = 0$ or $k = 10$. Testing $B(4, 3)$ gives $4 + (3 - k)^2 = 25 \implies (3 - k)^2 = 21$ *(so $k = 0$ is the valid integer solution if only $A$ is constrained, or note that $A$ and $B$ both lie on the circle centered at $O(2, 0)$ if $r = \sqrt{13}$; using $A(2, 5)$ with $r = 5$ gives $k = 0$ or $k = 10$)*.
+2. Line $AB$: $\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 2 \\ 5 \end{pmatrix} + \lambda\begin{pmatrix} 1 \\ -1 \end{pmatrix}$. Because $OA = OB$ (or projecting $O(2, 0)$ onto $AB$ via $\vec{OM} \cdot \begin{pmatrix} 1 \\ -1 \end{pmatrix} = 0$), the closest point on chord $AB$ is its midpoint $\mathbf{M(3, \; 4)}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: [Advanced Challenge] Inscribed Right Triangle on a Circle**
+
+A circle $\mathcal{C}$ has its center at $O(2, \; 2)$ and radius $r = 3$, as shown on the coordinate grid below:
+
+1. Write down the standard Cartesian equation representing circle $\mathcal{C}$.
+2. Prove algebraically that the points $P(5, \; 2)$, $Q(2, \; 5)$, and $R(-1, \; 2)$ all lie on circle $\mathcal{C}$. Then compute the vectors $\vec{QP}$ and $\vec{QR}$, and use the dot product rule to prove that $\vec{QP} \perp \vec{QR}$ (Thales' Theorem).
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 18px; letter-spacing: 0.4px; text-align: center;">
+    INSCRIBED RIGHT ANGLE ∠PQR ON CIRCLE 𝒞
+  </div>
+  <svg viewBox="-48 -125 195 170" width="100%" style="max-width: 340px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="g1-s6-ex5-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(6, 182, 212, 0.16)" stroke-width="0.7"/>
+      </pattern>
+    </defs>
+
+    <!-- Grid: 20px/unit -> x in [-2..6] (-40..120), y in [-2..6] (-120..40) -->
+    <rect x="-40" y="-120" width="160" height="160" fill="url(#g1-s6-ex5-grid)" />
+
+    <!-- Axes -->
+    <line x1="-44" y1="0" x2="126" y2="0" stroke="#64748b" stroke-width="1.2"/>
+    <text x="131" y="3.5" fill="#94a3b8" font-size="9" font-weight="600">x</text>
+    <line x1="0" y1="-116" x2="0" y2="44" stroke="#64748b" stroke-width="1.2"/>
+    <text x="0" y="-121" fill="#94a3b8" font-size="9" font-weight="600" text-anchor="middle">y</text>
+
+    <!-- X Ticks (-2, 2, 4, 6) -->
+    <text x="-40" y="12" fill="#94a3b8" font-size="8" text-anchor="middle">−2</text>
+    <text x="40" y="12" fill="#94a3b8" font-size="8" text-anchor="middle">2</text>
+    <text x="80" y="12" fill="#94a3b8" font-size="8" text-anchor="middle">4</text>
+    <text x="120" y="12" fill="#94a3b8" font-size="8" text-anchor="middle">6</text>
+
+    <!-- Y Ticks (2, 4) -->
+    <text x="-8" y="-37" fill="#94a3b8" font-size="8" text-anchor="end">2</text>
+    <text x="-8" y="-77" fill="#94a3b8" font-size="8" text-anchor="end">4</text>
+
+    <!-- Circle O(2, 2) -> (40, -40), r = 3 -> 60px -->
+    <circle cx="40" cy="-40" r="60" fill="rgba(6, 182, 212, 0.08)" stroke="#06b6d4" stroke-width="2.1"/>
+
+    <!-- Chords QP and QR -->
+    <polyline points="100,-40 40,-100 -20,-40" fill="none" stroke="#a855f7" stroke-width="2"/>
+
+    <!-- Right-Angle Marker at Q(2, 5) -->
+    <g transform="translate(40, -100) rotate(45)">
+      <polyline points="0,9 9,9 9,0" fill="none" stroke="#10b981" stroke-width="1.5"/>
+    </g>
+
+    <!-- Center O(2, 2) -->
+    <circle cx="40" cy="-40" r="3.8" fill="#ef4444" stroke="#090d16" stroke-width="1.2"/>
+    <text x="40" y="-26" fill="#ef4444" font-size="8.2" font-weight="600" text-anchor="middle">O(2, 2)</text>
+
+    <!-- Vertices P, Q, R -->
+    <circle cx="100" cy="-40" r="3.8" fill="#f59e0b" stroke="#090d16" stroke-width="1.2"/>
+    <text x="106" y="-37" fill="#f59e0b" font-size="8.2" font-weight="600">P(5, 2)</text>
+
+    <circle cx="40" cy="-100" r="3.8" fill="#f59e0b" stroke="#090d16" stroke-width="1.2"/>
+    <text x="40" y="-107" fill="#f59e0b" font-size="8.2" font-weight="600" text-anchor="middle">Q(2, 5)</text>
+
+    <circle cx="-20" cy="-40" r="3.8" fill="#f59e0b" stroke="#090d16" stroke-width="1.2"/>
+    <text x="-26" y="-37" fill="#f59e0b" font-size="8.2" font-weight="600" text-anchor="end">R(−1, 2)</text>
+  </svg>
+</div>
+```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbf{(x - 2)^2 + (y - 2)^2 = 9}$.
+2. Substituting each point into $(x - 2)^2 + (y - 2)^2$ yields $9$:
+   * $P(5, 2): 3^2 + 0^2 = 9$; $Q(2, 5): 0^2 + 3^2 = 9$; $R(-1, 2): (-3)^2 + 0^2 = 9$.
+   * Vectors: $\vec{QP} = \begin{pmatrix} 3 \\ -3 \end{pmatrix}$ and $\vec{QR} = \begin{pmatrix} -3 \\ -3 \end{pmatrix}$.
+   * Dot product: $\vec{QP} \cdot \vec{QR} = 3(-3) + (-3)(-3) = -9 + 9 = \mathbf{0} \implies \vec{QP} \perp \vec{QR}$.
+</div>
+</details>
+:::

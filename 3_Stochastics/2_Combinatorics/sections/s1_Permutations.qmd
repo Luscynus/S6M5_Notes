@@ -1,0 +1,302 @@
+## 1. Permutations and Arrangements {#sec-stoch-permutations-core}
+
+We launch our combinatorics module by establishing the fundamental rules of counting. In advanced probability, finding the total number of possibilities by listing every option manually becomes impossible. To count large groups of items quickly without listing them, we introduce the **Fundamental Counting Principle**, **factorials**, and **permutations**. This section focuses on ordered arrangements where the specific sequence of items matters, covering both distinct objects and groups with repeated items.
+
+### The Multiplication Principle and Factorials
+
+Every counting formula builds on a step-by-step multiplication rule. If a task breaks down into separate, sequential choices, the total number of unique outcomes is the product of the choices available at each step:
+
+::: {.block-theorem}
+**Fundamental Counting Principle, Factorials & Permutations**
+
+* **Fundamental Counting Principle:** If a process consists of $k$ steps with $n_1, n_2, \dots, n_k$ choices at each step, the total number of outcomes is:
+  $$
+  N = n_1 \cdot n_2 \cdot n_3 \cdot \dots \cdot n_k
+  $$
+* **Factorial Notation ($n!$):** For any natural number $n \in \mathbb{N}$, the number of ways to arrange $n$ distinct objects in a row is:
+  $$
+  n! = n \cdot (n - 1) \cdot (n - 2) \cdot \dots \cdot 3 \cdot 2 \cdot 1 \qquad \Big(\text{with } 0! = 1\Big)
+  $$
+* **Ordered Selections ($_{n}P_{k}$):** The number of ways to arrange $k$ distinct items chosen from $n$ available items without repetition is:
+  $$
+  _{n}P_{k} = \frac{n!}{(n - k)!} = n \cdot (n - 1) \cdot \dots \cdot (n - k + 1)
+  $$
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: Always Check Whether Order Matters**
+
+Before applying a factorial or permutation formula, ask: *"Does swapping two items create a different outcome?"*
+
+* **Order Matters (Permutation):** Passwords, PIN codes, podium rankings (1st, 2nd, 3rd), and seating rows—swapping two items creates a **new** outcome.
+* **Order Does Not Matter (Combination):** Choosing a committee or lottery numbers—swapping two selected items gives the **exact same** group, so using factorials alone will overcount.
+:::
+
+```{=html}
+<!-- 🎰 INTERACTIVE SLOT-FILLING PERMUTATION LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    🎰 INTERACTIVE LAB: SLOT-FILLING &amp; PERMUTATION PIPELINE (ₙPₖ)
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Select a pool size <strong style="color: var(--neon-cyan);">n</strong> and slide the number of ordered slots <strong style="color: var(--neon-amber);">k</strong> (without repetition) to watch how each filled slot reduces the remaining choices by 1.
+  </div>
+
+  <!-- Pool Size n Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px;">
+    <button class="s6-st-btn" data-n="4" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Pool n = 4 items</button>
+    <button class="s6-st-btn" data-n="5" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Pool n = 5 items</button>
+    <button class="s6-st-btn" data-n="6" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Pool n = 6 items</button>
+  </div>
+
+  <!-- Slider & Readout Badges -->
+  <div style="width: 100%; max-width: 500px; margin: 0 auto 8px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="s6-st-parmout" class="readout-badge" style="color: var(--neon-cyan);">Pool n = 5 · Slots k = 3</span>
+      <span id="s6-st-formout" class="readout-badge" style="color: var(--neon-amber);">₅P₃ = 5! / 2! = 60</span>
+    </div>
+    <input id="s6-st-slider" class="slider-control" type="range" min="1" max="5" step="1" value="3" />
+  </div>
+
+  <!-- Interactive Slots SVG -->
+  <svg id="s6-st-svg" viewBox="0 0 350 78" width="100%" style="max-width: 470px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="s6-st-status" style="margin-top: 6px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 2.2em;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("s6-st-slider");
+  const parmOut = document.getElementById("s6-st-parmout");
+  const formOut = document.getElementById("s6-st-formout");
+  const svg = document.getElementById("s6-st-svg");
+  const statusEl = document.getElementById("s6-st-status");
+  const btns = document.querySelectorAll(".s6-st-btn");
+
+  let n = 5;
+  const subDigits = ["₀","₁","₂","₃","₄","₅","₆"];
+
+  function renderPerm() {
+    if (parseInt(slider.value, 10) > n) slider.value = n;
+    slider.max = n;
+    const k = parseInt(slider.value, 10);
+
+    let prod = 1;
+    const factors = [];
+    for (let i = 0; i < k; i++) {
+      prod *= (n - i);
+      factors.push(n - i);
+    }
+
+    parmOut.textContent = `Pool n = ${n} · Slots k = ${k}`;
+    formOut.textContent = `${subDigits[n]}P${subDigits[k]} = ${n}! / ${n - k}! = ${prod}`;
+
+    statusEl.style.color = k === n ? "#10b981" : "#06b6d4";
+    statusEl.textContent = k === n
+      ? `✅ Full arrangement (k = n = ${n}): ${factors.join(" × ")} = ${n}! = ${prod} total orderings.`
+      : `🔢 Multiplying the ${k} slots: ${factors.join(" × ")} = ${prod} ordered arrangements.`;
+
+    const boxW = 44;
+    const gap = 12;
+    const totalW = n * boxW + (n - 1) * gap;
+    const startX = (350 - totalW) / 2;
+
+    let slotsHtml = "";
+    for (let i = 0; i < n; i++) {
+      const x = startX + i * (boxW + gap);
+      const active = i < k;
+      const val = n - i;
+      slotsHtml += `
+        <rect x="${x}" y="12" width="${boxW}" height="38" rx="6"
+          fill="${active ? "rgba(6, 182, 212, 0.16)" : "rgba(15, 23, 42, 0.55)"}"
+          stroke="${active ? "#06b6d4" : "#334155"}"
+          stroke-width="${active ? "1.8" : "1.1"}"
+          stroke-dasharray="${active ? "none" : "3,2"}"/>
+        <text x="${x + boxW / 2}" y="35" fill="${active ? "#e2e8f0" : "#475569"}" font-size="13" font-weight="bold" text-anchor="middle">${active ? val : "—"}</text>
+        <text x="${x + boxW / 2}" y="64" fill="${active ? "#94a3b8" : "#475569"}" font-size="8.5" text-anchor="middle">Slot ${i + 1}</text>
+      `;
+      if (i > 0 && active) {
+        slotsHtml += `<text x="${x - gap / 2}" y="35" fill="#f59e0b" font-size="12" font-weight="bold" text-anchor="middle">×</text>`;
+      }
+    }
+
+    svg.innerHTML = slotsHtml;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      n = parseInt(btn.getAttribute("data-n"), 10);
+      renderPerm();
+    });
+  });
+
+  slider.addEventListener("input", renderPerm);
+  renderPerm();
+})();
+</script>
+```
+
+::: {.block-example}
+**Example 1: Counting Passwords Without Repetition**
+
+A password is created by choosing four letters from the $26$-letter alphabet, with the condition that no letter can be used more than once. Calculate the total number of unique passwords that can be formed.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Multiply choices across the four slots**  
+Because letters cannot repeat, the available pool drops by $1$ at each subsequent position:
+$$
+N = \underbrace{26}_{\text{Letter 1}} \cdot \underbrace{25}_{\text{Letter 2}} \cdot \underbrace{24}_{\text{Letter 3}} \cdot \underbrace{23}_{\text{Letter 4}} = \mathbf{358\,800}
+$$
+
+**Step 2: Verify using permutation notation ($_{26}P_{4}$)**  
+$$
+_{26}P_{4} = \frac{26!}{(26 - 4)!} = \frac{26!}{22!} = 26 \cdot 25 \cdot 24 \cdot 23 = \mathbf{358\,800}
+$$
+:::
+:::
+
+### Arrangements with Repeated Items
+
+When arranging a collection where some items are identical, standard factorials overcount. Swapping two identical items changes their internal labels without creating a new visible sequence. Dividing $n!$ by the factorial of each repeated group size removes those duplicate orderings:
+
+::: {.block-theorem}
+**Formula for Arrangements with Repeated Items**
+
+If a collection of $n$ total objects contains $n_1$ identical items of type $1$, $n_2$ identical items of type $2$, $\dots$, and $n_t$ identical items of type $t$ (with $n_1 + n_2 + \dots + n_t = n$), the number of distinct arrangements is:
+$$
+N = \frac{n!}{n_1! \cdot n_2! \cdot \dots \cdot n_t!}
+$$
+:::
+
+::: {.block-example}
+**Example 2: Distinct Letter Arrangements of CALCULUS**
+
+Find the total number of distinct letter arrangements that can be formed using all the letters of the word **CALCULUS**.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Count the total letters and group repeated letters**  
+* Total number of letters: $n = 8$
+* Letter **C** appears $n_1 = 2$ times
+* Letter **L** appears $n_2 = 2$ times
+* Letter **U** appears $n_3 = 2$ times
+* Remaining single letters (**A**, **S**) appear once each ($1! \cdot 1! = 1$)
+
+**Step 2: Apply the repeated-items permutation formula**  
+$$
+N = \frac{8!}{2! \cdot 2! \cdot 2!} = \frac{40\,320}{2 \cdot 2 \cdot 2} = \frac{40\,320}{8} = \mathbf{5\,040}
+$$
+There are **$5\,040$** unique arrangements of the letters in CALCULUS.
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Fundamental Counting Principle**
+
+Use the fundamental counting principle to calculate the total number of possible outcomes for each step-by-step scenario:
+
+1. A set menu lets you choose one starter from $4$ options, one main dish from $6$ options, and one dessert from $3$ options.
+2. A bicycle lock requires a three-digit code chosen from $0$ to $9$, where digits may repeat freely.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $4 \times 6 \times 3 = \mathbf{72}$ complete meals.
+2. $10 \times 10 \times 10 = 10^3 = \mathbf{1\,000}$ possible codes.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Full Factorial Arrangements ($n!$)**
+
+Calculate each arrangement using factorial multiplication:
+
+1. In how many different seating orders can a group of $6$ students sit in a row of $6$ classroom chairs?
+2. An encyclopedia set consists of $7$ distinct volumes. In how many different ways can they be arranged from left to right on a shelf?
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $6! = 6 \times 5 \times 4 \times 3 \times 2 \times 1 = \mathbf{720}$ seating orders.
+2. $7! = 7 \times 6! = \mathbf{5\,040}$ shelf arrangements.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Ordered Selections Without Repetition ($_{n}P_{k}$)**
+
+Find the total number of unique outcomes when items are selected from a larger group without repetition using the permutation formula $_{n}P_{k} = \frac{n!}{(n-k)!}$:
+
+1. In a running race with $12$ runners, in how many different ways can the gold, silver, and bronze medals be awarded?
+2. A classroom contains $8$ students but only $3$ available chairs standing in a single row. How many different seating arrangements can be made?
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $_{12}P_{3} = \dfrac{12!}{9!} = 12 \times 11 \times 10 = \mathbf{1\,320}$ podium outcomes.
+2. $_{8}P_{3} = \dfrac{8!}{5!} = 8 \times 7 \times 6 = \mathbf{336}$ seating arrangements.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Arrangements of Words with Repeated Letters**
+
+Count the total letters and repeated letters to calculate the number of distinct arrangements that can be formed using all the letters of each word:
+
+::: {.grid-2}
+1. **ALGEBRA**
+2. **SUCCESS**
+3. **COMBINATION**
+4. **PERMUTATION**
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $\dfrac{7!}{2!} = \mathbf{2\,520}$ *(two **A**'s)*
+2. $\dfrac{7!}{3! \cdot 2!} = \mathbf{420}$ *(three **S**'s, two **C**'s)*
+3. $\dfrac{11!}{2! \cdot 2! \cdot 2!} = \mathbf{4\,989\,600}$ *(two **O**'s, two **I**'s, two **N**'s)*
+4. $\dfrac{11!}{2!} = \mathbf{19\,958\,400}$ *(two **T**'s)*
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: [Advanced Challenge] Random Block Arrangements & Probability**
+
+Five objects must be placed in a row: $3$ identical blue blocks and $2$ identical green boxes:
+
+1. Find the total number of objects and repeated counts to calculate how many distinct layout orderings can be formed.
+2. If the $5$ objects are placed in a row completely at random, find the exact probability that the $3$ blue blocks end up occupying the first $3$ left-most positions.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $N = \dfrac{5!}{3! \cdot 2!} = \dfrac{120}{6 \times 2} = \mathbf{10}$ distinct layouts.
+2. Only **$1$** single layout ($B, B, B, G, G$) places all three blue blocks in the first three positions, so $\mathbb{P}(BBBGG) = \mathbf{\dfrac{1}{10}} = \mathbf{0.10}$.
+</div>
+</details>
+:::

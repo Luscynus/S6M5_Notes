@@ -1,0 +1,407 @@
+## 1. Sample Spaces, Set Operations & Complementary Events {#sec-stoch-sample-spaces}
+
+We begin our probability module by introducing the mathematical framework used to track random events. Instead of guessing based on intuition, we use set theory rules to model uncertainty. By defining every possible outcome of an experiment inside a structured universe, we turn calculating probabilities into finding an exact fraction. In this section, we combine and analyze events using intersections, unions, and the law of complements.
+
+### Sample Spaces and Set Notation
+
+Every random experiment takes place inside a clearly defined set containing all possible individual results:
+
+::: {.block-theorem}
+**The Sample Space ($\Omega$) & Equally Likely Probability**
+
+The collection of all possible outcomes of a random experiment is called the **Sample Space**, denoted by $\Omega$.
+
+* **Outcome ($\omega$):** A single result belonging to the sample space ($\omega \in \Omega$).
+* **Event ($E$):** A specific subset of one or more outcomes ($E \subseteq \Omega$).
+* **Equally Likely Outcomes:** When every outcome in a finite sample space has the exact same chance of occurring:
+  $$
+  \mathbb{P}(E) = \frac{|E|}{|\Omega|} \qquad \Big(0 \leq \mathbb{P}(E) \leq 1\Big)
+  $$
+:::
+
+To combine and compare different events inside $\Omega$, we use three core set operations:
+
+::: {.block-definition}
+**Core Set Operations on Events**
+
+1. **The Intersection ($A \cap B$):** Outcomes belonging to **both** $A$ **AND** $B$ simultaneously.
+2. **The Union ($A \cup B$):** Outcomes belonging to $A$ **OR** $B$ (or both).
+3. **The Complement ($E'$ or $E^c$):** Outcomes in $\Omega$ that are **not** in $E$.
+:::
+
+
+::: {.block-attention}
+**🚨 Common Trap: Avoid Double-Counting in Unions ($A \cup B$)**
+
+When counting outcomes in a union $A \cup B$, never simply add $|A| + |B|$ if the two events overlap. Any shared outcome in the intersection $A \cap B$ gets counted twice—once in $A$ and once in $B$. Always subtract the overlap once:
+
+$$
+|A \cup B| = |A| + |B| - |A \cap B| \implies \mathbb{P}(A \cup B) = \mathbb{P}(A) + \mathbb{P}(B) - \mathbb{P}(A \cap B)
+$$
+:::
+
+```{=html}
+<!-- 🎯 INTERACTIVE VENN DIAGRAM & SET OPERATIONS LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    🎯 INTERACTIVE LAB: VENN REGIONS &amp; SET OPERATIONS IN Ω
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Click a set operation below to highlight the matching region inside a sample space of <strong style="color: var(--neon-amber);">|Ω| = 20</strong> outcomes (<strong style="color: var(--neon-cyan);">|A| = 10</strong>, <strong style="color: #a855f7;">|B| = 9</strong>, overlap <strong style="color: var(--neon-green);">|A ∩ B| = 4</strong>).
+  </div>
+
+  <!-- Set Operation Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px;">
+    <button class="s1-st-btn" data-op="inter" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">A ∩ B (Both)</button>
+    <button class="s1-st-btn" data-op="union" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">A ∪ B (Either)</button>
+    <button class="s1-st-btn" data-op="onlyA" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">A ∩ B′ (Only A)</button>
+    <button class="s1-st-btn" data-op="compA" style="background: #1e293b; color: #f59e0b; border: 1px solid #f59e0b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">A′ (Not A)</button>
+    <button class="s1-st-btn" data-op="neither" style="background: #1e293b; color: #ef4444; border: 1px solid #ef4444; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">(A ∪ B)′ (Neither)</button>
+  </div>
+
+  <!-- Live Readout Badges -->
+  <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 8px; flex-wrap: wrap;">
+    <span id="s1-st-opout" class="readout-badge" style="color: var(--neon-green);">Region: A ∩ B</span>
+    <span id="s1-st-cntout" class="readout-badge" style="color: var(--neon-amber);">Count = 4 / 20</span>
+    <span id="s1-st-probout" class="readout-badge" style="color: var(--neon-cyan);">ℙ = 4/20 = 0.20</span>
+  </div>
+
+  <!-- Interactive Venn SVG -->
+  <svg id="s1-st-svg" viewBox="-15 -10 290 175" width="100%" style="max-width: 380px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="s1-st-status" style="margin-top: 8px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 2.3em;"></div>
+</div>
+
+<script>
+(function() {
+  const opOut = document.getElementById("s1-st-opout");
+  const cntOut = document.getElementById("s1-st-cntout");
+  const probOut = document.getElementById("s1-st-probout");
+  const svg = document.getElementById("s1-st-svg");
+  const statusEl = document.getElementById("s1-st-status");
+  const btns = document.querySelectorAll(".s1-st-btn");
+
+  // Regions: onlyA = 6, inter = 4, onlyB = 5, outside = 5 => |Omega| = 20
+  const configs = {
+    inter: {
+      label: "A ∩ B",
+      count: 4,
+      frac: "4/20 = 1/5",
+      color: "#10b981",
+      active: { out: false, a: false, mid: true, b: false },
+      msg: "✅ Intersection (A ∩ B): only the 4 shared outcomes inside both circles (ℙ = 4/20 = 0.20)."
+    },
+    union: {
+      label: "A ∪ B",
+      count: 15,
+      frac: "15/20 = 3/4",
+      color: "#06b6d4",
+      active: { out: false, a: true, mid: true, b: true },
+      msg: "✅ Union (A ∪ B): |A| + |B| − |A ∩ B| = 10 + 9 − 4 = 15 outcomes (subtracting 4 avoids double-counting!)."
+    },
+    onlyA: {
+      label: "A ∩ B′",
+      count: 6,
+      frac: "6/20 = 3/10",
+      color: "#a855f7",
+      active: { out: false, a: true, mid: false, b: false },
+      msg: "✅ Only A (A ∩ B′): |A| − |A ∩ B| = 10 − 4 = 6 outcomes in A that exclude B."
+    },
+    compA: {
+      label: "A′",
+      count: 10,
+      frac: "10/20 = 1/2",
+      color: "#f59e0b",
+      active: { out: true, a: false, mid: false, b: true },
+      msg: "✅ Complement of A (A′): everything outside circle A = 5 (only B) + 5 (neither) = 10 outcomes."
+    },
+    neither: {
+      label: "(A ∪ B)′",
+      count: 5,
+      frac: "5/20 = 1/4",
+      color: "#ef4444",
+      active: { out: true, a: false, mid: false, b: false },
+      msg: "✅ Complement of Union (A ∪ B)′: 20 − 15 = 5 outcomes outside both circles."
+    }
+  };
+
+    function renderVenn(key) {
+    const c = configs[key];
+    opOut.style.color = c.color;
+    opOut.textContent = `Region: ${c.label}`;
+    cntOut.textContent = `Count = ${c.count} / 20`;
+    probOut.style.color = c.color;
+    probOut.textContent = `ℙ = ${c.frac}`;
+    statusEl.style.color = c.color;
+    statusEl.textContent = c.msg;
+
+    const hi = c.color;
+    const dim = "rgba(15, 23, 42, 0.85)";
+    const hiOp = "0.28";
+
+    svg.innerHTML = `
+      <defs>
+        <clipPath id="s1-st-clipA"><circle cx="102" cy="80" r="52"/></clipPath>
+        <mask id="s1-st-onlyAMask">
+          <rect x="0" y="0" width="260" height="160" fill="white"/>
+          <circle cx="158" cy="80" r="52" fill="black"/>
+        </mask>
+        <mask id="s1-st-onlyBMask">
+          <rect x="0" y="0" width="260" height="160" fill="white"/>
+          <circle cx="102" cy="80" r="52" fill="black"/>
+        </mask>
+        <mask id="s1-st-outMask">
+          <rect x="0" y="0" width="260" height="160" fill="white"/>
+          <circle cx="102" cy="80" r="52" fill="black"/>
+          <circle cx="158" cy="80" r="52" fill="black"/>
+        </mask>
+      </defs>
+
+      <!-- Outside Region -->
+      <rect x="10" y="8" width="240" height="144" rx="8" fill="${c.active.out ? hi : dim}" fill-opacity="${c.active.out ? hiOp : "1"}" mask="url(#s1-st-outMask)"/>
+
+      <!-- Only A Region -->
+      <circle cx="102" cy="80" r="52" fill="${c.active.a ? hi : dim}" fill-opacity="${c.active.a ? hiOp : "1"}" mask="url(#s1-st-onlyAMask)"/>
+
+      <!-- Only B Region -->
+      <circle cx="158" cy="80" r="52" fill="${c.active.b ? hi : dim}" fill-opacity="${c.active.b ? hiOp : "1"}" mask="url(#s1-st-onlyBMask)"/>
+
+      <!-- Intersection Region -->
+      <g clip-path="url(#s1-st-clipA)">
+        <circle cx="158" cy="80" r="52" fill="${c.active.mid ? hi : dim}" fill-opacity="${c.active.mid ? hiOp : "1"}"/>
+      </g>
+
+      <!-- Borders -->
+      <rect x="10" y="8" width="240" height="144" rx="8" fill="none" stroke="#64748b" stroke-width="1.4"/>
+      <text x="240" y="24" fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="end">Ω (20)</text>
+
+      <circle cx="102" cy="80" r="52" fill="none" stroke="#06b6d4" stroke-width="2"/>
+      <text x="58" y="34" fill="#06b6d4" font-size="10.5" font-weight="bold">A (10)</text>
+
+      <circle cx="158" cy="80" r="52" fill="none" stroke="#a855f7" stroke-width="2"/>
+      <text x="202" y="34" fill="#a855f7" font-size="10.5" font-weight="bold" text-anchor="end">B (9)</text>
+
+      <!-- Region Counts -->
+      <text x="82" y="84" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">6</text>
+      <text x="130" y="84" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">4</text>
+      <text x="178" y="84" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">5</text>
+      <text x="26" y="140" fill="#94a3b8" font-size="10.5" font-weight="bold">5</text>
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => renderVenn(btn.getAttribute("data-op")));
+  });
+
+  renderVenn("inter");
+})();
+</script>
+```
+
+::: {.block-example}
+**Example 1: Sample Space and Event Probability**
+
+Two fair coins are flipped one after the other. Write down the sample space $\Omega$ as a list, list the outcomes matching the event $E$: *"at least one coin lands on Heads"*, and calculate its exact probability.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: List the entire sample space**  
+Write down every ordered pair using $H$ (Heads) and $T$ (Tails):
+$$
+\mathbf{\Omega = \big\{(H, H), \; (H, T), \; (T, H), \; (T, T)\big\}} \implies |\Omega| = 4
+$$
+
+**Step 2: List the outcomes matching event $E$**  
+Select all pairs containing at least one $H$:
+$$
+\mathbf{E = \big\{(H, H), \; (H, T), \; (T, H)\big\}} \implies |E| = 3
+$$
+
+**Step 3: Calculate the probability fraction**  
+Because the coins are fair, all 4 outcomes are equally likely:
+$$
+\mathbb{P}(E) = \frac{|E|}{|\Omega|} = \mathbf{\frac{3}{4}}
+$$
+:::
+:::
+
+### The Law of Complements
+
+Calculating the probability of phrases like *"at least one element satisfies a condition"* can become tedious if you try to list every successful combination. The fastest shortcut in probability is to evaluate the **Complement** ($E'$) instead:
+
+::: {.block-theorem}
+**The Law of Complements**
+$$
+\mathbb{P}(E) + \mathbb{P}(E') = 1 \iff \mathbb{P}(E) = 1 - \mathbb{P}(E')
+$$
+
+* **Why It Works:** An event and its complement partition the entire sample space ($E \cup E' = \Omega$) with zero overlap ($E \cap E' = \emptyset$), so subtracting the probability of the unwanted outcomes from $1$ always yields $\mathbb{P}(E)$.
+:::
+
+
+::: {.block-example}
+**Example 2: Using the Complement Shortcut**
+
+Three fair six-sided dice are rolled at the same time. Calculate the exact probability that the number $6$ appears at least once across the roll.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Find the total number of outcomes in $\Omega$**  
+Each independent die has $6$ possible outcomes, so by the multiplication rule:
+$$
+|\Omega| = 6 \cdot 6 \cdot 6 = 6^3 = \mathbf{216}
+$$
+
+**Step 2: Define and evaluate the complement event $E'$**  
+Let $E$ be *"at least one $6$ appears"*. Its complement $E'$ is *"no $6$ appears anywhere"*, restricting each die to the $5$ outcomes $\{1, 2, 3, 4, 5\}$:
+$$
+|E'| = 5 \cdot 5 \cdot 5 = 5^3 = \mathbf{125} \implies \mathbb{P}(E') = \frac{125}{216}
+$$
+
+**Step 3: Subtract from $1$ to find $\mathbb{P}(E)$**  
+$$
+\mathbb{P}(E) = 1 - \mathbb{P}(E') = 1 - \frac{125}{216} = \frac{216 - 125}{216} = \mathbf{\frac{91}{216}}
+$$
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Listing Sample Spaces**
+
+Write down the complete sample space $\Omega$ as a list and state the total number of outcomes $|\Omega|$ for each experiment:
+
+1. A standard fair coin is tossed three times in a row.
+2. An urn holds $3$ balls marked red ($R$), green ($G$), and yellow ($Y$). Two balls are drawn, one after the other, with replacement.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\Omega = \{HHH, \; HHT, \; HTH, \; HTT, \; THH, \; THT, \; TTH, \; TTT\} \implies \mathbf{|\Omega| = 8}$.
+2. $\Omega = \{(R, R), \; (R, G), \; (R, Y), \; (G, R), \; (G, G), \; (G, Y), \; (Y, R), \; (Y, G), \; (Y, Y)\} \implies \mathbf{|\Omega| = 9}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Set Operations and the Addition Rule**
+
+A standard fair six-sided die is rolled once. Let $A$ be the event *"rolling an even number"* and $B$ be the event *"rolling a number greater than $4$"*:
+
+1. List the outcomes for $A$, $B$, and the intersection $A \cap B$.
+2. Calculate $\mathbb{P}(A \cup B)$ using the addition rule $\mathbb{P}(A \cup B) = \mathbb{P}(A) + \mathbb{P}(B) - \mathbb{P}(A \cap B)$, and explain why subtracting the intersection is necessary.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $A = \{2, 4, 6\}$, $B = \{5, 6\}$, and $A \cap B = \mathbf{\{6\}}$.
+2. $\mathbb{P}(A \cup B) = \dfrac{3}{6} + \dfrac{2}{6} - \dfrac{1}{6} = \dfrac{4}{6} = \mathbf{\dfrac{2}{3}}$. Subtracting $\mathbb{P}(A \cap B)$ prevents the shared outcome $6$ from being counted twice.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Computing Probabilities via Sample Space Size**
+
+Calculate the exact probability of each event by counting the successful outcomes and the total sample space size:
+
+1. Four fair coins are flipped at the same time. Calculate the exact probability that all four land on the same face.
+2. Two fair six-sided dice are rolled. Find the exact probability that the sum of the numbers showing is exactly $5$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $|\Omega| = 2^4 = 16$, and $E = \{HHHH, \; TTTT\} \implies |E| = 2 \implies \mathbb{P}(E) = \dfrac{2}{16} = \mathbf{\dfrac{1}{8}}$.
+2. $|\Omega| = 6^2 = 36$, and $E = \{(1, 4), \; (2, 3), \; (3, 2), \; (4, 1)\} \implies |E| = 4 \implies \mathbb{P}(E) = \dfrac{4}{36} = \mathbf{\dfrac{1}{9}}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Applying the Law of Complements**
+
+Use the law of complements ($\mathbb{P}(E) = 1 - \mathbb{P}(E')$) to calculate each probability without drawing large tree diagrams:
+
+1. A fair coin is tossed five times in a row. Identify the complement event $E'$, find its probability, and calculate the exact probability of obtaining at least one Head.
+2. A bag contains $6$ red marbles, $4$ blue marbles, and $3$ green marbles. If three marbles are drawn at random at the same time, find the exact probability that at least one red marble is selected.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $E'$: *"all five tosses land on Tails"* ($TTTTT$), with $\mathbb{P}(E') = \left(\dfrac{1}{2}\right)^5 = \dfrac{1}{32} \implies \mathbb{P}(E) = 1 - \dfrac{1}{32} = \mathbf{\dfrac{31}{32}}$.
+2. Out of $13$ marbles total, $7$ are non-red ($4$ blue + $3$ green). Thus $\mathbb{P}(E') = \dfrac{\binom{7}{3}}{\binom{13}{3}} = \dfrac{35}{286} \implies \mathbb{P}(E) = 1 - \dfrac{35}{286} = \mathbf{\dfrac{251}{286}}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Reading Cardinalities and Probabilities from a Venn Diagram**
+
+An experiment takes place within a sample space $\Omega$ containing events $A$ and $B$, with region counts shown on the diagram below:
+
+1. Use the diagram to find the total number of outcomes inside the entire sample space $|\Omega|$, the individual events $|A|$ and $|B|$, and the intersection $|A \cap B|$.
+2. Calculate the exact probabilities $\mathbb{P}(A \cap B)$, $\mathbb{P}(A \cup B)$, and the region outside both circles $\mathbb{P}((A \cup B)')$.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 10px; letter-spacing: 0.4px; text-align: center;">
+    VENN DIAGRAM OF SAMPLE SPACE Ω WITH REGION COUNTS
+  </div>
+  <svg viewBox="-10 -10 280 175" width="100%" style="max-width: 360px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <clipPath id="s1-st-ex5-clipA">
+        <circle cx="102" cy="80" r="52"/>
+      </clipPath>
+    </defs>
+
+    <!-- Outer Sample Space Rectangle -->
+    <rect x="10" y="8" width="240" height="144" rx="8" fill="rgba(15, 23, 42, 0.7)" stroke="#64748b" stroke-width="1.4"/>
+    <text x="240" y="24" fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="end">Ω</text>
+
+    <!-- Subtle Highlight on Intersection -->
+    <g clip-path="url(#s1-st-ex5-clipA)">
+      <circle cx="158" cy="80" r="52" fill="rgba(16, 185, 129, 0.16)"/>
+    </g>
+
+    <!-- Event Circles A and B -->
+    <circle cx="102" cy="80" r="52" fill="rgba(6, 182, 212, 0.07)" stroke="#06b6d4" stroke-width="2"/>
+    <text x="56" y="34" fill="#06b6d4" font-size="11" font-weight="bold">A</text>
+
+    <circle cx="158" cy="80" r="52" fill="rgba(168, 85, 247, 0.07)" stroke="#a855f7" stroke-width="2"/>
+    <text x="204" y="34" fill="#a855f7" font-size="11" font-weight="bold" text-anchor="end">B</text>
+
+    <!-- Region Counts -->
+    <text x="80" y="84" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">15</text>
+    <text x="130" y="84" fill="#10b981" font-size="11" font-weight="bold" text-anchor="middle">8</text>
+    <text x="180" y="84" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">12</text>
+    <text x="26" y="138" fill="#94a3b8" font-size="10.5" font-weight="bold">5</text>
+  </svg>
+</div>
+```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $|\Omega| = 15 + 8 + 12 + 5 = \mathbf{40}$, $|A| = 15 + 8 = \mathbf{23}$, $|B| = 8 + 12 = \mathbf{20}$, and $|A \cap B| = \mathbf{8}$.
+2. $\mathbb{P}(A \cap B) = \dfrac{8}{40} = \mathbf{\dfrac{1}{5}}$, $\mathbb{P}(A \cup B) = \dfrac{15 + 8 + 12}{40} = \dfrac{35}{40} = \mathbf{\dfrac{7}{8}}$, and $\mathbb{P}((A \cup B)') = \dfrac{5}{40} = \mathbf{\dfrac{1}{8}}$.
+</div>
+</details>
+:::

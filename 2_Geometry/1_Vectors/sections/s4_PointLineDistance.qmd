@@ -1,0 +1,350 @@
+## 4. Distance from a Point to a Line {#sec-geom-point-line-distance}
+
+We expand our coordinate geometry skills by finding the shortest distance between a point and a straight line. Because the shortest path from an external point to a line always meets the line at a right angle ($90^\circ$), this geometric distance problem turns directly into a perpendicular dot-product calculation. We will find the exact coordinates of this orthogonal landing point and use it to measure both point-to-line and line-to-line distances.
+
+### Finding the Perpendicular Projection
+
+The shortest path from a point $P(x_0, y_0)$ to a line $\ell$ meets $\ell$ at a $90^\circ$ right angle. This landing point on the line is called the **perpendicular projection** $Q$. Because $Q$ lies on $\ell$, we write its coordinates in terms of the line's parameter $s$ and apply the dot-product perpendicularity condition:
+
+::: {.block-theorem}
+**The Perpendicular Projection Condition**
+
+For an external point $P(x_0, y_0)$ and a line $\ell$ with direction vector $\vec{v}_\ell$, the perpendicular projection point $Q \in \ell$ is uniquely determined by:
+$$
+\vec{PQ} \perp \ell \iff \vec{PQ} \cdot \vec{v}_{\ell} = 0
+$$
+where the shortest distance from $P$ to $\ell$ is the magnitude $\|\vec{PQ}\|$.
+:::
+
+::: {.block-preview}
+**🧭 3-Step Exam Protocol: Point-to-Line Distance**
+
+1. **Parameterize $Q$ and build $\vec{PQ}$:** Write $Q(x(s), y(s))$ from the rows of line $\ell$, then subtract $\vec{PQ} = Q - P$.
+2. **Solve $\vec{PQ} \cdot \vec{v}_\ell = 0$ for $s$:** Enforce the $90^\circ$ condition to find the exact parameter $s$.
+3. **Evaluate $Q$ and $\|\vec{PQ}\|$:** Substitute $s$ back to obtain $Q$ and compute $\|\vec{PQ}\| = \sqrt{(\Delta x)^2 + (\Delta y)^2}$.
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: Check If $P$ Already Lies on the Line**
+
+Before running the 3-step projection protocol, check whether $P$ already lies directly on $\ell$. If substituting $P$'s coordinates into the parametric equations of $\ell$ gives a single consistent value of $s$, then $Q \equiv P$, $\vec{PQ} = \vec{0}$, and the shortest distance is simply **$\|\vec{PQ}\| = 0$**.
+:::
+
+::: {.block-example}
+**Example 1: Finding the Perpendicular Projection and Distance**
+
+Find the coordinates of the perpendicular projection point $Q$ and calculate the shortest distance from the point $P(4, \; -9)$ to the line:
+$$
+\ell : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 1 \\ 2 \end{pmatrix} + s \begin{pmatrix} 3 \\ -1 \end{pmatrix}
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Write $\vec{PQ}$ in terms of parameter $s$**  
+Any point $Q$ on line $\ell$ has coordinates $Q(1 + 3s, \; 2 - s)$. Subtracting $P(4, -9)$ from $Q$ gives:
+$$
+\vec{PQ} = \begin{pmatrix} (1 + 3s) - 4 \\ (2 - s) - (-9) \end{pmatrix} = \mathbf{\begin{pmatrix} 3s - 3 \\ 11 - s \end{pmatrix}}
+$$
+
+**Step 2: Solve for $s$ using $\vec{PQ} \cdot \vec{v}_\ell = 0$**  
+Set the dot product of $\vec{PQ}$ with the line's direction vector $\vec{v}_\ell = \begin{pmatrix} 3 \\ -1 \end{pmatrix}$ equal to zero:
+$$
+(3s - 3) \cdot 3 + (11 - s) \cdot (-1) = 0 \implies 9s - 9 - 11 + s = 0 \implies 10s = 20 \implies \mathbf{s = 2}
+$$
+
+**Step 3: Calculate $Q$ and the shortest distance $\|\vec{PQ}\|$**  
+Substitute $s = 2$ back into $Q$ and $\vec{PQ}$:
+$$
+Q = \begin{pmatrix} 1 + 3(2) \\ 2 - 2 \end{pmatrix} = \mathbf{(7, \; 0)} \qquad \text{and} \qquad \vec{PQ} = \begin{pmatrix} 3(2) - 3 \\ 11 - 2 \end{pmatrix} = \begin{pmatrix} 3 \\ 9 \end{pmatrix}
+$$
+$$
+\|\vec{PQ}\| = \sqrt{3^2 + 9^2} = \sqrt{9 + 81} = \sqrt{90} = \mathbf{3\sqrt{10}}
+$$
+:::
+:::
+
+```{=html}
+<!-- 📐 INTERACTIVE PERPENDICULAR PROJECTION LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    📐 INTERACTIVE LAB: FINDING THE PERPENDICULAR PROJECTION Q
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Slide <strong style="color: var(--neon-amber);">s</strong> to move <strong style="color: var(--neon-cyan);">Q(s) = (0, 1) + s(2, 1)</strong> along line <strong style="color: var(--neon-cyan);">ℓ</strong> and see how the shortest distance from <strong style="color: #ef4444;">P(1, 4)</strong> occurs exactly when <strong style="color: var(--neon-green);">PQ⃗ · v⃗ = 0</strong>.
+  </div>
+
+  <!-- Preset Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px;">
+    <button class="g1-s4-btn" data-s="0" style="background: #1e293b; color: #94a3b8; border: 1px solid #64748b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">s = 0 (Too Left)</button>
+    <button class="g1-s4-btn" data-s="1" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">s = 1 (90° Minimum!)</button>
+    <button class="g1-s4-btn" data-s="2" style="background: #1e293b; color: #f59e0b; border: 1px solid #f59e0b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">s = 2 (Too Right)</button>
+  </div>
+
+  <!-- Slider & Readout Badges -->
+  <div style="width: 100%; max-width: 490px; margin: 0 auto 10px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="g1-s4-sout" class="readout-badge" style="color: var(--neon-amber);">s = 0.0</span>
+      <span id="g1-s4-dotout" class="readout-badge" style="color: #a855f7;">PQ⃗ · v⃗ = −5.0</span>
+      <span id="g1-s4-distout" class="readout-badge" style="color: var(--neon-cyan);">‖PQ⃗‖ = 3.16</span>
+    </div>
+    <input id="g1-s4-slider" class="slider-control" type="range" min="-0.5" max="2.5" step="0.25" value="0" />
+  </div>
+
+  <!-- Interactive Projection SVG -->
+  <svg id="g1-s4-svg" viewBox="-45 -125 220 160" width="100%" style="max-width: 370px; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="g1-s4-status" style="margin-top: 8px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 1.5em;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("g1-s4-slider");
+  const sOut = document.getElementById("g1-s4-sout");
+  const dotOut = document.getElementById("g1-s4-dotout");
+  const distOut = document.getElementById("g1-s4-distout");
+  const svg = document.getElementById("g1-s4-svg");
+  const statusEl = document.getElementById("g1-s4-status");
+  const btns = document.querySelectorAll(".g1-s4-btn");
+
+  const sc = 24;
+  // External point P(1, 4), Line l: (0, 1) + s(2, 1) -> PQ = (2s - 1, s - 3)
+  // PQ . v = 2(2s - 1) + 1(s - 3) = 5s - 5 = 0 => s = 1 -> Q(2, 2), dist = sqrt(5) ≈ 2.24
+  const px = 1, py = 4;
+
+  function renderProj() {
+    const s = parseFloat(slider.value);
+    const qx = 2 * s;
+    const qy = 1 + s;
+    const dx = qx - px;
+    const dy = qy - py;
+    const dot = 2 * dx + 1 * dy;
+    const dist = Math.hypot(dx, dy);
+    const isPerp = Math.abs(dot) < 0.01;
+
+    sOut.textContent = `s = ${s.toFixed(2)}`;
+    dotOut.textContent = `PQ⃗ · v⃗ = ${dot >= 0 ? "" : "−"}${Math.abs(dot).toFixed(1)}`;
+    distOut.textContent = `‖PQ⃗‖ = ${dist.toFixed(2)}`;
+
+    if (isPerp) {
+      dotOut.style.color = "#10b981";
+      distOut.style.color = "#10b981";
+      statusEl.style.color = "#10b981";
+      statusEl.textContent = "✅ Minimum distance reached! PQ⃗ · v⃗ = 0 locks Q(2, 2) at an exact 90° angle (‖PQ⃗‖ = √5 ≈ 2.24).";
+    } else {
+      dotOut.style.color = "#a855f7";
+      distOut.style.color = "#06b6d4";
+      statusEl.style.color = "#f59e0b";
+      statusEl.textContent = `📏 Slanted path (PQ⃗ · v⃗ ≠ 0): distance ${dist.toFixed(2)} > √5 (2.24). Slide toward s = 1!`;
+    }
+
+    const pPx = px * sc, pPy = -py * sc;
+    const qPx = qx * sc, qPy = -qy * sc;
+
+    // Right angle marker when s = 1
+    let rightAngle = "";
+    if (isPerp) {
+      // Unit vectors along line (2,1)/sqrt(5) and toward P (-1,2)/sqrt(5)
+      const u1x = (2 / Math.sqrt(5)) * 10, u1y = -(1 / Math.sqrt(5)) * 10;
+      const u2x = (-1 / Math.sqrt(5)) * 10, u2y = -(2 / Math.sqrt(5)) * 10;
+      rightAngle = `<polyline points="${(qPx + u1x).toFixed(1)},${(qPy + u1y).toFixed(1)} ${(qPx + u1x + u2x).toFixed(1)},${(qPy + u1y + u2y).toFixed(1)} ${(qPx + u2x).toFixed(1)},${(qPy + u2y).toFixed(1)}" fill="none" stroke="#10b981" stroke-width="1.6"/>`;
+    }
+
+    svg.innerHTML = `
+      <defs>
+        <pattern id="g1-s4-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+          <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+        </pattern>
+      </defs>
+
+      <!-- Grid: x in [-1..6] (-24..144), y in [0..4.5] (-108..0) -->
+      <rect x="-24" y="-108" width="168" height="108" fill="url(#g1-s4-grid)" />
+
+      <!-- Axes -->
+      <line x1="-28" y1="0" x2="150" y2="0" stroke="#64748b" stroke-width="1.2"/>
+      <text x="155" y="4" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+      <line x1="0" y1="-112" x2="0" y2="14" stroke="#64748b" stroke-width="1.2"/>
+      <text x="0" y="-116" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">y</text>
+
+      <!-- Line l: y = 0.5x + 1 from x = -1 (-24, -12) to x = 6 (144, -96) -->
+      <line x1="-24" y1="-12" x2="144" y2="-96" stroke="#06b6d4" stroke-width="2.1"/>
+      <text x="148" y="-92" fill="#06b6d4" font-size="9.5" font-weight="bold">Line ℓ</text>
+
+      ${rightAngle}
+
+      <!-- Segment PQ -->
+      <line x1="${pPx}" y1="${pPy}" x2="${qPx.toFixed(1)}" y2="${qPy.toFixed(1)}" stroke="${isPerp ? "#10b981" : "#f59e0b"}" stroke-width="2" stroke-dasharray="4,3"/>
+
+      <!-- Fixed Point P(1, 4) -->
+      <circle cx="${pPx}" cy="${pPy}" r="4.5" fill="#ef4444" stroke="#090d16" stroke-width="1.4"/>
+      <text x="${pPx}" y="${pPy - 8}" fill="#ef4444" font-size="9.5" font-weight="bold" text-anchor="middle">P(1, 4)</text>
+
+      <!-- Moving Point Q(s) -->
+      <circle cx="${qPx.toFixed(1)}" cy="${qPy.toFixed(1)}" r="4.8" fill="${isPerp ? "#10b981" : "#a855f7"}" stroke="#090d16" stroke-width="1.4"/>
+      <text x="${(qPx + 7).toFixed(1)}" y="${(qPy + 13).toFixed(1)}" fill="${isPerp ? "#10b981" : "#a855f7"}" font-size="9.5" font-weight="bold">Q(${qx.toFixed(1)}, ${qy.toFixed(1)})</text>
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      slider.value = btn.getAttribute("data-s");
+      renderProj();
+    });
+  });
+
+  slider.addEventListener("input", renderProj);
+  renderProj();
+})();
+</script>
+```
+
+### Distance Between Parallel Lines
+
+Because two parallel lines maintain a constant separation everywhere along their length, finding the distance between $\ell_1$ and $\ell_2$ requires no new formula: simply **pick any point $P$ on one line** (such as its starting anchor point) and compute its **point-to-line distance** to the other line.
+
+If the chosen point $P \in \ell_2$ turns out to already lie on $\ell_1$, then the two parallel lines overlap completely—they are **coincident**—and the distance between them is **$0$**.
+
+
+::: {.block-example}
+**Example 2: Finding the Distance Between Two Parallel Lines**
+
+Calculate the exact distance between the two parallel lines:
+$$
+\ell_1 : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -2 \\ 5 \end{pmatrix} + s \begin{pmatrix} 3 \\ 1 \end{pmatrix} \qquad \text{and} \qquad \ell_2 : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 6 \\ 11 \end{pmatrix} + \kappa \begin{pmatrix} 6 \\ 2 \end{pmatrix}
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Pick a point $P$ on $\ell_2$ and parameterize $Q$ on $\ell_1$**  
+Choose the anchor point $P(6, \; 11)$ from $\ell_2$, and write a general point on $\ell_1$ as $Q(-2 + 3s, \; 5 + s)$. Subtracting gives:
+$$
+\vec{PQ} = \begin{pmatrix} (-2 + 3s) - 6 \\ (5 + s) - 11 \end{pmatrix} = \mathbf{\begin{pmatrix} 3s - 8 \\ s - 6 \end{pmatrix}}
+$$
+
+**Step 2: Solve $\vec{PQ} \cdot \vec{v}_1 = 0$ for $s$**  
+Using the direction vector $\vec{v}_1 = \begin{pmatrix} 3 \\ 1 \end{pmatrix}$ of line $\ell_1$:
+$$
+(3s - 8) \cdot 3 + (s - 6) \cdot 1 = 0 \implies 9s - 24 + s - 6 = 0 \implies 10s = 30 \implies \mathbf{s = 3}
+$$
+
+**Step 3: Evaluate $\vec{PQ}$ and compute its magnitude**  
+Substituting $s = 3$ yields $Q(7, \; 8)$ and:
+$$
+\vec{PQ} = \begin{pmatrix} 3(3) - 8 \\ 3 - 6 \end{pmatrix} = \begin{pmatrix} 1 \\ -3 \end{pmatrix} \implies \|\vec{PQ}\| = \sqrt{1^2 + (-3)^2} = \mathbf{\sqrt{10}}
+$$
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px; text-align: center;">
+    PERPENDICULAR DISTANCE BETWEEN PARALLEL LINES ℓ₁ AND ℓ₂
+  </div>
+  <svg viewBox="-35 -155 185 185" width="100%" style="max-width: 330px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="g1-s4-ex2-grid" width="11" height="11" patternUnits="userSpaceOnUse">
+        <path d="M 11 0 L 0 0 0 11" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.6"/>
+      </pattern>
+    </defs>
+
+    <!-- Grid: 11px/unit -> x in [-2..10] (-22..110), y in [0..13] (-143..0) -->
+    <rect x="-22" y="-143" width="132" height="143" fill="url(#g1-s4-ex2-grid)" />
+
+    <!-- Axes -->
+    <line x1="-26" y1="0" x2="116" y2="0" stroke="#64748b" stroke-width="1.2"/>
+    <text x="121" y="4" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+    <line x1="0" y1="-147" x2="0" y2="12" stroke="#64748b" stroke-width="1.2"/>
+    <text x="0" y="-151" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">y</text>
+
+    <!-- Line l1: y = 1/3 x + 17/3 from x = -2 (-22, -55) to x = 10 (110, -99) -->
+    <line x1="-22" y1="-55" x2="110" y2="-99" stroke="#06b6d4" stroke-width="2.1"/>
+    <text x="-18" y="-40" fill="#06b6d4" font-size="9.5" font-weight="bold">Line ℓ₁</text>
+
+
+    <!-- Line l2: y = 1/3 x + 9 from x = 0 (0, -99) to x = 10 (110, -135.7) -->
+    <line x1="0" y1="-99" x2="110" y2="-135.7" stroke="#a855f7" stroke-width="2.1"/>
+    <text x="6" y="-118" fill="#a855f7" font-size="9.5" font-weight="bold">Line ℓ₂</text>
+
+    <!-- Perpendicular Segment PQ from P(6, 11) -> (66, -121) to Q(7, 8) -> (77, -88) -->
+    <line x1="66" y1="-121" x2="77" y2="-88" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="4,3"/>
+
+    <!-- Right-Angle Marker at Q(7, 8) -> (77, -88) aligned with slope -1/3 in SVG (-18.435 deg) -->
+    <g transform="translate(77, -88) rotate(-18.435)">
+      <polyline points="-7,0 -7,-7 0,-7" fill="none" stroke="#10b981" stroke-width="1.4"/>
+    </g>
+
+    <!-- Points P and Q -->
+    <circle cx="66" cy="-121" r="4" fill="#ef4444" stroke="#090d16" stroke-width="1.3"/>
+    <text x="60" y="-128" fill="#ef4444" font-size="9" font-weight="bold" text-anchor="end">P(6, 11)</text>
+
+    <circle cx="77" cy="-88" r="4" fill="#10b981" stroke="#090d16" stroke-width="1.3"/>
+    <text x="83" y="-81" fill="#10b981" font-size="9" font-weight="bold">Q(7, 8)</text>
+  </svg>
+</div>
+```
+
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Shortest Distance from a Point to a Line**
+
+Write down the vector $\vec{PQ}$ pointing from $P$ to $\ell$ using parameter $s$, apply $\vec{PQ} \cdot \vec{v} = 0$ to solve for $s$, and calculate the exact minimum distance:
+
+1. $P(8, \; -13)$ to $\ell: \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 3 \\ -4 \end{pmatrix} + s \begin{pmatrix} 7 \\ -2 \end{pmatrix}$
+2. $P(-3, \; -1)$ to $\ell: \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 2 \\ 3 \end{pmatrix} + s \begin{pmatrix} 1 \\ -1 \end{pmatrix}$
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\vec{PQ} = \begin{pmatrix} 7s - 5 \\ -2s + 9 \end{pmatrix} \implies 53s - 53 = 0 \implies s = 1 \implies \vec{PQ} = \begin{pmatrix} 2 \\ 7 \end{pmatrix} \implies \|\vec{PQ}\| = \sqrt{53}$
+2. $\vec{PQ} = \begin{pmatrix} s + 5 \\ -s + 4 \end{pmatrix} \implies 2s + 1 = 0 \implies s = -\dfrac{1}{2} \implies \vec{PQ} = \begin{pmatrix} 4.5 \\ 4.5 \end{pmatrix} \implies \|\vec{PQ}\| = \dfrac{9\sqrt{2}}{2}$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Finding Perpendicular Projection Coordinates**
+
+Find the exact coordinates of the perpendicular projection point $Q$ from point $P$ onto the given line $\ell$:
+
+::: {.grid-2}
+1. $P(3, \; 2)$ onto $\ell: \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 2 \\ 3 \end{pmatrix} + t \begin{pmatrix} 1 \\ 2 \end{pmatrix}$
+2. $P(-1, \; 1)$ onto $\ell: \begin{cases} x = t \\ y = 1 - t \end{cases}$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $t = -\dfrac{1}{5} \implies Q\!\left(\dfrac{9}{5}, \; \dfrac{13}{5}\right)$
+2. $t = -\dfrac{1}{2} \implies Q\!\left(-\dfrac{1}{2}, \; \dfrac{3}{2}\right)$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Distance Between Parallel Lines**
+
+Verify that the two lines are parallel ($\parallel$), select a starting point on one line, and calculate its shortest distance to the other line:
+
+1. $\ell_1: \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -5 \\ 2 \end{pmatrix} + s \begin{pmatrix} 3 \\ 5 \end{pmatrix} \quad \text{and} \quad \ell_2: \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 12 \\ -15 \end{pmatrix} + t \begin{pmatrix} -6 \\ -10 \end{pmatrix}$
+2. $\ell_1: \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 6 \\ 5 \end{pmatrix} + s \begin{pmatrix} 9 \\ -21 \end{pmatrix} \quad \text{and} \quad \ell_2: \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -12 \\ 47 \end{pmatrix} + t \begin{pmatrix} -3 \\ 7 \end{pmatrix}$
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\vec{v}_2 = -2\vec{v}_1 \implies \ell_1 \parallel \ell_2$. Projecting $P(12, -15)$ onto $\ell_1$ gives $s = -1 \implies \vec{PQ} = \begin{pmatrix} -20 \\ 12 \end{pmatrix} \implies \|\vec{PQ}\| = \sqrt{544} = 4\sqrt{34}$.
+2. $\vec{v}_1 = -3\vec{v}_2 \implies \ell_1 \parallel \ell_2$. Note that $P(-12, 47)$ lies directly on $\ell_1$ ($s = -2$), so the lines are **coincident** and their distance is $0$.
+</div>
+</details>
+:::

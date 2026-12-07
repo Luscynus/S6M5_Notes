@@ -1,0 +1,386 @@
+## 5. Velocity Vectors and Speed {#sec-geom-velocity-vectors}
+
+We connect vector geometry directly to kinematics by modeling objects moving at constant velocity along straight paths. By replacing the abstract line parameter $\lambda$ with elapsed time $t \geq 0$, a vector line equation tracks the exact position of a moving object at any second, while its direction vector represents its **velocity vector**.
+
+### The Position Equation with Time
+
+For an object starting at initial position $\vec{r}_0 = \begin{pmatrix} x_0 \\ y_0 \end{pmatrix}$ at $t = 0$ and moving with constant velocity $\vec{v} = \begin{pmatrix} v_x \\ v_y \end{pmatrix}$, its position at time $t$ is given by:
+
+::: {.block-theorem}
+**Straight-Line Motion & Speed Formulas**
+
+* **Position Equation ($t \geq 0$):**
+  $$
+  \begin{pmatrix} x(t) \\ y(t) \end{pmatrix} = \begin{pmatrix} x_0 \\ y_0 \end{pmatrix} + t \begin{pmatrix} v_x \\ v_y \end{pmatrix}
+  $$
+* **Speed (Magnitude of Velocity):**
+  $$
+  \text{Speed} = \|\vec{v}\| = \sqrt{v_x^2 + v_y^2}
+  $$
+* **Rescaling Speed in the Same Direction:** To set a new speed $s_{\text{new}} > 0$ without changing direction, normalize $\vec{v}$ to a unit vector and multiply by $s_{\text{new}}$:
+  $$
+  \vec{v}_{\text{new}} = \frac{s_{\text{new}}}{\|\vec{v}\|} \cdot \vec{v}
+  $$
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: Velocity (Vector) vs. Speed (Scalar)**
+
+* **Velocity ($\vec{v}$)** is a **vector** with both direction and magnitude—written as a column $\begin{pmatrix} v_x \\ v_y \end{pmatrix}$.
+* **Speed ($\|\vec{v}\|$)** is a single non-negative **number** (scalar) measuring how fast the object moves per unit of time. Two objects moving in opposite directions ($\vec{v}$ and $-\vec{v}$) have different velocities but the **exact same speed**.
+:::
+
+```{=html}
+<!-- 🚀 INTERACTIVE KINEMATICS & SPEED RESCALING LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    🚀 INTERACTIVE LAB: VELOCITY VECTORS &amp; SPEED RESCALING
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Slide elapsed time <strong style="color: var(--neon-amber);">t</strong> from <strong style="color: var(--neon-cyan);">r⃗₀ = (1, 1)</strong> and switch between <strong style="color: var(--neon-cyan);">v⃗ = (3, 4)</strong> (5 m/s) and <strong style="color: #a855f7;">v⃗_new = (6, 8)</strong> (10 m/s) to see how rescaling speed stretches each 1-second stride.
+  </div>
+
+  <!-- Speed Mode & Time Preset Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px;">
+    <button class="g1-s5-mode" data-mult="1" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Speed = 5 m/s: v⃗ = (3, 4)</button>
+    <button class="g1-s5-mode" data-mult="2" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Speed = 10 m/s: v⃗_new = (6, 8)</button>
+    <button class="g1-s5-time" data-t="0" style="background: #1e293b; color: #94a3b8; border: 1px solid #64748b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">t = 0s (Start)</button>
+    <button class="g1-s5-time" data-t="1.5" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">t = 1.5s</button>
+  </div>
+
+  <!-- Slider & Readout Badges -->
+  <div style="width: 100%; max-width: 490px; margin: 0 auto 10px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="g1-s5-tout" class="readout-badge" style="color: var(--neon-amber);">Time t = 1.0 s</span>
+      <span id="g1-s5-spdout" class="readout-badge" style="color: var(--neon-cyan);">Speed ‖v⃗‖ = 5 m/s</span>
+      <span id="g1-s5-posout" class="readout-badge" style="color: var(--neon-green);">Pos = (4.0, 5.0)</span>
+    </div>
+    <input id="g1-s5-slider" class="slider-control" type="range" min="0" max="2.0" step="0.25" value="1.0" />
+  </div>
+
+  <!-- Interactive Kinematics SVG -->
+  <svg id="g1-s5-svg" viewBox="-30 -205 215 230" width="100%" style="max-width: 370px; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="g1-s5-status" style="margin-top: 8px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 1.5em;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("g1-s5-slider");
+  const tOut = document.getElementById("g1-s5-tout");
+  const spdOut = document.getElementById("g1-s5-spdout");
+  const posOut = document.getElementById("g1-s5-posout");
+  const svg = document.getElementById("g1-s5-svg");
+  const statusEl = document.getElementById("g1-s5-status");
+  const modeBtns = document.querySelectorAll(".g1-s5-mode");
+  const timeBtns = document.querySelectorAll(".g1-s5-time");
+
+  let mult = 1;
+  const sc = 10; // 10px per meter -> x in [0..15] (0..150), y in [0..19] (-190..0)
+
+  function renderMotion() {
+    const t = parseFloat(slider.value);
+    const vx = 3 * mult;
+    const vy = 4 * mult;
+    const speed = 5 * mult;
+    const px = 1 + vx * t;
+    const py = 1 + vy * t;
+    const dist = speed * t;
+
+    const accent = mult === 1 ? "#06b6d4" : "#a855f7";
+    tOut.textContent = `Time t = ${t.toFixed(2)} s`;
+    spdOut.style.color = accent;
+    spdOut.textContent = `v⃗ = (${vx}, ${vy}) · ‖v⃗‖ = ${speed} m/s`;
+    posOut.textContent = `Pos = (${px.toFixed(1)}, ${py.toFixed(1)})`;
+
+    statusEl.style.color = accent;
+    statusEl.textContent = t === 0
+      ? "🏁 At t = 0 s, the object is at its initial position r⃗₀ = (1, 1) regardless of speed."
+      : `🚀 After ${t.toFixed(2)} s at ${speed} m/s, distance traveled = ‖v⃗‖·t = ${dist.toFixed(2)} m along the exact same ray.`;
+
+    const x0Px = 1 * sc, y0Px = -1 * sc;
+    const curXPx = px * sc, curYPx = -py * sc;
+    const vTipXPx = (1 + vx) * sc, vTipYPx = -(1 + vy) * sc;
+
+    let secDots = "";
+    for (let sec = 1; sec <= 2; sec++) {
+      const sx = (1 + vx * sec) * sc;
+      const sy = -(1 + vy * sec) * sc;
+      if (sx <= 150 && sy >= -190) {
+        secDots += `<circle cx="${sx}" cy="${sy}" r="2.6" fill="#64748b"/>`;
+      }
+    }
+
+    svg.innerHTML = `
+      <defs>
+        <pattern id="g1-s5-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+          <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+        </pattern>
+        <marker id="g1-s5-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+        </marker>
+      </defs>
+
+      <!-- Grid: 0..15m x 0..19m -->
+      <rect x="0" y="-190" width="150" height="190" fill="url(#g1-s5-grid)" />
+
+      <!-- Axes -->
+      <line x1="-8" y1="0" x2="156" y2="0" stroke="#64748b" stroke-width="1.2"/>
+      <text x="162" y="4" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+      <line x1="0" y1="-194" x2="0" y2="10" stroke="#64748b" stroke-width="1.2"/>
+      <text x="0" y="-198" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">y</text>
+
+      <!-- Axis Ticks (5, 10, 15) -->
+      <text x="50" y="12" fill="#64748b" font-size="8.5" text-anchor="middle">5</text>
+      <text x="100" y="12" fill="#64748b" font-size="8.5" text-anchor="middle">10</text>
+      <text x="150" y="12" fill="#64748b" font-size="8.5" text-anchor="middle">15</text>
+      <text x="-7" y="-47" fill="#64748b" font-size="8.5" text-anchor="end">5</text>
+      <text x="-7" y="-97" fill="#64748b" font-size="8.5" text-anchor="end">10</text>
+      <text x="-7" y="-147" fill="#64748b" font-size="8.5" text-anchor="end">15</text>
+
+      <!-- Ray Path up to t=2 at 10m/s -> (13, 17) -->
+      <line x1="10" y1="-10" x2="130" y2="-170" stroke="rgba(148, 163, 184, 0.35)" stroke-width="1.6" stroke-dasharray="4,3"/>
+      ${secDots}
+
+      <!-- Active Traveled Segment -->
+      <line x1="${x0Px}" y1="${y0Px}" x2="${curXPx.toFixed(1)}" y2="${curYPx.toFixed(1)}" stroke="${accent}" stroke-width="2.6"/>
+
+      <!-- 1-Second Velocity Stride Vector v -->
+      <line x1="${x0Px}" y1="${y0Px}" x2="${vTipXPx}" y2="${vTipYPx}" stroke="#f59e0b" stroke-width="2" marker-end="url(#g1-s5-arr)"/>
+      <text x="${vTipXPx + 6}" y="${vTipYPx + 4}" fill="#f59e0b" font-size="8.8" font-weight="bold">v⃗(${vx},${vy})</text>
+
+      <!-- Start Point (1, 1) -->
+      <circle cx="${x0Px}" cy="${y0Px}" r="4" fill="#10b981" stroke="#090d16" stroke-width="1.2"/>
+      <text x="16" y="-6" fill="#10b981" font-size="8.8" font-weight="bold">r⃗₀(1, 1)</text>
+
+      <!-- Current Position Dot -->
+      <circle cx="${curXPx.toFixed(1)}" cy="${curYPx.toFixed(1)}" r="4.8" fill="#ef4444" stroke="#090d16" stroke-width="1.4"/>
+      <text x="${(curXPx - 7).toFixed(1)}" y="${(curYPx - 6).toFixed(1)}" fill="#ef4444" font-size="9" font-weight="bold" text-anchor="end">(${px.toFixed(1)}, ${py.toFixed(1)})</text>
+    `;
+  }
+
+  modeBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      mult = parseInt(btn.getAttribute("data-mult"), 10);
+      renderMotion();
+    });
+  });
+
+  timeBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      slider.value = btn.getAttribute("data-t");
+      renderMotion();
+    });
+  });
+
+  slider.addEventListener("input", renderMotion);
+  renderMotion();
+})();
+</script>
+```
+
+
+::: {.block-example}
+**Example 1: Modeling Particle Motion**
+
+An object starts at coordinates $(7, \; 0)$ at time $t = 0\text{ s}$ and moves with a constant velocity vector $\vec{v} = \begin{pmatrix} 5 \\ -12 \end{pmatrix}\text{ m/s}$.
+
+1. Write down the vector equation representing its position at time $t$.
+2. Calculate the exact speed of the object.
+3. Find the exact time when the object reaches a $y$-coordinate of $-60\text{ m}$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Part (a): Write the position equation**  
+Substitute $\vec{r}_0 = \begin{pmatrix} 7 \\ 0 \end{pmatrix}$ and $\vec{v} = \begin{pmatrix} 5 \\ -12 \end{pmatrix}$ into the motion formula:
+$$
+\mathbf{\begin{pmatrix} x(t) \\ y(t) \end{pmatrix} = \begin{pmatrix} 7 \\ 0 \end{pmatrix} + t \begin{pmatrix} 5 \\ -12 \end{pmatrix}}
+$$
+
+**Part (b): Calculate the speed**  
+Compute the magnitude of the velocity vector $\vec{v}$:
+$$
+\text{Speed} = \|\vec{v}\| = \sqrt{5^2 + (-12)^2} = \sqrt{25 + 144} = \sqrt{169} = \mathbf{13\text{ m/s}}
+$$
+
+**Part (c): Solve for the time when $y(t) = -60$**  
+Read the second row ($y$-component) of the motion equation and set it equal to $-60$:
+$$
+y(t) = 0 - 12t = -60 \implies t = \frac{-60}{-12} = \mathbf{5\text{ seconds}}
+$$
+
+:::
+:::
+
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Initial Position, Velocity, and Speed**
+
+A moving object travels across a coordinate grid following the equations $x(t) = 1 + 2t$ and $y(t) = 2 - 5t$ for $t \geq 0$ (in centimetres and seconds):
+
+1. Find the initial coordinates of the object at $t = 0$.
+2. Write down the complete Vector Equation representing the motion of the object.
+3. State the velocity vector $\vec{v}$ and calculate the exact speed of the object in $\text{cm/s}$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. At $t = 0$: **$(1, \; 2)$**.
+2. $\begin{pmatrix} x(t) \\ y(t) \end{pmatrix} = \begin{pmatrix} 1 \\ 2 \end{pmatrix} + t\begin{pmatrix} 2 \\ -5 \end{pmatrix}$.
+3. $\vec{v} = \begin{pmatrix} 2 \\ -5 \end{pmatrix}$, and $\text{Speed} = \|\vec{v}\| = \sqrt{2^2 + (-5)^2} = \mathbf{\sqrt{29}\text{ cm/s}}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Comparing Two Moving Paths**
+
+The paths of two birds are given for time $t \geq 0$ (in metres and seconds) by:
+$$
+\text{Bird 1:} \quad \frac{x - 3}{2} = \frac{y - 5}{4} = t \qquad \text{and} \qquad \text{Bird 2:} \quad \begin{cases} x = 5 - 4t \\ y = 6 + 8t \end{cases}
+$$
+
+1. Find the starting coordinates for each bird at $t = 0$.
+2. Extract the constant velocity vector for each bird.
+3. Calculate the exact speed of both birds and determine which bird is flying faster.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. **Bird 1:** $(3, \; 5)$; **Bird 2:** $(5, \; 6)$.
+2. $\vec{v}_1 = \begin{pmatrix} 2 \\ 4 \end{pmatrix}$ and $\vec{v}_2 = \begin{pmatrix} -4 \\ 8 \end{pmatrix}$.
+3. $\|\vec{v}_1\| = \sqrt{20} = \mathbf{2\sqrt{5}\text{ m/s}}$ and $\|\vec{v}_2\| = \sqrt{80} = \mathbf{4\sqrt{5}\text{ m/s}}$, so **Bird 2** flies twice as fast.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Positions Over Time & Speed Rescaling**
+
+An object moves according to the straight-line motion equation:
+$$
+\ell : \begin{pmatrix} x(t) \\ y(t) \end{pmatrix} = \begin{pmatrix} 1 \\ 9 \end{pmatrix} + t \begin{pmatrix} 3 \\ -4 \end{pmatrix}
+$$
+
+1. State the starting position vector $\vec{r}_0$ and compute the object's coordinates at $t = 1$, $t = 2$, and $t = 3\text{ seconds}$.
+2. Calculate the exact speed of the object in $\text{m/s}$.
+3. Find the new velocity vector $\vec{v}_{\text{new}}$ if the object speeds up to $30\text{ m/s}$ while keeping its exact original direction.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\vec{r}_0 = \begin{pmatrix} 1 \\ 9 \end{pmatrix}$; $t = 1 \to (4, \; 5)$, $t = 2 \to (7, \; 1)$, $t = 3 \to (10, \; -3)$.
+2. $\text{Speed} = \|\vec{v}\| = \sqrt{3^2 + (-4)^2} = \mathbf{5\text{ m/s}}$.
+3. $\vec{v}_{\text{new}} = \dfrac{30}{5}\begin{pmatrix} 3 \\ -4 \end{pmatrix} = 6\begin{pmatrix} 3 \\ -4 \end{pmatrix} = \mathbf{\begin{pmatrix} 18 \\ -24 \end{pmatrix}}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Proof of the Scalar Magnitude Rule**
+
+Prove the vector magnitude identity: if $\|\vec{v}\| = L$, then $\|k \cdot \vec{v}\| = |k| \cdot L$ for any real scalar $k \in \mathbb{R}$. Explain why the absolute value bars around $k$ are essential.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+Let $\vec{v} = \begin{pmatrix} x \\ y \end{pmatrix}$ with $\sqrt{x^2 + y^2} = L$. Scaling by $k$ gives $k\vec{v} = \begin{pmatrix} kx \\ ky \end{pmatrix}$, so:
+$$\|k\vec{v}\| = \sqrt{(kx)^2 + (ky)^2} = \sqrt{k^2(x^2 + y^2)} = \sqrt{k^2}\sqrt{x^2 + y^2} = |k| \cdot L$$
+Because length (magnitude) can never be negative—even when $k < 0$ reverses the vector's direction—we must use $\sqrt{k^2} = |k| \ge 0$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: [Advanced Challenge] Drone Flight Path Verification**
+
+A drone takes off from starting point $A(1, \; 3)$ at time $t = 0$ and travels along a straight path with constant velocity vector $\vec{v} = \begin{pmatrix} 2 \\ 1 \end{pmatrix}\text{ m/s}$, as shown on the grid below:
+
+1. Write down the parametric equations for the motion of the drone and calculate its exact coordinates at $t = 1$, $t = 2$, and $t = 3\text{ seconds}$.
+2. Verify your calculated coordinates by matching them with the positions marked along the flight path on the grid below.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px; text-align: center;">
+    DRONE FLIGHT CORRIDOR FROM A(1, 3) AT 1-SECOND INTERVALS
+  </div>
+  <svg viewBox="-28 -145 205 170" width="100%" style="max-width: 370px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="g1-s5-ex5-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(6, 182, 212, 0.16)" stroke-width="0.7"/>
+      </pattern>
+      <marker id="g1-s5-ex5-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+      </marker>
+    </defs>
+
+    <!-- Grid: 20px/unit -> x in [0..8] (0..160), y in [0..7] (-140..0) -->
+    <rect x="0" y="-140" width="160" height="140" fill="url(#g1-s5-ex5-grid)" />
+
+    <!-- Axes -->
+    <line x1="-6" y1="0" x2="166" y2="0" stroke="#64748b" stroke-width="1.2"/>
+    <text x="171" y="4" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+    <line x1="0" y1="-144" x2="0" y2="8" stroke="#64748b" stroke-width="1.2"/>
+    <text x="0" y="-148" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">y</text>
+
+    <!-- X Ticks (2, 4, 6, 8) -->
+    <text x="40" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">2</text>
+    <text x="80" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">4</text>
+    <text x="120" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">6</text>
+    <text x="160" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">8</text>
+
+    <!-- Y Ticks (2, 4, 6) -->
+    <text x="-6" y="-37" fill="#94a3b8" font-size="8.5" text-anchor="end">2</text>
+    <text x="-6" y="-77" fill="#94a3b8" font-size="8.5" text-anchor="end">4</text>
+    <text x="-6" y="-117" fill="#94a3b8" font-size="8.5" text-anchor="end">6</text>
+
+    <!-- Flight Corridor Line: y = 0.5x + 2.5 from x = 0 (0, -50) to x = 8 (160, -130) -->
+    <line x1="0" y1="-50" x2="160" y2="-130" stroke="rgba(6, 182, 212, 0.45)" stroke-width="2" stroke-dasharray="5,3"/>
+    <text x="115" y="-124" fill="#06b6d4" font-size="9" font-weight="bold">Corridor ℓ</text>
+
+    <!-- Velocity Stride Vector from A(1,3) -> (20, -60) to (3,4) -> (60, -80) -->
+    <line x1="20" y1="-60" x2="60" y2="-80" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#g1-s5-ex5-arr)"/>
+    <text x="36" y="-77" fill="#f59e0b" font-size="9" font-weight="bold" text-anchor="end">v⃗</text>
+
+    <!-- Time Step Markers (t = 0, 1, 2, 3) -->
+    <circle cx="20" cy="-60" r="4.2" fill="#ef4444" stroke="#090d16" stroke-width="1.3"/>
+    <text x="18" y="-45" fill="#ef4444" font-size="8.5" font-weight="bold" text-anchor="middle">A (t=0)</text>
+
+    <circle cx="60" cy="-80" r="3.8" fill="#a855f7" stroke="#090d16" stroke-width="1.2"/>
+    <text x="64" y="-68" fill="#a855f7" font-size="8.5" font-weight="bold">t=1</text>
+
+    <circle cx="100" cy="-100" r="3.8" fill="#a855f7" stroke="#090d16" stroke-width="1.2"/>
+    <text x="104" y="-88" fill="#a855f7" font-size="8.5" font-weight="bold">t=2</text>
+
+    <circle cx="140" cy="-120" r="3.8" fill="#a855f7" stroke="#090d16" stroke-width="1.2"/>
+    <text x="144" y="-108" fill="#a855f7" font-size="8.5" font-weight="bold">t=3</text>
+  </svg>
+</div>
+```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\begin{cases} x(t) = 1 + 2t \\ y(t) = 3 + t \end{cases}$; coordinates: $t = 1 \to \mathbf{(3, \; 4)}$, $t = 2 \to \mathbf{(5, \; 5)}$, $t = 3 \to \mathbf{(7, \; 6)}$.
+2. Reading the grid squares for the purple dots at $t = 1, 2, 3$ confirms $(3, 4)$, $(5, 5)$, and $(7, 6)$.
+</div>
+</details>
+:::
