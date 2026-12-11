@@ -1,0 +1,1863 @@
+==> 3_Stochastics/1_Probability/ch1_Probability.qmd <==
+# Probability
+
+{{< include sections/s1_SampleSpaces.qmd >}}
+{{< include sections/s2_ConditionalProbability.qmd >}}
+{{< include sections/s3_TreeDiagrams.qmd >}}
+{{< include sections/s4_BayesTheorem.qmd >}}
+{{< include sections/s5_Independence.qmd >}}
+
+==> 3_Stochastics/1_Probability/sections/s1_SampleSpaces.qmd <==
+## 1. Sample Spaces, Set Operations & Complementary Events {#sec-stoch-sample-spaces}
+
+We begin our probability module by introducing the mathematical framework used to track random events. Instead of guessing based on intuition, we use set theory rules to model uncertainty. By defining every possible outcome of an experiment inside a structured universe, we turn calculating probabilities into finding an exact fraction. In this section, we combine and analyze events using intersections, unions, and the law of complements.
+
+### Sample Spaces and Set Notation
+
+Every random experiment takes place inside a clearly defined set containing all possible individual results:
+
+::: {.block-theorem}
+**The Sample Space ($\Omega$) & Equally Likely Probability**
+
+The collection of all possible outcomes of a random experiment is called the **Sample Space**, denoted by $\Omega$.
+
+* **Outcome ($\omega$):** A single result belonging to the sample space ($\omega \in \Omega$).
+* **Event ($E$):** A specific subset of one or more outcomes ($E \subseteq \Omega$).
+* **Equally Likely Outcomes:** When every outcome in a finite sample space has the exact same chance of occurring:
+  $$
+  \mathbb{P}(E) = \frac{|E|}{|\Omega|} \qquad \Big(0 \leq \mathbb{P}(E) \leq 1\Big)
+  $$
+:::
+
+To combine and compare different events inside $\Omega$, we use three core set operations:
+
+::: {.block-definition}
+**Core Set Operations on Events**
+
+1. **The Intersection ($A \cap B$):** Outcomes belonging to **both** $A$ **AND** $B$ simultaneously.
+2. **The Union ($A \cup B$):** Outcomes belonging to $A$ **OR** $B$ (or both).
+3. **The Complement ($E'$ or $E^c$):** Outcomes in $\Omega$ that are **not** in $E$.
+:::
+
+
+::: {.block-attention}
+**🚨 Common Trap: Avoid Double-Counting in Unions ($A \cup B$)**
+
+When counting outcomes in a union $A \cup B$, never simply add $|A| + |B|$ if the two events overlap. Any shared outcome in the intersection $A \cap B$ gets counted twice—once in $A$ and once in $B$. Always subtract the overlap once:
+
+$$
+|A \cup B| = |A| + |B| - |A \cap B| \implies \mathbb{P}(A \cup B) = \mathbb{P}(A) + \mathbb{P}(B) - \mathbb{P}(A \cap B)
+$$
+:::
+
+```{=html}
+<!-- 🎯 INTERACTIVE VENN DIAGRAM & SET OPERATIONS LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    🎯 INTERACTIVE LAB: VENN REGIONS &amp; SET OPERATIONS IN Ω
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Click a set operation below to highlight the matching region inside a sample space of <strong style="color: var(--neon-amber);">|Ω| = 20</strong> outcomes (<strong style="color: var(--neon-cyan);">|A| = 10</strong>, <strong style="color: #a855f7;">|B| = 9</strong>, overlap <strong style="color: var(--neon-green);">|A ∩ B| = 4</strong>).
+  </div>
+
+  <!-- Set Operation Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px;">
+    <button class="s1-st-btn" data-op="inter" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">A ∩ B (Both)</button>
+    <button class="s1-st-btn" data-op="union" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">A ∪ B (Either)</button>
+    <button class="s1-st-btn" data-op="onlyA" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">A ∩ B′ (Only A)</button>
+    <button class="s1-st-btn" data-op="compA" style="background: #1e293b; color: #f59e0b; border: 1px solid #f59e0b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">A′ (Not A)</button>
+    <button class="s1-st-btn" data-op="neither" style="background: #1e293b; color: #ef4444; border: 1px solid #ef4444; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">(A ∪ B)′ (Neither)</button>
+  </div>
+
+  <!-- Live Readout Badges -->
+  <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 8px; flex-wrap: wrap;">
+    <span id="s1-st-opout" class="readout-badge" style="color: var(--neon-green);">Region: A ∩ B</span>
+    <span id="s1-st-cntout" class="readout-badge" style="color: var(--neon-amber);">Count = 4 / 20</span>
+    <span id="s1-st-probout" class="readout-badge" style="color: var(--neon-cyan);">ℙ = 4/20 = 0.20</span>
+  </div>
+
+  <!-- Interactive Venn SVG -->
+  <svg id="s1-st-svg" viewBox="-15 -10 290 175" width="100%" style="max-width: 380px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="s1-st-status" style="margin-top: 8px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 2.3em;"></div>
+</div>
+
+<script>
+(function() {
+  const opOut = document.getElementById("s1-st-opout");
+  const cntOut = document.getElementById("s1-st-cntout");
+  const probOut = document.getElementById("s1-st-probout");
+  const svg = document.getElementById("s1-st-svg");
+  const statusEl = document.getElementById("s1-st-status");
+  const btns = document.querySelectorAll(".s1-st-btn");
+
+  // Regions: onlyA = 6, inter = 4, onlyB = 5, outside = 5 => |Omega| = 20
+  const configs = {
+    inter: {
+      label: "A ∩ B",
+      count: 4,
+      frac: "4/20 = 1/5",
+      color: "#10b981",
+      active: { out: false, a: false, mid: true, b: false },
+      msg: "✅ Intersection (A ∩ B): only the 4 shared outcomes inside both circles (ℙ = 4/20 = 0.20)."
+    },
+    union: {
+      label: "A ∪ B",
+      count: 15,
+      frac: "15/20 = 3/4",
+      color: "#06b6d4",
+      active: { out: false, a: true, mid: true, b: true },
+      msg: "✅ Union (A ∪ B): |A| + |B| − |A ∩ B| = 10 + 9 − 4 = 15 outcomes (subtracting 4 avoids double-counting!)."
+    },
+    onlyA: {
+      label: "A ∩ B′",
+      count: 6,
+      frac: "6/20 = 3/10",
+      color: "#a855f7",
+      active: { out: false, a: true, mid: false, b: false },
+      msg: "✅ Only A (A ∩ B′): |A| − |A ∩ B| = 10 − 4 = 6 outcomes in A that exclude B."
+    },
+    compA: {
+      label: "A′",
+      count: 10,
+      frac: "10/20 = 1/2",
+      color: "#f59e0b",
+      active: { out: true, a: false, mid: false, b: true },
+      msg: "✅ Complement of A (A′): everything outside circle A = 5 (only B) + 5 (neither) = 10 outcomes."
+    },
+    neither: {
+      label: "(A ∪ B)′",
+      count: 5,
+      frac: "5/20 = 1/4",
+      color: "#ef4444",
+      active: { out: true, a: false, mid: false, b: false },
+      msg: "✅ Complement of Union (A ∪ B)′: 20 − 15 = 5 outcomes outside both circles."
+    }
+  };
+
+    function renderVenn(key) {
+    const c = configs[key];
+    opOut.style.color = c.color;
+    opOut.textContent = `Region: ${c.label}`;
+    cntOut.textContent = `Count = ${c.count} / 20`;
+    probOut.style.color = c.color;
+    probOut.textContent = `ℙ = ${c.frac}`;
+    statusEl.style.color = c.color;
+    statusEl.textContent = c.msg;
+
+    const hi = c.color;
+    const dim = "rgba(15, 23, 42, 0.85)";
+    const hiOp = "0.28";
+
+    svg.innerHTML = `
+      <defs>
+        <clipPath id="s1-st-clipA"><circle cx="102" cy="80" r="52"/></clipPath>
+        <mask id="s1-st-onlyAMask">
+          <rect x="0" y="0" width="260" height="160" fill="white"/>
+          <circle cx="158" cy="80" r="52" fill="black"/>
+        </mask>
+        <mask id="s1-st-onlyBMask">
+          <rect x="0" y="0" width="260" height="160" fill="white"/>
+          <circle cx="102" cy="80" r="52" fill="black"/>
+        </mask>
+        <mask id="s1-st-outMask">
+          <rect x="0" y="0" width="260" height="160" fill="white"/>
+          <circle cx="102" cy="80" r="52" fill="black"/>
+          <circle cx="158" cy="80" r="52" fill="black"/>
+        </mask>
+      </defs>
+
+      <!-- Outside Region -->
+      <rect x="10" y="8" width="240" height="144" rx="8" fill="${c.active.out ? hi : dim}" fill-opacity="${c.active.out ? hiOp : "1"}" mask="url(#s1-st-outMask)"/>
+
+      <!-- Only A Region -->
+      <circle cx="102" cy="80" r="52" fill="${c.active.a ? hi : dim}" fill-opacity="${c.active.a ? hiOp : "1"}" mask="url(#s1-st-onlyAMask)"/>
+
+      <!-- Only B Region -->
+      <circle cx="158" cy="80" r="52" fill="${c.active.b ? hi : dim}" fill-opacity="${c.active.b ? hiOp : "1"}" mask="url(#s1-st-onlyBMask)"/>
+
+      <!-- Intersection Region -->
+      <g clip-path="url(#s1-st-clipA)">
+        <circle cx="158" cy="80" r="52" fill="${c.active.mid ? hi : dim}" fill-opacity="${c.active.mid ? hiOp : "1"}"/>
+      </g>
+
+      <!-- Borders -->
+      <rect x="10" y="8" width="240" height="144" rx="8" fill="none" stroke="#64748b" stroke-width="1.4"/>
+      <text x="240" y="24" fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="end">Ω (20)</text>
+
+      <circle cx="102" cy="80" r="52" fill="none" stroke="#06b6d4" stroke-width="2"/>
+      <text x="58" y="34" fill="#06b6d4" font-size="10.5" font-weight="bold">A (10)</text>
+
+      <circle cx="158" cy="80" r="52" fill="none" stroke="#a855f7" stroke-width="2"/>
+      <text x="202" y="34" fill="#a855f7" font-size="10.5" font-weight="bold" text-anchor="end">B (9)</text>
+
+      <!-- Region Counts -->
+      <text x="82" y="84" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">6</text>
+      <text x="130" y="84" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">4</text>
+      <text x="178" y="84" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">5</text>
+      <text x="26" y="140" fill="#94a3b8" font-size="10.5" font-weight="bold">5</text>
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => renderVenn(btn.getAttribute("data-op")));
+  });
+
+  renderVenn("inter");
+})();
+</script>
+```
+
+::: {.block-example}
+**Example 1: Sample Space and Event Probability**
+
+Two fair coins are flipped one after the other. Write down the sample space $\Omega$ as a list, list the outcomes matching the event $E$: *"at least one coin lands on Heads"*, and calculate its exact probability.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: List the entire sample space**  
+Write down every ordered pair using $H$ (Heads) and $T$ (Tails):
+$$
+\mathbf{\Omega = \big\{(H, H), \; (H, T), \; (T, H), \; (T, T)\big\}} \implies |\Omega| = 4
+$$
+
+**Step 2: List the outcomes matching event $E$**  
+Select all pairs containing at least one $H$:
+$$
+\mathbf{E = \big\{(H, H), \; (H, T), \; (T, H)\big\}} \implies |E| = 3
+$$
+
+**Step 3: Calculate the probability fraction**  
+Because the coins are fair, all 4 outcomes are equally likely:
+$$
+\mathbb{P}(E) = \frac{|E|}{|\Omega|} = \mathbf{\frac{3}{4}}
+$$
+:::
+:::
+
+### The Law of Complements
+
+Calculating the probability of phrases like *"at least one element satisfies a condition"* can become tedious if you try to list every successful combination. The fastest shortcut in probability is to evaluate the **Complement** ($E'$) instead:
+
+::: {.block-theorem}
+**The Law of Complements**
+$$
+\mathbb{P}(E) + \mathbb{P}(E') = 1 \iff \mathbb{P}(E) = 1 - \mathbb{P}(E')
+$$
+
+* **Why It Works:** An event and its complement partition the entire sample space ($E \cup E' = \Omega$) with zero overlap ($E \cap E' = \emptyset$), so subtracting the probability of the unwanted outcomes from $1$ always yields $\mathbb{P}(E)$.
+:::
+
+
+::: {.block-example}
+**Example 2: Using the Complement Shortcut**
+
+Three fair six-sided dice are rolled at the same time. Calculate the exact probability that the number $6$ appears at least once across the roll.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Find the total number of outcomes in $\Omega$**  
+Each independent die has $6$ possible outcomes, so by the multiplication rule:
+$$
+|\Omega| = 6 \cdot 6 \cdot 6 = 6^3 = \mathbf{216}
+$$
+
+**Step 2: Define and evaluate the complement event $E'$**  
+Let $E$ be *"at least one $6$ appears"*. Its complement $E'$ is *"no $6$ appears anywhere"*, restricting each die to the $5$ outcomes $\{1, 2, 3, 4, 5\}$:
+$$
+|E'| = 5 \cdot 5 \cdot 5 = 5^3 = \mathbf{125} \implies \mathbb{P}(E') = \frac{125}{216}
+$$
+
+**Step 3: Subtract from $1$ to find $\mathbb{P}(E)$**  
+$$
+\mathbb{P}(E) = 1 - \mathbb{P}(E') = 1 - \frac{125}{216} = \frac{216 - 125}{216} = \mathbf{\frac{91}{216}}
+$$
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Listing Sample Spaces**
+
+Write down the complete sample space $\Omega$ as a list and state the total number of outcomes $|\Omega|$ for each experiment:
+
+1. A standard fair coin is tossed three times in a row.
+2. An urn holds $3$ balls marked red ($R$), green ($G$), and yellow ($Y$). Two balls are drawn, one after the other, with replacement.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\Omega = \{HHH, \; HHT, \; HTH, \; HTT, \; THH, \; THT, \; TTH, \; TTT\} \implies \mathbf{|\Omega| = 8}$.
+2. $\Omega = \{(R, R), \; (R, G), \; (R, Y), \; (G, R), \; (G, G), \; (G, Y), \; (Y, R), \; (Y, G), \; (Y, Y)\} \implies \mathbf{|\Omega| = 9}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Set Operations and the Addition Rule**
+
+A standard fair six-sided die is rolled once. Let $A$ be the event *"rolling an even number"* and $B$ be the event *"rolling a number greater than $4$"*:
+
+1. List the outcomes for $A$, $B$, and the intersection $A \cap B$.
+2. Calculate $\mathbb{P}(A \cup B)$ using the addition rule $\mathbb{P}(A \cup B) = \mathbb{P}(A) + \mathbb{P}(B) - \mathbb{P}(A \cap B)$, and explain why subtracting the intersection is necessary.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $A = \{2, 4, 6\}$, $B = \{5, 6\}$, and $A \cap B = \mathbf{\{6\}}$.
+2. $\mathbb{P}(A \cup B) = \dfrac{3}{6} + \dfrac{2}{6} - \dfrac{1}{6} = \dfrac{4}{6} = \mathbf{\dfrac{2}{3}}$. Subtracting $\mathbb{P}(A \cap B)$ prevents the shared outcome $6$ from being counted twice.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Computing Probabilities via Sample Space Size**
+
+Calculate the exact probability of each event by counting the successful outcomes and the total sample space size:
+
+1. Four fair coins are flipped at the same time. Calculate the exact probability that all four land on the same face.
+2. Two fair six-sided dice are rolled. Find the exact probability that the sum of the numbers showing is exactly $5$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $|\Omega| = 2^4 = 16$, and $E = \{HHHH, \; TTTT\} \implies |E| = 2 \implies \mathbb{P}(E) = \dfrac{2}{16} = \mathbf{\dfrac{1}{8}}$.
+2. $|\Omega| = 6^2 = 36$, and $E = \{(1, 4), \; (2, 3), \; (3, 2), \; (4, 1)\} \implies |E| = 4 \implies \mathbb{P}(E) = \dfrac{4}{36} = \mathbf{\dfrac{1}{9}}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Applying the Law of Complements**
+
+Use the law of complements ($\mathbb{P}(E) = 1 - \mathbb{P}(E')$) to calculate each probability without drawing large tree diagrams:
+
+1. A fair coin is tossed five times in a row. Identify the complement event $E'$, find its probability, and calculate the exact probability of obtaining at least one Head.
+2. A bag contains $6$ red marbles, $4$ blue marbles, and $3$ green marbles. If three marbles are drawn at random at the same time, find the exact probability that at least one red marble is selected.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $E'$: *"all five tosses land on Tails"* ($TTTTT$), with $\mathbb{P}(E') = \left(\dfrac{1}{2}\right)^5 = \dfrac{1}{32} \implies \mathbb{P}(E) = 1 - \dfrac{1}{32} = \mathbf{\dfrac{31}{32}}$.
+2. Out of $13$ marbles total, $7$ are non-red ($4$ blue + $3$ green). Thus $\mathbb{P}(E') = \dfrac{\binom{7}{3}}{\binom{13}{3}} = \dfrac{35}{286} \implies \mathbb{P}(E) = 1 - \dfrac{35}{286} = \mathbf{\dfrac{251}{286}}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Reading Cardinalities and Probabilities from a Venn Diagram**
+
+An experiment takes place within a sample space $\Omega$ containing events $A$ and $B$, with region counts shown on the diagram below:
+
+1. Use the diagram to find the total number of outcomes inside the entire sample space $|\Omega|$, the individual events $|A|$ and $|B|$, and the intersection $|A \cap B|$.
+2. Calculate the exact probabilities $\mathbb{P}(A \cap B)$, $\mathbb{P}(A \cup B)$, and the region outside both circles $\mathbb{P}((A \cup B)')$.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 10px; letter-spacing: 0.4px; text-align: center;">
+    VENN DIAGRAM OF SAMPLE SPACE Ω WITH REGION COUNTS
+  </div>
+  <svg viewBox="-10 -10 280 175" width="100%" style="max-width: 360px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <clipPath id="s1-st-ex5-clipA">
+        <circle cx="102" cy="80" r="52"/>
+      </clipPath>
+    </defs>
+
+    <!-- Outer Sample Space Rectangle -->
+    <rect x="10" y="8" width="240" height="144" rx="8" fill="rgba(15, 23, 42, 0.7)" stroke="#64748b" stroke-width="1.4"/>
+    <text x="240" y="24" fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="end">Ω</text>
+
+    <!-- Subtle Highlight on Intersection -->
+    <g clip-path="url(#s1-st-ex5-clipA)">
+      <circle cx="158" cy="80" r="52" fill="rgba(16, 185, 129, 0.16)"/>
+    </g>
+
+    <!-- Event Circles A and B -->
+    <circle cx="102" cy="80" r="52" fill="rgba(6, 182, 212, 0.07)" stroke="#06b6d4" stroke-width="2"/>
+    <text x="56" y="34" fill="#06b6d4" font-size="11" font-weight="bold">A</text>
+
+    <circle cx="158" cy="80" r="52" fill="rgba(168, 85, 247, 0.07)" stroke="#a855f7" stroke-width="2"/>
+    <text x="204" y="34" fill="#a855f7" font-size="11" font-weight="bold" text-anchor="end">B</text>
+
+    <!-- Region Counts -->
+    <text x="80" y="84" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">15</text>
+    <text x="130" y="84" fill="#10b981" font-size="11" font-weight="bold" text-anchor="middle">8</text>
+    <text x="180" y="84" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">12</text>
+    <text x="26" y="138" fill="#94a3b8" font-size="10.5" font-weight="bold">5</text>
+  </svg>
+</div>
+```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $|\Omega| = 15 + 8 + 12 + 5 = \mathbf{40}$, $|A| = 15 + 8 = \mathbf{23}$, $|B| = 8 + 12 = \mathbf{20}$, and $|A \cap B| = \mathbf{8}$.
+2. $\mathbb{P}(A \cap B) = \dfrac{8}{40} = \mathbf{\dfrac{1}{5}}$, $\mathbb{P}(A \cup B) = \dfrac{15 + 8 + 12}{40} = \dfrac{35}{40} = \mathbf{\dfrac{7}{8}}$, and $\mathbb{P}((A \cup B)') = \dfrac{5}{40} = \mathbf{\dfrac{1}{8}}$.
+</div>
+</details>
+:::
+
+==> 3_Stochastics/1_Probability/sections/s2_ConditionalProbability.qmd <==
+## 2. Conditional Probability, Venn Diagrams & Two-Way Tables {#sec-stoch-conditional-landscapes}
+
+We extend our probability skills by moving from unconditional sample space fractions to restricted conditions. In many real-world scenarios, the probability of an event shifts once new information or constraints are known. To organize and solve these multi-part problems systematically during exams, we structure raw data into **Venn Diagrams** and **Two-Way Tables**, linking overlaps directly to formal conditional equations.
+
+### The Addition Rule & Finding Intersections
+
+When calculating the probability of a union ($\mathbb{P}(A \cup B)$, meaning event $A$ **OR** event $B$ occurs), you cannot simply add $\mathbb{P}(A) + \mathbb{P}(B)$. Because shared outcomes inside the overlap are counted twice, you must subtract the intersection once—and rearranging that rule lets you solve for unknown intersections:
+
+::: {.block-theorem}
+**The General Addition Rule & Intersection Formula**
+
+* **Addition Rule for Unions:**
+  $$
+  \mathbb{P}(A \cup B) = \mathbb{P}(A) + \mathbb{P}(B) - \mathbb{P}(A \cap B)
+  $$
+* **Rearranged Intersection Formula:**
+  $$
+  \mathbb{P}(A \cap B) = \mathbb{P}(A) + \mathbb{P}(B) - \mathbb{P}(A \cup B)
+  $$
+:::
+
+::: {.block-example}
+**Example 1: Finding an Unknown Intersection Probability**
+
+A local consumer survey shows that $70\%$ of households subscribe to streaming service $A$ ($\mathbb{P}(A) = 0.70$) and $50\%$ subscribe to service $B$ ($\mathbb{P}(B) = 0.50$). If $90\%$ of households subscribe to at least one of these services ($\mathbb{P}(A \cup B) = 0.90$), calculate the exact probability that a randomly chosen home subscribes to both platforms.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Substitute known probabilities into the rearranged intersection formula**  
+$$
+\mathbb{P}(A \cap B) = \mathbb{P}(A) + \mathbb{P}(B) - \mathbb{P}(A \cup B)
+$$
+$$
+\mathbb{P}(A \cap B) = 0.70 + 0.50 - 0.90 = 1.20 - 0.90 = \mathbf{0.30}
+$$
+Exactly **$30\%$** of households subscribe to both streaming platforms simultaneously.
+:::
+:::
+
+### The Definition of Conditional Probability
+
+Conditional probability measures the likelihood of an event $A$ occurring **given** the certainty that another event $B$ has already happened. This known condition shrinks our sample space from the entire universe $\Omega$ down exclusively to the outcomes inside $B$:
+
+::: {.block-theorem}
+**The Conditional Probability Formula**
+
+For any two events $A$ and $B$ with $\mathbb{P}(B) > 0$, the conditional probability of $A$ given $B$ is:
+$$
+\mathbb{P}(A \mid B) = \frac{\mathbb{P}(A \cap B)}{\mathbb{P}(B)} = \frac{|A \cap B|}{|B|}
+$$
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: The Order of Conditions Matters ($\mathbb{P}(A \mid B) \neq \mathbb{P}(B \mid A)$)**
+
+The vertical bar notation $\mathbb{P}(A \mid B)$ is **not symmetric**. $\mathbb{P}(A \mid B)$ restricts the denominator to the given condition **$B$**, whereas $\mathbb{P}(B \mid A)$ restricts the denominator to **$A$**. Even though both share the exact same numerator $\mathbb{P}(A \cap B)$, dividing by different denominators produces completely different probabilities.
+:::
+
+```{=html}
+<!-- 🔍 INTERACTIVE CONDITIONAL SAMPLE-SPACE NARROWING LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    🔍 INTERACTIVE LAB: HOW GIVEN CONDITIONS SHRINK THE SAMPLE SPACE
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Compare <strong style="color: var(--neon-cyan);">ℙ(A | B)</strong> vs. <strong style="color: #a855f7;">ℙ(B | A)</strong> on a sample space of <strong style="color: var(--neon-amber);">|Ω| = 30</strong> (<strong style="color: var(--neon-cyan);">|A| = 12</strong>, <strong style="color: #a855f7;">|B| = 15</strong>, overlap <strong style="color: var(--neon-green);">|A ∩ B| = 6</strong>) to see why swapping the given condition changes the denominator.
+  </div>
+
+  <!-- Condition Toggle Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px;">
+    <button class="s2-st-btn" data-mode="uncond" style="background: #1e293b; color: #94a3b8; border: 1px solid #64748b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Unconditional: ℙ(A ∩ B)</button>
+    <button class="s2-st-btn" data-mode="AgivenB" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Given B: ℙ(A | B)</button>
+    <button class="s2-st-btn" data-mode="BgivenA" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Given A: ℙ(B | A)</button>
+  </div>
+
+  <!-- Live Readout Badges -->
+  <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 8px; flex-wrap: wrap;">
+    <span id="s2-st-denout" class="readout-badge" style="color: var(--neon-amber);">Denominator: |B| = 15</span>
+    <span id="s2-st-numout" class="readout-badge" style="color: var(--neon-green);">Numerator: |A ∩ B| = 6</span>
+    <span id="s2-st-resout" class="readout-badge" style="color: var(--neon-cyan);">ℙ(A | B) = 6/15 = 0.40</span>
+  </div>
+
+  <!-- Interactive Venn SVG -->
+  <svg id="s2-st-svg" viewBox="-15 -10 290 170" width="100%" style="max-width: 380px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="s2-st-status" style="margin-top: 8px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 2.3em;"></div>
+</div>
+
+<script>
+(function() {
+  const denOut = document.getElementById("s2-st-denout");
+  const numOut = document.getElementById("s2-st-numout");
+  const resOut = document.getElementById("s2-st-resout");
+  const svg = document.getElementById("s2-st-svg");
+  const statusEl = document.getElementById("s2-st-status");
+  const btns = document.querySelectorAll(".s2-st-btn");
+
+  // Only A = 6, A & B = 6, Only B = 9, Neither = 9 => |Omega| = 30
+  const modes = {
+    uncond: {
+      den: "Denominator: |Ω| = 30",
+      num: "Numerator: |A ∩ B| = 6",
+      res: "ℙ(A ∩ B) = 6/30 = 0.20",
+      color: "#94a3b8",
+      focus: "omega",
+      msg: "🌐 No condition given: we compare the 6 shared outcomes against the full universe |Ω| = 30 (20%)."
+    },
+    AgivenB: {
+      den: "Given B: |B| = 15",
+      num: "Overlap: |A ∩ B| = 6",
+      res: "ℙ(A | B) = 6/15 = 0.40",
+      color: "#06b6d4",
+      focus: "B",
+      msg: "✅ Given B occurred: ignore everything outside circle B! Inside B's 15 outcomes, 6 are in A → 6/15 = 40%."
+    },
+    BgivenA: {
+      den: "Given A: |A| = 12",
+      num: "Overlap: |A ∩ B| = 6",
+      res: "ℙ(B | A) = 6/12 = 0.50",
+      color: "#a855f7",
+      focus: "A",
+      msg: "✅ Given A occurred: ignore everything outside circle A! Inside A's 12 outcomes, 6 are in B → 6/12 = 50%."
+    }
+  };
+
+  function renderCond(mKey) {
+    const m = modes[mKey];
+    denOut.textContent = m.den;
+    numOut.textContent = m.num;
+    resOut.style.color = m.color;
+    resOut.textContent = m.res;
+    statusEl.style.color = m.color;
+    statusEl.textContent = m.msg;
+
+    const opOmega = m.focus === "omega" ? "0.8" : "0.22";
+    const opA = m.focus === "B" ? "0.22" : "1";
+    const opB = m.focus === "A" ? "0.22" : "1";
+
+    svg.innerHTML = `
+      <defs>
+        <clipPath id="s2-st-clipA"><circle cx="102" cy="80" r="52"/></clipPath>
+      </defs>
+
+      <!-- Universe Rectangle -->
+      <rect x="10" y="8" width="240" height="140" rx="8" fill="rgba(15, 23, 42, 0.75)" stroke="#64748b" stroke-width="1.3" opacity="${opOmega}"/>
+      <text x="240" y="24" fill="#94a3b8" font-size="10.5" font-weight="bold" text-anchor="end" opacity="${opOmega}">Ω (30)</text>
+
+      <!-- Circle A -->
+      <circle cx="102" cy="80" r="52" fill="rgba(6, 182, 212, ${m.focus === "A" ? "0.22" : "0.07"})" stroke="#06b6d4" stroke-width="${m.focus === "A" ? "2.6" : "1.8"}" opacity="${opA}"/>
+      <text x="58" y="34" fill="#06b6d4" font-size="10.5" font-weight="bold" opacity="${opA}">A (12)</text>
+
+      <!-- Circle B -->
+      <circle cx="158" cy="80" r="52" fill="rgba(168, 85, 247, ${m.focus === "B" ? "0.22" : "0.07"})" stroke="#a855f7" stroke-width="${m.focus === "B" ? "2.6" : "1.8"}" opacity="${opB}"/>
+      <text x="202" y="34" fill="#a855f7" font-size="10.5" font-weight="bold" text-anchor="end" opacity="${opB}">B (15)</text>
+
+      <!-- Intersection Highlight -->
+      <g clip-path="url(#s2-st-clipA)">
+        <circle cx="158" cy="80" r="52" fill="rgba(16, 185, 129, 0.32)"/>
+      </g>
+
+      <!-- Counts -->
+      <text x="80" y="84" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle" opacity="${opA}">6</text>
+      <text x="130" y="84" fill="#10b981" font-size="11.5" font-weight="bold" text-anchor="middle">6</text>
+      <text x="180" y="84" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle" opacity="${opB}">9</text>
+      <text x="26" y="136" fill="#94a3b8" font-size="10.5" font-weight="bold" opacity="${opOmega}">9</text>
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => renderCond(btn.getAttribute("data-mode")));
+  });
+
+  renderCond("AgivenB");
+})();
+</script>
+```
+
+::: {.block-example}
+**Example 2: Conditional Probability from Survey Data**
+
+In a group of $25$ advanced mathematics students, a survey shows that $15$ students use Python ($P$) and $17$ students use LaTeX ($L$). Exactly $9$ students use both platforms at the same time, while $2$ students use neither.
+
+Calculate the exact probability that a randomly selected student uses LaTeX given that they are already known to use Python.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Find the intersection and given-condition probabilities**  
+Extract the sample space size and the counts for $P$ and $P \cap L$:
+$$
+|\Omega| = 25 \implies \mathbb{P}(P) = \frac{15}{25} = 0.6 \qquad \text{and} \qquad |P \cap L| = 9 \implies \mathbb{P}(P \cap L) = \frac{9}{25} = 0.36
+$$
+
+**Step 2: Apply the conditional probability formula**  
+Treat Python ($P$) as the restricted condition in the denominator:
+$$
+\mathbb{P}(L \mid P) = \frac{\mathbb{P}(L \cap P)}{\mathbb{P}(P)} = \frac{9/25}{15/25} = \frac{9}{15} = \frac{3}{5} = \mathbf{0.6}
+$$
+There is a **$60\%$** probability that a Python-using student also uses LaTeX.
+:::
+:::
+
+### Organising Data using Two-Way Tables
+
+When an experiment tracks two categories with multiple choices, Venn diagrams can quickly become cluttered. For these problems, we organize the counts into a cross-referenced **Two-Way Table**, where the horizontal rows show one characteristic and the vertical columns show the other.
+
+::: {.block-example}
+**Example 3: Balancing and Reading a Two-Way Table**
+
+A scientific conference classifies its $100$ attending delegates across two variables: their research track (Physics, Chemistry, or Computing) and their region (Europe or Asia). The raw data is recorded as follows:
+
+* $40$ delegates are from Europe, and $15$ of them specialize in Computing.
+* $35$ total delegates specialize in Physics, with $20$ from Asia.
+* $20$ total delegates specialize in Chemistry.
+
+Complete the Two-Way Table, and find the exact probability that a randomly chosen Asian delegate specializes in Computing.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Construct and balance the Two-Way Table**  
+Enter the given counts and subtract across rows and columns against the grand total of $100$ delegates:
+
+| Region | Physics | Chemistry | Computing | Total |
+| :--- | :---: | :---: | :---: | :---: |
+| **Europe** | $15$ | $10$ | $15$ | **$40$** |
+| **Asia** | $20$ | $10$ | $30$ | **$60$** |
+| **Total** | **$35$** | **$20$** | **$45$** | **$100$** |
+
+**Step 2: Restrict the sample space to the given condition**  
+The question asks for the probability *given* that the delegate is from Asia, narrowing our denominator to:
+$$
+|\text{Asia}| = 60
+$$
+
+**Step 3: Calculate the conditional probability**  
+Divide the shared cell $|\text{Computing} \cap \text{Asia}| = 30$ by the restricted row total:
+$$
+\mathbb{P}(\text{Computing} \mid \text{Asia}) = \frac{|\text{Computing} \cap \text{Asia}|}{|\text{Asia}|} = \frac{30}{60} = \mathbf{0.5}
+$$
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Using the Addition Rule & Conditional Formula**
+
+Use the intersection formula $\mathbb{P}(A \cap B) = \mathbb{P}(A) + \mathbb{P}(B) - \mathbb{P}(A \cup B)$ and conditional probability rules to solve each problem:
+
+1. Given $\mathbb{P}(A) = 0.55$, $\mathbb{P}(B) = 0.40$, and $\mathbb{P}(A \cup B) = 0.75$, calculate the exact intersection $\mathbb{P}(A \cap B)$ and the conditional probability $\mathbb{P}(B \mid A)$.
+2. Given $\mathbb{P}(X) = 0.60$, $\mathbb{P}(Y \mid X) = 0.50$, and $\mathbb{P}(X \cup Y) = 0.80$, calculate the shared intersection $\mathbb{P}(X \cap Y)$ first, and then find $\mathbb{P}(Y)$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbb{P}(A \cap B) = 0.55 + 0.40 - 0.75 = \mathbf{0.20}$, and $\mathbb{P}(B \mid A) = \dfrac{0.20}{0.55} = \mathbf{\dfrac{4}{11}}$ ($\approx 0.364$).
+2. $\mathbb{P}(X \cap Y) = \mathbb{P}(Y \mid X) \cdot \mathbb{P}(X) = 0.50 \times 0.60 = \mathbf{0.30}$, so $\mathbb{P}(Y) = \mathbb{P}(X \cup Y) + \mathbb{P}(X \cap Y) - \mathbb{P}(X) = 0.80 + 0.30 - 0.60 = \mathbf{0.50}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Triple-Set Venn Diagram & Inclusion–Exclusion**
+
+A group of $40$ students is tracked across their enrolment in three science subjects: Physics ($P$), Chemistry ($C$), and Biology ($B$). A registration check reveals the following data:
+
+* Every student in the group is enrolled in at least one subject ($|P \cup C \cup B| = 40$).
+* Total enrolments: $|P| = 24$, $|C| = 19$, and $|B| = 22$.
+* Pairwise intersections: $|P \cap C| = 11$, $|P \cap B| = 9$, and $|C \cap B| = 8$.
+
+1. Let $x = |P \cap C \cap B|$ represent the unknown number of students taking all three subjects. Write down the triple-set inclusion–exclusion formula for $|P \cup C \cup B|$.
+2. Substitute your known values into the equation and solve for $x$.
+3. Determine the exact count for all $7$ individual regions of the $3$-circle Venn diagram.
+4. Calculate the conditional probability that a randomly chosen student is taking Biology, given that they are already enrolled in Chemistry.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $|P \cup C \cup B| = |P| + |C| + |B| - |P \cap C| - |P \cap B| - |C \cap B| + |P \cap C \cap B|$.
+2. $40 = 24 + 19 + 22 - 11 - 9 - 8 + x \implies 40 = 37 + x \implies \mathbf{x = 3}$.
+3. **Center ($P \cap C \cap B$):** $3$; **Pairwise only:** $P \cap C \text{ only} = 8$, $P \cap B \text{ only} = 6$, $C \cap B \text{ only} = 5$; **Single subject only:** $P \text{ only} = 7$, $C \text{ only} = 3$, $B \text{ only} = 8$ *(sum $= 3 + 8 + 6 + 5 + 7 + 3 + 8 = 40$)*.
+4. $\mathbb{P}(B \mid C) = \dfrac{|B \cap C|}{|C|} = \mathbf{\dfrac{8}{19}}$ ($\approx 0.421$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Balancing a Wildlife Two-Way Table**
+
+A wildlife station tracks a total of $50$ woodland mammals classified by two variables: their species (Deer, Fox, or Badger) and their health classification (Healthy or Under Observation). Complete the following table and calculate the requested conditional probabilities:
+
+| Species | Healthy | Under Observation | Total |
+| :--- | :---: | :---: | :---: |
+| **Deer** | $18$ | $4$ | *?* |
+| **Fox** | *?* | $6$ | $15$ |
+| **Badger** | $10$ | *?* | *?* |
+| **Total** | *?* | $13$ | **$50$** |
+
+1. Fill in the missing numbers by balancing the row and column totals against the grand total of $50$.
+2. Find the probability that a mammal chosen at random is a Badger, given that it is currently under observation.
+3. Find the probability that a mammal chosen at random is healthy, given that it is either a Deer or a Fox.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. **Completed Table:** Deer Total $= \mathbf{22}$; Fox Healthy $= \mathbf{9}$; Badger Under Observation $= 13 - (4 + 6) = \mathbf{3}$; Badger Total $= 10 + 3 = \mathbf{13}$; Healthy Total $= 18 + 9 + 10 = \mathbf{37}$.
+2. $\mathbb{P}(\text{Badger} \mid \text{Under Observation}) = \mathbf{\dfrac{3}{13}}$ ($\approx 0.231$).
+3. Out of $22 + 15 = 37$ Deer and Foxes total, $18 + 9 = 27$ are healthy $\implies \mathbb{P}(\text{Healthy} \mid \text{Deer or Fox}) = \mathbf{\dfrac{27}{37}}$ ($\approx 0.730$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Language School Overlap**
+
+In a group of $30$ language school applicants, $18$ choose to study French ($F$), $15$ choose to study German ($G$), and $4$ study neither subject. Find the exact probability that a randomly selected applicant:
+
+1. Studies both French and German.
+2. Studies German, given that they already study French.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Since $4$ study neither, $|F \cup G| = 30 - 4 = 26$. Thus $|F \cap G| = 18 + 15 - 26 = 7 \implies \mathbb{P}(F \cap G) = \mathbf{\dfrac{7}{30}}$.
+2. $\mathbb{P}(G \mid F) = \dfrac{|F \cap G|}{|F|} = \dfrac{7}{18} \implies \mathbf{\dfrac{7}{18}}$ ($\approx 0.389$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Testing Condition Symmetry in an Animal Shelter**
+
+An animal shelter classifies its recently adopted pets across two variables—species type and age group—in the table below:
+
+| Species | Young | Adult |
+| :--- | :---: | :---: |
+| **Dog** | $5$ | $2$ |
+| **Cat** | $7$ | $1$ |
+| **Rabbit** | $2$ | $3$ |
+
+1. Calculate the conditional probability that a randomly chosen adopted pet is **Young**, given that it is known to be a **Rabbit**: $\mathbb{P}(\text{Young} \mid \text{Rabbit})$.
+2. Calculate the conditional probability that an adopted pet is a **Rabbit**, given that it belongs to the **Young** age group: $\mathbb{P}(\text{Rabbit} \mid \text{Young})$. Compare this result with part (a) to explain why the order of conditions matters.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Total Rabbits $= 2 + 3 = 5$, of which $2$ are Young $\implies \mathbb{P}(\text{Young} \mid \text{Rabbit}) = \mathbf{\dfrac{2}{5}} = \mathbf{0.40}$.
+2. Total Young pets $= 5 + 7 + 2 = 14$, of which $2$ are Rabbits $\implies \mathbb{P}(\text{Rabbit} \mid \text{Young}) = \dfrac{2}{14} = \mathbf{\dfrac{1}{7}}$ ($\approx 0.143$). Although both share the exact same numerator ($2$ young rabbits), changing the given condition changes the denominator ($5$ rabbits vs. $14$ young pets), proving $\mathbb{P}(A \mid B) \neq \mathbb{P}(B \mid A)$.
+</div>
+</details>
+:::
+
+==> 3_Stochastics/1_Probability/sections/s3_TreeDiagrams.qmd <==
+## 3. Tree Diagrams & The Law of Total Probability {#sec-stoch-tree-diagrams}
+
+We extend our work with conditional probability by modeling multi-stage random experiments. When an experiment unfolds across several sequential steps, listing every outcome manually becomes error-prone. To organize these branching paths clearly, we draw chronological **Tree Diagrams** from left to right. By labeling each branch with its step probability, we turn complex multi-stage problems into straightforward multiplication and addition.
+
+### Calculating Probabilities along Tree Branches
+
+A tree diagram reads chronologically from left to right. Each node splits into mutually exclusive branches whose probabilities **must always sum to $1$**:
+
+::: {.block-theorem}
+**Rules for Tree Diagram Calculations**
+
+1. **The Multiplication Rule (Along a Branch):** To find the probability of a single combined path (an intersection), multiply the probabilities along that path from left to right:
+   $$
+   \mathbb{P}(A \cap B) = \mathbb{P}(A) \cdot \mathbb{P}(B \mid A)
+   $$
+2. **The Law of Total Probability (Across Multiple Branches):** To find the total probability of an outcome appearing at the end of multiple separate paths, compute each path's product and **add** those products together:
+   $$
+   \mathbb{P}(B) = \mathbb{P}(A \cap B) + \mathbb{P}(A' \cap B) = \mathbb{P}(A)\cdot\mathbb{P}(B \mid A) + \mathbb{P}(A')\cdot\mathbb{P}(B \mid A')
+   $$
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: With Replacement vs. Without Replacement**
+
+Always check whether selected items are returned before the next draw:
+
+* **With Replacement:** The bag resets after each draw—denominators and numerators stay **constant** at every stage.
+* **Without Replacement:** One item is removed—the denominator **drops by $1$** on the second draw, and the numerator drops by $1$ along the branch matching the first item drawn.
+:::
+
+```{=html}
+<!-- 🌳 INTERACTIVE TREE DIAGRAM & REPLACEMENT LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    🌳 INTERACTIVE LAB: WITH VS. WITHOUT REPLACEMENT TREE
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    A pouch holds <strong style="color: var(--neon-amber);">3 Gold (G)</strong> and <strong style="color: var(--neon-cyan);">2 Silver (S)</strong> tokens. Switch between <strong style="color: var(--neon-green);">With Replacement</strong> and <strong style="color: #a855f7;">Without Replacement</strong> to watch how the second-stage fractions and total <strong style="color: var(--neon-amber);">ℙ(2nd is G)</strong> shift.
+  </div>
+
+  <!-- Mode Toggle Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px;">
+    <button class="s3-st-btn" data-rep="with" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">With Replacement (Reset)</button>
+    <button class="s3-st-btn" data-rep="without" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Without Replacement (Drops by 1)</button>
+  </div>
+
+  <!-- Live Readout Badges -->
+  <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 8px; flex-wrap: wrap;">
+    <span id="s3-st-ggout" class="readout-badge" style="color: var(--neon-amber);">ℙ(G ∩ G) = 6/20</span>
+    <span id="s3-st-sgout" class="readout-badge" style="color: var(--neon-cyan);">ℙ(S ∩ G) = 6/20</span>
+    <span id="s3-st-totout" class="readout-badge" style="color: #a855f7;">Total ℙ(2nd G) = 12/20 = 3/5</span>
+  </div>
+
+  <!-- Interactive Tree SVG -->
+  <svg id="s3-st-svg" viewBox="-10 -5 360 185" width="100%" style="max-width: 470px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="s3-st-status" style="margin-top: 8px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 2.3em;"></div>
+</div>
+
+<script>
+(function() {
+  const ggOut = document.getElementById("s3-st-ggout");
+  const sgOut = document.getElementById("s3-st-sgout");
+  const totOut = document.getElementById("s3-st-totout");
+  const svg = document.getElementById("s3-st-svg");
+  const statusEl = document.getElementById("s3-st-status");
+  const btns = document.querySelectorAll(".s3-st-btn");
+
+  const data = {
+    with: {
+      col: "#10b981",
+      b1: ["3/5", "2/5"],
+      b2: ["3/5", "2/5", "3/5", "2/5"],
+      paths: ["9/25", "6/25", "6/25", "4/25"],
+      gg: "ℙ(G ∩ G) = 9/25",
+      sg: "ℙ(S ∩ G) = 6/25",
+      tot: "Total ℙ(2nd G) = 15/25 = 3/5",
+      msg: "✅ With replacement: all second-stage denominators stay 5, and Total ℙ(2nd is G) = 9/25 + 6/25 = 15/25 = 3/5."
+    },
+    without: {
+      col: "#a855f7",
+      b1: ["3/5", "2/5"],
+      b2: ["2/4", "2/4", "3/4", "1/4"],
+      paths: ["6/20", "6/20", "6/20", "2/20"],
+      gg: "ℙ(G ∩ G) = 6/20",
+      sg: "ℙ(S ∩ G) = 6/20",
+      tot: "Total ℙ(2nd G) = 12/20 = 3/5",
+      msg: "✅ Without replacement: denominators drop from 5 to 4! Notice Total ℙ(2nd is G) = 6/20 + 6/20 = 12/20 = 3/5 (symmetry!)."
+    }
+  };
+
+  function renderTree(mode) {
+    const d = data[mode];
+    ggOut.textContent = d.gg;
+    sgOut.textContent = d.sg;
+    totOut.style.color = d.col;
+    totOut.textContent = d.tot;
+    statusEl.style.color = d.col;
+    statusEl.textContent = d.msg;
+
+    svg.innerHTML = `
+      <!-- Root to Stage 1 -->
+      <line x1="14" y1="90" x2="105" y2="48" stroke="#f59e0b" stroke-width="1.8"/>
+      <text x="56" y="61" fill="#f59e0b" font-size="9.5" font-weight="bold" text-anchor="middle">${d.b1[0]}</text>
+
+      <line x1="14" y1="90" x2="105" y2="132" stroke="#06b6d4" stroke-width="1.8"/>
+      <text x="56" y="125" fill="#06b6d4" font-size="9.5" font-weight="bold" text-anchor="middle">${d.b1[1]}</text>
+
+      <!-- Stage 1 Nodes -->
+      <circle cx="14" cy="90" r="3.5" fill="#94a3b8"/>
+      <text x="114" y="51" fill="#f59e0b" font-size="10.5" font-weight="bold">G</text>
+      <text x="114" y="135" fill="#06b6d4" font-size="10.5" font-weight="bold">S</text>
+
+      <!-- Stage 1 to Stage 2 (Top G) -->
+      <line x1="128" y1="48" x2="215" y2="24" stroke="#f59e0b" stroke-width="1.7"/>
+      <text x="170" y="29" fill="${d.col}" font-size="9.5" font-weight="bold" text-anchor="middle">${d.b2[0]}</text>
+
+      <line x1="128" y1="48" x2="215" y2="70" stroke="#06b6d4" stroke-width="1.7"/>
+      <text x="170" y="69" fill="${d.col}" font-size="9.5" font-weight="bold" text-anchor="middle">${d.b2[1]}</text>
+
+      <!-- Stage 1 to Stage 2 (Bottom S) -->
+      <line x1="128" y1="132" x2="215" y2="110" stroke="#f59e0b" stroke-width="1.7"/>
+      <text x="170" y="114" fill="${d.col}" font-size="9.5" font-weight="bold" text-anchor="middle">${d.b2[2]}</text>
+
+      <line x1="128" y1="132" x2="215" y2="156" stroke="#06b6d4" stroke-width="1.7"/>
+      <text x="170" y="155" fill="${d.col}" font-size="9.5" font-weight="bold" text-anchor="middle">${d.b2[3]}</text>
+
+      <!-- Leaves & Path Products -->
+      <text x="223" y="27" fill="#f59e0b" font-size="9.5" font-weight="bold">G → ℙ(G∩G) = ${d.paths[0]}</text>
+      <text x="223" y="73" fill="#94a3b8" font-size="9.5" font-weight="bold">S → ℙ(G∩S) = ${d.paths[1]}</text>
+      <text x="223" y="113" fill="#f59e0b" font-size="9.5" font-weight="bold">G → ℙ(S∩G) = ${d.paths[2]}</text>
+      <text x="223" y="159" fill="#94a3b8" font-size="9.5" font-weight="bold">S → ℙ(S∩S) = ${d.paths[3]}</text>
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => renderTree(btn.getAttribute("data-rep")));
+  });
+
+  renderTree("without");
+})();
+</script>
+```
+
+::: {.block-example}
+**Example 1: Drawing Without Replacement**
+
+An urn contains $6$ red marbles and $4$ blue marbles. Two marbles are drawn one after the other at random from the urn without replacement:
+
+a) Construct a complete tree diagram for this experiment.
+b) Calculate the exact probability that both drawn marbles are red.
+c) Calculate the total probability that exactly one marble of each colour is selected.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Part (a): Construct the Tree Diagram**  
+At the first draw, there are $10$ marbles total. Because there is no replacement, the denominator drops to $9$ on the second draw, and the numerator drops by $1$ for whichever colour was taken first:
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px; text-align: center;">
+    TWO-STAGE TREE DIAGRAM WITHOUT REPLACEMENT (6 RED, 4 BLUE)
+  </div>
+  <svg viewBox="-10 -5 365 185" width="100%" style="max-width: 470px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;">
+    <!-- Root to Stage 1 -->
+    <line x1="14" y1="90" x2="105" y2="48" stroke="#ef4444" stroke-width="1.8"/>
+    <text x="56" y="61" fill="#ef4444" font-size="9.5" font-weight="bold" text-anchor="middle">6/10</text>
+
+    <line x1="14" y1="90" x2="105" y2="132" stroke="#06b6d4" stroke-width="1.8"/>
+    <text x="56" y="125" fill="#06b6d4" font-size="9.5" font-weight="bold" text-anchor="middle">4/10</text>
+
+    <!-- Stage 1 Nodes -->
+    <circle cx="14" cy="90" r="3.5" fill="#94a3b8"/>
+    <text x="114" y="51" fill="#ef4444" font-size="10.5" font-weight="bold">R</text>
+    <text x="114" y="135" fill="#06b6d4" font-size="10.5" font-weight="bold">B</text>
+
+    <!-- Stage 1 to Stage 2 (Top R) -->
+    <line x1="128" y1="48" x2="215" y2="24" stroke="#ef4444" stroke-width="1.7"/>
+    <text x="170" y="29" fill="#ef4444" font-size="9.5" font-weight="bold" text-anchor="middle">5/9</text>
+
+    <line x1="128" y1="48" x2="215" y2="70" stroke="#06b6d4" stroke-width="1.7"/>
+    <text x="170" y="69" fill="#06b6d4" font-size="9.5" font-weight="bold" text-anchor="middle">4/9</text>
+
+    <!-- Stage 1 to Stage 2 (Bottom B) -->
+    <line x1="128" y1="132" x2="215" y2="110" stroke="#ef4444" stroke-width="1.7"/>
+    <text x="170" y="114" fill="#ef4444" font-size="9.5" font-weight="bold" text-anchor="middle">6/9</text>
+
+    <line x1="128" y1="132" x2="215" y2="156" stroke="#06b6d4" stroke-width="1.7"/>
+    <text x="170" y="155" fill="#06b6d4" font-size="9.5" font-weight="bold" text-anchor="middle">3/9</text>
+
+    <!-- Leaves & Path Products -->
+    <text x="223" y="27" fill="#ef4444" font-size="9.5" font-weight="bold">R → ℙ(R ∩ R) = 30/90</text>
+    <text x="223" y="73" fill="#10b981" font-size="9.5" font-weight="bold">B → ℙ(R ∩ B) = 24/90</text>
+    <text x="223" y="113" fill="#10b981" font-size="9.5" font-weight="bold">R → ℙ(B ∩ R) = 24/90</text>
+    <text x="223" y="159" fill="#06b6d4" font-size="9.5" font-weight="bold">B → ℙ(B ∩ B) = 12/90</text>
+  </svg>
+</div>
+```
+
+**Part (b): Calculate the Double Red Path Intersection**  
+Multiply the probabilities along the top branch sequence ($R \rightarrow R$):
+$$
+\mathbb{P}(R \cap R) = \mathbb{P}(R) \cdot \mathbb{P}(R \mid R) = \frac{6}{10} \cdot \frac{5}{9} = \frac{30}{90} = \mathbf{\frac{1}{3}}
+$$
+
+**Part (c): Apply the Law of Total Probability for Mixed Colours**  
+The event *"exactly one marble of each colour"* occurs along two separate paths: $(R \cap B)$ or $(B \cap R)$. Add their individual path products:
+$$
+\mathbb{P}(\text{Mixed}) = \mathbb{P}(R \cap B) + \mathbb{P}(B \cap R) = \left(\frac{6}{10} \cdot \frac{4}{9}\right) + \left(\frac{4}{10} \cdot \frac{6}{9}\right) = \frac{24}{90} + \frac{24}{90} = \frac{48}{90} = \mathbf{\frac{8}{15}}
+$$
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Independent Coin Tosses Tree**
+
+A fair coin is tossed three times in a row. Because the tosses are completely independent, the branch probabilities remain constant at every stage:
+
+1. Construct a complete three-step tree diagram showing all $8$ individual outcomes of the sample space $\Omega$.
+2. Calculate the exact probability of obtaining the specific sequence $\text{Heads} \rightarrow \text{Tails} \rightarrow \text{Heads}$.
+3. Use the Law of Total Probability to find the total probability of obtaining **exactly two Heads** across the experiment.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Each branch has probability $\frac{1}{2}$, leading to $8$ equally likely paths of probability $\left(\frac{1}{2}\right)^3 = \frac{1}{8}$: $\{HHH, HHT, HTH, HTT, THH, THT, TTH, TTT\}$.
+2. $\mathbb{P}(H \cap T \cap H) = \frac{1}{2} \cdot \frac{1}{2} \cdot \frac{1}{2} = \mathbf{\dfrac{1}{8}}$.
+3. Three paths contain exactly two Heads ($HHT, \; HTH, \; THH$), so $\mathbb{P}(\text{2 Heads}) = \frac{1}{8} + \frac{1}{8} + \frac{1}{8} = \mathbf{\dfrac{3}{8}}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Drawing Marbles Without Replacement**
+
+An urn contains $5$ green marbles and $3$ purple marbles. Two marbles are drawn one after the other at random without replacement:
+
+1. Calculate the exact probability that both drawn marbles are green.
+2. Calculate the exact probability that both drawn marbles are purple.
+3. Find the total probability that the second marble drawn is green.
+4. Find the total probability that the two marbles are different colours.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbb{P}(G \cap G) = \dfrac{5}{8} \cdot \dfrac{4}{7} = \dfrac{20}{56} = \mathbf{\dfrac{5}{14}}$.
+2. $\mathbb{P}(P \cap P) = \dfrac{3}{8} \cdot \dfrac{2}{7} = \dfrac{6}{56} = \mathbf{\dfrac{3}{28}}$.
+3. $\mathbb{P}(\text{2nd } G) = \mathbb{P}(G \cap G) + \mathbb{P}(P \cap G) = \dfrac{20}{56} + \left(\dfrac{3}{8} \cdot \dfrac{5}{7}\right) = \dfrac{35}{56} = \mathbf{\dfrac{5}{8}}$.
+4. $\mathbb{P}(\text{Different}) = \mathbb{P}(G \cap P) + \mathbb{P}(P \cap G) = \dfrac{15}{56} + \dfrac{15}{56} = \dfrac{30}{56} = \mathbf{\dfrac{15}{28}}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Factory Quality Control Tree**
+
+A factory uses two assembly lines to produce microchips: Line $A$ handles $60\%$ of total production, while Line $B$ processes the remaining $40\%$. Quality control records show that $3\%$ of chips from Line $A$ are defective, while $5\%$ of chips from Line $B$ are defective:
+
+1. Sketch a two-step tree diagram representing this process, treating the choice of assembly line as the first step and the defect status ($D$ vs. $D'$) as the second step.
+2. Apply the Law of Total Probability to calculate the exact total probability that a randomly selected microchip from the warehouse is defective.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. **Stage 1:** $\mathbb{P}(A) = 0.60, \; \mathbb{P}(B) = 0.40$; **Stage 2:** $\mathbb{P}(D \mid A) = 0.03, \; \mathbb{P}(D' \mid A) = 0.97$ and $\mathbb{P}(D \mid B) = 0.05, \; \mathbb{P}(D' \mid B) = 0.95$.
+2. $\mathbb{P}(D) = \mathbb{P}(A \cap D) + \mathbb{P}(B \cap D) = (0.60 \times 0.03) + (0.40 \times 0.05) = 0.018 + 0.020 = \mathbf{0.038}$ ($3.8\%$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Weather-Dependent Flight Delays**
+
+A local airline reports that on any given day, the probability of a heavy storm hitting the airport is $0.20$. If a storm occurs, the probability of a flight delay is $0.75$. If the weather remains clear, the probability of a flight delay drops to $0.10$:
+
+1. State the probability that a flight is delayed given that the day is stormy.
+2. Find the total probability that a flight experiences a delay on a randomly chosen day.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Read directly from the problem statement: $\mathbb{P}(\text{Delay} \mid \text{Storm}) = \mathbf{0.75}$.
+2. Since $\mathbb{P}(\text{Clear}) = 1 - 0.20 = 0.80$, $\mathbb{P}(\text{Delay}) = (0.20 \times 0.75) + (0.80 \times 0.10) = 0.15 + 0.08 = \mathbf{0.23}$ ($23\%$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: [Advanced Challenge] Two-Urn Selection Tree**
+
+An experiment first selects an urn at random and then draws a ball, as modeled by the tree diagram below:
+
+1. Multiply along the relevant branches and apply the Law of Total Probability to find the exact total probability of selecting a white ball ($\mathbb{P}(W)$).
+2. Use the Law of Complements to deduce the total probability of selecting a black ball ($\mathbb{P}(B)$), and verify your answer by summing the remaining two paths.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px; text-align: center;">
+    TWO-URN PROBABILITY TREE DIAGRAM
+  </div>
+  <svg viewBox="-10 -5 290 185" width="100%" style="max-width: 390px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;">
+    <!-- Root to Stage 1 -->
+    <line x1="14" y1="90" x2="105" y2="48" stroke="#06b6d4" stroke-width="1.8"/>
+    <text x="56" y="61" fill="#06b6d4" font-size="9.5" font-weight="bold" text-anchor="middle">2/3</text>
+
+    <line x1="14" y1="90" x2="105" y2="132" stroke="#a855f7" stroke-width="1.8"/>
+    <text x="56" y="125" fill="#a855f7" font-size="9.5" font-weight="bold" text-anchor="middle">1/3</text>
+
+    <!-- Stage 1 Nodes -->
+    <circle cx="14" cy="90" r="3.5" fill="#94a3b8"/>
+    <text x="112" y="51" fill="#06b6d4" font-size="10" font-weight="bold">Urn 1</text>
+    <text x="112" y="135" fill="#a855f7" font-size="10" font-weight="bold">Urn 2</text>
+
+    <!-- Stage 1 to Stage 2 (Urn 1) -->
+    <line x1="146" y1="48" x2="230" y2="24" stroke="#10b981" stroke-width="1.7"/>
+    <text x="186" y="29" fill="#10b981" font-size="9.5" font-weight="bold" text-anchor="middle">3/5</text>
+
+    <line x1="146" y1="48" x2="230" y2="70" stroke="#94a3b8" stroke-width="1.7"/>
+    <text x="186" y="69" fill="#94a3b8" font-size="9.5" font-weight="bold" text-anchor="middle">2/5</text>
+
+    <!-- Stage 1 to Stage 2 (Urn 2) -->
+    <line x1="146" y1="132" x2="230" y2="110" stroke="#10b981" stroke-width="1.7"/>
+    <text x="186" y="114" fill="#10b981" font-size="9.5" font-weight="bold" text-anchor="middle">3/8</text>
+
+    <line x1="146" y1="132" x2="230" y2="156" stroke="#94a3b8" stroke-width="1.7"/>
+    <text x="186" y="155" fill="#94a3b8" font-size="9.5" font-weight="bold" text-anchor="middle">5/8</text>
+
+    <!-- Leaves (Unspoiled) -->
+    <text x="238" y="27" fill="#10b981" font-size="10" font-weight="bold">W</text>
+    <text x="238" y="73" fill="#94a3b8" font-size="10" font-weight="bold">B</text>
+    <text x="238" y="113" fill="#10b981" font-size="10" font-weight="bold">W</text>
+    <text x="238" y="159" fill="#94a3b8" font-size="10" font-weight="bold">B</text>
+  </svg>
+</div>
+```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbb{P}(W) = \mathbb{P}(\text{Urn 1} \cap W) + \mathbb{P}(\text{Urn 2} \cap W) = \left(\dfrac{2}{3} \cdot \dfrac{3}{5}\right) + \left(\dfrac{1}{3} \cdot \dfrac{3}{8}\right) = \dfrac{2}{5} + \dfrac{1}{8} = \mathbf{\dfrac{21}{40}}$ ($0.525$).
+2. By the Law of Complements: $\mathbb{P}(B) = 1 - \dfrac{21}{40} = \mathbf{\dfrac{19}{40}}$. Checking the two $B$ branches confirms: $\left(\dfrac{2}{3} \cdot \dfrac{2}{5}\right) + \left(\dfrac{1}{3} \cdot \dfrac{5}{8}\right) = \dfrac{4}{15} + \dfrac{5}{24} = \dfrac{32 + 25}{120} = \dfrac{57}{120} = \dfrac{19}{40}$.
+</div>
+</details>
+:::
+
+==> 3_Stochastics/1_Probability/sections/s4_BayesTheorem.qmd <==
+## 4. Bayes' Theorem & False Positives {#sec-stoch-bayes-theorem}
+
+We conclude our work on conditional probability by reversing the direction of a multi-stage experiment. In standard tree diagrams, we compute forward probabilities where an initial condition leads to a subsequent result. However, critical real-world decisions—such as medical screening and factory fault diagnosis—ask the inverse question: given that a specific final result occurred, what is the probability that it came from a particular initial cause? To answer this accurately, we use **Bayes' Theorem**.
+
+### Reversing Conditional Probabilities
+
+Bayes' Theorem connects a forward conditional probability $\mathbb{P}(B \mid A)$ to its reversed form $\mathbb{P}(A \mid B)$. Substituting $\mathbb{P}(A \cap B) = \mathbb{P}(A) \cdot \mathbb{P}(B \mid A)$ into the conditional probability definition gives:
+
+::: {.block-theorem}
+**Bayes' Theorem (Two-State & General Partition Forms)**
+
+* **Two-State Formula:** For any two events $A$ and $B$ with $\mathbb{P}(A) > 0$ and $\mathbb{P}(B) > 0$:
+  $$
+  \mathbb{P}(A \mid B) = \frac{\mathbb{P}(A) \cdot \mathbb{P}(B \mid A)}{\mathbb{P}(B)}
+  $$
+* **Expanded Partition Form:** When the sample space splits into mutually exclusive states $A_1, A_2, \dots, A_n$, expand $\mathbb{P}(B)$ using the Law of Total Probability:
+  $$
+  \mathbb{P}(A_k \mid B) = \frac{\mathbb{P}(A_k) \cdot \mathbb{P}(B \mid A_k)}{\mathbb{P}(A_1)\mathbb{P}(B \mid A_1) + \mathbb{P}(A_2)\mathbb{P}(B \mid A_2) + \dots + \mathbb{P}(A_n)\mathbb{P}(B \mid A_n)}
+  $$
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: The False-Positive Paradox**
+
+When a screening test is $95\%$ or $99\%$ accurate, it is tempting to assume that testing positive means a $95\%$ or $99\%$ chance of having the condition. **This is false whenever the condition is rare.** Because the healthy group $V'$ is vastly larger than the infected group $V$, even a tiny false-positive rate generates far more false alarms than true positives. Always compute the full denominator $\mathbb{P}(+)$ before dividing.
+:::
+
+```{=html}
+<!-- 🧬 INTERACTIVE BAYES FALSE-POSITIVE PARADOX LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    🧬 INTERACTIVE LAB: WHY RARE DISEASES CREATE MANY FALSE POSITIVES
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Suppose a screening test has <strong style="color: var(--neon-green);">96% true-positive accuracy</strong> and only a <strong style="color: #ef4444;">4% false-positive rate</strong>. Slide the population prevalence <strong style="color: var(--neon-amber);">ℙ(V)</strong> across <strong style="color: var(--neon-cyan);">10,000 people</strong> to watch <strong style="color: var(--neon-cyan);">ℙ(V | +)</strong> change.
+  </div>
+
+  <!-- Preset Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px;">
+    <button class="s4-st-btn" data-p="0.5" style="background: #1e293b; color: #ef4444; border: 1px solid #ef4444; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">0.5% Infected (Rare)</button>
+    <button class="s4-st-btn" data-p="2" style="background: #1e293b; color: #f59e0b; border: 1px solid #f59e0b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">2% Infected (Low)</button>
+    <button class="s4-st-btn" data-p="10" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">10% Infected (Outbreak)</button>
+    <button class="s4-st-btn" data-p="25" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">25% Infected (High Risk)</button>
+  </div>
+
+
+  <!-- Slider & Readouts -->
+  <div style="width: 100%; max-width: 500px; margin: 0 auto 8px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="s4-st-prevout" class="readout-badge" style="color: var(--neon-amber);">Prevalence ℙ(V) = 2.0%</span>
+      <span id="s4-st-cntout" class="readout-badge" style="color: #a855f7;">192 True+ vs 392 False+</span>
+      <span id="s4-st-postout" class="readout-badge" style="color: var(--neon-cyan);">ℙ(V | +) = 32.9%</span>
+    </div>
+    <input id="s4-st-slider" class="slider-control" type="range" min="0.5" max="25" step="0.5" value="2" />
+  </div>
+
+  <!-- Two-Stage Population Split & Positive Bar SVG -->
+  <svg id="s4-st-svg" viewBox="0 0 340 165" width="100%" style="max-width: 470px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="s4-st-status" style="margin-top: 6px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 2.3em;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("s4-st-slider");
+  const prevOut = document.getElementById("s4-st-prevout");
+  const cntOut = document.getElementById("s4-st-cntout");
+  const postOut = document.getElementById("s4-st-postout");
+  const svg = document.getElementById("s4-st-svg");
+  const statusEl = document.getElementById("s4-st-status");
+  const btns = document.querySelectorAll(".s4-st-btn");
+
+  const pop = 10000;
+  const sens = 0.96; // P(+ | V)
+  const fpr = 0.04;  // P(+ | V')
+
+  function renderBayes() {
+    const pct = parseFloat(slider.value);
+    const pV = pct / 100;
+    const inf = Math.round(pop * pV);
+    const hlth = pop - inf;
+    const tp = Math.round(inf * sens);
+    const fp = Math.round(hlth * fpr);
+    const totPos = tp + fp;
+    const postPct = (tp / totPos) * 100;
+
+    prevOut.textContent = `Prevalence ℙ(V) = ${pct.toFixed(1)}%`;
+    cntOut.textContent = `${tp} True+ vs ${fp} False+`;
+    postOut.style.color = postPct >= 50 ? "#10b981" : "#f59e0b";
+    postOut.textContent = `ℙ(V | +) = ${postPct.toFixed(1)}%`;
+
+    statusEl.style.color = postPct >= 50 ? "#10b981" : "#f59e0b";
+    statusEl.textContent = `Out of ${totPos} positive tests, only ${tp} come from the infected group → ℙ(V | +) = ${tp} / ${totPos} = ${postPct.toFixed(1)}%.`;
+
+    const barW = 300;
+    const tpW = Math.max(4, (tp / totPos) * barW);
+    const fpW = barW - tpW;
+
+    svg.innerHTML = `
+      <defs>
+        <marker id="s4-st-arrg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+        </marker>
+        <marker id="s4-st-arrr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+        </marker>
+      </defs>
+
+      <!-- Step 1: Total Population Header -->
+      <rect x="95" y="4" width="150" height="22" rx="5" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>
+      <text x="170" y="18.5" fill="#e2e8f0" font-size="9.5" font-weight="bold" text-anchor="middle">10,000 People Tested</text>
+
+      <!-- Split Arrows to Infected vs Healthy -->
+      <line x1="135" y1="26" x2="85" y2="46" stroke="#10b981" stroke-width="1.4"/>
+      <line x1="205" y1="26" x2="255" y2="46" stroke="#94a3b8" stroke-width="1.4"/>
+
+      <!-- Left Box: Infected V -->
+      <rect x="18" y="46" width="134" height="32" rx="5" fill="rgba(16, 185, 129, 0.12)" stroke="#10b981" stroke-width="1.3"/>
+      <text x="85" y="60" fill="#10b981" font-size="9" font-weight="bold" text-anchor="middle">Infected (V): ${inf}</text>
+      <text x="85" y="72" fill="#94a3b8" font-size="8.2" text-anchor="middle">96% test + → ${tp} True+</text>
+
+      <!-- Right Box: Healthy V' -->
+      <rect x="188" y="46" width="134" height="32" rx="5" fill="rgba(239, 68, 68, 0.1)" stroke="#ef4444" stroke-width="1.3"/>
+      <text x="255" y="60" fill="#ef4444" font-size="9" font-weight="bold" text-anchor="middle">Healthy (V′): ${hlth}</text>
+      <text x="255" y="72" fill="#94a3b8" font-size="8.2" text-anchor="middle">4% test + → ${fp} False+</text>
+
+      <!-- Arrows Merging into Positive Pool -->
+      <line x1="85" y1="78" x2="85" y2="106" stroke="#10b981" stroke-width="1.6" marker-end="url(#s4-st-arrg)"/>
+      <line x1="255" y1="78" x2="255" y2="106" stroke="#ef4444" stroke-width="1.6" marker-end="url(#s4-st-arrr)"/>
+
+      <!-- Step 2: Combined Positive Tests Bar (Centered label between arrows) -->
+      <text x="170" y="99" fill="#94a3b8" font-size="8.6" font-weight="bold" text-anchor="middle">${totPos} POSITIVE TESTS (+)</text>
+      <rect x="20" y="111" width="${tpW.toFixed(1)}" height="22" rx="4" fill="#10b981"/>
+      <rect x="${(20 + tpW).toFixed(1)}" y="111" width="${fpW.toFixed(1)}" height="22" rx="4" fill="#ef4444" fill-opacity="0.85"/>
+
+      <!-- Legend -->
+      <circle cx="26" cy="149" r="4.2" fill="#10b981"/>
+      <text x="35" y="152.5" fill="#10b981" font-size="9" font-weight="bold">True+: ${tp} (${postPct.toFixed(1)}%)</text>
+
+      <circle cx="180" cy="149" r="4.2" fill="#ef4444"/>
+      <text x="189" y="152.5" fill="#ef4444" font-size="9" font-weight="bold">False+: ${fp} (${(100 - postPct).toFixed(1)}%)</text>
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      slider.value = btn.getAttribute("data-p");
+      renderBayes();
+    });
+  });
+
+  slider.addEventListener("input", renderBayes);
+  renderBayes();
+})();
+</script>
+
+```
+::: {.block-example}
+**Example 1: Medical Screening & False Positives**
+
+A virus affects exactly $1\%$ of the population in a region ($V$). A medical screening test has a correct positive rate of $95\%$ ($\mathbb{P}(+ \mid V) = 0.95$), while its false-positive rate among the healthy population is $5\%$ ($\mathbb{P}(+ \mid V') = 0.05$):
+
+a) Calculate the total probability $\mathbb{P}(+)$ that a randomly selected person tests positive.
+b) Apply Bayes' Theorem to calculate the exact probability that a person who tests positive actually has the virus.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Part (a): Calculate the Total Probability of a Positive Result**  
+Use the Law of Total Probability to combine both paths leading to a positive result—an infected person testing positive ($V \cap +$) and a healthy person testing positive ($V' \cap +$):
+
+$$
+\mathbb{P}(+) = \mathbb{P}(V) \cdot \mathbb{P}(+ \mid V) + \mathbb{P}(V') \cdot \mathbb{P}(+ \mid V')
+$$
+$$
+\mathbb{P}(+) = (0.01) \cdot (0.95) + (0.99) \cdot (0.05) = 0.0095 + 0.0495 = \mathbf{0.059}
+$$
+Exactly **$5.9\%$** of the population receives a positive test result.
+
+**Part (b): Apply Bayes' Theorem to Find the Reversed Probability**  
+Divide the true-positive path probability by the total positive probability:
+$$
+\mathbb{P}(V \mid +) = \frac{\mathbb{P}(V) \cdot \mathbb{P}(+ \mid V)}{\mathbb{P}(+)} = \frac{0.01 \cdot 0.95}{0.059} = \frac{0.0095}{0.059} = \frac{95}{590} \approx \mathbf{0.161}
+$$
+Even though the test is $95\%$ accurate, a person receiving a positive result has only a **$16.1\%$ actual chance** of having the virus because false positives among the $99\%$ healthy group heavily outnumber true positives.
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Direct Bayes' Theorem Calculations**
+
+Apply Bayes' Theorem to find each reversed conditional probability:
+
+1. Given $\mathbb{P}(A) = 0.3$, $\mathbb{P}(B \mid A) = 0.8$, and the total probability $\mathbb{P}(B) = 0.4$, calculate the exact conditional probability $\mathbb{P}(A \mid B)$.
+2. Given $\mathbb{P}(X) = 0.6$, $\mathbb{P}(Y \mid X) = 0.2$, and $\mathbb{P}(Y \mid X') = 0.5$, calculate the total probability $\mathbb{P}(Y)$ and find the conditional probability $\mathbb{P}(X \mid Y)$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbb{P}(A \mid B) = \dfrac{0.3 \times 0.8}{0.4} = \dfrac{0.24}{0.4} = \mathbf{0.6}$ ($\frac{3}{5}$).
+2. $\mathbb{P}(Y) = (0.6 \times 0.2) + (0.4 \times 0.5) = 0.12 + 0.20 = \mathbf{0.32}$, so $\mathbb{P}(X \mid Y) = \dfrac{0.12}{0.32} = \mathbf{0.375}$ ($\frac{3}{8}$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Multi-Machine Factory Fault Diagnosis**
+
+A printing facility uses three independent machines for production: Machine 1 handles $50\%$ of total output, Machine 2 processes $30\%$, and Machine 3 handles the remaining $20\%$. Quality records show that the defect rates for each machine are $1\%$, $2\%$, and $4\%$, respectively:
+
+1. Apply the Law of Total Probability to calculate the total probability $\mathbb{P}(D)$ that a randomly selected printed item is defective.
+2. An inspector selects a completed item and confirms it is defective. Calculate the exact probability that this item was manufactured by Machine 3.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbb{P}(D) = (0.50 \times 0.01) + (0.30 \times 0.02) + (0.20 \times 0.04) = 0.005 + 0.006 + 0.008 = \mathbf{0.019}$ ($1.9\%$).
+2. $\mathbb{P}(M_3 \mid D) = \dfrac{0.008}{0.019} = \mathbf{\dfrac{8}{19}}$ ($\approx 0.421$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: [Advanced Challenge] Spam Filter False Positives**
+
+An email server uses an automated filter to flag spam messages. Records confirm that $40\%$ of all incoming emails are spam ($S$), while the remaining $60\%$ are legitimate messages ($S'$). The filter correctly flags $90\%$ of spam emails ($\mathbb{P}(\text{Flag} \mid S) = 0.90$), but has a false-positive rate of $5\%$ among legitimate emails ($\mathbb{P}(\text{Flag} \mid S') = 0.05$):
+
+1. Calculate the total probability $\mathbb{P}(\text{Flag})$ that an incoming email is flagged by the filter.
+2. Calculate the exact conditional probability that an email flagged by the server is actually a legitimate message.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbb{P}(\text{Flag}) = (0.40 \times 0.90) + (0.60 \times 0.05) = 0.36 + 0.03 = \mathbf{0.39}$ ($39\%$).
+2. $\mathbb{P}(S' \mid \text{Flag}) = \dfrac{0.60 \times 0.05}{0.39} = \dfrac{0.03}{0.39} = \mathbf{\dfrac{1}{13}}$ ($\approx 0.0769$ or $7.7\%$).
+</div>
+</details>
+:::
+::: {.block-exercise}
+**Exercise 4: Rare Condition Medical Screening**
+
+A medical clinic screens individuals for a very rare condition that affects $0.1\%$ of the local population ($D$). A blood test has a correct positive rate of $99\%$ ($\mathbb{P}(+ \mid D) = 0.99$) and a correct negative rate of $98\%$ ($\mathbb{P}(- \mid D') = 0.98$):
+
+1. Sketch a complete tree diagram showing how the population splits across the true-positive, false-positive, true-negative, and false-negative branches.
+2. Calculate the total probability that a randomly tested person receives a positive test result.
+3. Calculate the conditional probability that a person who tests positive actually has the condition, and explain how false positives drive this result.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. **Stage 1:** $\mathbb{P}(D) = 0.001, \; \mathbb{P}(D') = 0.999$; **Stage 2:** $\mathbb{P}(+ \mid D) = 0.99, \; \mathbb{P}(- \mid D) = 0.01$ and $\mathbb{P}(+ \mid D') = 0.02, \; \mathbb{P}(- \mid D') = 0.98$.
+2. $\mathbb{P}(+) = (0.001 \times 0.99) + (0.999 \times 0.02) = 0.00099 + 0.01998 = \mathbf{0.02097}$ ($2.097\%$).
+3. $\mathbb{P}(D \mid +) = \dfrac{0.00099}{0.02097} = \dfrac{99}{2097} = \mathbf{\dfrac{11}{233}}$ ($\approx \mathbf{0.0472}$ or $4.7\%$). Because $99.9\%$ of the population is healthy, a $2\%$ false-positive rate produces roughly $20$ times more false alarms ($0.01998$) than true positives ($0.00099$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Flight Cancellations During Winter Snowstorms**
+
+A study monitors flight cancellations due to winter snowstorms using the tree diagram shown below:
+
+1. Multiply along the relevant branches and apply the Law of Total Probability to find the total probability $\mathbb{P}(C)$ that a randomly selected flight is cancelled.
+2. Given that a flight is known to be cancelled ($C$), calculate the reversed conditional probability $\mathbb{P}(S \mid C)$ that there was a snowstorm on that day.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px; text-align: center;">
+    WINTER SNOWSTORM &amp; FLIGHT CANCELLATION TREE
+  </div>
+  <svg viewBox="-10 -5 320 185" width="100%" style="max-width: 420px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;">
+    <!-- Root to Stage 1 -->
+    <line x1="14" y1="90" x2="105" y2="48" stroke="#06b6d4" stroke-width="1.8"/>
+    <text x="56" y="61" fill="#06b6d4" font-size="9.5" font-weight="bold" text-anchor="middle">0.15</text>
+
+    <line x1="14" y1="90" x2="105" y2="132" stroke="#a855f7" stroke-width="1.8"/>
+    <text x="56" y="125" fill="#a855f7" font-size="9.5" font-weight="bold" text-anchor="middle">0.85</text>
+
+    <!-- Stage 1 Nodes -->
+    <circle cx="14" cy="90" r="3.5" fill="#94a3b8"/>
+    <text x="112" y="51" fill="#06b6d4" font-size="10" font-weight="bold">Storm (S)</text>
+    <text x="112" y="135" fill="#a855f7" font-size="10" font-weight="bold">No Storm (S′)</text>
+
+    <!-- Stage 1 to Stage 2 (Storm S) -->
+    <line x1="168" y1="48" x2="255" y2="24" stroke="#ef4444" stroke-width="1.7"/>
+    <text x="210" y="29" fill="#ef4444" font-size="9.5" font-weight="bold" text-anchor="middle">0.70</text>
+
+    <line x1="168" y1="48" x2="255" y2="70" stroke="#94a3b8" stroke-width="1.7"/>
+    <text x="210" y="69" fill="#94a3b8" font-size="9.5" font-weight="bold" text-anchor="middle">0.30</text>
+
+    <!-- Stage 1 to Stage 2 (No Storm S') -->
+    <line x1="184" y1="132" x2="255" y2="110" stroke="#ef4444" stroke-width="1.7"/>
+    <text x="218" y="114" fill="#ef4444" font-size="9.5" font-weight="bold" text-anchor="middle">0.04</text>
+
+    <line x1="184" y1="132" x2="255" y2="156" stroke="#94a3b8" stroke-width="1.7"/>
+    <text x="218" y="155" fill="#94a3b8" font-size="9.5" font-weight="bold" text-anchor="middle">0.96</text>
+
+    <!-- Leaves (Unspoiled) -->
+    <text x="263" y="27" fill="#ef4444" font-size="10" font-weight="bold">C</text>
+    <text x="263" y="73" fill="#94a3b8" font-size="10" font-weight="bold">C′</text>
+    <text x="263" y="113" fill="#ef4444" font-size="10" font-weight="bold">C</text>
+    <text x="263" y="159" fill="#94a3b8" font-size="10" font-weight="bold">C′</text>
+  </svg>
+</div>
+```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbb{P}(C) = \mathbb{P}(S \cap C) + \mathbb{P}(S' \cap C) = (0.15 \times 0.70) + (0.85 \times 0.04) = 0.1050 + 0.0340 = \mathbf{0.139}$ ($13.9\%$).
+2. $\mathbb{P}(S \mid C) = \dfrac{0.1050}{0.1390} = \mathbf{\dfrac{105}{139}}$ ($\approx \mathbf{0.755}$ or $75.5\%$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 6: Insurance Risk Categories & Claim Attribution**
+
+An insurance firm classifies its car insurance clients into three risk categories: Low Risk ($L$) accounts for $60\%$ of clients, Medium Risk ($M$) accounts for $30\%$, and High Risk ($H$) accounts for the remaining $10\%$. Records show that the probability of a client filing a high-value claim ($C$) within their first year varies by category:
+$$
+\mathbb{P}(C \mid L) = 0.02, \qquad \mathbb{P}(C \mid M) = 0.08, \qquad \mathbb{P}(C \mid H) = 0.30
+$$
+
+1. Apply the Law of Total Probability to calculate the exact total probability $\mathbb{P}(C)$ that a randomly selected client files a high-value claim.
+2. A claims manager reviews a newly submitted file and confirms it is a high-value claim. Calculate the exact conditional probability that this claim was filed by a client in the Low Risk category.
+3. Calculate the conditional probability that the claim was filed by a client in the High Risk category, and explain how the initial distribution of clients affects these results.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbb{P}(C) = (0.60 \times 0.02) + (0.30 \times 0.08) + (0.10 \times 0.30) = 0.012 + 0.024 + 0.030 = \mathbf{0.066}$ ($6.6\%$).
+2. $\mathbb{P}(L \mid C) = \dfrac{0.012}{0.066} = \mathbf{\dfrac{2}{11}}$ ($\approx \mathbf{0.182}$ or $18.2\%$).
+3. $\mathbb{P}(H \mid C) = \dfrac{0.030}{0.066} = \mathbf{\dfrac{5}{11}}$ ($\approx \mathbf{0.455}$ or $45.5\%$). Even though High Risk drivers make up only $10\%$ of clients, their $30\%$ claim rate produces more total claims ($3.0\%$) than the $60\%$ Low Risk group ($1.2\%$).
+</div>
+</details>
+:::
+
+==> 3_Stochastics/1_Probability/sections/s5_Independence.qmd <==
+## 5. Independence & Probabilistic Proofs {#sec-stoch-independence-proofs}
+
+We complete our probability module by establishing the mathematical rules for independent events. While conditional probability measures how the likelihood of an event shifts given a new condition, **independence** describes two events that have zero influence on one another. Under exam conditions, there are three equivalent equations you can use to prove or disprove independence across any dataset.
+
+### Testing for Independence
+
+Two events $A$ and $B$ are mathematically independent if and only if the occurrence of one does not alter the probability of the other:
+
+::: {.block-theorem}
+**Three Equivalent Tests for Independence**
+
+Events $A$ and $B$ (with $\mathbb{P}(A) > 0$ and $\mathbb{P}(B) > 0$) are **independent** if and only if any one of the following equations holds:
+$$
+\begin{cases}
+\mathbb{P}(A \cap B) = \mathbb{P}(A) \cdot \mathbb{P}(B) & \text{(Multiplication Rule)} \\
+\mathbb{P}(A \mid B) = \mathbb{P}(A) & \text{(Conditional Test 1)} \\
+\mathbb{P}(B \mid A) = \mathbb{P}(B) & \text{(Conditional Test 2)}
+\end{cases}
+$$
+If any single equation holds, all three are guaranteed to hold; if any single equation fails, the events are **dependent**.
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: Mutually Exclusive ($\mathbb{P}(A \cap B) = 0$) $\neq$ Independent**
+
+Students frequently confuse **mutually exclusive** events with **independent** events—they are actually opposites. If two non-zero events cannot happen together ($\mathbb{P}(A \cap B) = 0$), knowing that $A$ occurred forces $\mathbb{P}(B \mid A) = 0 \neq \mathbb{P}(B)$. Mutually exclusive events with $\mathbb{P}(A), \mathbb{P}(B) > 0$ are **always strongly dependent**.
+:::
+
+```{=html}
+<!-- ⚖️ INTERACTIVE INDEPENDENCE & OVERLAP TESTER -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    ⚖️ INTERACTIVE LAB: TESTING INDEPENDENCE BY VARYING OVERLAP
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Fix <strong style="color: var(--neon-cyan);">|A| = 20</strong> and <strong style="color: #a855f7;">|B| = 25</strong> out of <strong style="color: var(--neon-amber);">|Ω| = 50</strong> (so <strong style="color: var(--neon-cyan);">ℙ(A)·ℙ(B) = 0.40 × 0.50 = 0.20</strong>). Slide the overlap <strong style="color: var(--neon-green);">|A ∩ B|</strong> to see when <strong style="color: var(--neon-green);">ℙ(A ∩ B) = 0.20</strong> (10 outcomes) locks in independence.
+  </div>
+
+  <!-- Preset Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px;">
+    <button class="s5-st-btn" data-ov="0" style="background: #1e293b; color: #ef4444; border: 1px solid #ef4444; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">0 Overlap (Mutually Exclusive)</button>
+    <button class="s5-st-btn" data-ov="10" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">10 Overlap (Independent!)</button>
+    <button class="s5-st-btn" data-ov="18" style="background: #1e293b; color: #f59e0b; border: 1px solid #f59e0b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">18 Overlap (Positively Dependent)</button>
+  </div>
+
+  <!-- Slider & Readout Badges -->
+  <div style="width: 100%; max-width: 500px; margin: 0 auto 8px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="s5-st-actout" class="readout-badge" style="color: var(--neon-green);">Actual ℙ(A ∩ B) = 10/50 = 0.20</span>
+      <span class="readout-badge" style="color: var(--neon-cyan);">Product ℙ(A)·ℙ(B) = 0.20</span>
+      <span id="s5-st-condout" class="readout-badge" style="color: #a855f7;">ℙ(A | B) = 10/25 = 0.40</span>
+    </div>
+    <input id="s5-st-slider" class="slider-control" type="range" min="0" max="20" step="1" value="10" />
+  </div>
+
+  <!-- Interactive Venn SVG -->
+  <svg id="s5-st-svg" viewBox="-15 -10 290 165" width="100%" style="max-width: 380px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="s5-st-status" style="margin-top: 8px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 2.3em;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("s5-st-slider");
+  const actOut = document.getElementById("s5-st-actout");
+  const condOut = document.getElementById("s5-st-condout");
+  const svg = document.getElementById("s5-st-svg");
+  const statusEl = document.getElementById("s5-st-status");
+  const btns = document.querySelectorAll(".s5-st-btn");
+
+  const tot = 50, nA = 20, nB = 25;
+
+  function renderInd() {
+    const ov = parseInt(slider.value, 10);
+    const onlyA = nA - ov;
+    const onlyB = nB - ov;
+    const neither = tot - (onlyA + ov + onlyB);
+    const pInter = ov / tot;
+    const pAgivenB = ov / nB;
+    const isInd = ov === 10;
+
+    actOut.textContent = `Actual ℙ(A ∩ B) = ${ov}/50 = ${pInter.toFixed(2)}`;
+    condOut.textContent = `ℙ(A | B) = ${ov}/25 = ${pAgivenB.toFixed(2)}`;
+
+    if (isInd) {
+      actOut.style.color = "#10b981";
+      statusEl.style.color = "#10b981";
+      statusEl.textContent = "✅ INDEPENDENT: ℙ(A ∩ B) = 0.20 equals ℙ(A)·ℙ(B) = 0.20, and ℙ(A | B) = 0.40 = ℙ(A)!";
+    } else if (ov === 0) {
+      actOut.style.color = "#ef4444";
+      statusEl.style.color = "#ef4444";
+      statusEl.textContent = "🚨 MUTUALLY EXCLUSIVE (0 overlap): ℙ(A ∩ B) = 0 ≠ 0.20, and ℙ(A | B) = 0 → Strongly Dependent!";
+    } else {
+      actOut.style.color = "#f59e0b";
+      statusEl.style.color = "#f59e0b";
+      statusEl.textContent = `⚠️ DEPENDENT: Actual overlap ${pInter.toFixed(2)} ≠ 0.20 (knowing B shifts ℙ(A | B) from 0.40 to ${pAgivenB.toFixed(2)}).`;
+    }
+
+    const shift = ov === 0 ? 24 : 0;
+    const cxA = 104 - shift;
+    const cxB = 156 + shift;
+    const col = isInd ? "#10b981" : (ov === 0 ? "#ef4444" : "#f59e0b");
+
+    svg.innerHTML = `
+      <defs>
+        <clipPath id="s5-st-clipA"><circle cx="${cxA}" cy="82" r="48"/></clipPath>
+      </defs>
+
+      <!-- Outer Universe Rectangle -->
+      <rect x="4" y="6" width="252" height="146" rx="8" fill="rgba(15, 23, 42, 0.75)" stroke="#64748b" stroke-width="1.3"/>
+      <text x="246" y="143" fill="#94a3b8" font-size="10.5" font-weight="bold" text-anchor="end">Ω (50)</text>
+
+      <!-- Circle A & Top-Left Shoulder Label -->
+      <circle cx="${cxA}" cy="82" r="48" fill="rgba(6, 182, 212, 0.08)" stroke="#06b6d4" stroke-width="2"/>
+      <text x="${cxA - 36}" y="27" fill="#06b6d4" font-size="10.5" font-weight="bold" text-anchor="middle">A (20)</text>
+
+      <!-- Circle B & Top-Right Shoulder Label -->
+      <circle cx="${cxB}" cy="82" r="48" fill="rgba(168, 85, 247, 0.08)" stroke="#a855f7" stroke-width="2"/>
+      <text x="${cxB + 36}" y="27" fill="#a855f7" font-size="10.5" font-weight="bold" text-anchor="middle">B (25)</text>
+
+      <!-- Overlap Shading & Count -->
+      ${ov > 0 ? `
+        <g clip-path="url(#s5-st-clipA)">
+          <circle cx="${cxB}" cy="82" r="48" fill="${col}" fill-opacity="0.26"/>
+        </g>
+        <text x="130" y="86" fill="${col}" font-size="11.5" font-weight="bold" text-anchor="middle">${ov}</text>
+      ` : ""}
+
+      <!-- Region Counts -->
+      <text x="${ov === 0 ? cxA : cxA - 18}" y="86" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">${onlyA}</text>
+      <text x="${ov === 0 ? cxB : cxB + 18}" y="86" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">${onlyB}</text>
+      <text x="16" y="143" fill="#94a3b8" font-size="10.5" font-weight="bold">${neither}</text>
+    `;
+  }
+
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      slider.value = btn.getAttribute("data-ov");
+      renderInd();
+    });
+  });
+
+  slider.addEventListener("input", renderInd);
+  renderInd();
+})();
+</script>
+```
+
+::: {.block-example}
+**Example 1: Proving Independence in a Deck of Cards**
+
+A standard card is drawn at random from a fair deck of $52$ cards. Let $A$ be the event *"drawing an Ace"* and $S$ be the event *"drawing a Spade"*. Use conditional probability to determine whether events $A$ and $S$ are independent.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Find the individual and intersection probabilities**  
+Count the matching cards out of the $52$-card deck:
+
+$$
+|A| = 4 \implies \mathbb{P}(A) = \frac{4}{52} = \frac{1}{13} \qquad \text{and} \qquad |S| = 13 \implies \mathbb{P}(S) = \frac{13}{52} = \frac{1}{4}
+$$
+The intersection $A \cap S$ consists of the single card that is both an Ace and a Spade (the Ace of Spades):
+$$
+
+|A \cap S| = 1 \implies \mathbb{P}(A \cap S) = \frac{1}{52}
+$$
+
+**Step 2: Calculate the conditional probability $\mathbb{P}(A \mid S)$**  
+Restrict the sample space to Spades ($S$) to test whether the chance of drawing an Ace changes:
+$$
+\mathbb{P}(A \mid S) = \frac{\mathbb{P}(A \cap S)}{\mathbb{P}(S)} = \frac{1/52}{13/52} = \frac{1}{13}
+$$
+
+**Step 3: Compare $\mathbb{P}(A \mid S)$ against $\mathbb{P}(A)$**  
+$$
+\mathbb{P}(A \mid S) = \frac{1}{13} \qquad \text{and} \qquad \mathbb{P}(A) = \frac{1}{13} \implies \mathbf{\mathbb{P}(A \mid S) = \mathbb{P}(A)}
+$$
+Because knowing the card is a Spade does not change the probability of drawing an Ace, events $A$ and $S$ are **independent**.
+:::
+:::
+
+::: {.block-example}
+**Example 2: Proving Dependence via the Multiplication Rule**
+
+A scanner maps faults across a batch of microchips. The probability of a surface crack is $\mathbb{P}(C) = 0.3$, while the probability of an internal voltage leak is $\mathbb{P}(V) = 0.2$. The intersection probability of a chip carrying both errors simultaneously is $\mathbb{P}(C \cap V) = 0.08$.
+
+Use the multiplication rule to prove that these manufacturing defects are dependent.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Multiply the individual probabilities**  
+Compute $\mathbb{P}(C) \cdot \mathbb{P}(V)$ as if the two faults had no effect on each other:
+$$
+\mathbb{P}(C) \cdot \mathbb{P}(V) = (0.3) \cdot (0.2) = \mathbf{0.06}
+$$
+
+**Step 2: Compare the product against the observed intersection $\mathbb{P}(C \cap V)$**  
+$$
+\mathbb{P}(C \cap V) = 0.08 \qquad \text{and} \qquad \mathbb{P}(C) \cdot \mathbb{P}(V) = 0.06 \implies \mathbf{0.08 \neq 0.06}
+$$
+Because $\mathbb{P}(C \cap V) \neq \mathbb{P}(C) \cdot \mathbb{P}(V)$, the multiplication test fails—proving that the defects are **dependent**.
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Direct Algebraic Independence Tests**
+
+Test each dataset algebraically by choosing the most appropriate equation from the independence tests:
+
+1. Given $\mathbb{P}(A) = 0.35$, $\mathbb{P}(B) = 0.60$, and $\mathbb{P}(A \cap B) = 0.21$, determine whether $A$ and $B$ are independent.
+2. Given $\mathbb{P}(X) = 0.40$ and $\mathbb{P}(X \mid Y) = 0.45$, prove whether events $X$ and $Y$ are independent or dependent.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbb{P}(A) \cdot \mathbb{P}(B) = 0.35 \times 0.60 = 0.21 = \mathbb{P}(A \cap B) \implies$ **Independent**.
+2. $\mathbb{P}(X \mid Y) = 0.45 \neq 0.40 = \mathbb{P}(X) \implies$ **Dependent** (knowing $Y$ increases the probability of $X$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Verifying Independence Using Both Conditional Directions**
+
+A dataset tracks properties of printed cards. Let $M$ be the event that a card is marked ($\mathbb{P}(M) = 0.25$) and $C$ be the event that a card is coloured ($\mathbb{P}(C) = 0.40$), with intersection probability $\mathbb{P}(M \cap C) = 0.10$:
+
+1. Calculate the exact conditional probability $\mathbb{P}(M \mid C)$ and compare it with $\mathbb{P}(M)$ to test whether the events are independent.
+2. Calculate the reversed conditional probability $\mathbb{P}(C \mid M)$ and compare it with $\mathbb{P}(C)$ as a secondary confirmation.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbb{P}(M \mid C) = \dfrac{0.10}{0.40} = \mathbf{0.25} = \mathbb{P}(M) \implies$ **Independent**.
+2. $\mathbb{P}(C \mid M) = \dfrac{0.10}{0.25} = \mathbf{0.40} = \mathbb{P}(C) \implies$ **Confirmed Independent**.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Proof That Mutually Exclusive Events Are Dependent**
+
+Let $A$ and $B$ be two non-zero, mutually exclusive events inside a sample space, meaning $\mathbb{P}(A) > 0$, $\mathbb{P}(B) > 0$, and $\mathbb{P}(A \cap B) = 0$:
+
+1. Write down a line-by-line algebraic proof using the multiplication rule to show that $A$ and $B$ can never be independent.
+2. Use the conditional probability formula to explain why knowing that event $A$ happened gives you complete certainty about whether event $B$ can happen.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Because $\mathbb{P}(A) > 0$ and $\mathbb{P}(B) > 0$, their product is strictly positive ($\mathbb{P}(A) \cdot \mathbb{P}(B) > 0$). However, since $A$ and $B$ are mutually exclusive, $\mathbb{P}(A \cap B) = 0$. Therefore $\mathbb{P}(A \cap B) \neq \mathbb{P}(A) \cdot \mathbb{P}(B)$, proving they are **dependent**.
+2. $\mathbb{P}(B \mid A) = \dfrac{\mathbb{P}(B \cap A)}{\mathbb{P}(A)} = \dfrac{0}{\mathbb{P}(A)} = \mathbf{0} \neq \mathbb{P}(B)$. Knowing $A$ occurred guarantees with $100\%$ certainty that $B$ did **not** occur.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Algebraic Proof of Complement Independence**
+
+Prove algebraically that if two events $A$ and $B$ are independent ($\mathbb{P}(A \cap B) = \mathbb{P}(A) \cdot \mathbb{P}(B)$), then their complements are also guaranteed to be independent, meaning:
+$$
+\mathbb{P}(A' \cap B') = \mathbb{P}(A') \cdot \mathbb{P}(B')
+$$
+*(Hint: By De Morgan's Law, $A' \cap B' = (A \cup B)'$, so write $\mathbb{P}(A' \cap B') = 1 - \mathbb{P}(A \cup B)$ and expand using the addition rule.)*
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+$$
+\begin{aligned}
+\mathbb{P}(A' \cap B') &= 1 - \mathbb{P}(A \cup B) \\
+&= 1 - \big[\mathbb{P}(A) + \mathbb{P}(B) - \mathbb{P}(A \cap B)\big] \\
+&= 1 - \mathbb{P}(A) - \mathbb{P}(B) + \mathbb{P}(A)\mathbb{P}(B) \quad (\text{using independence}) \\
+&= \big(1 - \mathbb{P}(A)\big)\big(1 - \mathbb{P}(B)\big) = \mathbf{\mathbb{P}(A') \cdot \mathbb{P}(B')}
+\end{aligned}
+$$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Testing Batch Defect Independence from a Venn Diagram**
+
+A sample batch of components distributes its defects across a sample space $\Omega$ tracking surface corrosion ($C$) and mechanical stress ($S$), shown on the diagram below:
+
+1. Calculate the total sample space size $|\Omega|$ and the individual probabilities $\mathbb{P}(C)$ and $\mathbb{P}(S)$ from the region counts shown on the diagram.
+2. Choose any formula from your independence tests to prove that surface corrosion and mechanical stress are completely independent defects across this batch.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 10px; letter-spacing: 0.4px; text-align: center;">
+    BATCH DEFECT DISTRIBUTION: CORROSION (C) VS. STRESS (S)
+  </div>
+  <svg viewBox="-10 -10 280 175" width="100%" style="max-width: 360px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <clipPath id="s5-st-ex5-clipC">
+        <circle cx="102" cy="80" r="52"/>
+      </clipPath>
+    </defs>
+
+    <!-- Outer Sample Space Rectangle -->
+    <rect x="10" y="8" width="240" height="144" rx="8" fill="rgba(15, 23, 42, 0.7)" stroke="#64748b" stroke-width="1.4"/>
+    <text x="240" y="24" fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="end">Ω</text>
+
+    <!-- Intersection Highlight -->
+    <g clip-path="url(#s5-st-ex5-clipC)">
+      <circle cx="158" cy="80" r="52" fill="rgba(16, 185, 129, 0.16)"/>
+    </g>
+
+    <!-- Event Circles C and S -->
+    <circle cx="102" cy="80" r="52" fill="rgba(6, 182, 212, 0.07)" stroke="#06b6d4" stroke-width="2"/>
+    <text x="56" y="34" fill="#06b6d4" font-size="11" font-weight="bold">C</text>
+
+    <circle cx="158" cy="80" r="52" fill="rgba(168, 85, 247, 0.07)" stroke="#a855f7" stroke-width="2"/>
+    <text x="204" y="34" fill="#a855f7" font-size="11" font-weight="bold" text-anchor="end">S</text>
+
+    <!-- Region Counts -->
+    <text x="80" y="84" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">28</text>
+    <text x="130" y="84" fill="#10b981" font-size="11" font-weight="bold" text-anchor="middle">12</text>
+    <text x="180" y="84" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">18</text>
+    <text x="26" y="138" fill="#94a3b8" font-size="10.5" font-weight="bold">42</text>
+  </svg>
+</div>
+```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $|\Omega| = 28 + 12 + 18 + 42 = \mathbf{100}$, so $\mathbb{P}(C) = \dfrac{28 + 12}{100} = \mathbf{0.40}$ and $\mathbb{P}(S) = \dfrac{12 + 18}{100} = \mathbf{0.30}$.
+2. Using the multiplication rule: $\mathbb{P}(C) \cdot \mathbb{P}(S) = 0.40 \times 0.30 = \mathbf{0.12}$, which equals the observed intersection probability $\mathbb{P}(C \cap S) = \dfrac{12}{100} = \mathbf{0.12}$. Thus $C$ and $S$ are **independent**.
+</div>
+</details>
+:::

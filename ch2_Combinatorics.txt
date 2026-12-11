@@ -1,0 +1,1581 @@
+==> 3_Stochastics/2_Combinatorics/ch2_Combinatorics.qmd <==
+# Combinatorics
+
+{{< include sections/s1_Permutations.qmd >}}
+{{< include sections/s2_RestrictedPermutations.qmd >}}
+{{< include sections/s3_Combinations.qmd >}}
+{{< include sections/s4_MixedCombinatorics.qmd >}}
+{{< include sections/s5_StarsAndBarsBinomial.qmd >}}
+
+==> 3_Stochastics/2_Combinatorics/sections/s1_Permutations.qmd <==
+## 1. Permutations and Arrangements {#sec-stoch-permutations-core}
+
+We launch our combinatorics module by establishing the fundamental rules of counting. In advanced probability, finding the total number of possibilities by listing every option manually becomes impossible. To count large groups of items quickly without listing them, we introduce the **Fundamental Counting Principle**, **factorials**, and **permutations**. This section focuses on ordered arrangements where the specific sequence of items matters, covering both distinct objects and groups with repeated items.
+
+### The Multiplication Principle and Factorials
+
+Every counting formula builds on a step-by-step multiplication rule. If a task breaks down into separate, sequential choices, the total number of unique outcomes is the product of the choices available at each step:
+
+::: {.block-theorem}
+**Fundamental Counting Principle, Factorials & Permutations**
+
+* **Fundamental Counting Principle:** If a process consists of $k$ steps with $n_1, n_2, \dots, n_k$ choices at each step, the total number of outcomes is:
+  $$
+  N = n_1 \cdot n_2 \cdot n_3 \cdot \dots \cdot n_k
+  $$
+* **Factorial Notation ($n!$):** For any natural number $n \in \mathbb{N}$, the number of ways to arrange $n$ distinct objects in a row is:
+  $$
+  n! = n \cdot (n - 1) \cdot (n - 2) \cdot \dots \cdot 3 \cdot 2 \cdot 1 \qquad \Big(\text{with } 0! = 1\Big)
+  $$
+* **Ordered Selections ($_{n}P_{k}$):** The number of ways to arrange $k$ distinct items chosen from $n$ available items without repetition is:
+  $$
+  _{n}P_{k} = \frac{n!}{(n - k)!} = n \cdot (n - 1) \cdot \dots \cdot (n - k + 1)
+  $$
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: Always Check Whether Order Matters**
+
+Before applying a factorial or permutation formula, ask: *"Does swapping two items create a different outcome?"*
+
+* **Order Matters (Permutation):** Passwords, PIN codes, podium rankings (1st, 2nd, 3rd), and seating rows—swapping two items creates a **new** outcome.
+* **Order Does Not Matter (Combination):** Choosing a committee or lottery numbers—swapping two selected items gives the **exact same** group, so using factorials alone will overcount.
+:::
+
+```{=html}
+<!-- 🎰 INTERACTIVE SLOT-FILLING PERMUTATION LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    🎰 INTERACTIVE LAB: SLOT-FILLING &amp; PERMUTATION PIPELINE (ₙPₖ)
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Select a pool size <strong style="color: var(--neon-cyan);">n</strong> and slide the number of ordered slots <strong style="color: var(--neon-amber);">k</strong> (without repetition) to watch how each filled slot reduces the remaining choices by 1.
+  </div>
+
+  <!-- Pool Size n Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px;">
+    <button class="s6-st-btn" data-n="4" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Pool n = 4 items</button>
+    <button class="s6-st-btn" data-n="5" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Pool n = 5 items</button>
+    <button class="s6-st-btn" data-n="6" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Pool n = 6 items</button>
+  </div>
+
+  <!-- Slider & Readout Badges -->
+  <div style="width: 100%; max-width: 500px; margin: 0 auto 8px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="s6-st-parmout" class="readout-badge" style="color: var(--neon-cyan);">Pool n = 5 · Slots k = 3</span>
+      <span id="s6-st-formout" class="readout-badge" style="color: var(--neon-amber);">₅P₃ = 5! / 2! = 60</span>
+    </div>
+    <input id="s6-st-slider" class="slider-control" type="range" min="1" max="5" step="1" value="3" />
+  </div>
+
+  <!-- Interactive Slots SVG -->
+  <svg id="s6-st-svg" viewBox="0 0 350 78" width="100%" style="max-width: 470px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="s6-st-status" style="margin-top: 6px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 2.2em;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("s6-st-slider");
+  const parmOut = document.getElementById("s6-st-parmout");
+  const formOut = document.getElementById("s6-st-formout");
+  const svg = document.getElementById("s6-st-svg");
+  const statusEl = document.getElementById("s6-st-status");
+  const btns = document.querySelectorAll(".s6-st-btn");
+
+  let n = 5;
+  const subDigits = ["₀","₁","₂","₃","₄","₅","₆"];
+
+  function renderPerm() {
+    if (parseInt(slider.value, 10) > n) slider.value = n;
+    slider.max = n;
+    const k = parseInt(slider.value, 10);
+
+    let prod = 1;
+    const factors = [];
+    for (let i = 0; i < k; i++) {
+      prod *= (n - i);
+      factors.push(n - i);
+    }
+
+    parmOut.textContent = `Pool n = ${n} · Slots k = ${k}`;
+    formOut.textContent = `${subDigits[n]}P${subDigits[k]} = ${n}! / ${n - k}! = ${prod}`;
+
+    statusEl.style.color = k === n ? "#10b981" : "#06b6d4";
+    statusEl.textContent = k === n
+      ? `✅ Full arrangement (k = n = ${n}): ${factors.join(" × ")} = ${n}! = ${prod} total orderings.`
+      : `🔢 Multiplying the ${k} slots: ${factors.join(" × ")} = ${prod} ordered arrangements.`;
+
+    const boxW = 44;
+    const gap = 12;
+    const totalW = n * boxW + (n - 1) * gap;
+    const startX = (350 - totalW) / 2;
+
+    let slotsHtml = "";
+    for (let i = 0; i < n; i++) {
+      const x = startX + i * (boxW + gap);
+      const active = i < k;
+      const val = n - i;
+      slotsHtml += `
+        <rect x="${x}" y="12" width="${boxW}" height="38" rx="6"
+          fill="${active ? "rgba(6, 182, 212, 0.16)" : "rgba(15, 23, 42, 0.55)"}"
+          stroke="${active ? "#06b6d4" : "#334155"}"
+          stroke-width="${active ? "1.8" : "1.1"}"
+          stroke-dasharray="${active ? "none" : "3,2"}"/>
+        <text x="${x + boxW / 2}" y="35" fill="${active ? "#e2e8f0" : "#475569"}" font-size="13" font-weight="bold" text-anchor="middle">${active ? val : "—"}</text>
+        <text x="${x + boxW / 2}" y="64" fill="${active ? "#94a3b8" : "#475569"}" font-size="8.5" text-anchor="middle">Slot ${i + 1}</text>
+      `;
+      if (i > 0 && active) {
+        slotsHtml += `<text x="${x - gap / 2}" y="35" fill="#f59e0b" font-size="12" font-weight="bold" text-anchor="middle">×</text>`;
+      }
+    }
+
+    svg.innerHTML = slotsHtml;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      n = parseInt(btn.getAttribute("data-n"), 10);
+      renderPerm();
+    });
+  });
+
+  slider.addEventListener("input", renderPerm);
+  renderPerm();
+})();
+</script>
+```
+
+::: {.block-example}
+**Example 1: Counting Passwords Without Repetition**
+
+A password is created by choosing four letters from the $26$-letter alphabet, with the condition that no letter can be used more than once. Calculate the total number of unique passwords that can be formed.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Multiply choices across the four slots**  
+Because letters cannot repeat, the available pool drops by $1$ at each subsequent position:
+$$
+N = \underbrace{26}_{\text{Letter 1}} \cdot \underbrace{25}_{\text{Letter 2}} \cdot \underbrace{24}_{\text{Letter 3}} \cdot \underbrace{23}_{\text{Letter 4}} = \mathbf{358\,800}
+$$
+
+**Step 2: Verify using permutation notation ($_{26}P_{4}$)**  
+$$
+_{26}P_{4} = \frac{26!}{(26 - 4)!} = \frac{26!}{22!} = 26 \cdot 25 \cdot 24 \cdot 23 = \mathbf{358\,800}
+$$
+:::
+:::
+
+### Arrangements with Repeated Items
+
+When arranging a collection where some items are identical, standard factorials overcount. Swapping two identical items changes their internal labels without creating a new visible sequence. Dividing $n!$ by the factorial of each repeated group size removes those duplicate orderings:
+
+::: {.block-theorem}
+**Formula for Arrangements with Repeated Items**
+
+If a collection of $n$ total objects contains $n_1$ identical items of type $1$, $n_2$ identical items of type $2$, $\dots$, and $n_t$ identical items of type $t$ (with $n_1 + n_2 + \dots + n_t = n$), the number of distinct arrangements is:
+$$
+N = \frac{n!}{n_1! \cdot n_2! \cdot \dots \cdot n_t!}
+$$
+:::
+
+::: {.block-example}
+**Example 2: Distinct Letter Arrangements of CALCULUS**
+
+Find the total number of distinct letter arrangements that can be formed using all the letters of the word **CALCULUS**.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Count the total letters and group repeated letters**  
+* Total number of letters: $n = 8$
+* Letter **C** appears $n_1 = 2$ times
+* Letter **L** appears $n_2 = 2$ times
+* Letter **U** appears $n_3 = 2$ times
+* Remaining single letters (**A**, **S**) appear once each ($1! \cdot 1! = 1$)
+
+**Step 2: Apply the repeated-items permutation formula**  
+$$
+N = \frac{8!}{2! \cdot 2! \cdot 2!} = \frac{40\,320}{2 \cdot 2 \cdot 2} = \frac{40\,320}{8} = \mathbf{5\,040}
+$$
+There are **$5\,040$** unique arrangements of the letters in CALCULUS.
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Fundamental Counting Principle**
+
+Use the fundamental counting principle to calculate the total number of possible outcomes for each step-by-step scenario:
+
+1. A set menu lets you choose one starter from $4$ options, one main dish from $6$ options, and one dessert from $3$ options.
+2. A bicycle lock requires a three-digit code chosen from $0$ to $9$, where digits may repeat freely.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $4 \times 6 \times 3 = \mathbf{72}$ complete meals.
+2. $10 \times 10 \times 10 = 10^3 = \mathbf{1\,000}$ possible codes.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Full Factorial Arrangements ($n!$)**
+
+Calculate each arrangement using factorial multiplication:
+
+1. In how many different seating orders can a group of $6$ students sit in a row of $6$ classroom chairs?
+2. An encyclopedia set consists of $7$ distinct volumes. In how many different ways can they be arranged from left to right on a shelf?
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $6! = 6 \times 5 \times 4 \times 3 \times 2 \times 1 = \mathbf{720}$ seating orders.
+2. $7! = 7 \times 6! = \mathbf{5\,040}$ shelf arrangements.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Ordered Selections Without Repetition ($_{n}P_{k}$)**
+
+Find the total number of unique outcomes when items are selected from a larger group without repetition using the permutation formula $_{n}P_{k} = \frac{n!}{(n-k)!}$:
+
+1. In a running race with $12$ runners, in how many different ways can the gold, silver, and bronze medals be awarded?
+2. A classroom contains $8$ students but only $3$ available chairs standing in a single row. How many different seating arrangements can be made?
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $_{12}P_{3} = \dfrac{12!}{9!} = 12 \times 11 \times 10 = \mathbf{1\,320}$ podium outcomes.
+2. $_{8}P_{3} = \dfrac{8!}{5!} = 8 \times 7 \times 6 = \mathbf{336}$ seating arrangements.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Arrangements of Words with Repeated Letters**
+
+Count the total letters and repeated letters to calculate the number of distinct arrangements that can be formed using all the letters of each word:
+
+::: {.grid-2}
+1. **ALGEBRA**
+2. **SUCCESS**
+3. **COMBINATION**
+4. **PERMUTATION**
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $\dfrac{7!}{2!} = \mathbf{2\,520}$ *(two **A**'s)*
+2. $\dfrac{7!}{3! \cdot 2!} = \mathbf{420}$ *(three **S**'s, two **C**'s)*
+3. $\dfrac{11!}{2! \cdot 2! \cdot 2!} = \mathbf{4\,989\,600}$ *(two **O**'s, two **I**'s, two **N**'s)*
+4. $\dfrac{11!}{2!} = \mathbf{19\,958\,400}$ *(two **T**'s)*
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: [Advanced Challenge] Random Block Arrangements & Probability**
+
+Five objects must be placed in a row: $3$ identical blue blocks and $2$ identical green boxes:
+
+1. Find the total number of objects and repeated counts to calculate how many distinct layout orderings can be formed.
+2. If the $5$ objects are placed in a row completely at random, find the exact probability that the $3$ blue blocks end up occupying the first $3$ left-most positions.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $N = \dfrac{5!}{3! \cdot 2!} = \dfrac{120}{6 \times 2} = \mathbf{10}$ distinct layouts.
+2. Only **$1$** single layout ($B, B, B, G, G$) places all three blue blocks in the first three positions, so $\mathbb{P}(BBBGG) = \mathbf{\dfrac{1}{10}} = \mathbf{0.10}$.
+</div>
+</details>
+:::
+
+==> 3_Stochastics/2_Combinatorics/sections/s2_RestrictedPermutations.qmd <==
+## 2. Arrangements with Restrictions and Counting the Opposite {#sec-stoch-permutations-constraints}
+
+We expand our counting skills by handling positional rules when arranging items in a row. In exam questions, objects are rarely arranged with complete freedom—instead, specific items must sit together as a single block, remain separated, or occupy fixed end positions. To solve these restricted counting problems systematically under exam conditions, we use the **Grouping Method**, **slot-first placement**, and **Counting the Opposite** (the Complement Rule).
+
+### The Grouping Method for Keeping Items Together
+
+When a problem requires a specific subset of $m$ items to sit next to each other in a row, we use the **Grouping Method**, gluing those $m$ items together into one combined "super-block":
+
+::: {.block-theorem}
+**The Grouping Method Formula**
+
+To arrange $n$ total items where a specific group of $m$ items must stay adjacent:
+
+1. **Arrange External Units:** Treat the $m$ grouped items as $1$ single combined unit, leaving $(n - m + 1)$ units to arrange:
+   $$
+   N_{\text{external}} = (n - m + 1)!
+   $$
+2. **Arrange Internal Items:** Count the internal orderings within the grouped block itself:
+   $$
+   N_{\text{internal}} = m! \quad \text{(or } 1 \text{ if all } m \text{ items are identical)}
+   $$
+3. **Multiply Together:**
+   $$
+   N_{\text{Together}} = (n - m + 1)! \cdot m!
+   $$
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: Never Forget Internal Arrangements ($m!$)**
+
+A frequent exam mistake is treating $[AB]$ as a frozen unit and stopping at $(n - m + 1)!$. Although $A$ and $B$ travel together as one block along the row, swapping their internal order ($[AB]$ vs. $[BA]$) produces a **distinct** seating arrangement. Always multiply by $m!$ whenever the grouped items are distinguishable.
+:::
+
+```{=html}
+<!-- 🧩 INTERACTIVE "SUPER-BLOCK" GROUPING LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    🧩 INTERACTIVE LAB: THE "SUPER-BLOCK" GROUPING METHOD
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Select total items <strong style="color: var(--neon-cyan);">n</strong> and glued group size <strong style="color: #a855f7;">m</strong> to see how gluing <strong style="color: #a855f7;">m</strong> items into <strong style="color: #a855f7;">1 super-block</strong> shrinks the external units to <strong style="color: var(--neon-cyan);">(n − m + 1)</strong> while adding <strong style="color: var(--neon-amber);">m!</strong> internal swaps.
+  </div>
+
+  <!-- Mode Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px;">
+    <button class="s7-st-btn" data-n="4" data-m="2" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">n = 4, Group m = 2</button>
+    <button class="s7-st-btn" data-n="5" data-m="2" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">n = 5, Group m = 2</button>
+    <button class="s7-st-btn" data-n="5" data-m="3" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">n = 5, Group m = 3</button>
+  </div>
+
+  <!-- Live Readout Badges -->
+  <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 8px; flex-wrap: wrap;">
+    <span id="s7-st-extout" class="readout-badge" style="color: var(--neon-cyan);">External: (5 − 2 + 1)! = 4! = 24</span>
+    <span id="s7-st-intout" class="readout-badge" style="color: var(--neon-amber);">Internal: 2! = 2</span>
+    <span id="s7-st-totout" class="readout-badge" style="color: var(--neon-green);">Total = 24 × 2 = 48</span>
+  </div>
+
+  <!-- Interactive Super-Block SVG -->
+  <svg id="s7-st-svg" viewBox="0 0 360 88" width="100%" style="max-width: 480px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="s7-st-status" style="margin-top: 6px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 2.2em;"></div>
+</div>
+
+<script>
+(function() {
+  const extOut = document.getElementById("s7-st-extout");
+  const intOut = document.getElementById("s7-st-intout");
+  const totOut = document.getElementById("s7-st-totout");
+  const svg = document.getElementById("s7-st-svg");
+  const statusEl = document.getElementById("s7-st-status");
+  const btns = document.querySelectorAll(".s7-st-btn");
+
+  const letters = ["A", "B", "C", "D", "E"];
+  function fact(k) {
+    let r = 1;
+    for (let i = 2; i <= k; i++) r *= i;
+    return r;
+  }
+
+  function renderGroup(n, m) {
+    const extUnits = n - m + 1;
+    const extWays = fact(extUnits);
+    const intWays = fact(m);
+    const total = extWays * intWays;
+
+    extOut.textContent = `External: (${n} − ${m} + 1)! = ${extUnits}! = ${extWays}`;
+    intOut.textContent = `Internal: ${m}! = ${intWays}`;
+    totOut.textContent = `Total = ${extWays} × ${intWays} = ${total}`;
+
+    statusEl.style.color = "#10b981";
+    statusEl.textContent = `✅ Gluing [${letters.slice(0, m).join("")}] into 1 super-block creates ${extUnits} movable units (${extWays} orders) × ${intWays} internal swaps = ${total}.`;
+
+    const tileW = 36;
+    const innerGap = 4;
+    const unitGap = 14;
+    const blockW = m * tileW + (m - 1) * innerGap + 12;
+    const freeCount = n - m;
+    const totalW = blockW + freeCount * (tileW + unitGap);
+    let curX = (360 - totalW) / 2;
+
+    let html = `
+      <!-- Super-Block Outer Frame -->
+      <rect x="${curX}" y="12" width="${blockW}" height="44" rx="8" fill="rgba(168, 85, 247, 0.14)" stroke="#a855f7" stroke-width="1.8"/>
+      <text x="${curX + blockW / 2}" y="70" fill="#a855f7" font-size="8.5" font-weight="bold" text-anchor="middle">Unit 1 (${m}! internal)</text>
+    `;
+
+    for (let i = 0; i < m; i++) {
+      const tx = curX + 6 + i * (tileW + innerGap);
+      html += `
+        <rect x="${tx}" y="18" width="${tileW}" height="32" rx="5" fill="rgba(168, 85, 247, 0.25)" stroke="#c084fc" stroke-width="1.1"/>
+        <text x="${tx + tileW / 2}" y="38" fill="#f3e8ff" font-size="12" font-weight="bold" text-anchor="middle">${letters[i]}</text>
+      `;
+    }
+
+    curX += blockW + unitGap;
+
+    for (let j = 0; j < freeCount; j++) {
+      html += `
+        <rect x="${curX}" y="15" width="${tileW}" height="38" rx="6" fill="rgba(6, 182, 212, 0.14)" stroke="#06b6d4" stroke-width="1.5"/>
+        <text x="${curX + tileW / 2}" y="38" fill="#e2e8f0" font-size="12" font-weight="bold" text-anchor="middle">${letters[m + j]}</text>
+        <text x="${curX + tileW / 2}" y="70" fill="#94a3b8" font-size="8.5" text-anchor="middle">Unit ${j + 2}</text>
+      `;
+      curX += tileW + unitGap;
+    }
+
+    svg.innerHTML = html;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      renderGroup(parseInt(btn.getAttribute("data-n"), 10), parseInt(btn.getAttribute("data-m"), 10));
+    });
+  });
+
+  renderGroup(5, 2);
+})();
+</script>
+```
+::: {.block-example}
+**Example 1: Seating Two Students Together**
+
+A group of $6$ students—labeled $A, B, C, D, E,$ and $F$—are to be seated in a single row of $6$ chairs. Calculate the total number of different seating arrangements if students $A$ and $B$ must sit next to each other.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Treat the restricted pair as a single combined block**  
+Glue students $A$ and $B$ into a single unit $[AB]$. Instead of $6$ separate students, there are now $5$ units to arrange: $[AB], C, D, E,$ and $F$:
+$$
+N_{\text{external}} = 5! = 120
+$$
+
+**Step 2: Count the internal arrangements inside the block**  
+Inside the pair $[AB]$, students $A$ and $B$ can switch seats in $2!$ ways ($AB$ or $BA$):
+$$
+N_{\text{internal}} = 2! = 2
+$$
+
+**Step 3: Multiply external and internal counts together**  
+$$
+N_{\text{Together}} = 5! \cdot 2! = 120 \cdot 2 = \mathbf{240}
+$$
+:::
+:::
+
+### The Complement Rule and Separating Items
+
+When a problem states that two items can **never** sit next to each other, listing every separated layout directly is tedious. Instead, subtract the invalid grouped arrangements from the total number of unrestricted arrangements:
+
+::: {.block-theorem}
+**Counting the Opposite (Complement Rule for Separation)**
+
+To find the number of arrangements where two specific items are **never** adjacent:
+$$
+N_{\text{Separated}} = N_{\text{Total}} - N_{\text{Together}}
+$$
+:::
+
+::: {.block-example}
+**Example 2: Keeping Two Students Apart**
+
+Using the $6$ students from Example 1 ($A, B, C, D, E, F$), calculate the number of unique seating arrangements where students $A$ and $B$ are **not** sitting next to each other.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Calculate the total number of unrestricted arrangements**  
+With no seating restrictions on the $6$ students:
+$$
+N_{\text{Total}} = 6! = \mathbf{720}
+$$
+
+**Step 2: Subtract the adjacent arrangements from Example 1**  
+Subtract the $240$ arrangements where $A$ and $B$ sit together:
+$$
+N_{\text{Separated}} = N_{\text{Total}} - N_{\text{Together}} = 720 - 240 = \mathbf{480}
+$$
+There are **$480$** valid seating arrangements where $A$ and $B$ remain apart.
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Grouping Items Together**
+
+Use the grouping method ($N = (n - m + 1)! \cdot m!$) to calculate the number of unique arrangements under each adjacency rule:
+
+1. Five different books are arranged on a shelf. Two specific volumes must always sit next to each other.
+2. A group of $6$ students ($A, B, C, D, E, F$) sit in a row. The three students $D, E,$ and $F$ must sit together in a single group.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $4! \cdot 2! = 24 \times 2 = \mathbf{48}$ shelf arrangements.
+2. Gluing $[DEF]$ leaves $4$ units ($[DEF], A, B, C$), giving $4! \cdot 3! = 24 \times 6 = \mathbf{144}$ seating orders.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Keeping Items Apart via Counting the Opposite**
+
+Use the complement rule ($N_{\text{Separated}} = N_{\text{Total}} - N_{\text{Together}}$) to calculate the number of separated arrangements:
+
+1. The letters of the word **FORMULAS** are rearranged. Find the number of patterns where the letters **F** and **S** are **not** next to each other.
+2. Five different books sit on a shelf. The volumes titled *Algebra* and *Geometry* cannot sit next to each other.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. All $8$ letters in FORMULAS are distinct: $N_{\text{Total}} = 8! = 40\,320$, and $N_{\text{Together}} = 7! \cdot 2! = 10\,080 \implies N_{\text{Separated}} = 40\,320 - 10\,080 = \mathbf{30\,240}$.
+2. $N_{\text{Total}} = 5! = 120$, and $N_{\text{Together}} = 4! \cdot 2! = 48 \implies N_{\text{Separated}} = 120 - 48 = \mathbf{72}$.
+</div>
+</details>
+:::
+::: {.block-exercise}
+**Exercise 3: Filling Restricted End Positions First**
+
+Fill the restricted outer positions first, then calculate the number of arrangements for the remaining middle positions:
+
+1. Six students sit in a row. Students $A$ and $F$ must sit at the two outer ends of the row.
+2. Rearrange the letters of the word **COMBINATION** such that the letters **C** and **N** occupy the outer ends.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Ends ($A, F$): $2!$ ways; middle $4$ seats: $4!$ ways $\implies 2! \cdot 4! = 2 \times 24 = \mathbf{48}$ arrangements.
+2. Ends (**C**, **N**): $2!$ ways; remaining $9$ middle letters (**O, M, B, I, N, A, T, I, O** with two **O**'s and two **I**'s): $\dfrac{9!}{2! \cdot 2!} = 90\,720 \implies 2 \times 90\,720 = \mathbf{181\,440}$ arrangements.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Place-by-Place Digit Restrictions**
+
+Find the total number of valid numbers place-by-place based on digit rules and repetition restrictions:
+
+1. How many different $4$-digit numbers greater than $6\,000$ can be made from the digits $\{1, 2, 4, 5, 6, 7\}$ if no digit can be repeated?
+2. How many different $5$-digit numbers can be formed from the digits $\{1, 2, 3, 4, 5\}$ if the number must be odd and no repetitions are allowed?
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. First digit must be $6$ or $7$ ($2$ choices); remaining $3$ places choose from $5, 4, 3$ remaining digits $\implies 2 \times 5 \times 4 \times 3 = \mathbf{120}$ numbers.
+2. Last digit must be odd ($\{1, 3, 5\} \to 3$ choices); remaining $4$ places arrange the other $4$ digits in $4!$ ways $\implies 4! \times 3 = 24 \times 3 = \mathbf{72}$ odd numbers.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: [Advanced Challenge] Multi-Slot Code Constraints & Probability**
+
+A $5$-character code is formed by arranging the distinct letters $\{A, B, C, D, E\}$ such that $A$ is fixed into the second position and $B$ cannot be placed in the final fifth position, as shown below:
+
+1. Use your counting rules to calculate the total number of unique valid codes that satisfy both restrictions.
+2. Find the exact probability that a random $5$-letter arrangement of $\{A, B, C, D, E\}$ satisfies both rules simultaneously.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 10px; letter-spacing: 0.4px; text-align: center;">
+    5-SLOT CODE CONSTRAINT BLUEPRINT
+  </div>
+  <svg viewBox="0 0 280 72" width="100%" style="max-width: 390px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;">
+    <!-- Slot 1 -->
+    <rect x="10" y="10" width="44" height="38" rx="6" fill="rgba(15, 23, 42, 0.75)" stroke="#64748b" stroke-width="1.3"/>
+    <text x="32" y="33" fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="middle">?</text>
+    <text x="32" y="61" fill="#64748b" font-size="8.5" text-anchor="middle">Pos 1</text>
+
+    <!-- Slot 2: Fixed A -->
+    <rect x="64" y="10" width="44" height="38" rx="6" fill="rgba(16, 185, 129, 0.16)" stroke="#10b981" stroke-width="1.8"/>
+    <text x="86" y="34" fill="#10b981" font-size="13" font-weight="bold" text-anchor="middle">A</text>
+    <text x="86" y="61" fill="#10b981" font-size="8.5" font-weight="bold" text-anchor="middle">Pos 2</text>
+
+    <!-- Slot 3 -->
+    <rect x="118" y="10" width="44" height="38" rx="6" fill="rgba(15, 23, 42, 0.75)" stroke="#64748b" stroke-width="1.3"/>
+    <text x="140" y="33" fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="middle">?</text>
+    <text x="140" y="61" fill="#64748b" font-size="8.5" text-anchor="middle">Pos 3</text>
+
+    <!-- Slot 4 -->
+    <rect x="172" y="10" width="44" height="38" rx="6" fill="rgba(15, 23, 42, 0.75)" stroke="#64748b" stroke-width="1.3"/>
+    <text x="194" y="33" fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="middle">?</text>
+    <text x="194" y="61" fill="#64748b" font-size="8.5" text-anchor="middle">Pos 4</text>
+
+    <!-- Slot 5: Not B -->
+    <rect x="226" y="10" width="44" height="38" rx="6" fill="rgba(239, 68, 68, 0.14)" stroke="#ef4444" stroke-width="1.8"/>
+    <text x="248" y="33" fill="#ef4444" font-size="11" font-weight="bold" text-anchor="middle">≠ B</text>
+    <text x="248" y="61" fill="#ef4444" font-size="8.5" font-weight="bold" text-anchor="middle">Pos 5</text>
+  </svg>
+</div>
+```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. **Fix Position 2 ($A$):** $1$ choice. **Fill Position 5 ($\neq B$):** $3$ choices ($\{C, D, E\}$). **Fill Positions 1, 3, 4:** $3! = 6$ ways $\implies 1 \times 3 \times 3! = \mathbf{18}$ valid codes.
+2. Out of $|\Omega| = 5! = 120$ total arrangements, $\mathbb{P}(\text{Valid}) = \dfrac{18}{120} = \mathbf{\dfrac{3}{20}} = \mathbf{0.15}$.
+</div>
+</details>
+:::
+
+==> 3_Stochastics/2_Combinatorics/sections/s3_Combinations.qmd <==
+## 3. Combinations and Selection Groups {#sec-stoch-combinations}
+
+We complete our counting sections by moving from ordered sequences to unordered groups: **Combinations**. In many probability problems, the order in which items are selected has no meaning at all—only which items end up in the final group matters. By dividing out the $k!$ internal rearrangements of the chosen items, we obtain the binomial coefficient $\binom{n}{k}$, allowing us to solve large selection probability problems without drawing massive tree diagrams.
+
+### The Formula for Choosing Groups Where Order Does Not Matter
+
+When selecting $k$ items from $n$ distinct objects where order does not matter, the permutation formula $_{n}P_{k}$ counts every $k$-item subset $k!$ times. Dividing by $k!$ eliminates those duplicate orderings:
+
+::: {.block-theorem}
+**The Binomial Coefficient Formula ("$n$-choose-$k$")**
+
+For integers $0 \leq k \leq n$, the number of unordered subsets of size $k$ chosen from $n$ distinct objects is:
+$$
+\binom{n}{k} = \frac{_{n}P_{k}}{k!} = \frac{n!}{k! \cdot (n - k)!}
+$$
+
+* **Symmetry Property:** Choosing $k$ items to include automatically leaves behind $n - k$ items, so:
+  $$
+  \binom{n}{k} = \binom{n}{n - k}
+  $$
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: Use Symmetry to Save Time on Large $k$**
+
+Never expand $18$ factors in the numerator and denominator when computing $\binom{20}{18}$. Apply the symmetry rule $\binom{n}{k} = \binom{n}{n-k}$ first:
+$$
+\binom{20}{18} = \binom{20}{2} = \frac{20 \cdot 19}{2 \cdot 1} = 190
+$$
+Similarly, always remember the boundary values $\binom{n}{0} = \binom{n}{n} = 1$ (since $0! = 1$).
+:::
+
+```{=html}
+<!-- 🔺 INTERACTIVE COMBINATIONS & SYMMETRY LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    🔺 INTERACTIVE LAB: COMBINATIONS (ₙCₖ), PERMUTATIONS (ₙPₖ) &amp; SYMMETRY
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Choose pool size <strong style="color: var(--neon-cyan);">n</strong> and slide selection size <strong style="color: var(--neon-amber);">k</strong> to see how <strong style="color: var(--neon-green);">C(n, k) = ₙPₖ / k!</strong> divides out internal orderings and mirrors across <strong style="color: #a855f7;">k ↔ n − k</strong>.
+  </div>
+
+  <!-- Pool Size Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px;">
+    <button class="s8-st-btn" data-n="4" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Pool n = 4</button>
+    <button class="s8-st-btn" data-n="5" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Pool n = 5</button>
+    <button class="s8-st-btn" data-n="6" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Pool n = 6</button>
+  </div>
+
+  <!-- Slider & Readout Badges -->
+  <div style="width: 100%; max-width: 500px; margin: 0 auto 8px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="s8-st-permout" class="readout-badge" style="color: var(--neon-cyan);">Ordered ₅P₂ = 20</span>
+      <span id="s8-st-combout" class="readout-badge" style="color: var(--neon-green);">Unordered C(5, 2) = 20 / 2! = 10</span>
+      <span id="s8-st-symout" class="readout-badge" style="color: #a855f7;">Mirror: C(5, 3) = 10</span>
+    </div>
+    <input id="s8-st-slider" class="slider-control" type="range" min="0" max="5" step="1" value="2" />
+  </div>
+
+  <!-- Interactive Row Bar Chart SVG -->
+  <svg id="s8-st-svg" viewBox="0 0 350 96" width="100%" style="max-width: 470px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="s8-st-status" style="margin-top: 6px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 2.2em;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("s8-st-slider");
+  const permOut = document.getElementById("s8-st-permout");
+  const combOut = document.getElementById("s8-st-combout");
+  const symOut = document.getElementById("s8-st-symout");
+  const svg = document.getElementById("s8-st-svg");
+  const statusEl = document.getElementById("s8-st-status");
+  const btns = document.querySelectorAll(".s8-st-btn");
+
+  let n = 5;
+  const sub = ["₀","₁","₂","₃","₄","₅","₆"];
+  function fact(x) {
+    let r = 1;
+    for (let i = 2; i <= x; i++) r *= i;
+    return r;
+  }
+  function comb(nn, kk) {
+    return fact(nn) / (fact(kk) * fact(nn - kk));
+  }
+
+  function renderComb() {
+    if (parseInt(slider.value, 10) > n) slider.value = n;
+    slider.max = n;
+    const k = parseInt(slider.value, 10);
+    const mirror = n - k;
+    const pVal = fact(n) / fact(n - k);
+    const cVal = comb(n, k);
+
+    permOut.textContent = `Ordered ${sub[n]}P${sub[k]} = ${pVal}`;
+    combOut.textContent = `C(${n}, ${k}) = ${pVal} / ${k}! = ${cVal}`;
+    symOut.textContent = `Mirror: C(${n}, ${mirror}) = ${cVal}`;
+
+    statusEl.style.color = "#10b981";
+    statusEl.textContent = `✅ Choosing ${k} items from ${n} leaves ${mirror} behind → C(${n}, ${k}) = C(${n}, ${mirror}) = ${cVal}.`;
+
+    const maxC = comb(n, Math.floor(n / 2));
+    const colW = 38;
+    const gap = 10;
+    const totalW = (n + 1) * colW + n * gap;
+    const startX = (350 - totalW) / 2;
+
+    let bars = "";
+    for (let i = 0; i <= n; i++) {
+      const val = comb(n, i);
+      const h = Math.max(8, (val / maxC) * 48);
+      const x = startX + i * (colW + gap);
+      const y = 66 - h;
+      const isSelected = i === k;
+      const isMirror = i === mirror && mirror !== k;
+      const fill = isSelected ? "#10b981" : (isMirror ? "#a855f7" : "#334155");
+      const txtCol = isSelected ? "#10b981" : (isMirror ? "#c084fc" : "#94a3b8");
+
+      bars += `
+        <rect x="${x}" y="${y.toFixed(1)}" width="${colW}" height="${h.toFixed(1)}" rx="4" fill="${fill}" fill-opacity="${isSelected || isMirror ? "0.85" : "0.6"}"/>
+        <text x="${x + colW / 2}" y="${(y - 4).toFixed(1)}" fill="${txtCol}" font-size="9.5" font-weight="bold" text-anchor="middle">${val}</text>
+        <text x="${x + colW / 2}" y="81" fill="${txtCol}" font-size="8.5" font-weight="bold" text-anchor="middle">k = ${i}</text>
+      `;
+    }
+
+    svg.innerHTML = bars;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      n = parseInt(btn.getAttribute("data-n"), 10);
+      renderComb();
+    });
+  });
+
+  slider.addEventListener("input", renderComb);
+  renderComb();
+})();
+</script>
+```
+
+::: {.block-example}
+**Example 1: Committee Selections with Inclusion & Exclusion Rules**
+
+A committee must choose a team of $4$ people out of a group of $10$ candidates. Find the number of different groups that can be formed if:
+
+a) There are no restrictions on the candidates.
+b) One specific candidate must be included in the team.
+c) One specific candidate must be completely excluded from the team.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Part (a): Unrestricted Selection**  
+Choose $4$ people from all $10$ candidates:
+$$
+N = \binom{10}{4} = \frac{10!}{4! \cdot (10 - 4)!} = \frac{10 \cdot 9 \cdot 8 \cdot 7}{4 \cdot 3 \cdot 2 \cdot 1} = \mathbf{210}
+$$
+
+**Part (b): One Specific Candidate Must Be Included**  
+Fixing that candidate into the team fills $1$ spot, leaving $3$ spots to fill from the remaining $9$ candidates:
+$$
+N = \binom{9}{3} = \frac{9!}{3! \cdot (9 - 3)!} = \frac{9 \cdot 8 \cdot 7}{3 \cdot 2 \cdot 1} = \mathbf{84}
+$$
+
+**Part (c): One Specific Candidate Must Be Excluded**  
+Removing that candidate leaves $9$ candidates from whom all $4$ team members must be chosen:
+$$
+N = \binom{9}{4} = \frac{9!}{4! \cdot (9 - 4)!} = \frac{9 \cdot 8 \cdot 7 \cdot 6}{4 \cdot 3 \cdot 2 \cdot 1} = \mathbf{126}
+$$
+*(Check: $84 + 126 = 210$, confirming Pascal's identity $\binom{9}{3} + \binom{9}{4} = \binom{10}{4}$ because every committee either includes or excludes that person.)*
+:::
+:::
+
+### Calculating Probabilities Using Combinations
+
+Combinatorics provides a fast way to compute classical probabilities for large groups without drawing massive tree diagrams:
+
+::: {.block-theorem}
+**Hypergeometric Probability via Combinations**
+
+When choosing a group at random from two distinct sub-pools (such as $a$ items of Type 1 and $b$ items of Type 2):
+$$
+\mathbb{P}(E) = \frac{\text{Number of combinations matching the rule}}{\text{Total number of unrestricted combinations}} = \frac{\binom{a}{k_1} \cdot \binom{b}{k_2}}{\binom{a + b}{k_1 + k_2}}
+$$
+:::
+
+::: {.block-example}
+**Example 2: Team Composition Probability**
+
+A sports team of $6$ players is chosen completely at random from a club group containing $4$ girls and $6$ boys. Calculate the exact probability that the chosen team contains **exactly $2$ girls and $4$ boys**.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Find the total number of unrestricted teams**  
+Count all ways to choose any $6$ players from the $10$ club members:
+$$
+|\Omega| = \binom{10}{6} = \binom{10}{4} = \mathbf{210}
+$$
+
+**Step 2: Count the combinations matching $2$ girls AND $4$ boys**  
+Multiply the ways to select $2$ girls from $4$ by the ways to select $4$ boys from $6$:
+$$
+|E| = \binom{4}{2} \cdot \binom{6}{4} = 6 \cdot 15 = \mathbf{90}
+$$
+
+**Step 3: Divide to find the exact probability**  
+$$
+\mathbb{P}(\text{2 Girls, 4 Boys}) = \frac{\binom{4}{2} \cdot \binom{6}{4}}{\binom{10}{6}} = \frac{90}{210} = \mathbf{\frac{3}{7}} \quad (\approx 0.429)
+$$
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Evaluating Binomial Coefficients**
+
+Calculate each value using the binomial coefficient formula $\binom{n}{k} = \frac{n!}{k!(n-k)!}$ and symmetry properties:
+
+::: {.grid-2}
+1. $\dbinom{5}{2}$
+2. $\dbinom{8}{3}$
+3. $\dbinom{10}{0}$
+4. $\dbinom{20}{18}$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $\dfrac{5 \times 4}{2 \times 1} = \mathbf{10}$
+2. $\dfrac{8 \times 7 \times 6}{3 \times 2 \times 1} = \mathbf{56}$
+3. $\dfrac{10!}{0! \cdot 10!} = \mathbf{1}$
+4. $\dbinom{20}{2} = \dfrac{20 \times 19}{2 \times 1} = \mathbf{190}$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Forming an Unrestricted Committee**
+
+In how many different ways can a group of $5$ students be chosen to form a committee from a class containing $12$ students?
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+$\dbinom{12}{5} = \dfrac{12 \times 11 \times 10 \times 9 \times 8}{5 \times 4 \times 3 \times 2 \times 1} = \mathbf{792}$ different committees.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Committee Selections with Inclusion & Exclusion Constraints**
+
+A committee of $6$ children must be chosen from a group of $10$ candidates. Find the total number of different selections that can be made if:
+
+::: {.grid-2}
+1. Any child can be chosen without any rules.
+2. The oldest child is left out completely.
+3. The youngest child must be included in the group.
+4. Both the oldest and youngest child must be included.
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $\dbinom{10}{6} = \dbinom{10}{4} = \mathbf{210}$
+2. $\dbinom{9}{6} = \dbinom{9}{3} = \mathbf{84}$
+3. $\dbinom{9}{5} = \dbinom{9}{4} = \mathbf{126}$
+4. $\dbinom{8}{4} = \mathbf{70}$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Debate Team Selection Probabilities**
+
+A school debate team of $5$ students is chosen at random from a group containing $8$ medical students and $3$ law students. Calculate the exact probability that:
+
+::: {.grid-2}
+1. Only medical students are chosen.
+2. All three law students are chosen.
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+Total teams: $|\Omega| = \dbinom{11}{5} = \mathbf{462}$.
+1. $\mathbb{P}(\text{5 Medical}) = \dfrac{\binom{8}{5} \cdot \binom{3}{0}}{\binom{11}{5}} = \dfrac{56 \times 1}{462} = \mathbf{\dfrac{4}{33}}$ ($\approx 0.121$).
+2. $\mathbb{P}(\text{All 3 Law}) = \dfrac{\binom{3}{3} \cdot \binom{8}{2}}{\binom{11}{5}} = \dfrac{1 \times 28}{462} = \mathbf{\dfrac{2}{33}}$ ($\approx 0.061$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Algebraic Proof of the Absorption Identity**
+
+Write out a complete line-by-line algebraic proof using factorial definitions to show that for all integers $1 \leq k \leq n$:
+$$
+k \cdot \binom{n}{k} = n \cdot \binom{n - 1}{k - 1}
+$$
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+Expanding the left-hand side using $k! = k \cdot (k - 1)!$ and $n! = n \cdot (n - 1)!$:
+$$
+\begin{aligned}
+k \cdot \binom{n}{k} &= k \cdot \frac{n!}{k! \cdot (n - k)!} \\
+&= k \cdot \frac{n \cdot (n - 1)!}{k \cdot (k - 1)! \cdot \big((n - 1) - (k - 1)\big)!} \\
+&= n \cdot \frac{(n - 1)!}{(k - 1)! \cdot \big((n - 1) - (k - 1)\big)!} = \mathbf{n \cdot \binom{n - 1}{k - 1}}
+\end{aligned}
+$$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 6: [Advanced Challenge] Random Library Book Selection**
+
+A library shelf holds $10$ different books, and a student selects a group of $4$ books at random to borrow, as shown below:
+
+1. Write down the binomial coefficient formula to calculate the total number of unique $4$-book groups that can be borrowed.
+2. If the shelf contains $4$ mathematics books and $6$ humanities books, find the exact probability that the chosen group contains **exactly $2$ mathematics books**.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 10px; letter-spacing: 0.4px; text-align: center;">
+    RANDOM SELECTION OF 4 BOOKS FROM A 10-BOOK SHELF
+  </div>
+  <svg viewBox="0 0 280 95" width="100%" style="max-width: 390px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;">
+    <!-- Shelf Base -->
+    <line x1="16" y1="68" x2="264" y2="68" stroke="#64748b" stroke-width="1.6"/>
+
+    <!-- Dashed Selection Bracket around first 4 books -->
+    <rect x="22" y="8" width="96" height="64" rx="5" fill="none" stroke="#10b981" stroke-width="1.3" stroke-dasharray="4,3"/>
+
+    <!-- 4 Selected Books -->
+    <rect x="28" y="14" width="16" height="53" rx="2" fill="rgba(16, 185, 129, 0.25)" stroke="#10b981" stroke-width="1.3"/>
+    <rect x="50" y="14" width="16" height="53" rx="2" fill="rgba(16, 185, 129, 0.25)" stroke="#10b981" stroke-width="1.3"/>
+    <rect x="72" y="14" width="16" height="53" rx="2" fill="rgba(16, 185, 129, 0.25)" stroke="#10b981" stroke-width="1.3"/>
+    <rect x="94" y="14" width="16" height="53" rx="2" fill="rgba(16, 185, 129, 0.25)" stroke="#10b981" stroke-width="1.3"/>
+
+    <!-- 6 Unselected Books -->
+    <rect x="126" y="14" width="16" height="53" rx="2" fill="rgba(100, 116, 139, 0.16)" stroke="#64748b" stroke-width="1.1"/>
+    <rect x="148" y="14" width="16" height="53" rx="2" fill="rgba(100, 116, 139, 0.16)" stroke="#64748b" stroke-width="1.1"/>
+    <rect x="170" y="14" width="16" height="53" rx="2" fill="rgba(100, 116, 139, 0.16)" stroke="#64748b" stroke-width="1.1"/>
+    <rect x="192" y="14" width="16" height="53" rx="2" fill="rgba(100, 116, 139, 0.16)" stroke="#64748b" stroke-width="1.1"/>
+    <rect x="214" y="14" width="16" height="53" rx="2" fill="rgba(100, 116, 139, 0.16)" stroke="#64748b" stroke-width="1.1"/>
+    <rect x="236" y="14" width="16" height="53" rx="2" fill="rgba(100, 116, 139, 0.16)" stroke="#64748b" stroke-width="1.1"/>
+
+    <!-- Labels -->
+    <text x="70" y="84" fill="#10b981" font-size="9" font-weight="bold" text-anchor="middle">Selected: 4</text>
+    <text x="189" y="84" fill="#94a3b8" font-size="9" font-weight="bold" text-anchor="middle">Remaining Pool: 6</text>
+  </svg>
+</div>
+```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Total groups: $|\Omega| = \dbinom{10}{4} = \dfrac{10 \times 9 \times 8 \times 7}{4 \times 3 \times 2 \times 1} = \mathbf{210}$.
+2. Selecting $2$ of the $4$ mathematics books AND $2$ of the $6$ humanities books gives $|E| = \dbinom{4}{2} \cdot \dbinom{6}{2} = 6 \times 15 = 90 \implies \mathbb{P}(\text{2 Math}) = \dfrac{90}{210} = \mathbf{\dfrac{3}{7}}$ ($\approx 0.429$).
+</div>
+</details>
+:::
+
+
+==> 3_Stochastics/2_Combinatorics/sections/s4_MixedCombinatorics.qmd <==
+## 4. Choosing Between Permutations and Combinations {#sec-stoch-mixed-combinatorics}
+
+We combine all our counting tools together by establishing a clear framework to decide when to use permutations and when to use combinations. In exam probability problems, questions rarely state which formula to apply—a small change in wording can turn an ordered sequence into an unordered group. To ensure complete accuracy under exam conditions, we diagnose each counting problem step by step.
+
+### The Decision Tree for Counting Problems
+
+Before writing down any factorial or fraction formula, ask whether changing the order of the chosen items changes the final outcome:
+
+::: {.block-theorem}
+**Decision Tree: Permutations vs. Combinations**
+
+```{=html}
+<div style="margin: 8px 0 4px 0;">
+  <svg viewBox="0 0 380 165" width="100%" style="max-width: 470px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <marker id="s9-st-arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#06b6d4"/>
+      </marker>
+      <marker id="s9-st-arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7"/>
+      </marker>
+    </defs>
+
+    <!-- Root Question -->
+    <rect x="75" y="6" width="230" height="30" rx="6" fill="rgba(15, 23, 42, 0.85)" stroke="#64748b" stroke-width="1.4"/>
+    <text x="190" y="25" fill="#e2e8f0" font-size="10.5" font-weight="bold" text-anchor="middle">Does the order of elements matter?</text>
+
+    <!-- Left Branch: YES -->
+    <line x1="145" y1="36" x2="95" y2="62" stroke="#06b6d4" stroke-width="1.6" marker-end="url(#s9-st-arr-c)"/>
+    <rect x="65" y="64" width="60" height="22" rx="5" fill="rgba(6, 182, 212, 0.16)" stroke="#06b6d4" stroke-width="1.4"/>
+    <text x="95" y="78.5" fill="#06b6d4" font-size="10" font-weight="bold" text-anchor="middle">YES</text>
+
+    <line x1="95" y1="86" x2="95" y2="108" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#s9-st-arr-c)"/>
+    <rect x="16" y="110" width="158" height="48" rx="6" fill="rgba(6, 182, 212, 0.1)" stroke="#06b6d4" stroke-width="1.3"/>
+    <text x="95" y="127" fill="#06b6d4" font-size="10" font-weight="bold" text-anchor="middle">Permutations</text>
+    <text x="95" y="146" fill="#e2e8f0" font-size="10.5" font-weight="bold" text-anchor="middle">ₙPₖ = n! / (n − k)!</text>
+
+    <!-- Right Branch: NO -->
+    <line x1="235" y1="36" x2="285" y2="62" stroke="#a855f7" stroke-width="1.6" marker-end="url(#s9-st-arr-p)"/>
+    <rect x="255" y="64" width="60" height="22" rx="5" fill="rgba(168, 85, 247, 0.16)" stroke="#a855f7" stroke-width="1.4"/>
+    <text x="285" y="78.5" fill="#a855f7" font-size="10" font-weight="bold" text-anchor="middle">NO</text>
+
+    <line x1="285" y1="86" x2="285" y2="108" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#s9-st-arr-p)"/>
+    <rect x="206" y="110" width="158" height="48" rx="6" fill="rgba(168, 85, 247, 0.1)" stroke="#a855f7" stroke-width="1.3"/>
+    <text x="285" y="127" fill="#a855f7" font-size="10" font-weight="bold" text-anchor="middle">Combinations</text>
+    <text x="285" y="146" fill="#e2e8f0" font-size="10.5" font-weight="bold" text-anchor="middle">C(n, k) = n! / [k!(n − k)!]</text>
+  </svg>
+</div>
+```
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: The Alphabetical / Ascending Order Exception**
+
+Watch out for rules that force the chosen items into a **single mandatory ordering**, such as writing chosen letters in strict alphabetical order or arranging chosen digits from smallest to largest. Even though a code usually implies that order matters, forcing a single fixed sequence means there is only **$1$ valid arrangement** for each chosen subset—turning the problem directly into a **combination** $\binom{n}{k}$.
+:::
+
+::: {.block-example}
+**Example 1: Unrestricted vs. Alphabetical Codes**
+
+A system generates $5$-letter codes from the $26$-letter lowercase alphabet without using any letter more than once. Calculate the total number of unique codes that can be made if:
+
+a) The letters can be placed in any order.
+b) The chosen letters must be written in strict alphabetical order from left to right.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Part (a): Any Order Allowed (Permutation)**  
+Because switching the position of any two letters creates a new code, order matters:
+$$
+N = {}_{26}P_{5} = \frac{26!}{(26 - 5)!} = 26 \cdot 25 \cdot 24 \cdot 23 \cdot 22 = \mathbf{7\,893\,600}
+$$
+
+**Part (b): Strict Alphabetical Order Required (Combination)**  
+For any group of $5$ distinct letters chosen, there is only **$1$** way to arrange them in alphabetical order from left to right. The problem reduces to choosing which $5$ letters are used:
+$$
+N = \binom{26}{5} = \frac{26!}{5! \cdot 21!} = \frac{26 \cdot 25 \cdot 24 \cdot 23 \cdot 22}{5 \cdot 4 \cdot 3 \cdot 2 \cdot 1} = \mathbf{65\,780}
+$$
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Exam Schedule Slot Probability**
+
+An exam period distributes tests over $6$ days with $3$ different exam slots per day, giving $18$ total slots. A student takes $5$ separate classes, each requiring a final exam. If all $5$ exams are placed into distinct slots completely at random, calculate the exact probability that the $5$ finals fall on entirely different days.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+* **Unrestricted ordered assignments:** Placing $5$ distinct exams into $18$ slots gives $_{18}P_{5} = 18 \times 17 \times 16 \times 15 \times 14 = 1\,028\,160$.
+* **Favourable assignments (5 different days):** Choose which $5$ of the $6$ days are used ($\binom{6}{5} = 6$), arrange the $5$ exams across those $5$ days ($5! = 120$), and pick $1$ of the $3$ slots on each day ($3^5 = 243$), giving $6 \times 120 \times 243 = 174\,960$ *(or directly slot-by-slot: $\frac{18}{18} \cdot \frac{15}{17} \cdot \frac{12}{16} \cdot \frac{9}{15} \cdot \frac{6}{14}$)*.
+* **Probability:** $\mathbb{P}(\text{All Different Days}) = \dfrac{174\,960}{1\,028\,160} = \mathbf{\dfrac{243}{1\,428}} = \mathbf{\dfrac{81}{476}}$ ($\approx 0.170$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Comparing Repetition, Permutation, and Alphabetical Codes**
+
+A password system generates $10$-letter codes using the $26$ lowercase letters of the alphabet. Find the number of unique codes available under each rule:
+
+1. Letters can be repeated freely across all positions.
+2. Letters must be completely different with no repetition allowed.
+3. Every letter must be different and written in strict alphabetical order.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. **With repetition:** $\mathbf{26^{10}}$ ($\approx 1.41 \times 10^{14}$).
+2. **Without repetition (order matters):** $_{26}P_{10} = \mathbf{\dfrac{26!}{16!}}$ ($\approx 1.93 \times 10^{13}$).
+3. **Strict alphabetical order (only $1$ ordering per subset):** $\dbinom{26}{10} = \mathbf{\dfrac{26!}{10! \cdot 16!}} = \mathbf{5\,311\,735}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Group Photo Separation Rule**
+
+A photographer must arrange a group of $12$ friends in a single straight row for a group photo. Two specific members of the group refuse to stand directly next to each other. Calculate the total number of valid seating orderings that can be made.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+Use the complement rule ($N_{\text{Separated}} = N_{\text{Total}} - N_{\text{Together}}$):
+$$N_{\text{Separated}} = 12! - (11! \cdot 2!) = 12 \cdot 11! - 2 \cdot 11! = 10 \cdot 11! = \mathbf{399\,168\,000}$$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Awarding Distinct Prizes**
+
+A prize draw awards $4$ different prizes (1st, 2nd, 3rd, and 4th place) to a group of $7$ top students. Calculate the total number of unique prize distributions that can be made if no student can receive more than one award.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+Because the $4$ prizes are distinct, order matters:
+$$_{7}P_{4} = \frac{7!}{3!} = 7 \times 6 \times 5 \times 4 = \mathbf{840}$$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Selecting Unordered Textbook Groups**
+
+A box holds $10$ different textbooks. A student must choose a group of $4$ books to borrow from the collection. Find the total number of unique ways to choose these books where order does not matter.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+Order does not matter, so use combinations:
+$$\binom{10}{4} = \frac{10 \times 9 \times 8 \times 7}{4 \times 3 \times 2 \times 1} = \mathbf{210}$$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 6: [Advanced Challenge] Seating Married Couples Together**
+
+A group of $10$ different people consisting of $5$ married couples must be arranged in a single row of $10$ chairs:
+
+1. Calculate the total number of unrestricted arrangements available if seats are assigned completely at random.
+2. Use the grouping method to find the number of unique seating arrangements where every single couple sits directly next to their partner.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. **Unrestricted:** $10! = \mathbf{3\,628\,800}$ arrangements.
+2. **Each couple glued together:** Treat the $5$ couples as $5$ super-blocks ($5!$ external orders), and multiply by $2!$ internal swaps for *each* of the $5$ couples:
+   $$N = 5! \cdot (2!)^5 = 120 \times 32 = \mathbf{3\,840}$$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 7: Alternating Alphanumeric Security Codes**
+
+A security code consists of $10$ characters formed from the $26$ lowercase letters of the alphabet and the $10$ digits $\{0, 1, 2, \dots, 9\}$. Calculate the total number of unique valid codes that can be made under each rule:
+
+1. Every character must be a lowercase letter, and letters can be repeated freely across all positions.
+2. The characters must consist of $5$ lowercase letters and $5$ digits alternating in a row, with the condition that all $10$ characters are completely different.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. **10 lowercase letters with repetition:** $\mathbf{26^{10}}$ ($\approx 1.41 \times 10^{14}$).
+2. **Alternating 5 letters and 5 digits without repetition:** The code can start with either a letter ($L\,D\,L\,D\,L\,D\,L\,D\,L\,D$) or a digit ($D\,L\,D\,L\,D\,L\,D\,L\,D\,L$)—giving $2$ alternating patterns—multiplied by $_{26}P_{5}$ letter arrangements and $_{10}P_{5}$ digit arrangements:
+   $$N = 2 \cdot {}_{26}P_{5} \cdot {}_{10}P_{5} = 2 \cdot \frac{26!}{21!} \cdot \frac{10!}{5!} = 2 \times 7\,893\,600 \times 30\,240 = \mathbf{477\,404\,928\,000}$$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 8: Labelled vs. Unlabelled Study Group Splits**
+
+A class of $18$ students must be split into two study groups to prepare for upcoming exams. Calculate the number of different ways to form the groups under each situation:
+
+1. The class is divided into two teams of $9$ students each, where the teams are completely unlabelled and have the exact same purpose.
+2. The class is divided into two teams of $9$ students each, but the groups are clearly labelled (**Team Alpha** and **Team Beta**).
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. **Unlabelled equal teams:** Choosing $9$ students automatically forms the second group of $9$, counting every split twice (Group $A$ vs. Group $B$ is identical to Group $B$ vs. Group $A$), so divide by $2!$:
+   $$N = \frac{1}{2}\binom{18}{9} = \frac{48\,620}{2} = \mathbf{24\,310}$$
+2. **Labelled teams (Team Alpha & Team Beta):** Swapping which group gets which label produces a distinct assignment, so do **not** divide by $2$:
+   $$N = \binom{18}{9} = \mathbf{48\,620}$$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 9: Row Seating with Boys Together vs. Separated**
+
+A row of $6$ classroom seats is to be taken by $3$ girls and $3$ boys. Calculate the number of unique seating arrangements that satisfy each rule:
+
+1. The $3$ boys are required to sit directly next to each other as a single group.
+2. No two boys are allowed to sit next to each other anywhere along the row of chairs.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. **All 3 boys together:** Glue $[B_1B_2B_3]$ into $1$ super-block alongside the $3$ girls ($4$ external units $\to 4!$), and arrange the $3$ boys internally ($3!$):
+   $$N = 4! \cdot 3! = 24 \times 6 = \mathbf{144}$$
+2. **No two boys adjacent (Gap Method):** Seat the $3$ girls first ($3! = 6$ ways), creating $4$ gaps around and between them ($\_ \, G_1 \, \_ \, G_2 \, \_ \, G_3 \, \_$). Choose $3$ of those $4$ gaps for the boys ($\binom{4}{3} = 4$) and arrange the $3$ boys in those chosen gaps ($3! = 6$):
+   $$N = 3! \cdot \binom{4}{3} \cdot 3! = 6 \times 4 \times 6 = \mathbf{144}$$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 10: Balanced Committee Selection Probability**
+
+A committee of $10$ members must be chosen from a large group of $100$ candidates, where exactly $40$ are men and $60$ are women. If the selection is made completely at random, determine:
+
+1. The total number of unrestricted committee groups available to be chosen from the entire group.
+2. The number of different ways to choose the committee members such that the group has exactly $5$ men and $5$ women.
+3. The exact probability (in combination notation and rounded to $3$ decimal places) that a randomly chosen committee consists of exactly $5$ men and $5$ women.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. **Total unrestricted committees:** $\mathbf{\dbinom{100}{10}}$ ($\approx 1.731 \times 10^{13}$).
+2. **Committees with 5 men and 5 women:** $\mathbf{\dbinom{40}{5} \cdot \dbinom{60}{5}}$ ($658\,008 \times 5\,461\,512 \approx 3.594 \times 10^{12}$).
+3. **Probability:**
+   $$\mathbb{P}(\text{5 Men, 5 Women}) = \mathbf{\frac{\binom{40}{5} \cdot \binom{60}{5}}{\binom{100}{10}}} \approx \mathbf{0.208} \quad (20.8\%)$$
+</div>
+</details>
+:::
+
+==> 3_Stochastics/2_Combinatorics/sections/s5_StarsAndBarsBinomial.qmd <==
+## 5. Advanced Counting, Stars-and-Bars, and the Binomial Theorem {#sec-stoch-partitions-theorems}
+
+We conclude our counting module by studying combinations with repetition and algebraic bracket expansions. While standard combinations choose distinct items from a set, many probability problems require distributing **identical** items into distinct groups, or expanding binomial powers $(a + b)^n$. To solve these problems systematically, we introduce the **Stars-and-Bars Method** and the **Binomial Theorem**.
+
+### The Stars-and-Bars Method (Combinations with Repetition)
+
+When distributing $n$ identical items (represented as **stars**, $\star$) into $k$ distinct groups separated by $k - 1$ dividers (represented as **bars**, $\mid$), every arrangement of the $n$ stars and $k - 1$ bars corresponds to a unique distribution:
+
+::: {.block-theorem}
+**The Stars-and-Bars Sharing Formula**
+
+The number of ways to distribute $n$ identical items into $k$ distinct groups (where groups may be left empty, i.e., $x_1 + x_2 + \dots + x_k = n$ with $x_i \geq 0$) is:
+$$
+N = \binom{n + k - 1}{n} = \binom{n + k - 1}{k - 1}
+$$
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: When No Group Can Be Left Empty ($x_i \geq 1$)**
+
+If a problem requires every single group to receive **at least $1$ item** ($x_i \geq 1$), pre-assign $1$ item to each of the $k$ groups first. This leaves $n - k$ remaining identical items to distribute freely among the $k$ groups:
+$$
+N_{\text{positive}} = \binom{(n - k) + k - 1}{k - 1} = \binom{n - 1}{k - 1}
+$$
+:::
+
+
+::: {.block-example}
+**Example 1: Non-Negative Integer Solutions via Stars-and-Bars**
+
+Find the total number of non-negative integer solutions $(x, y, z)$ that satisfy the equation:
+$$
+x + y + z = 7 \qquad \Big(\text{where } x \geq 0, \; y \geq 0, \; z \geq 0\Big)
+$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Match the parameters to the Stars-and-Bars formula**  
+There are $n = 7$ identical stars to share across $k = 3$ variable groups, requiring $k - 1 = 2$ divider bars ($9$ total slots).
+
+**Step 2: Apply the combination formula with repetition**  
+$$
+N = \binom{n + k - 1}{k - 1} = \binom{7 + 3 - 1}{3 - 1} = \binom{9}{2} = \frac{9!}{2! \cdot 7!} = \frac{9 \cdot 8}{2 \cdot 1} = \mathbf{36}
+$$
+There are **$36$** unique non-negative integer triples $(x, y, z)$ satisfying $x + y + z = 7$.
+:::
+:::
+
+### The Binomial Theorem and Bracket Expansions
+
+Counting rules form the algebraic foundation for expanding powers of a binomial $(a + b)^n$. Each term's coefficient counts the exact number of ways to select $r$ factors of $b$ and $n - r$ factors of $a$ from the $n$ brackets, matching the entries of Pascal's Triangle:
+
+::: {.block-theorem}
+**The Binomial Theorem & General Term Formula**
+
+* **Complete Binomial Expansion ($n \in \mathbb{N}$):**
+  $$
+  (a + b)^n = \sum_{r=0}^{n} \binom{n}{r} a^{n-r} b^r = \binom{n}{0}a^n + \binom{n}{1}a^{n-1}b + \binom{n}{2}a^{n-2}b^2 + \dots + \binom{n}{n}b^n
+  $$
+* **General Term Formula ($T_{r+1}$):** To isolate a single specific term without expanding the entire expression:
+  $$
+  T_{r+1} = \binom{n}{r} a^{n-r} b^r
+  $$
+:::
+
+::: {.block-example}
+**Example 2: Finding a Specific Term Coefficient**
+
+Find the exact numerical coefficient of the $x^3$ term in the expansion of $(2x + 3)^5$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Write down the general term formula $T_{r+1}$**  
+Substitute $n = 5$, $a = 2x$, and $b = 3$ into $T_{r+1} = \binom{n}{r} a^{n-r} b^r$:
+$$
+T_{r+1} = \binom{5}{r} (2x)^{5-r} (3)^r = \binom{5}{r} \cdot 2^{5-r} \cdot 3^r \cdot x^{5-r}
+$$
+
+**Step 2: Solve for $r$ by matching the exponent of $x$**  
+Set the exponent of $x$ equal to $3$:
+$$
+5 - r = 3 \implies \mathbf{r = 2}
+$$
+
+**Step 3: Evaluate the numerical coefficient at $r = 2$**  
+$$
+\text{Coefficient} = \binom{5}{2} \cdot 2^{5-2} \cdot 3^2 = \binom{5}{2} \cdot 2^3 \cdot 3^2 = 10 \cdot 8 \cdot 9 = \mathbf{720}
+$$
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Non-Negative Integer Solutions ($x_i \geq 0$)**
+
+Find the total number of non-negative integer solutions ($x_i \geq 0$) that satisfy each linear equation:
+
+::: {.grid-2}
+1. $x_1 + x_2 + x_3 + x_4 = 6$
+2. $x + y + z = 10$
+3. $a + b + c + d + e = 4$
+4. $x_1 + x_2 = 12$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $\dbinom{6 + 4 - 1}{3} = \dbinom{9}{3} = \mathbf{84}$
+2. $\dbinom{10 + 3 - 1}{2} = \dbinom{12}{2} = \mathbf{66}$
+3. $\dbinom{4 + 5 - 1}{4} = \dbinom{8}{4} = \mathbf{70}$
+4. $\dbinom{12 + 2 - 1}{1} = \dbinom{13}{1} = \mathbf{13}$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Doughnut Selection with Repetition**
+
+A bakery sells $4$ different flavours of doughnut. In how many different ways can a student choose a box of $8$ doughnuts if some flavours may be left out completely?
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+Distributing $n = 8$ identical doughnut choices across $k = 4$ flavours gives:
+$$\binom{8 + 4 - 1}{4 - 1} = \binom{11}{3} = \frac{11 \times 10 \times 9}{3 \times 2 \times 1} = \mathbf{165}$$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Strictly Positive Integer Solutions ($x_i \geq 1$)**
+
+Find the number of strictly positive integer solutions ($x_i \geq 1$) that satisfy the linear equation:
+$$
+x_1 + x_2 + x_3 + x_4 = 9
+$$
+*(Hint: Pre-assign $1$ unit to each of the $4$ variables first before applying the Stars-and-Bars formula.)*
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+Pre-assigning $1$ unit to each of the $k = 4$ variables leaves $9 - 4 = 5$ remaining units to share freely:
+$$\binom{5 + 4 - 1}{4 - 1} = \binom{8}{3} = \frac{8 \times 7 \times 6}{3 \times 2 \times 1} = \mathbf{56}$$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Finding Specific Binomial Coefficients via $T_{r+1}$**
+
+Use the general term formula $T_{r+1} = \dbinom{n}{r} a^{n-r} b^r$ to calculate the exact numerical coefficient of the specified term:
+
+::: {.grid-2}
+1. The term containing $x^4$ in $(x + 2)^6$
+2. The term containing $x^2$ in $(3x - 1)^4$
+3. The term containing $x^5$ in $(2x + 3)^7$
+4. The constant term in $\left(x + \dfrac{2}{x}\right)^4$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $r = 2 \implies \dbinom{6}{2} \cdot 2^2 = 15 \times 4 = \mathbf{60}$.
+2. $r = 2 \implies \dbinom{4}{2} \cdot 3^2 \cdot (-1)^2 = 6 \times 9 \times 1 = \mathbf{54}$.
+3. $r = 2 \implies \dbinom{7}{2} \cdot 2^5 \cdot 3^2 = 21 \times 32 \times 9 = \mathbf{6\,048}$.
+4. $x^{4-2r} = x^0 \implies r = 2 \implies \dbinom{4}{2} \cdot 2^2 = 6 \times 4 = \mathbf{24}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Complete Binomial Expansions**
+
+Using the Binomial Theorem, completely expand and simplify each expression:
+
+::: {.grid-2}
+1. $(x + 2)^4$
+2. $(2x - 3)^3$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $x^4 + 4x^3(2) + 6x^2(4) + 4x(8) + 16 = \mathbf{x^4 + 8x^3 + 24x^2 + 32x + 16}$.
+2. $(2x)^3 + 3(2x)^2(-3) + 3(2x)(-3)^2 + (-3)^3 = \mathbf{8x^3 - 36x^2 + 54x - 27}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 6: [Advanced Challenge] Security Key Distribution Across Channels**
+
+A security system distributes $6$ identical encryption keys across $3$ distinct channels, as illustrated below:
+
+1. Write down the Stars-and-Bars combination formula to calculate the total number of distinct ways these $6$ identical keys can be distributed (allowing empty channels).
+2. Find the number of distinct distributions if every single channel must receive **at least $1$ key**.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 10px; letter-spacing: 0.4px; text-align: center;">
+    DISTRIBUTING 6 IDENTICAL KEYS ACROSS 3 DISTINCT CHANNELS
+  </div>
+  <svg viewBox="0 0 280 95" width="100%" style="max-width: 390px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;">
+    <!-- Baseline -->
+    <line x1="20" y1="72" x2="260" y2="72" stroke="#64748b" stroke-width="1.6"/>
+
+    <!-- Channel 1 Bin (2 keys) -->
+    <polyline points="35,14 35,72 85,72 85,14" fill="none" stroke="#64748b" stroke-width="1.5"/>
+    <circle cx="60" cy="60" r="7" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.3"/>
+    <circle cx="60" cy="42" r="7" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.3"/>
+    <text x="60" y="87" fill="#94a3b8" font-size="9" font-weight="bold" text-anchor="middle">Channel 1</text>
+
+    <!-- Channel 2 Bin (3 keys) -->
+    <polyline points="115,14 115,72 165,72 165,14" fill="none" stroke="#64748b" stroke-width="1.5"/>
+    <circle cx="140" cy="60" r="7" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.3"/>
+    <circle cx="140" cy="42" r="7" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.3"/>
+    <circle cx="140" cy="24" r="7" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.3"/>
+    <text x="140" y="87" fill="#94a3b8" font-size="9" font-weight="bold" text-anchor="middle">Channel 2</text>
+
+    <!-- Channel 3 Bin (1 key) -->
+    <polyline points="195,14 195,72 245,72 245,14" fill="none" stroke="#64748b" stroke-width="1.5"/>
+    <circle cx="220" cy="60" r="7" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.3"/>
+    <text x="220" y="87" fill="#94a3b8" font-size="9" font-weight="bold" text-anchor="middle">Channel 3</text>
+  </svg>
+</div>
+```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Sharing $n = 6$ identical keys into $k = 3$ channels (allowing zeros): $\dbinom{6 + 3 - 1}{3 - 1} = \dbinom{8}{2} = \mathbf{28}$ ways.
+2. Pre-assigning $1$ key to each of the $3$ channels leaves $6 - 3 = 3$ keys to distribute freely: $\dbinom{3 + 3 - 1}{3 - 1} = \dbinom{5}{2} = \mathbf{10}$ ways.
+</div>
+</details>
+:::
+

@@ -1,0 +1,1801 @@
+==> 3_Stochastics/3_RandomVariables/ch3_RandomVariables.qmd <==
+# Random Variables
+
+{{< include sections/s1_DiscreteRandomVariables.qmd >}}
+{{< include sections/s2_ExpectationAndCDF.qmd >}}
+{{< include sections/s3_VarianceAndDeviation.qmd >}}
+{{< include sections/s4_BinomialDistribution.qmd >}}
+{{< include sections/s5_GrandSynthesis.qmd >}}
+
+
+==> 3_Stochastics/3_RandomVariables/sections/s1_DiscreteRandomVariables.qmd <==
+## 1. Discrete Random Variables and Probability Distributions {#sec-stoch-variables-pmf}
+
+We begin our next unit on probability by moving from lists of outcomes to numerical functions. Previously, random outcomes were written as lists of words or geometric regions. By matching each outcome $\omega \in \Omega$ directly with a real number, we create a **Random Variable**, allowing us to model random events with equations, tables, and probability bar charts.
+
+### What is a Random Variable?
+
+A random variable is not an unknown algebra letter to solve for—it is a rule that assigns a specific real number to every outcome in a probability experiment:
+
+::: {.block-theorem}
+**Discrete Random Variable ($X$) & Probability Distribution Laws**
+
+* **Random Variable ($X$):** A function matching each outcome $\omega$ from the sample space $\Omega$ to a unique real number $x$:
+  $$
+  X: \Omega \longrightarrow \mathbb{R}
+  $$
+  A random variable is **discrete** if its set of possible values $X(\Omega) = \{x_1, x_2, \dots, x_n\}$ is finite or can be counted in a sequence.
+* **Probability Mass Function ($p(x) = \mathbb{P}(X = x)$):** Every valid discrete probability distribution must satisfy two laws:
+  1. **Probability Bounds:** $0 \leq \mathbb{P}(X = x) \leq 1$ for every value $x$.
+  2. **Total Probability Rule:** The sum of all probabilities across the entire range equals exactly $1$:
+     $$
+     \sum_{\text{all } x} \mathbb{P}(X = x) = 1
+     $$
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: Capital $X$ vs. Lowercase $x$**
+
+Always distinguish between uppercase and lowercase notation:
+
+* **Capital $X$** denotes the **random variable itself** (the rule of the experiment, e.g., *"the number of Heads"*).
+* **Lowercase $x$** denotes a **specific numerical value** that $X$ can take (e.g., $x = 2$).
+
+Always write $\mathbb{P}(X = 2)$ or $\mathbb{P}(X > 1)$—never write $\mathbb{P}(2 = X)$ or mix up the two symbols.
+:::
+
+```{=html}
+<!-- 📊 INTERACTIVE DISCRETE PMF & NORMALIZATION LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    📊 INTERACTIVE LAB: PROBABILITY MASS FUNCTION (PMF) &amp; TOTAL PROBABILITY
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Switch distributions or slide the unscaled weight <strong style="color: var(--neon-amber);">w₂</strong> for <strong style="color: var(--neon-cyan);">X = 2</strong> to see how normalizing by the total sum guarantees <strong style="color: var(--neon-green);">∑ ℙ(X = x) = 1</strong>.
+  </div>
+
+  <!-- Preset Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px;">
+    <button class="u2-s1-btn" data-w2="2" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Uniform (1, 1, 1, 1)</button>
+    <button class="u2-s1-btn" data-w2="4" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Peaked at X = 2 (1, 4, 1, 1)</button>
+    <button class="u2-s1-btn" data-w2="0" style="background: #1e293b; color: #f59e0b; border: 1px solid #f59e0b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Zero at X = 2 (1, 0, 1, 1)</button>
+  </div>
+
+  <!-- Slider & Readout Badges -->
+  <div style="width: 100%; max-width: 500px; margin: 0 auto 8px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="u2-s1-wout" class="readout-badge" style="color: var(--neon-amber);">Weight w₂ = 4 · Sum = 7</span>
+      <span id="u2-s1-p2out" class="readout-badge" style="color: var(--neon-cyan);">ℙ(X = 2) = 4/7 ≈ 0.57</span>
+      <span class="readout-badge" style="color: var(--neon-green);">∑ ℙ(X = x) = 1.00</span>
+    </div>
+    <input id="u2-s1-slider" class="slider-control" type="range" min="0" max="7" step="1" value="4" />
+  </div>
+
+  <!-- Interactive PMF Bar Chart SVG -->
+  <svg id="u2-s1-svg" viewBox="0 0 330 115" width="100%" style="max-width: 440px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="u2-s1-status" style="margin-top: 6px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 2.2em;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("u2-s1-slider");
+  const wOut = document.getElementById("u2-s1-wout");
+  const p2Out = document.getElementById("u2-s1-p2out");
+  const svg = document.getElementById("u2-s1-svg");
+  const statusEl = document.getElementById("u2-s1-status");
+  const btns = document.querySelectorAll(".u2-s1-btn");
+
+  function renderPMF() {
+    const w2 = parseInt(slider.value, 10);
+    const weights = [1, w2, 1, 1];
+    const total = weights.reduce((a, b) => a + b, 0);
+    const probs = weights.map(w => w / total);
+
+    wOut.textContent = `Weight w₂ = ${w2} · Total = ${total}`;
+    p2Out.textContent = `ℙ(X = 2) = ${w2}/${total} = ${probs[1].toFixed(2)}`;
+
+    statusEl.style.color = "#10b981";
+    statusEl.textContent = `✅ Normalizing by k = 1/${total} yields [${probs.map(p => p.toFixed(2)).join(" + ")}] = 1.00.`;
+
+    const baseLine = 92;
+    const maxH = 68;
+    const barW = 42;
+    const gap = 24;
+    const startX = (330 - (4 * barW + 3 * gap)) / 2;
+
+    let html = `
+      <line x1="24" y1="${baseLine}" x2="306" y2="${baseLine}" stroke="#64748b" stroke-width="1.3"/>
+    `;
+
+    probs.forEach((p, idx) => {
+      const h = p * maxH;
+      const x = startX + idx * (barW + gap);
+      const y = baseLine - h;
+      const isTarget = idx === 1;
+      const col = isTarget ? "#a855f7" : "#06b6d4";
+
+      html += `
+        <rect x="${x}" y="${y.toFixed(1)}" width="${barW}" height="${Math.max(1, h).toFixed(1)}" rx="4" fill="${col}" fill-opacity="0.3" stroke="${col}" stroke-width="1.6"/>
+        <text x="${x + barW / 2}" y="${(y - 5).toFixed(1)}" fill="${col}" font-size="9.5" font-weight="bold" text-anchor="middle">${weights[idx]}/${total}</text>
+        <text x="${x + barW / 2}" y="${baseLine + 14}" fill="#e2e8f0" font-size="9.5" font-weight="bold" text-anchor="middle">x = ${idx + 1}</text>
+      `;
+    });
+
+    svg.innerHTML = html;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      slider.value = btn.getAttribute("data-w2");
+      renderPMF();
+    });
+  });
+
+  slider.addEventListener("input", renderPMF);
+  renderPMF();
+})();
+</script>
+```
+
+::: {.block-example}
+**Example 1: Mapping Coin Tosses to a Discrete Random Variable**
+
+A game consists of tossing two fair coins one after the other. Let the random variable $X$ represent the total number of Heads obtained across the two tosses:
+
+a) List the numerical value assigned by $X$ to each outcome in the sample space $\Omega$.
+b) Create the probability distribution table for the random variable $X$.
+c) Verify that the sum of all probabilities in the table equals $1$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Part (a): Map each outcome $\omega \in \Omega$ to a real number**  
+Count the number of Heads for each of the four equally likely outcomes:
+
+$$
+X\big((T, T)\big) = \mathbf{0}, \qquad X\big((H, T)\big) = \mathbf{1}, \qquad X\big((T, H)\big) = \mathbf{1}, \qquad X\big((H, H)\big) = \mathbf{2}
+$$
+The set of possible values is $X(\Omega) = \{0, 1, 2\}$.
+
+**Part (b): Construct the probability distribution table**  
+Each individual outcome has probability $\frac{1}{4}$. Grouping matching values gives:
+
+| $x$ | $0$ | $1$ | $2$ |
+| :--- | :---: | :---: | :---: |
+| **$\mathbb{P}(X = x)$** | $\dfrac{1}{4} = 0.25$ | $\dfrac{2}{4} = 0.50$ | $\dfrac{1}{4} = 0.25$ |
+
+**Part (c): Verify the Total Probability Rule**  
+$$
+\sum_{x=0}^{2} \mathbb{P}(X = x) = \mathbb{P}(X = 0) + \mathbb{P}(X = 1) + \mathbb{P}(X = 2) = 0.25 + 0.50 + 0.25 = \mathbf{1.0}
+$$
+Because the sum equals $1$ and all entries lie between $0$ and $1$, the distribution is valid.
+:::
+:::
+
+### Finding Unknown Values in a Probability Distribution
+
+Exam questions frequently embed an unknown constant (such as $k$ or $c$) inside a probability distribution formula or table. Setting the sum of all probabilities equal to $1$ produces an algebraic equation that isolates the unknown constant:
+
+::: {.block-example}
+**Example 2: Solving for an Unknown Normalization Constant $k$**
+
+A random variable $Y$ takes values in the range $Y(\Omega) = \{1, 2, 3, 4\}$ with probability distribution formula:
+$$
+\mathbb{P}(Y = y) = k \cdot y^2
+$$
+Find the exact value of $k$, and calculate the probability that $Y$ takes a value strictly greater than $2$ ($\mathbb{P}(Y > 2)$).
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Express each individual probability in terms of $k$**  
+Substitute $y \in \{1, 2, 3, 4\}$ into $\mathbb{P}(Y = y) = k \cdot y^2$:
+$$
+\mathbb{P}(Y = 1) = k, \qquad \mathbb{P}(Y = 2) = 4k, \qquad \mathbb{P}(Y = 3) = 9k, \qquad \mathbb{P}(Y = 4) = 16k
+$$
+
+**Step 2: Apply the Total Probability Rule to solve for $k$**  
+$$
+\sum_{y=1}^{4} \mathbb{P}(Y = y) = 1 \implies k + 4k + 9k + 16k = 1 \implies 30k = 1 \implies \mathbf{k = \frac{1}{30}}
+$$
+
+**Step 3: Calculate $\mathbb{P}(Y > 2)$**  
+Sum the probabilities for all values strictly greater than $2$ ($y = 3$ and $y = 4$):
+$$
+\mathbb{P}(Y > 2) = \mathbb{P}(Y = 3) + \mathbb{P}(Y = 4) = 9k + 16k = 25k = 25 \cdot \left(\frac{1}{30}\right) = \mathbf{\frac{5}{6}}
+$$
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Drawing Balls Without Replacement**
+
+A bag contains $4$ white balls and $2$ black balls. A student chooses three balls completely at random without replacement. Let the random variable $X$ represent the total number of black balls selected:
+
+1. Use a tree diagram or combinations to determine the set of possible values $X(\Omega)$.
+2. Construct the complete probability distribution table for $X$.
+3. Calculate the probability that the student chooses at least one black ball ($\mathbb{P}(X \geq 1)$).
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.88rem;">
+1. Since there are only $2$ black balls total, $X(\Omega) = \mathbf{\{0, 1, 2\}}$.
+2. Total ways to choose $3$ balls from $6$: $\binom{6}{3} = 20$.
+   * $\mathbb{P}(X = 0) = \dfrac{\binom{4}{3}\binom{2}{0}}{20} = \dfrac{4}{20} = \mathbf{\dfrac{1}{5}}$
+   * $\mathbb{P}(X = 1) = \dfrac{\binom{4}{2}\binom{2}{1}}{20} = \dfrac{12}{20} = \mathbf{\dfrac{3}{5}}$
+   * $\mathbb{P}(X = 2) = \dfrac{\binom{4}{1}\binom{2}{2}}{20} = \dfrac{4}{20} = \mathbf{\dfrac{1}{5}}$
+3. $\mathbb{P}(X \geq 1) = 1 - \mathbb{P}(X = 0) = 1 - \dfrac{1}{5} = \mathbf{\dfrac{4}{5}}$ ($0.80$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Positive Difference of Two Dice**
+
+A fair six-sided die is rolled twice in a row. Let the random variable $Y$ represent the absolute (positive) difference between the two scores:
+
+1. State the complete set of possible values $Y(\Omega)$.
+2. Count the matching pairs out of the $36$ equally likely outcomes to build the probability distribution table for $Y$.
+3. Calculate the exact probability that the difference between the two dice is strictly less than $3$ ($\mathbb{P}(Y < 3)$).
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $Y(\Omega) = \mathbf{\{0, 1, 2, 3, 4, 5\}}$.
+2. Counts out of $36$: $y = 0 \to \frac{6}{36}$, $y = 1 \to \frac{10}{36}$, $y = 2 \to \frac{8}{36}$, $y = 3 \to \frac{6}{36}$, $y = 4 \to \frac{4}{36}$, $y = 5 \to \frac{2}{36}$.
+3. $\mathbb{P}(Y < 3) = \mathbb{P}(Y = 0) + \mathbb{P}(Y = 1) + \mathbb{P}(Y = 2) = \dfrac{6 + 10 + 8}{36} = \dfrac{24}{36} = \mathbf{\dfrac{2}{3}}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Solving a Quadratic Normalization Equation**
+
+A random variable $X$ has its probabilities spread over the range $X(\Omega) = \{0, 1, 2, 3, 4, 5\}$ matching the distribution table below:
+
+| $x$ | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **$\mathbb{P}(X = x)$** | $c$ | $2c$ | $2c$ | $3c$ | $c^2$ | $2c^2$ |
+
+1. Use the Total Probability Rule to write down a standard quadratic equation for the unknown constant $c$.
+2. Solve the quadratic equation, explain why negative roots must be rejected, and state the single valid value for $c$.
+3. Calculate the interval probability $\mathbb{P}(1 \leq X \leq 3.5)$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $c + 2c + 2c + 3c + c^2 + 2c^2 = 1 \implies \mathbf{3c^2 + 8c - 1 = 0}$.
+2. Using the quadratic formula: $c = \dfrac{-8 \pm \sqrt{64 - 4(3)(-1)}}{6} = \dfrac{-8 \pm \sqrt{76}}{6} = \dfrac{-4 \pm \sqrt{19}}{3}$. Because probabilities cannot be negative ($\mathbb{P}(X = 0) = c \geq 0$), we reject $\frac{-4 - \sqrt{19}}{3} < 0$, leaving $\mathbf{c = \dfrac{-4 + \sqrt{19}}{3}}$ ($\approx 0.1196$).
+3. $\mathbb{P}(1 \leq X \leq 3.5) = \mathbb{P}(X = 1) + \mathbb{P}(X = 2) + \mathbb{P}(X = 3) = 2c + 2c + 3c = 7c = \mathbf{\dfrac{7(\sqrt{19} - 4)}{3}}$ ($\approx 0.837$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Countably Infinite Geometric Distribution Proof**
+
+A random variable $Z$ has a distribution rule given across all positive integers $n \in \{1, 2, 3, 4, \dots\}$ by the formula:
+$$
+\mathbb{P}(Z = n) = \left(\frac{1}{2}\right)^n
+$$
+Prove line by line that this rule satisfies the Total Probability Rule, meaning all probabilities sum to exactly $1$.  
+*(Hint: Write out the sum as an infinite geometric series and apply $S_{\infty} = \dfrac{a}{1 - r}$ for $|r| < 1$.)*
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+Expanding the sum gives an infinite geometric series with first term $a = \frac{1}{2}$ and common ratio $r = \frac{1}{2}$:
+$$
+\sum_{n=1}^{\infty} \mathbb{P}(Z = n) = \frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \frac{1}{16} + \dots = \frac{a}{1 - r} = \frac{1/2}{1 - 1/2} = \frac{1/2}{1/2} = \mathbf{1}
+$$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: [Advanced Challenge] Reading a PMF Bar Chart**
+
+A computer network records the number of connection dropouts occurring during an experiment. Let $X$ be the random variable representing the number of dropouts, as shown on the probability bar chart below:
+
+1. Read the individual probabilities directly from the vertical heights on the bar chart to build the complete probability distribution table for $X$.
+2. Calculate the exact probability that the network experiences between $1$ and $3$ dropouts inclusive ($\mathbb{P}(1 \leq X \leq 3)$).
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 12px; letter-spacing: 0.4px; text-align: center;">
+    DISCRETE PROBABILITY DISTRIBUTION OF NETWORK DROPOUTS (X)
+  </div>
+  <svg viewBox="-25 -15 270 140" width="100%" style="max-width: 370px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;">
+    <!-- Horizontal Grid Lines (0.1 to 0.4 at 22px per 0.1) -->
+    <line x1="0" y1="-22" x2="215" y2="-22" stroke="rgba(148, 163, 184, 0.16)" stroke-width="0.8" stroke-dasharray="3,3" transform="translate(15, 100)"/>
+    <line x1="0" y1="-44" x2="215" y2="-44" stroke="rgba(148, 163, 184, 0.16)" stroke-width="0.8" stroke-dasharray="3,3" transform="translate(15, 100)"/>
+    <line x1="0" y1="-66" x2="215" y2="-66" stroke="rgba(148, 163, 184, 0.16)" stroke-width="0.8" stroke-dasharray="3,3" transform="translate(15, 100)"/>
+    <line x1="0" y1="-88" x2="215" y2="-88" stroke="rgba(148, 163, 184, 0.16)" stroke-width="0.8" stroke-dasharray="3,3" transform="translate(15, 100)"/>
+
+    <!-- Axes -->
+    <line x1="12" y1="100" x2="235" y2="100" stroke="#64748b" stroke-width="1.3"/>
+    <text x="240" y="103.5" fill="#94a3b8" font-size="9.5" font-weight="bold">x</text>
+    <line x1="15" y1="4" x2="15" y2="104" stroke="#64748b" stroke-width="1.3"/>
+    <text x="15" y="-2" fill="#94a3b8" font-size="9.5" font-weight="bold" text-anchor="middle">p(x)</text>
+
+    <!-- Y-Axis Labels -->
+    <text x="9" y="81" fill="#94a3b8" font-size="8.5" text-anchor="end">0.1</text>
+    <text x="9" y="59" fill="#94a3b8" font-size="8.5" text-anchor="end">0.2</text>
+    <text x="9" y="37" fill="#94a3b8" font-size="8.5" text-anchor="end">0.3</text>
+    <text x="9" y="15" fill="#94a3b8" font-size="8.5" text-anchor="end">0.4</text>
+
+    <!-- Bars: x=0 (0.1 -> 22px), x=1 (0.3 -> 66px), x=2 (0.4 -> 88px), x=3 (0.2 -> 44px) -->
+    <rect x="34" y="78" width="26" height="22" rx="3" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.5"/>
+    <text x="47" y="113" fill="#e2e8f0" font-size="9" font-weight="bold" text-anchor="middle">0</text>
+
+    <rect x="82" y="34" width="26" height="66" rx="3" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.5"/>
+    <text x="95" y="113" fill="#e2e8f0" font-size="9" font-weight="bold" text-anchor="middle">1</text>
+
+    <rect x="130" y="12" width="26" height="88" rx="3" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.5"/>
+    <text x="143" y="113" fill="#e2e8f0" font-size="9" font-weight="bold" text-anchor="middle">2</text>
+
+    <rect x="178" y="56" width="26" height="44" rx="3" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.5"/>
+    <text x="191" y="113" fill="#e2e8f0" font-size="9" font-weight="bold" text-anchor="middle">3</text>
+  </svg>
+</div>
+```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. **Distribution Table** *(check sum: $0.1 + 0.3 + 0.4 + 0.2 = 1.0$)*:
+
+   | $x$ | $0$ | $1$ | $2$ | $3$ |
+   | :--- | :---: | :---: | :---: | :---: |
+   | **$\mathbb{P}(X = x)$** | $0.1$ | $0.3$ | $0.4$ | $0.2$ |
+
+2. $\mathbb{P}(1 \leq X \leq 3) = \mathbb{P}(X = 1) + \mathbb{P}(X = 2) + \mathbb{P}(X = 3) = 0.3 + 0.4 + 0.2 = \mathbf{0.9}$ *(or $1 - \mathbb{P}(X = 0) = 1 - 0.1 = 0.9$)*.
+</div>
+</details>
+:::
+
+==> 3_Stochastics/3_RandomVariables/sections/s2_ExpectationAndCDF.qmd <==
+## 2. Cumulative Probability, Expected Value, and Linear Changes {#sec-stoch-expectation-cdf}
+
+We expand our work on discrete random variables by introducing cumulative probabilities and long-term averages. While the probability mass function $p(x)$ assigns probabilities to individual outcomes separately, summarizing an entire distribution requires tracking running totals up to a cutoff and computing a weighted center. In this section, we define the **Cumulative Distribution Function (CDF)**, calculate the **Expected Value ($\mathbb{E}[X]$)**, and apply the **Linearity of Expectation** to shifted and scaled data.
+
+### Cumulative Probabilities and Long-Term Averages
+
+The Cumulative Distribution Function, denoted by capital $F(x)$, tracks the total running probability up to and including a value $x$:
+
+::: {.block-theorem}
+**The Cumulative Distribution Function (CDF) & Expected Value ($\mathbb{E}[X]$)**
+
+* **Cumulative Distribution Function ($F(x)$):** For a discrete random variable $X$, the function $F: \mathbb{R} \to [0, 1]$ is defined by:
+  $$
+  F(x) = \mathbb{P}(X \leq x) = \sum_{x_i \leq x} \mathbb{P}(X = x_i)
+  $$
+  On a graph, $F(x)$ forms a right-continuous step function starting at $0$ on the far left and climbing to $1$ on the far right.
+* **Expected Value ($\mu = \mathbb{E}[X]$):** The theoretical long-term mean of $X$ is the probability-weighted sum of all possible values:
+  $$
+  \mu = \mathbb{E}[X] = \sum_{\text{all } x_i} x_i \cdot \mathbb{P}(X = x_i)
+  $$
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: Expected Value Is a Long-Term Average, Not a Single Outcome**
+
+The expected value $\mathbb{E}[X]$ represents the theoretical average over infinitely many repetitions—it does **not** need to be a possible outcome of a single trial. For example, rolling a fair six-sided die yields $\mu = 3.5$, even though $3.5$ can never appear on a single roll.
+:::
+
+```{=html}
+<!-- 📈 INTERACTIVE CDF STEP-FUNCTION & EXPECTED VALUE LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    📈 INTERACTIVE LAB: CUMULATIVE STEP FUNCTION F(x) &amp; EXPECTED VALUE μ
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Slide the cutoff <strong style="color: var(--neon-amber);">x</strong> across a discrete variable (<strong style="color: var(--neon-cyan);">p = [0.2, 0.3, 0.3, 0.2]</strong> at <strong style="color: var(--neon-cyan);">x = 1, 2, 3, 4</strong>) to trace the right-continuous step function <strong style="color: var(--neon-green);">F(x) = ℙ(X ≤ x)</strong> and compare it with the mean <strong style="color: #a855f7;">μ = 2.5</strong>.
+  </div>
+
+  <!-- Preset Cutoff Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px;">
+    <button class="u2-s2-btn" data-x="0.5" style="background: #1e293b; color: #94a3b8; border: 1px solid #64748b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">x = 0.5 (F = 0)</button>
+    <button class="u2-s2-btn" data-x="2.0" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">x = 2.0 (Closed Dot)</button>
+    <button class="u2-s2-btn" data-x="2.6" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">x = 2.6 (Flat Step)</button>
+    <button class="u2-s2-btn" data-x="4.2" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">x = 4.2 (F = 1.0)</button>
+  </div>
+
+  <!-- Slider & Readout Badges -->
+  <div style="width: 100%; max-width: 500px; margin: 0 auto 8px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="u2-s2-xout" class="readout-badge" style="color: var(--neon-amber);">Cutoff x = 2.6</span>
+      <span id="u2-s2-fout" class="readout-badge" style="color: var(--neon-green);">F(2.6) = ℙ(X ≤ 2.6) = 0.50</span>
+      <span class="readout-badge" style="color: #a855f7;">Mean μ = 𝔼[X] = 2.50</span>
+    </div>
+    <input id="u2-s2-slider" class="slider-control" type="range" min="0.4" max="4.6" step="0.1" value="2.6" />
+  </div>
+
+  <!-- Interactive CDF Step SVG -->
+  <svg id="u2-s2-svg" viewBox="-25 -12 310 135" width="100%" style="max-width: 430px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="u2-s2-status" style="margin-top: 6px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 2.2em;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("u2-s2-slider");
+  const xOut = document.getElementById("u2-s2-xout");
+  const fOut = document.getElementById("u2-s2-fout");
+  const svg = document.getElementById("u2-s2-svg");
+  const statusEl = document.getElementById("u2-s2-status");
+  const btns = document.querySelectorAll(".u2-s2-btn");
+
+  // Support x = 1, 2, 3, 4 with p = [0.2, 0.3, 0.3, 0.2] -> cum = [0.2, 0.5, 0.8, 1.0]
+  const pts = [
+    { x: 1, p: 0.2, F: 0.2 },
+    { x: 2, p: 0.3, F: 0.5 },
+    { x: 3, p: 0.3, F: 0.8 },
+    { x: 4, p: 0.2, F: 1.0 }
+  ];
+
+  function evalCDF(xv) {
+    let sum = 0;
+    for (const item of pts) {
+      if (item.x <= xv + 1e-9) sum += item.p;
+    }
+    return Math.round(sum * 100) / 100;
+  }
+
+  function renderCDF() {
+    const xv = parseFloat(slider.value);
+    const fv = evalCDF(xv);
+
+    xOut.textContent = `Cutoff x = ${xv.toFixed(1)}`;
+    fOut.textContent = `F(${xv.toFixed(1)}) = ℙ(X ≤ ${xv.toFixed(1)}) = ${fv.toFixed(2)}`;
+
+    const included = pts.filter(d => d.x <= xv + 1e-9).map(d => d.x);
+    statusEl.style.color = "#10b981";
+    statusEl.textContent = included.length === 0
+      ? `✅ No support points ≤ ${xv.toFixed(1)}, so F(${xv.toFixed(1)}) = 0.`
+      : `✅ Includes X ∈ {${included.join(", ")}}: F(${xv.toFixed(1)}) = ${fv.toFixed(2)} (solid dot = included at jump!).`;
+
+    // Map x in [0..5] -> px in [15..265] (50px/unit), y in [0..1] -> py in [95..15] (80px)
+    const mapX = v => 15 + v * 50;
+    const mapY = f => 95 - f * 80;
+
+    let stepsHtml = "";
+    const segs = [
+      { x1: 0.2, x2: 1, f: 0, openRight: true, closedLeft: false },
+      { x1: 1, x2: 2, f: 0.2, openRight: true, closedLeft: true },
+      { x1: 2, x2: 3, f: 0.5, openRight: true, closedLeft: true },
+      { x1: 3, x2: 4, f: 0.8, openRight: true, closedLeft: true },
+      { x1: 4, x2: 4.8, f: 1.0, openRight: false, closedLeft: true }
+    ];
+
+    segs.forEach(s => {
+      const xA = mapX(s.x1), xB = mapX(s.x2), y = mapY(s.f);
+      stepsHtml += `<line x1="${xA}" y1="${y}" x2="${xB}" y2="${y}" stroke="#06b6d4" stroke-width="2.2"/>`;
+      if (s.closedLeft) {
+        stepsHtml += `<circle cx="${xA}" cy="${y}" r="3.4" fill="#06b6d4"/>`;
+      }
+      if (s.openRight) {
+        stepsHtml += `<circle cx="${xB}" cy="${y}" r="3.4" fill="#090d16" stroke="#06b6d4" stroke-width="1.6"/>`;
+      }
+    });
+
+    const curPx = mapX(xv);
+    const curPy = mapY(fv);
+    const muPx = mapX(2.5);
+
+    svg.innerHTML = `
+      <!-- Grid lines -->
+      <line x1="15" y1="${mapY(0.2)}" x2="260" y2="${mapY(0.2)}" stroke="rgba(148, 163, 184, 0.14)" stroke-dasharray="3,3"/>
+      <line x1="15" y1="${mapY(0.5)}" x2="260" y2="${mapY(0.5)}" stroke="rgba(148, 163, 184, 0.14)" stroke-dasharray="3,3"/>
+      <line x1="15" y1="${mapY(0.8)}" x2="260" y2="${mapY(0.8)}" stroke="rgba(148, 163, 184, 0.14)" stroke-dasharray="3,3"/>
+      <line x1="15" y1="${mapY(1.0)}" x2="260" y2="${mapY(1.0)}" stroke="rgba(148, 163, 184, 0.14)" stroke-dasharray="3,3"/>
+
+      <!-- Axes -->
+      <line x1="10" y1="95" x2="270" y2="95" stroke="#64748b" stroke-width="1.3"/>
+      <text x="275" y="98.5" fill="#94a3b8" font-size="9.5" font-weight="bold">x</text>
+      <line x1="15" y1="8" x2="15" y2="100" stroke="#64748b" stroke-width="1.3"/>
+      <text x="15" y="2" fill="#94a3b8" font-size="9.5" font-weight="bold" text-anchor="middle">F(x)</text>
+
+      <!-- Y Ticks -->
+      <text x="9" y="${mapY(0.2) + 3}" fill="#94a3b8" font-size="8" text-anchor="end">0.2</text>
+      <text x="9" y="${mapY(0.5) + 3}" fill="#94a3b8" font-size="8" text-anchor="end">0.5</text>
+      <text x="9" y="${mapY(0.8) + 3}" fill="#94a3b8" font-size="8" text-anchor="end">0.8</text>
+      <text x="9" y="${mapY(1.0) + 3}" fill="#94a3b8" font-size="8" text-anchor="end">1.0</text>
+
+      <!-- X Ticks -->
+      ${[1, 2, 3, 4].map(k => `<text x="${mapX(k)}" y="108" fill="#e2e8f0" font-size="8.5" font-weight="bold" text-anchor="middle">${k}</text>`).join("")}
+
+      <!-- Mean Marker -->
+      <line x1="${muPx}" y1="14" x2="${muPx}" y2="95" stroke="#a855f7" stroke-width="1.3" stroke-dasharray="3,3"/>
+      <text x="${muPx}" y="11" fill="#a855f7" font-size="8" font-weight="bold" text-anchor="middle">μ = 2.5</text>
+
+      <!-- CDF Steps -->
+      ${stepsHtml}
+
+      <!-- Active Cutoff Vertical Guide & Point -->
+      <line x1="${curPx.toFixed(1)}" y1="95" x2="${curPx.toFixed(1)}" y2="${curPy.toFixed(1)}" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="3,2"/>
+      <circle cx="${curPx.toFixed(1)}" cy="${curPy.toFixed(1)}" r="4.5" fill="#10b981" stroke="#090d16" stroke-width="1.4"/>
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      slider.value = btn.getAttribute("data-x");
+      renderCDF();
+    });
+  });
+
+  slider.addEventListener("input", renderCDF);
+  renderCDF();
+})();
+</script>
+```
+
+::: {.block-example}
+**Example 1: Computing Cumulative Steps and Expected Value**
+
+A random variable $X$ has the following probability distribution:
+
+| $x$ | $1$ | $2$ | $3$ | $4$ |
+| :--- | :---: | :---: | :---: | :---: |
+| **$\mathbb{P}(X = x)$** | $0.1$ | $0.4$ | $0.3$ | $0.2$ |
+
+Find the step-by-step values for the cumulative distribution function $F(x)$, and calculate the exact expected value $\mathbb{E}[X]$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Calculate the running cumulative totals for $F(x)$**  
+Sum the probabilities sequentially across the intervals:
+
+* For $x < 1 \implies F(x) = \mathbf{0}$
+* For $1 \leq x < 2 \implies F(x) = \mathbb{P}(X = 1) = \mathbf{0.1}$
+* For $2 \leq x < 3 \implies F(x) = 0.1 + \mathbb{P}(X = 2) = 0.1 + 0.4 = \mathbf{0.5}$
+* For $3 \leq x < 4 \implies F(x) = 0.5 + \mathbb{P}(X = 3) = 0.5 + 0.3 = \mathbf{0.8}$
+* For $x \geq 4 \implies F(x) = 0.8 + \mathbb{P}(X = 4) = 0.8 + 0.2 = \mathbf{1.0}$
+
+**Step 2: Multiply each value by its probability and add them together**  
+$$
+\mathbb{E}[X] = \sum x_i \cdot \mathbb{P}(X = x_i) = (1 \cdot 0.1) + (2 \cdot 0.4) + (3 \cdot 0.3) + (4 \cdot 0.2)
+$$
+$$
+\mathbb{E}[X] = 0.1 + 0.8 + 0.9 + 0.8 = \mathbf{2.6}
+$$
+:::
+:::
+
+### The Linearity Properties of Expected Value
+
+When an entire dataset is scaled by a constant factor $a$ and shifted by adding or subtracting a constant $b$, you do not need to rebuild a new probability table from scratch:
+
+::: {.block-theorem}
+**The Linearity of Expected Value Theorem**
+
+For any random variable $X$ and any real constants $a, b \in \mathbb{R}$:
+$$
+\mathbb{E}[aX + b] = a\mathbb{E}[X] + b
+$$
+:::
+
+::: {.block-example}
+**Example 2: Proving and Applying Linearity of Expectation**
+
+Using the random variable $X$ from Example 1 where $\mathbb{E}[X] = 2.6$, prove the linearity rule step by step for the transformed variable $Y = 3X - 4$ and evaluate $\mathbb{E}[Y]$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Expand $\mathbb{E}[3X - 4]$ using the expected value definition**  
+$$
+\mathbb{E}[3X - 4] = \sum (3x_i - 4) \cdot \mathbb{P}(X = x_i) = \sum 3x_i \cdot \mathbb{P}(X = x_i) - \sum 4 \cdot \mathbb{P}(X = x_i)
+$$
+Factoring out the constants and using the Total Probability Rule ($\sum \mathbb{P}(X = x_i) = 1$) gives:
+$$
+\mathbb{E}[3X - 4] = 3 \left(\sum x_i \cdot \mathbb{P}(X = x_i)\right) - 4(1) = 3\mathbb{E}[X] - 4
+$$
+
+**Step 2: Substitute $\mathbb{E}[X] = 2.6$ to evaluate $\mathbb{E}[Y]$**  
+$$
+\mathbb{E}[3X - 4] = 3(2.6) - 4 = 7.8 - 4 = \mathbf{3.8}
+$$
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: CDF Inequalities, Expected Value & Linear Scaling**
+
+A random variable $X$ has a probability distribution given by the table below:
+
+| $x$ | $-1$ | $0$ | $2$ | $5$ |
+| :--- | :---: | :---: | :---: | :---: |
+| **$\mathbb{P}(X = x)$** | $0.15$ | $0.35$ | $0.40$ | $0.10$ |
+
+1. Calculate the exact expected value $\mathbb{E}[X]$.
+2. Write down the step-by-step inequalities for the cumulative distribution function $F(x)$.
+3. Find the cumulative value $F(2.5)$.
+4. Find the value of $\mathbb{E}[5X + 2]$ using the linearity rule.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbb{E}[X] = (-1)(0.15) + 0(0.35) + 2(0.40) + 5(0.10) = -0.15 + 0 + 0.80 + 0.50 = \mathbf{1.15}$.
+2. $F(x) = 0$ for $x < -1$; $F(x) = 0.15$ for $-1 \leq x < 0$; $F(x) = 0.50$ for $0 \leq x < 2$; $F(x) = 0.90$ for $2 \leq x < 5$; $F(x) = 1.00$ for $x \geq 5$.
+3. Since $2 \leq 2.5 < 5$, $F(2.5) = \mathbf{0.90}$.
+4. $\mathbb{E}[5X + 2] = 5\mathbb{E}[X] + 2 = 5(1.15) + 2 = 5.75 + 2 = \mathbf{7.75}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Charity Raffle Expected Payout & Net Profit**
+
+A charity raffle sells tickets where a player can win cash prizes. Let $X$ be the random variable representing the payout values, with its probability distribution table given by:
+
+| $x$ (in €) | $0$ | $10$ | $50$ |
+| :--- | :---: | :---: | :---: |
+| **$\mathbb{P}(X = x)$** | $0.85$ | $0.12$ | $0.03$ |
+
+1. Calculate the expected prize payout value $\mathbb{E}[X]$ for a single ticket.
+2. If each raffle ticket costs exactly $3\text{ €}$, calculate the net expected financial outcome for a player who buys one ticket, and state whether the game is profitable for the player.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbb{E}[X] = (0 \cdot 0.85) + (10 \cdot 0.12) + (50 \cdot 0.03) = 0 + 1.20 + 1.50 = \mathbf{2.70\text{ €}}$.
+2. Net gain $G = X - 3 \implies \mathbb{E}[G] = \mathbb{E}[X] - 3 = 2.70 - 3.00 = \mathbf{-0.30\text{ €}}$. Because the expected net gain is negative, the game is **not profitable** for the player (on average, the player loses $30\text{ cents}$ per ticket).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Solving for an Unknown Value from Expected Value**
+
+An experiment has a random variable $Y$ containing an unknown number $a \in \mathbb{R}$. The distribution table is shown below:
+
+| $y$ | $2$ | $a$ | $6$ |
+| :--- | :---: | :---: | :---: |
+| **$\mathbb{P}(Y = y)$** | $0.3$ | $0.5$ | $0.2$ |
+
+1. Write down an algebraic expression for $\mathbb{E}[Y]$ in terms of the unknown variable $a$.
+2. Given that the long-term expected average of the experiment is exactly $4.3$, find the exact numerical value of $a$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbb{E}[Y] = (2 \cdot 0.3) + (a \cdot 0.5) + (6 \cdot 0.2) = 0.6 + 0.5a + 1.2 = \mathbf{0.5a + 1.8}$.
+2. $0.5a + 1.8 = 4.3 \implies 0.5a = 2.5 \implies \mathbf{a = 5}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Algebraic Proof of Expected Value Shift**
+
+Write out a complete line-by-line algebraic proof to show that adding a constant $b \in \mathbb{R}$ to a random variable $X$ simply adds $b$ to its expected value:
+$$
+\mathbb{E}[X + b] = \mathbb{E}[X] + b
+$$
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+$$
+\begin{aligned}
+\mathbb{E}[X + b] &= \sum_{\text{all } x_i} (x_i + b) \cdot \mathbb{P}(X = x_i) \\
+&= \sum_{\text{all } x_i} x_i \cdot \mathbb{P}(X = x_i) + b \sum_{\text{all } x_i} \mathbb{P}(X = x_i) \\
+&= \mathbb{E}[X] + b(1) = \mathbf{\mathbb{E}[X] + b}
+\end{aligned}
+$$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: [Advanced Challenge] Recovering a PMF from a CDF Step Graph**
+
+A discrete random variable $X$ has a step-like Cumulative Distribution Function $F(x)$ shown on the graph below:
+
+1. Use the jump heights shown on the graph to determine the individual probabilities and write down the complete probability distribution table for $X$.
+2. Calculate the exact expected value $\mathbb{E}[X]$ of the random variable.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 12px; letter-spacing: 0.4px; text-align: center;">
+    CUMULATIVE DISTRIBUTION FUNCTION F(x) STEP GRAPH
+  </div>
+  <svg viewBox="-25 -12 270 135" width="100%" style="max-width: 380px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;">
+    <!-- Horizontal Grid Lines -->
+    <line x1="15" y1="79" x2="225" y2="79" stroke="rgba(148, 163, 184, 0.16)" stroke-dasharray="3,3"/>
+    <line x1="15" y1="47" x2="225" y2="47" stroke="rgba(148, 163, 184, 0.16)" stroke-dasharray="3,3"/>
+    <line x1="15" y1="15" x2="225" y2="15" stroke="rgba(148, 163, 184, 0.16)" stroke-dasharray="3,3"/>
+
+    <!-- Axes -->
+    <line x1="10" y1="95" x2="232" y2="95" stroke="#64748b" stroke-width="1.3"/>
+    <text x="237" y="98.5" fill="#94a3b8" font-size="9.5" font-weight="bold">x</text>
+    <line x1="15" y1="8" x2="15" y2="100" stroke="#64748b" stroke-width="1.3"/>
+    <text x="15" y="2" fill="#94a3b8" font-size="9.5" font-weight="bold" text-anchor="middle">F(x)</text>
+
+    <!-- Y Ticks (0.2 -> 79, 0.6 -> 47, 1.0 -> 15) -->
+    <text x="9" y="82" fill="#94a3b8" font-size="8.5" text-anchor="end">0.2</text>
+    <text x="9" y="50" fill="#94a3b8" font-size="8.5" text-anchor="end">0.6</text>
+    <text x="9" y="18" fill="#94a3b8" font-size="8.5" text-anchor="end">1.0</text>
+
+    <!-- X Ticks (1 -> 60, 2 -> 120, 3 -> 180) -->
+    <text x="60" y="108" fill="#e2e8f0" font-size="9" font-weight="bold" text-anchor="middle">1</text>
+    <text x="120" y="108" fill="#e2e8f0" font-size="9" font-weight="bold" text-anchor="middle">2</text>
+    <text x="180" y="108" fill="#e2e8f0" font-size="9" font-weight="bold" text-anchor="middle">3</text>
+
+    <!-- Step 1: x < 1, F = 0 -->
+    <line x1="15" y1="95" x2="60" y2="95" stroke="#06b6d4" stroke-width="2.2"/>
+    <circle cx="60" cy="95" r="3.4" fill="#090d16" stroke="#06b6d4" stroke-width="1.6"/>
+
+    <!-- Step 2: 1 <= x < 2, F = 0.2 -->
+    <line x1="60" y1="79" x2="120" y2="79" stroke="#06b6d4" stroke-width="2.2"/>
+    <circle cx="60" cy="79" r="3.4" fill="#06b6d4"/>
+    <circle cx="120" cy="79" r="3.4" fill="#090d16" stroke="#06b6d4" stroke-width="1.6"/>
+
+    <!-- Step 3: 2 <= x < 3, F = 0.6 -->
+    <line x1="120" y1="47" x2="180" y2="47" stroke="#06b6d4" stroke-width="2.2"/>
+    <circle cx="120" cy="47" r="3.4" fill="#06b6d4"/>
+    <circle cx="180" cy="47" r="3.4" fill="#090d16" stroke="#06b6d4" stroke-width="1.6"/>
+
+    <!-- Step 4: x >= 3, F = 1.0 -->
+    <line x1="180" y1="15" x2="225" y2="15" stroke="#06b6d4" stroke-width="2.2"/>
+    <circle cx="180" cy="15" r="3.4" fill="#06b6d4"/>
+  </svg>
+</div>
+```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Subtracting consecutive step heights ($\mathbb{P}(X = x_i) = F(x_i) - F(x_{i-1})$) gives $\mathbb{P}(X = 1) = 0.2 - 0 = 0.2$, $\mathbb{P}(X = 2) = 0.6 - 0.2 = 0.4$, and $\mathbb{P}(X = 3) = 1.0 - 0.6 = 0.4$:
+
+   | $x$ | $1$ | $2$ | $3$ |
+   | :--- | :---: | :---: | :---: |
+   | **$\mathbb{P}(X = x)$** | $0.2$ | $0.4$ | $0.4$ |
+
+2. $\mathbb{E}[X] = (1 \cdot 0.2) + (2 \cdot 0.4) + (3 \cdot 0.4) = 0.2 + 0.8 + 1.2 = \mathbf{2.2}$.
+</div>
+</details>
+:::
+
+==> 3_Stochastics/3_RandomVariables/sections/s3_VarianceAndDeviation.qmd <==
+## 3. Variance and Standard Deviation {#sec-stoch-variance-deviation}
+
+We complete our work on discrete probability distributions by measuring how spread out values are around the mean. While the expected value identifies the central balancing point, evaluating the consistency or risk of a distribution requires measuring how far individual outcomes deviate from that center. In this section, we define **Variance ($\text{Var}(X)$)** and **Standard Deviation ($\sigma$)**, and prove how linear transformations $aX + b$ affect spread.
+
+### Measuring the Spread of a Distribution
+
+Variance measures the probability-weighted average of the squared distances of each outcome from the mean $\mu = \mathbb{E}[X]$. Squaring each deviation prevents positive and negative differences from cancelling out:
+
+::: {.block-theorem}
+**Variance ($\text{Var}(X)$) & Standard Deviation ($\sigma$) Formulas**
+
+* **Variance ($\sigma^2 = \text{Var}(X)$):** Defined as $\mathbb{E}\big[(X - \mu)^2\big]$ and calculated most efficiently via the computational shortcut:
+  $$
+  \text{Var}(X) = \mathbb{E}[X^2] - \big(\mathbb{E}[X]\big)^2 \qquad \left(\text{where } \mathbb{E}[X^2] = \sum_{\text{all } x_i} x_i^2 \cdot \mathbb{P}(X = x_i)\right)
+  $$
+* **Standard Deviation ($\sigma$):** Taking the positive square root restores the original units of the random variable:
+  $$
+  \sigma = \sqrt{\text{Var}(X)} = \sqrt{\mathbb{E}[X^2] - \big(\mathbb{E}[X]\big)^2}
+  $$
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: Variance Is Always Non-Negative ($\text{Var}(X) \geq 0$)**
+
+Because variance is an average of squared distances, $\text{Var}(X)$ and $\sigma$ can **never** be negative. If your calculation yields a negative number, check two common errors:
+
+1. Forgetting to square each $x_i$ before multiplying by $\mathbb{P}(X = x_i)$ when computing $\mathbb{E}[X^2]$.
+2. Subtracting in the wrong order ($\big(\mathbb{E}[X]\big)^2 - \mathbb{E}[X^2]$ instead of $\mathbb{E}[X^2] - \big(\mathbb{E}[X]\big)^2$).
+:::
+
+```{=html}
+<!-- 📏 INTERACTIVE VARIANCE & LINEAR TRANSFORMATION (aX + b) LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    📏 INTERACTIVE LAB: HOW SHIFTING (+ b) &amp; SCALING (× a) AFFECT SPREAD
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Transform a base distribution (<strong style="color: var(--neon-cyan);">μ = 0</strong>, <strong style="color: var(--neon-cyan);">Var(X) = 1.0</strong>, <strong style="color: var(--neon-cyan);">σ = 1.0</strong>) into <strong style="color: #a855f7;">Y = aX + b</strong>. Slide <strong style="color: var(--neon-amber);">a</strong> and <strong style="color: var(--neon-green);">b</strong> to see why shifts leave variance untouched while scaling multiplies variance by <strong style="color: var(--neon-amber);">a²</strong>.
+  </div>
+
+  <!-- Live Readout & Sliders -->
+  <div style="width: 100%; max-width: 500px; margin: 0 auto 8px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 8px; flex-wrap: wrap;">
+      <span id="u2-s3-meanout" class="readout-badge" style="color: var(--neon-green);">𝔼[Y] = 2.0</span>
+      <span id="u2-s3-varout" class="readout-badge" style="color: var(--neon-amber);">Var(Y) = a²·1.0 = 2.25</span>
+      <span id="u2-s3-sdout" class="readout-badge" style="color: #a855f7;">σᵧ = |a|·1.0 = 1.50</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+      <div>
+        <div style="display: flex; justify-content: center; align-items: baseline; gap: 6px; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 3px;">
+          <span>Scale <strong style="color: var(--neon-amber);">a</strong> =</span>
+          <span id="u2-s3-albl" style="color: var(--neon-amber); font-weight: 700;">1.5</span>
+        </div>
+        <input id="u2-s3-aslider" class="slider-control" type="range" min="-2.0" max="2.0" step="0.5" value="1.5" />
+      </div>
+      <div>
+        <div style="display: flex; justify-content: center; align-items: baseline; gap: 6px; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 3px;">
+          <span>Shift <strong style="color: var(--neon-green);">b</strong> =</span>
+          <span id="u2-s3-blbl" style="color: var(--neon-green); font-weight: 700;">2.0</span>
+        </div>
+        <input id="u2-s3-bslider" class="slider-control" type="range" min="-3.0" max="3.0" step="1.0" value="2.0" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Number-Line Spread SVG -->
+  <svg id="u2-s3-svg" viewBox="-15 0 370 115" width="100%" style="max-width: 480px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="u2-s3-status" style="margin-top: 6px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 2.2em;"></div>
+</div>
+
+<script>
+(function() {
+  const aSlider = document.getElementById("u2-s3-aslider");
+  const bSlider = document.getElementById("u2-s3-bslider");
+  const aLbl = document.getElementById("u2-s3-albl");
+  const bLbl = document.getElementById("u2-s3-blbl");
+  const meanOut = document.getElementById("u2-s3-meanout");
+  const varOut = document.getElementById("u2-s3-varout");
+  const sdOut = document.getElementById("u2-s3-sdout");
+  const svg = document.getElementById("u2-s3-svg");
+  const statusEl = document.getElementById("u2-s3-status");
+
+  // Base distribution: x in {-1, 0, 1} with p = {0.5, 0, 0.5} -> mean = 0, Var = 1, SD = 1
+  const basePts = [
+    { x: -1, p: 0.5 },
+    { x: 1, p: 0.5 }
+  ];
+
+  function renderVar() {
+    const a = parseFloat(aSlider.value);
+    const b = parseFloat(bSlider.value);
+    const meanY = b;
+    const varY = a * a;
+    const sdY = Math.abs(a);
+
+    aLbl.textContent = a < 0 ? `−${Math.abs(a).toFixed(1)}` : a.toFixed(1);
+    bLbl.textContent = b < 0 ? `−${Math.abs(b).toFixed(1)}` : b.toFixed(1);
+
+    meanOut.textContent = `𝔼[Y] = ${meanY < 0 ? "−" + Math.abs(meanY).toFixed(1) : meanY.toFixed(1)}`;
+    varOut.textContent = `Var(Y) = a²·1 = ${varY.toFixed(2)}`;
+    sdOut.textContent = `σᵧ = |a|·1 = ${sdY.toFixed(2)}`;
+
+    if (a === 0) {
+      statusEl.style.color = "#ef4444";
+      statusEl.textContent = "⚠️ Scale a = 0 collapses all values onto b → zero spread (Var(Y) = 0)!";
+    } else if (Math.abs(a) === 1) {
+      statusEl.style.color = "#10b981";
+      statusEl.textContent = `✅ Pure shift/reflection (|a| = 1): spread stays identical (Var(Y) = 1.00), only center moves to ${meanY.toFixed(1)}.`;
+    } else {
+      statusEl.style.color = "#f59e0b";
+      statusEl.textContent = `📏 Scaling by a = ${a.toFixed(1)} stretches distances by |a| = ${sdY.toFixed(1)}× and variance by a² = ${varY.toFixed(2)}×.`;
+    }
+
+    // Map [-6..6] -> [20..320] (25px per unit, center 0 at 170)
+    const mapX = v => 170 + v * 25;
+
+    const y1 = a * (-1) + b;
+    const y2 = a * (1) + b;
+    const leftY = Math.min(y1, y2);
+    const rightY = Math.max(y1, y2);
+
+    let ticks = "";
+    for (let v = -6; v <= 6; v += 2) {
+      const px = mapX(v);
+      ticks += `
+        <line x1="${px}" y1="92" x2="${px}" y2="98" stroke="#64748b" stroke-width="1.1"/>
+        <text x="${px}" y="109" fill="#94a3b8" font-size="8" text-anchor="middle">${v < 0 ? "−" + Math.abs(v) : v}</text>
+      `;
+    }
+
+    svg.innerHTML = `
+      <!-- Axis -->
+      <line x1="15" y1="95" x2="325" y2="95" stroke="#64748b" stroke-width="1.3"/>
+      ${ticks}
+
+      <!-- Base X (top row y=28) -->
+      <text x="15" y="22" fill="#06b6d4" font-size="8.5" font-weight="bold">Base X (σ = 1.0):</text>
+      <line x1="${mapX(-1)}" y1="32" x2="${mapX(1)}" y2="32" stroke="#06b6d4" stroke-width="2"/>
+      <circle cx="${mapX(-1)}" cy="32" r="4.5" fill="#06b6d4"/>
+      <circle cx="${mapX(1)}" cy="32" r="4.5" fill="#06b6d4"/>
+      <circle cx="${mapX(0)}" cy="32" r="3" fill="#090d16" stroke="#06b6d4" stroke-width="1.5"/>
+
+      <!-- Transformed Y = aX + b (bottom row y=68) -->
+      <text x="15" y="56" fill="#a855f7" font-size="8.5" font-weight="bold">Transformed Y = aX + b (σᵧ = ${sdY.toFixed(1)}):</text>
+      <line x1="${mapX(leftY)}" y1="68" x2="${mapX(rightY)}" y2="68" stroke="#a855f7" stroke-width="2.4"/>
+      <circle cx="${mapX(y1)}" cy="68" r="5" fill="#a855f7"/>
+      <circle cx="${mapX(y2)}" cy="68" r="5" fill="#a855f7"/>
+      <circle cx="${mapX(meanY)}" cy="68" r="3.2" fill="#10b981"/>
+    `;
+  }
+
+  aSlider.addEventListener("input", renderVar);
+  bSlider.addEventListener("input", renderVar);
+  renderVar();
+})();
+</script>
+```
+
+::: {.block-example}
+**Example 1: Calculating Mean, Variance, and Standard Deviation**
+
+A random variable $X$ has the following probability distribution:
+
+| $x$ | $1$ | $2$ | $5$ |
+| :--- | :---: | :---: | :---: |
+| **$\mathbb{P}(X = x)$** | $0.2$ | $0.5$ | $0.3$ |
+
+Calculate the exact expected value $\mathbb{E}[X]$, the variance $\text{Var}(X)$, and the standard deviation $\sigma$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Calculate the mean $\mathbb{E}[X]$**  
+$$
+\mathbb{E}[X] = (1 \cdot 0.2) + (2 \cdot 0.5) + (5 \cdot 0.3) = 0.2 + 1.0 + 1.5 = \mathbf{2.7}
+$$
+
+**Step 2: Calculate the expected value of $X^2$, $\mathbb{E}[X^2]$**  
+Square each $x_i$ value before multiplying by its probability:
+$$
+\mathbb{E}[X^2] = (1^2 \cdot 0.2) + (2^2 \cdot 0.5) + (5^2 \cdot 0.3) = (1 \cdot 0.2) + (4 \cdot 0.5) + (25 \cdot 0.3)
+$$
+$$
+\mathbb{E}[X^2] = 0.2 + 2.0 + 7.5 = \mathbf{9.7}
+$$
+
+**Step 3: Apply the computational variance formula and take the square root**  
+$$
+\text{Var}(X) = \mathbb{E}[X^2] - \big(\mathbb{E}[X]\big)^2 = 9.7 - (2.7)^2 = 9.7 - 7.29 = \mathbf{2.41}
+$$
+$$
+\sigma = \sqrt{2.41} \approx \mathbf{1.552}
+$$
+:::
+:::
+
+### How Shifting and Multiplying Affects Variance
+
+When a dataset is scaled by $a$ and shifted by $b$, adding or subtracting $b$ moves the entire distribution without changing how spread out it is, leaving variance unchanged. Multiplying by $a$ scales distances by $|a|$, multiplying variance by $a^2$:
+
+::: {.block-theorem}
+**The Variance Transformation Theorem**
+
+For any random variable $X$ and any real constants $a, b \in \mathbb{R}$:
+$$
+\text{Var}(aX + b) = a^2\text{Var}(X) \implies \sigma_{aX+b} = |a|\sigma_X
+$$
+:::
+
+::: {.block-example}
+**Example 2: Proving and Applying the Variance Transformation Rule**
+
+Using the random variable $X$ from Example 1 where $\text{Var}(X) = 2.41$, prove this transformation rule step by step for the new expression $Y = -3X + 5$ and evaluate $\text{Var}(Y)$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Expand the variance definition for $Y = -3X + 5$**  
+Let $\mu = \mathbb{E}[X]$. By linearity of expectation, $\mathbb{E}[-3X + 5] = -3\mu + 5$. Substituting into $\text{Var}(Y) = \mathbb{E}\big[(Y - \mathbb{E}[Y])^2\big]$ cancels the constant shift $+5$:
+$$
+\text{Var}(-3X + 5) = \mathbb{E}\Big[\big((-3X + 5) - (-3\mu + 5)\big)^2\Big] = \mathbb{E}\Big[\big(-3X + 3\mu\big)^2\Big] = \mathbb{E}\Big[\big(-3(X - \mu)\big)^2\Big]
+$$
+
+**Step 2: Factor out $(-3)^2 = 9$ and substitute $\text{Var}(X) = 2.41$**  
+$$
+\text{Var}(-3X + 5) = \mathbb{E}\Big[9 \cdot (X - \mu)^2\Big] = 9\mathbb{E}\big[(X - \mu)^2\big] = 9\text{Var}(X)
+$$
+$$
+\text{Var}(-3X + 5) = (-3)^2 \cdot 2.41 = 9 \cdot 2.41 = \mathbf{21.69}
+$$
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Mean, Variance & Linear Transformation**
+
+A random variable $X$ has a probability distribution given by the table below:
+
+| $x$ | $-2$ | $0$ | $1$ | $4$ |
+| :--- | :---: | :---: | :---: | :---: |
+| **$\mathbb{P}(X = x)$** | $0.1$ | $0.3$ | $0.4$ | $0.2$ |
+
+1. Calculate the exact mean value $\mathbb{E}[X]$.
+2. Find the expected value of $X$ squared, $\mathbb{E}[X^2]$.
+3. Calculate the variance $\text{Var}(X)$.
+4. Find the exact value of $\text{Var}(-4X + 7)$ using the transformation rule.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbb{E}[X] = (-2)(0.1) + 0(0.3) + 1(0.4) + 4(0.2) = -0.2 + 0 + 0.4 + 0.8 = \mathbf{1.0}$.
+2. $\mathbb{E}[X^2] = (-2)^2(0.1) + 0^2(0.3) + 1^2(0.4) + 4^2(0.2) = 0.4 + 0 + 0.4 + 3.2 = \mathbf{4.0}$.
+3. $\text{Var}(X) = \mathbb{E}[X^2] - \big(\mathbb{E}[X]\big)^2 = 4.0 - (1.0)^2 = \mathbf{3.0}$.
+4. $\text{Var}(-4X + 7) = (-4)^2 \cdot \text{Var}(X) = 16 \times 3.0 = \mathbf{48}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Comparing Spread Across Two Systems with Equal Means**
+
+A manager checks the spread of two different systems, $X$ and $Y$, whose probability distribution tables are shown below:
+
+| $x$ | $10$ | $20$ | $30$ |
+| :--- | :---: | :---: | :---: |
+| **$\mathbb{P}(X = x)$** | $0.25$ | $0.50$ | $0.25$ |
+
+| $y$ | $5$ | $20$ | $35$ |
+| :--- | :---: | :---: | :---: |
+| **$\mathbb{P}(Y = y)$** | $0.20$ | $0.60$ | $0.20$ |
+
+1. Calculate the expected value for both systems to show that they share the exact same mean ($\mathbb{E}[X] = \mathbb{E}[Y]$).
+2. Calculate $\text{Var}(X)$ and $\text{Var}(Y)$, and determine which system is more spread out.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbb{E}[X] = 10(0.25) + 20(0.50) + 30(0.25) = \mathbf{20}$ and $\mathbb{E}[Y] = 5(0.20) + 20(0.60) + 35(0.20) = \mathbf{20}$.
+2. $\mathbb{E}[X^2] = 100(0.25) + 400(0.50) + 900(0.25) = 450 \implies \text{Var}(X) = 450 - 20^2 = \mathbf{50}$; $\mathbb{E}[Y^2] = 25(0.20) + 400(0.60) + 1225(0.20) = 490 \implies \text{Var}(Y) = 490 - 20^2 = \mathbf{90}$. Because $\text{Var}(Y) > \text{Var}(X)$, **System $Y$ is more spread out**.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Finding an Unknown Value from Variance**
+
+A probability distribution table for a random variable contains an unknown number $k \in \mathbb{R}$:
+
+| $x$ | $0$ | $2$ | $k$ |
+| :--- | :---: | :---: | :---: |
+| **$\mathbb{P}(X = x)$** | $0.4$ | $0.4$ | $0.2$ |
+
+1. Write down algebraic expressions for both $\mathbb{E}[X]$ and $\mathbb{E}[X^2]$ in terms of the variable $k$.
+2. Given that the variance of the variable is exactly $\text{Var}(X) = 2.56$, solve for the two possible real values of $k$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbb{E}[X] = 0(0.4) + 2(0.4) + k(0.2) = \mathbf{0.8 + 0.2k}$ and $\mathbb{E}[X^2] = 0^2(0.4) + 2^2(0.4) + k^2(0.2) = \mathbf{1.6 + 0.2k^2}$.
+2. Substituting into $\mathbb{E}[X^2] - \big(\mathbb{E}[X]\big)^2 = 2.56$:
+   $$(1.6 + 0.2k^2) - (0.8 + 0.2k)^2 = 2.56 \implies 1.6 + 0.2k^2 - (0.64 + 0.32k + 0.04k^2) = 2.56$$
+   $$0.16k^2 - 0.32k - 1.60 = 0 \implies k^2 - 2k - 10 = 0 \implies \mathbf{k = 1 \pm \sqrt{11}}$$
+   *(or $k \approx 4.317$ and $k \approx -2.317$)*.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Algebraic Proof of Variance Shift Invariance**
+
+Write out a complete line-by-line algebraic proof to show that adding a constant $b \in \mathbb{R}$ to a random variable leaves its variance completely unchanged:
+$$
+\text{Var}(X + b) = \text{Var}(X)
+$$
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+Let $\mu = \mathbb{E}[X]$. By linearity of expectation, $\mathbb{E}[X + b] = \mu + b$. Substituting into the variance definition cancels $b$:
+$$
+\begin{aligned}
+\text{Var}(X + b) &= \mathbb{E}\Big[\big((X + b) - \mathbb{E}[X + b]\big)^2\Big] \\
+&= \mathbb{E}\Big[\big((X + b) - (\mu + b)\big)^2\Big] \\
+&= \mathbb{E}\big[(X - \mu)^2\big] = \mathbf{\text{Var}(X)}
+\end{aligned}
+$$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: [Advanced Challenge] Sensor Array PMF Bar Chart & Spread**
+
+A computer testing module records data from a custom sensor array. Let $X$ be the random variable representing the sensor scores, as shown on the bar chart below:
+
+1. Read the individual probabilities directly from the vertical heights shown on the chart to create the complete probability distribution table for $X$.
+2. Calculate the exact variance $\text{Var}(X)$ and standard deviation $\sigma$ of the sensor system.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 12px; letter-spacing: 0.4px; text-align: center;">
+    DISCRETE PROBABILITY DISTRIBUTION OF SENSOR SCORES (X)
+  </div>
+  <svg viewBox="-25 -15 270 140" width="100%" style="max-width: 370px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;">
+    <!-- Horizontal Grid Lines (0.1 to 0.4 at 22px per 0.1) -->
+    <line x1="15" y1="78" x2="230" y2="78" stroke="rgba(148, 163, 184, 0.16)" stroke-width="0.8" stroke-dasharray="3,3"/>
+    <line x1="15" y1="56" x2="230" y2="56" stroke="rgba(148, 163, 184, 0.16)" stroke-width="0.8" stroke-dasharray="3,3"/>
+    <line x1="15" y1="34" x2="230" y2="34" stroke="rgba(148, 163, 184, 0.16)" stroke-width="0.8" stroke-dasharray="3,3"/>
+    <line x1="15" y1="12" x2="230" y2="12" stroke="rgba(148, 163, 184, 0.16)" stroke-width="0.8" stroke-dasharray="3,3"/>
+
+    <!-- Axes -->
+    <line x1="12" y1="100" x2="235" y2="100" stroke="#64748b" stroke-width="1.3"/>
+    <text x="240" y="103.5" fill="#94a3b8" font-size="9.5" font-weight="bold">x</text>
+    <line x1="15" y1="4" x2="15" y2="104" stroke="#64748b" stroke-width="1.3"/>
+    <text x="15" y="-2" fill="#94a3b8" font-size="9.5" font-weight="bold" text-anchor="middle">p(x)</text>
+
+    <!-- Y-Axis Labels -->
+    <text x="9" y="81" fill="#94a3b8" font-size="8.5" text-anchor="end">0.1</text>
+    <text x="9" y="59" fill="#94a3b8" font-size="8.5" text-anchor="end">0.2</text>
+    <text x="9" y="37" fill="#94a3b8" font-size="8.5" text-anchor="end">0.3</text>
+    <text x="9" y="15" fill="#94a3b8" font-size="8.5" text-anchor="end">0.4</text>
+
+    <!-- Bars: x=1 (0.3 -> 66px), x=3 (0.4 -> 88px), x=4 (0.3 -> 66px) -->
+    <rect x="40" y="34" width="30" height="66" rx="3" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.5"/>
+    <text x="55" y="113" fill="#e2e8f0" font-size="9" font-weight="bold" text-anchor="middle">1</text>
+
+    <rect x="108" y="12" width="30" height="88" rx="3" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.5"/>
+    <text x="123" y="113" fill="#e2e8f0" font-size="9" font-weight="bold" text-anchor="middle">3</text>
+
+    <rect x="176" y="34" width="30" height="66" rx="3" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.5"/>
+    <text x="191" y="113" fill="#e2e8f0" font-size="9" font-weight="bold" text-anchor="middle">4</text>
+  </svg>
+</div>
+```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. **Distribution Table** *(check sum: $0.3 + 0.4 + 0.3 = 1.0$)*:
+
+   | $x$ | $1$ | $3$ | $4$ |
+   | :--- | :---: | :---: | :---: |
+   | **$\mathbb{P}(X = x)$** | $0.3$ | $0.4$ | $0.3$ |
+
+2. $\mathbb{E}[X] = 1(0.3) + 3(0.4) + 4(0.3) = 0.3 + 1.2 + 1.2 = \mathbf{2.7}$, and $\mathbb{E}[X^2] = 1^2(0.3) + 3^2(0.4) + 4^2(0.3) = 0.3 + 3.6 + 4.8 = \mathbf{8.7}$.  
+   Thus $\text{Var}(X) = 8.7 - (2.7)^2 = 8.7 - 7.29 = \mathbf{1.41}$, and $\sigma = \sqrt{1.41} \approx \mathbf{1.187}$.
+</div>
+</details>
+:::
+
+==> 3_Stochastics/3_RandomVariables/sections/s4_BinomialDistribution.qmd <==
+## 4. Bernoulli Trials and the Binomial Distribution {#sec-stoch-binomial-engine}
+
+We complete our work on discrete probability distributions by combining sequential probability paths with group counting rules. When an experiment consists of independent, repeated trials with only two possible outcomes, drawing a full tree diagram quickly becomes too large to fit on a page. To express these multi-stage experiments in one compact formula, we introduce **Bernoulli trials** and the **Binomial Distribution**.
+
+### Two-Outcome Trials and the Binomial Formula
+
+A Bernoulli process relies on a sequence of identical, independent trials where each single trial has exactly two possible outcomes:
+
+* **Success ($S$):** The target event occurs, with constant probability $\mathbb{P}(S) = p$.
+* **Failure ($F$):** The target event does not occur, with complementary probability $\mathbb{P}(F) = 1 - p = q$.
+
+When repeating a fixed number $n$ of independent Bernoulli trials, let $X$ count the total number of successes ($X \sim \mathcal{B}(n, p)$). Multiplying the single-path probability $p^k(1 - p)^{n-k}$ by the number of matching paths $\binom{n}{k}$ yields the Binomial formula:
+
+::: {.block-theorem}
+**The Binomial Distribution Formula & Mean/Variance Shortcuts**
+
+* **Probability Mass Function ($X \sim \mathcal{B}(n, p)$):**
+  $$
+  \mathbb{P}(X = k) = \binom{n}{k} p^k (1 - p)^{n - k} \qquad \Big(\text{for } k \in \{0, 1, 2, \dots, n\}\Big)
+  $$
+* **Direct Mean & Variance Shortcuts:** Whenever $X \sim \mathcal{B}(n, p)$, you do not need a full distribution table to compute the center or spread:
+  $$
+  \mathbb{E}[X] = n \cdot p \qquad \text{and} \qquad \text{Var}(X) = n \cdot p \cdot (1 - p) \implies \sigma = \sqrt{n \cdot p \cdot (1 - p)}
+  $$
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: Verify the 4 BINS Conditions Before Using $\mathcal{B}(n, p)$**
+
+Never apply the Binomial formula blindly—check all four **BINS** requirements first:
+
+1. **Binary:** Each trial has only two outcomes (Success or Failure).
+2. **Independent:** Trials do not affect one another (drawing **without replacement** from a small bag breaks independence and is *not* Binomial).
+3. **Number ($n$):** The total number of trials $n$ is fixed in advance.
+4. **Same Probability ($p$):** The probability of success $p$ stays constant on every trial.
+:::
+
+```{=html}
+<!-- 🎲 INTERACTIVE BINOMIAL DISTRIBUTION B(n, p) LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    🎲 INTERACTIVE LAB: BINOMIAL DISTRIBUTION ℬ(n, p) SHAPE, MEAN &amp; SPREAD
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Select the number of trials <strong style="color: var(--neon-cyan);">n</strong> and slide the success probability <strong style="color: var(--neon-amber);">p</strong> to watch how the probability bars skew and how <strong style="color: var(--neon-green);">μ = np</strong> and <strong style="color: #a855f7;">σ = √(npq)</strong> respond.
+  </div>
+
+  <!-- Trial Count n Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px;">
+    <button class="u2-s4-btn" data-n="4" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">n = 4 trials</button>
+    <button class="u2-s4-btn" data-n="6" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">n = 6 trials</button>
+    <button class="u2-s4-btn" data-n="8" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">n = 8 trials</button>
+  </div>
+
+  <!-- Slider & Readout Badges -->
+  <div style="width: 100%; max-width: 500px; margin: 0 auto 8px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="u2-s4-parmout" class="readout-badge" style="color: var(--neon-amber);">X ~ ℬ(6, 0.50)</span>
+      <span id="u2-s4-meanout" class="readout-badge" style="color: var(--neon-green);">𝔼[X] = np = 3.00</span>
+      <span id="u2-s4-varout" class="readout-badge" style="color: #a855f7;">Var(X) = 1.50 (σ = 1.22)</span>
+    </div>
+    <input id="u2-s4-slider" class="slider-control" type="range" min="0.1" max="0.9" step="0.1" value="0.5" />
+  </div>
+
+  <!-- Interactive Binomial Bar Chart SVG -->
+  <svg id="u2-s4-svg" viewBox="0 0 360 118" width="100%" style="max-width: 480px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="u2-s4-status" style="margin-top: 6px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 2.2em;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("u2-s4-slider");
+  const parmOut = document.getElementById("u2-s4-parmout");
+  const meanOut = document.getElementById("u2-s4-meanout");
+  const varOut = document.getElementById("u2-s4-varout");
+  const svg = document.getElementById("u2-s4-svg");
+  const statusEl = document.getElementById("u2-s4-status");
+  const btns = document.querySelectorAll(".u2-s4-btn");
+
+  let n = 6;
+  function fact(x) {
+    let r = 1;
+    for (let i = 2; i <= x; i++) r *= i;
+    return r;
+  }
+  function comb(nn, kk) {
+    return fact(nn) / (fact(kk) * fact(nn - kk));
+  }
+
+  function renderBinom() {
+    const p = parseFloat(slider.value);
+    const q = 1 - p;
+    const mean = n * p;
+    const variance = n * p * q;
+    const sd = Math.sqrt(variance);
+
+    parmOut.textContent = `X ~ ℬ(${n}, ${p.toFixed(1)})`;
+    meanOut.textContent = `𝔼[X] = np = ${mean.toFixed(2)}`;
+    varOut.textContent = `Var(X) = ${variance.toFixed(2)} (σ = ${sd.toFixed(2)})`;
+
+    if (Math.abs(p - 0.5) < 1e-6) {
+      statusEl.style.color = "#10b981";
+      statusEl.textContent = `⚖️ Symmetric bell shape at p = 0.5: probabilities mirror around the peak μ = ${mean.toFixed(1)}.`;
+    } else if (p < 0.5) {
+      statusEl.style.color = "#06b6d4";
+      statusEl.textContent = `📉 Low success chance (p = ${p.toFixed(1)}): tall bars cluster on the left near k = 0, 1.`;
+    } else {
+      statusEl.style.color = "#a855f7";
+      statusEl.textContent = `📈 High success chance (p = ${p.toFixed(1)}): tall bars cluster on the right near k = ${n}.`;
+    }
+
+    const probs = [];
+    let maxP = 0;
+    for (let k = 0; k <= n; k++) {
+      const pk = comb(n, k) * Math.pow(p, k) * Math.pow(q, n - k);
+      probs.push(pk);
+      if (pk > maxP) maxP = pk;
+    }
+
+    const baseLine = 94;
+    const maxH = 70;
+    const colW = Math.min(34, Math.floor(270 / (n + 1)));
+    const gap = Math.max(6, Math.floor((310 - (n + 1) * colW) / (n + 2)));
+    const totalW = (n + 1) * colW + n * gap;
+    const startX = (360 - totalW) / 2;
+
+    let bars = `<line x1="16" y1="${baseLine}" x2="344" y2="${baseLine}" stroke="#64748b" stroke-width="1.3"/>`;
+
+    probs.forEach((pk, k) => {
+      const h = Math.max(2, (pk / maxP) * maxH);
+      const x = startX + k * (colW + gap);
+      const y = baseLine - h;
+      const isPeak = Math.abs(pk - maxP) < 1e-6;
+      const col = isPeak ? "#10b981" : "#06b6d4";
+
+      bars += `
+        <rect x="${x}" y="${y.toFixed(1)}" width="${colW}" height="${h.toFixed(1)}" rx="3" fill="${col}" fill-opacity="0.3" stroke="${col}" stroke-width="1.5"/>
+        <text x="${x + colW / 2}" y="${(y - 4).toFixed(1)}" fill="${col}" font-size="8" font-weight="bold" text-anchor="middle">${pk.toFixed(2)}</text>
+        <text x="${x + colW / 2}" y="${baseLine + 13}" fill="#e2e8f0" font-size="8.5" font-weight="bold" text-anchor="middle">${k}</text>
+      `;
+    });
+
+    svg.innerHTML = bars;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      n = parseInt(btn.getAttribute("data-n"), 10);
+      renderBinom();
+    });
+  });
+
+  slider.addEventListener("input", renderBinom);
+  renderBinom();
+})();
+</script>
+```
+
+::: {.block-example}
+**Example 1: Sensor Quality Testing with the Binomial Formula**
+
+A factory tests a batch of high-precision sensors. The probability that a single sensor passes the quality check is always $p = 0.8$. A technician chooses a random sample of $5$ independent sensors to test:
+
+a. State the parameters of the Binomial distribution for the random variable $X$ that counts the number of successful tests.
+b. Calculate the exact probability that exactly $3$ sensors pass the test.
+c. Calculate the long-term expected average and the variance of this test sample.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Part (a): Identify the distribution parameters**  
+The test consists of $n = 5$ independent trials with a constant success probability $p = 0.8$. The variable follows a standard Binomial distribution:
+$$
+X \sim \mathcal{B}(5, \; 0.8) \qquad \Big(\text{with possible values } X(\Omega) = \{0, 1, 2, 3, 4, 5\}\Big)
+$$
+
+**Part (b): Apply the Binomial distribution formula**  
+Substitute $k = 3$ into $\mathbb{P}(X = k) = \binom{n}{k} p^k (1 - p)^{n - k}$:
+
+$$
+\mathbb{P}(X = 3) = \binom{5}{3} (0.8)^3 (1 - 0.8)^{5 - 3} = \binom{5}{3} (0.8)^3 (0.2)^2
+$$
+Evaluate the binomial coefficient and multiply the decimals:
+
+$$
+\mathbb{P}(X = 3) = 10 \cdot (0.512) \cdot (0.04) = 10 \cdot 0.02048 = \mathbf{0.2048}
+$$
+There is an exact **$20.48\%$** chance that precisely $3$ sensors pass the quality check.
+
+**Part (c): Calculate the mean and variance using shortcuts**  
+$$
+\mathbb{E}[X] = n \cdot p = 5 \cdot 0.8 = \mathbf{4.0\text{ sensors}} \qquad \text{and} \qquad \text{Var}(X) = n \cdot p \cdot (1 - p) = 5 \cdot 0.8 \cdot 0.2 = \mathbf{0.8}
+$$
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Evaluating Binomial Probabilities, Mean & Variance**
+
+A random variable $X$ follows a standard Binomial distribution given by $X \sim \mathcal{B}(6, \; 0.3)$:
+
+1. Calculate the probability value $\mathbb{P}(X = 2)$.
+2. Calculate the probability value $\mathbb{P}(X = 0)$.
+3. Calculate the expected value (mean) $\mathbb{E}[X]$.
+4. Find the exact variance $\text{Var}(X)$ using the shortcut formula.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbb{P}(X = 2) = \dbinom{6}{2}(0.3)^2(0.7)^4 = 15 \times 0.09 \times 0.2401 = \mathbf{0.324135}$ ($\approx 0.324$).
+2. $\mathbb{P}(X = 0) = \dbinom{6}{0}(0.3)^0(0.7)^6 = 1 \times 1 \times 0.117649 = \mathbf{0.117649}$ ($\approx 0.118$).
+3. $\mathbb{E}[X] = n \cdot p = 6 \times 0.3 = \mathbf{1.8}$.
+4. $\text{Var}(X) = n \cdot p \cdot (1 - p) = 6 \times 0.3 \times 0.7 = \mathbf{1.26}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Network Data Packet Failure Rate**
+
+A computer server records that the probability of an internet data packet failing to send is always $p = 0.05$. A network engineer checks a random group of $20$ independent data packets:
+
+1. Find the long-term expected average number of failed data packets across the group.
+2. Calculate the exact probability that exactly $2$ data packets fail to send.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Defining a "success" as a failed packet ($X \sim \mathcal{B}(20, 0.05)$): $\mathbb{E}[X] = 20 \times 0.05 = \mathbf{1.0\text{ packet}}$.
+2. $\mathbb{P}(X = 2) = \dbinom{20}{2}(0.05)^2(0.95)^{18} = 190 \times 0.0025 \times 0.95^{18} = 0.475 \times 0.95^{18} \approx \mathbf{0.1887}$ ($18.87\%$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Archer Target Hits & Complement Rule**
+
+An archer hits the centre of a target with a constant probability $p = 0.75$ on any single shot. If the archer shoots a fixed sequence of $4$ independent arrows:
+
+1. Create the complete probability distribution table for the number of successful hits ($X \sim \mathcal{B}(4, \; 0.75)$).
+2. Use the complement rule to calculate the probability that the archer hits the centre at least once across the sequence ($\mathbb{P}(X \geq 1)$).
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. **Distribution Table** *(using $\mathbb{P}(X = k) = \binom{4}{k}(0.75)^k(0.25)^{4-k}$)*:
+
+   | $k$ | $0$ | $1$ | $2$ | $3$ | $4$ |
+   | :--- | :---: | :---: | :---: | :---: | :---: |
+   | **$\mathbb{P}(X = k)$** | $\dfrac{1}{256}$ ($0.0039$) | $\dfrac{12}{256}$ ($0.0469$) | $\dfrac{54}{256}$ ($0.2109$) | $\dfrac{108}{256}$ ($0.4219$) | $\dfrac{81}{256}$ ($0.3164$) |
+
+2. $\mathbb{P}(X \geq 1) = 1 - \mathbb{P}(X = 0) = 1 - (0.25)^4 = 1 - \dfrac{1}{256} = \mathbf{\dfrac{255}{256}}$ ($\approx \mathbf{0.9961}$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Algebraic Proof of $\mathbb{E}[X] = 0.5n$**
+
+A fair coin is tossed $n$ independent times. Let the random variable $X$ count the total number of Heads obtained ($X \sim \mathcal{B}(n, \; 0.5)$). Prove step by step using binomial coefficient formulas that the expected value shortcut rule holds for all $n \geq 1$:
+$$
+\mathbb{E}[X] = n \cdot 0.5 = 0.5n
+$$
+*(Hint: Use the absorption identity $k \binom{n}{k} = n \binom{n-1}{k-1}$ and the Binomial Theorem $\sum_{j=0}^{m} \binom{m}{j} = 2^m$.)*
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+$$
+\begin{aligned}
+\mathbb{E}[X] &= \sum_{k=0}^{n} k \cdot \binom{n}{k} (0.5)^k (0.5)^{n-k} = \left(\frac{1}{2}\right)^n \sum_{k=1}^{n} k \binom{n}{k} \\
+&= \left(\frac{1}{2}\right)^n \sum_{k=1}^{n} n \binom{n-1}{k-1} = n \left(\frac{1}{2}\right)^n \sum_{j=0}^{n-1} \binom{n-1}{j} \\
+&= n \left(\frac{1}{2}\right)^n \cdot 2^{n-1} = n \cdot \frac{1}{2} = \mathbf{0.5n}
+\end{aligned}
+$$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: [Advanced Challenge] Recovering Parameters from a Binomial PMF Bar Chart**
+
+A factory quality check monitors the success rate of building components. Let $X$ be the random variable following a Binomial distribution $X \sim \mathcal{B}(4, \; p)$ shown on the bar chart below:
+
+1. Read the height of the bar at $k = 0$ to find the exact value of the failure probability $q$, and calculate the matching success probability $p$.
+2. Verify your parameters by calculating the standard deviation $\sigma$ of the component batch.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 12px; letter-spacing: 0.4px; text-align: center;">
+    BINOMIAL DISTRIBUTION ℬ(4, p) OF COMPONENT SUCCESSES (k)
+  </div>
+  <svg viewBox="-35 -15 290 140" width="100%" style="max-width: 390px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;">
+    <!-- Horizontal Grid Lines (0.0625, 0.2500, 0.3750) -->
+    <line x1="15" y1="86" x2="235" y2="86" stroke="rgba(148, 163, 184, 0.16)" stroke-width="0.8" stroke-dasharray="3,3"/>
+    <line x1="15" y1="44" x2="235" y2="44" stroke="rgba(148, 163, 184, 0.16)" stroke-width="0.8" stroke-dasharray="3,3"/>
+    <line x1="15" y1="16" x2="235" y2="16" stroke="rgba(148, 163, 184, 0.16)" stroke-width="0.8" stroke-dasharray="3,3"/>
+
+    <!-- Axes -->
+    <line x1="12" y1="100" x2="240" y2="100" stroke="#64748b" stroke-width="1.3"/>
+    <text x="245" y="103.5" fill="#94a3b8" font-size="9.5" font-weight="bold">k</text>
+    <line x1="15" y1="4" x2="15" y2="104" stroke="#64748b" stroke-width="1.3"/>
+    <text x="15" y="-2" fill="#94a3b8" font-size="9.5" font-weight="bold" text-anchor="middle">p(k)</text>
+
+    <!-- Y-Axis Labels -->
+    <text x="9" y="89" fill="#94a3b8" font-size="8" text-anchor="end">0.0625</text>
+    <text x="9" y="47" fill="#94a3b8" font-size="8" text-anchor="end">0.2500</text>
+    <text x="9" y="19" fill="#94a3b8" font-size="8" text-anchor="end">0.3750</text>
+
+    <!-- Bars for B(4, 0.5): 0.0625, 0.2500, 0.3750, 0.2500, 0.0625 -->
+    <rect x="28" y="86" width="24" height="14" rx="3" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.5"/>
+    <text x="40" y="113" fill="#e2e8f0" font-size="9" font-weight="bold" text-anchor="middle">0</text>
+
+    <rect x="70" y="44" width="24" height="56" rx="3" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.5"/>
+    <text x="82" y="113" fill="#e2e8f0" font-size="9" font-weight="bold" text-anchor="middle">1</text>
+
+    <rect x="112" y="16" width="24" height="84" rx="3" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.5"/>
+    <text x="124" y="113" fill="#e2e8f0" font-size="9" font-weight="bold" text-anchor="middle">2</text>
+
+    <rect x="154" y="44" width="24" height="56" rx="3" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.5"/>
+    <text x="166" y="113" fill="#e2e8f0" font-size="9" font-weight="bold" text-anchor="middle">3</text>
+
+    <rect x="196" y="86" width="24" height="14" rx="3" fill="rgba(6, 182, 212, 0.28)" stroke="#06b6d4" stroke-width="1.5"/>
+    <text x="208" y="113" fill="#e2e8f0" font-size="9" font-weight="bold" text-anchor="middle">4</text>
+  </svg>
+</div>
+```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. At $k = 0$, $\mathbb{P}(X = 0) = \dbinom{4}{0}p^0 q^4 = q^4 = 0.0625 = \dfrac{1}{16} \implies \mathbf{q = 0.5}$ and $\mathbf{p = 1 - 0.5 = 0.5}$ *(confirmed by the symmetric bell shape)*.
+2. Using the Binomial variance shortcut: $\text{Var}(X) = n \cdot p \cdot q = 4 \times 0.5 \times 0.5 = 1.0 \implies \sigma = \sqrt{1.0} = \mathbf{1.0}$.
+</div>
+</details>
+:::
+
+==> 3_Stochastics/3_RandomVariables/sections/s5_GrandSynthesis.qmd <==
+## 5. Long Probability Problems (Grand Synthesis) {#sec-stoch-cumulative-synthesis}
+
+We conclude our work on probability and statistics by combining our counting, tree diagram, and random variable tools into one unified exam strategy. Under exam conditions, multi-part questions rarely test a single isolated formula—instead, a single scenario requires you to count outcomes, compute conditional or Binomial probabilities, build a distribution table, and evaluate transformed means and variances.
+
+### Exam Strategy: The Flow of a Connected Probability Problem
+
+To solve long, multi-step probability problems without cascading arithmetic errors, treat each part as a connected checkpoint. A single mistake when setting up the initial probabilities will carry through into your distribution table, expected value, and variance:
+
+::: {.block-theorem}
+**The 3 Steps to Analysing a Long Probability Problem**
+
+1. **The Experiment Rules Check:** Before drawing a tree diagram or selecting a formula, verify whether trials are independent (**with replacement** / constant $p \to$ Binomial $\mathcal{B}(n, p)$) or dependent (**without replacement** $\to$ combinations or updated tree branches).
+2. **The Total Probability Double-Check:** Whenever you construct a probability distribution table or tree diagram, verify that all individual probabilities sum to exactly $1$ ($\sum p_i = 1$) before computing $\mathbb{E}[X]$ or $\text{Var}(X)$.
+3. **The Linear Transformation Shortcut:** When asked for the expected value or variance of $aX + b$, apply $\mathbb{E}[aX + b] = a\mathbb{E}[X] + b$ and $\text{Var}(aX + b) = a^2\text{Var}(X)$ directly rather than rebuilding a new table.
+:::
+
+::: {.block-attention}
+**🚨 Common Trap: Never Round Intermediate Probabilities**
+
+Always keep exact fractions or full decimal values during intermediate steps (for example, keep $\frac{1}{7}$ instead of rounding to $0.14$). Early rounding compounds through $\mathbb{E}[X]$, $\mathbb{E}[X^2]$, and $\text{Var}(X)$, leading to inaccurate standard deviations and lost marks.
+:::
+
+::: {.block-example}
+**Example 1: End-to-End Microchip Screening & Cost Analysis**
+
+A factory uses a screening check to filter computer microchips. A large warehouse batch has a defect rate of $10\%$, and a random sample of $3$ independent microchips is selected for validation:
+
+a. Create the complete probability distribution table for the random variable $X$ that counts the number of defective chips found in the sample.
+b. Calculate the exact expected value $\mathbb{E}[X]$ and variance $\text{Var}(X)$ using the Binomial shortcut formulas.
+c. The financial cost of testing and repairing this batch is modeled by $C = 20X + 5\text{ EUR}$. Calculate the expected financial cost $\mathbb{E}[C]$ and its variance $\text{Var}(C)$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Part (a): Construct the probability distribution table**  
+The test consists of $n = 3$ independent trials with constant defect probability $p = 0.10$ ($q = 0.90$), so $X \sim \mathcal{B}(3, \; 0.1)$. Evaluate $\mathbb{P}(X = k) = \binom{3}{k}(0.1)^k(0.9)^{3-k}$ for each $k \in \{0, 1, 2, 3\}$:
+$$
+\begin{aligned}
+\mathbb{P}(X = 0) &= \binom{3}{0}(0.1)^0(0.9)^3 = 1 \cdot 1 \cdot 0.729 = \mathbf{0.729} \\
+\mathbb{P}(X = 1) &= \binom{3}{1}(0.1)^1(0.9)^2 = 3 \cdot 0.1 \cdot 0.81 = \mathbf{0.243} \\
+\mathbb{P}(X = 2) &= \binom{3}{2}(0.1)^2(0.9)^1 = 3 \cdot 0.01 \cdot 0.9 = \mathbf{0.027} \\
+\mathbb{P}(X = 3) &= \binom{3}{3}(0.1)^3(0.9)^0 = 1 \cdot 0.001 \cdot 1 = \mathbf{0.001}
+\end{aligned}
+$$
+Check the Total Probability Rule: $0.729 + 0.243 + 0.027 + 0.001 = 1.000$.
+
+| $x$ | $0$ | $1$ | $2$ | $3$ |
+| :--- | :---: | :---: | :---: | :---: |
+| **$\mathbb{P}(X = x)$** | $0.729$ | $0.243$ | $0.027$ | $0.001$ |
+
+**Part (b): Calculate $\mathbb{E}[X]$ and $\text{Var}(X)$ using Binomial shortcuts**  
+$$
+\mathbb{E}[X] = n \cdot p = 3 \cdot 0.1 = \mathbf{0.3\text{ defective chips}} \qquad \text{and} \qquad \text{Var}(X) = n \cdot p \cdot (1 - p) = 3 \cdot 0.1 \cdot 0.9 = \mathbf{0.27}
+$$
+
+**Part (c): Apply linear transformation rules to $C = 20X + 5$**  
+$$
+\mathbb{E}[C] = \mathbb{E}[20X + 5] = 20\mathbb{E}[X] + 5 = 20(0.3) + 5 = 6 + 5 = \mathbf{11\text{ EUR}}
+$$
+$$
+\text{Var}(C) = \text{Var}(20X + 5) = 20^2 \cdot \text{Var}(X) = 400 \cdot (0.27) = \mathbf{108}
+$$
+:::
+:::
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Bank Transaction Network Delays**
+
+A bank computer system records transaction failures. In a large batch of requests, $5\%$ experience a network delay. A system inspector checks a random sample of $4$ independent transactions, and $X$ counts the number of delayed requests:
+
+1. State the parameters of the Binomial distribution for $X$.
+2. Calculate the exact probability $\mathbb{P}(X = 0)$.
+3. Calculate the probability that at least one request experiences a delay ($\mathbb{P}(X \geq 1)$).
+4. Find the expected value $\mathbb{E}[X]$ and standard deviation $\sigma$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbf{X \sim \mathcal{B}(4, \; 0.05)}$ ($n = 4, \; p = 0.05$).
+2. $\mathbb{P}(X = 0) = \dbinom{4}{0}(0.05)^0(0.95)^4 = (0.95)^4 = \mathbf{0.81450625}$ ($\approx 0.815$).
+3. $\mathbb{P}(X \geq 1) = 1 - \mathbb{P}(X = 0) = 1 - 0.81450625 = \mathbf{0.18549375}$ ($\approx 0.185$).
+4. $\mathbb{E}[X] = 4 \times 0.05 = \mathbf{0.20}$, and $\text{Var}(X) = 4 \times 0.05 \times 0.95 = 0.19 \implies \sigma = \sqrt{0.19} \approx \mathbf{0.4359}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Hypergeometric Scholarship Committee**
+
+A scholarship panel interviews a group of students consisting of $8$ mathematics students and $4$ history students. A committee of $3$ students is chosen completely at random without replacement, and $Y$ counts the number of history students selected:
+
+1. Create the complete probability distribution table for $Y$.
+2. Calculate the exact expected value $\mathbb{E}[Y]$ from your table.
+3. Calculate the exact variance $\text{Var}(Y)$ using $\text{Var}(Y) = \mathbb{E}[Y^2] - \big(\mathbb{E}[Y]\big)^2$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Total committees: $\dbinom{12}{3} = 220$. Evaluating $\mathbb{P}(Y = y) = \dfrac{\binom{4}{y}\binom{8}{3-y}}{220}$ gives:
+
+   | $y$ | $0$ | $1$ | $2$ | $3$ |
+   | :--- | :---: | :---: | :---: | :---: |
+   | **$\mathbb{P}(Y = y)$** | $\dfrac{56}{220} = \dfrac{14}{55}$ | $\dfrac{112}{220} = \dfrac{28}{55}$ | $\dfrac{48}{220} = \dfrac{12}{55}$ | $\dfrac{4}{220} = \dfrac{1}{55}$ |
+
+2. $\mathbb{E}[Y] = 0\left(\dfrac{14}{55}\right) + 1\left(\dfrac{28}{55}\right) + 2\left(\dfrac{12}{55}\right) + 3\left(\dfrac{1}{55}\right) = \dfrac{28 + 24 + 3}{55} = \dfrac{55}{55} = \mathbf{1}$.
+3. $\mathbb{E}[Y^2] = 0\left(\dfrac{14}{55}\right) + 1\left(\dfrac{28}{55}\right) + 4\left(\dfrac{12}{55}\right) + 9\left(\dfrac{1}{55}\right) = \dfrac{28 + 48 + 9}{55} = \dfrac{85}{55} = \dfrac{17}{11} \implies \text{Var}(Y) = \dfrac{17}{11} - 1^2 = \mathbf{\dfrac{6}{11}}$ ($\approx 0.545$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Linear Transformations & Second Moment Recovery**
+
+An experiment has a random variable $X$ with known mean $\mathbb{E}[X] = 1.5$ and variance $\text{Var}(X) = 1.25$:
+
+1. Calculate $\mathbb{E}[4X - 3]$.
+2. Calculate $\text{Var}(-2X + 8)$.
+3. Find the standard deviation of the transformed variable $Y = 5X - 12$.
+4. Calculate the expected value of $X$ squared, $\mathbb{E}[X^2]$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\mathbb{E}[4X - 3] = 4(1.5) - 3 = 6 - 3 = \mathbf{3}$.
+2. $\text{Var}(-2X + 8) = (-2)^2 \cdot \text{Var}(X) = 4 \times 1.25 = \mathbf{5}$.
+3. $\text{Var}(5X - 12) = 5^2 \cdot 1.25 = 31.25 \implies \sigma_Y = \sqrt{31.25} = 5\sqrt{1.25} = \mathbf{\dfrac{5\sqrt{5}}{2}}$ ($\approx \mathbf{5.590}$).
+4. Rearranging $\text{Var}(X) = \mathbb{E}[X^2] - \big(\mathbb{E}[X]\big)^2 \implies \mathbb{E}[X^2] = 1.25 + (1.5)^2 = 1.25 + 2.25 = \mathbf{3.5}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: Rare Machine Error & Bayes' Theorem**
+
+A diagnostic scanner checks for a rare machine error that occurs with probability $\mathbb{P}(E) = 0.005$. The scanner has a true-positive rate of $98\%$ ($\mathbb{P}(+ \mid E) = 0.98$) and a false-positive rate among clean machines of $2\%$ ($\mathbb{P}(+ \mid E') = 0.02$):
+
+1. Sketch a tree diagram showing all four branches and their probabilities.
+2. Calculate the total probability $\mathbb{P}(+)$ that a scanned machine receives a positive alert.
+3. Given that a machine receives a positive alert, calculate the conditional probability $\mathbb{P}(E' \mid +)$ that the machine is actually clean and error-free (a false alarm).
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. **Stage 1:** $\mathbb{P}(E) = 0.005, \; \mathbb{P}(E') = 0.995$; **Stage 2:** $\mathbb{P}(+ \mid E) = 0.98, \; \mathbb{P}(- \mid E) = 0.02$ and $\mathbb{P}(+ \mid E') = 0.02, \; \mathbb{P}(- \mid E') = 0.98$.
+2. $\mathbb{P}(+) = (0.005 \times 0.98) + (0.995 \times 0.02) = 0.0049 + 0.0199 = \mathbf{0.0248}$ ($2.48\%$).
+3. $\mathbb{P}(E' \mid +) = \dfrac{0.995 \times 0.02}{0.0248} = \dfrac{0.0199}{0.0248} = \mathbf{\dfrac{199}{248}}$ ($\approx \mathbf{0.8024}$ or $80.2\%$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: [Advanced Challenge] Full Distribution Recovery from a CDF Graph**
+
+A random variable $X$ has a step-like Cumulative Distribution Function $F(x)$ shown on the graph below:
+
+1. Use the step heights shown on the graph to find the individual probabilities and write down the complete probability distribution table for $X$.
+2. Calculate the exact expected value $\mathbb{E}[X]$, variance $\text{Var}(X)$, and standard deviation $\sigma$ of the random variable.
+
+```{=html}
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 12px; letter-spacing: 0.4px; text-align: center;">
+    CUMULATIVE DISTRIBUTION FUNCTION F(x) STEP GRAPH
+  </div>
+  <svg viewBox="-25 -12 270 135" width="100%" style="max-width: 380px; display: block; margin: 0 auto; font-family: sans-serif; overflow: visible;">
+    <!-- Horizontal Grid Lines (0.3 -> 71, 0.7 -> 39, 1.0 -> 15) -->
+    <line x1="15" y1="71" x2="225" y2="71" stroke="rgba(148, 163, 184, 0.16)" stroke-dasharray="3,3"/>
+    <line x1="15" y1="39" x2="225" y2="39" stroke="rgba(148, 163, 184, 0.16)" stroke-dasharray="3,3"/>
+    <line x1="15" y1="15" x2="225" y2="15" stroke="rgba(148, 163, 184, 0.16)" stroke-dasharray="3,3"/>
+
+    <!-- Axes -->
+    <line x1="10" y1="95" x2="232" y2="95" stroke="#64748b" stroke-width="1.3"/>
+    <text x="237" y="98.5" fill="#94a3b8" font-size="9.5" font-weight="bold">x</text>
+    <line x1="15" y1="8" x2="15" y2="100" stroke="#64748b" stroke-width="1.3"/>
+    <text x="15" y="2" fill="#94a3b8" font-size="9.5" font-weight="bold" text-anchor="middle">F(x)</text>
+
+    <!-- Y Ticks -->
+    <text x="9" y="74" fill="#94a3b8" font-size="8.5" text-anchor="end">0.3</text>
+    <text x="9" y="42" fill="#94a3b8" font-size="8.5" text-anchor="end">0.7</text>
+    <text x="9" y="18" fill="#94a3b8" font-size="8.5" text-anchor="end">1.0</text>
+
+    <!-- X Ticks (2 -> 60, 4 -> 120, 6 -> 180) -->
+    <text x="60" y="108" fill="#e2e8f0" font-size="9" font-weight="bold" text-anchor="middle">2</text>
+    <text x="120" y="108" fill="#e2e8f0" font-size="9" font-weight="bold" text-anchor="middle">4</text>
+    <text x="180" y="108" fill="#e2e8f0" font-size="9" font-weight="bold" text-anchor="middle">6</text>
+
+    <!-- Step 1: x < 2, F = 0 -->
+    <line x1="15" y1="95" x2="60" y2="95" stroke="#06b6d4" stroke-width="2.2"/>
+    <circle cx="60" cy="95" r="3.4" fill="#090d16" stroke="#06b6d4" stroke-width="1.6"/>
+
+    <!-- Step 2: 2 <= x < 4, F = 0.3 -->
+    <line x1="60" y1="71" x2="120" y2="71" stroke="#06b6d4" stroke-width="2.2"/>
+    <circle cx="60" cy="71" r="3.4" fill="#06b6d4"/>
+    <circle cx="120" cy="71" r="3.4" fill="#090d16" stroke="#06b6d4" stroke-width="1.6"/>
+
+    <!-- Step 3: 4 <= x < 6, F = 0.7 -->
+    <line x1="120" y1="39" x2="180" y2="39" stroke="#06b6d4" stroke-width="2.2"/>
+    <circle cx="120" cy="39" r="3.4" fill="#06b6d4"/>
+    <circle cx="180" cy="39" r="3.4" fill="#090d16" stroke="#06b6d4" stroke-width="1.6"/>
+
+    <!-- Step 4: x >= 6, F = 1.0 -->
+    <line x1="180" y1="15" x2="225" y2="15" stroke="#06b6d4" stroke-width="2.2"/>
+    <circle cx="180" cy="15" r="3.4" fill="#06b6d4"/>
+  </svg>
+</div>
+```
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Subtracting consecutive jump heights gives $\mathbb{P}(X = 2) = 0.3 - 0 = 0.3$, $\mathbb{P}(X = 4) = 0.7 - 0.3 = 0.4$, and $\mathbb{P}(X = 6) = 1.0 - 0.7 = 0.3$:
+
+   | $x$ | $2$ | $4$ | $6$ |
+   | :--- | :---: | :---: | :---: |
+   | **$\mathbb{P}(X = x)$** | $0.3$ | $0.4$ | $0.3$ |
+
+2. $\mathbb{E}[X] = 2(0.3) + 4(0.4) + 6(0.3) = 0.6 + 1.6 + 1.8 = \mathbf{4.0}$, and $\mathbb{E}[X^2] = 4(0.3) + 16(0.4) + 36(0.3) = 1.2 + 6.4 + 10.8 = 18.4$.  
+   Thus $\text{Var}(X) = 18.4 - 4.0^2 = \mathbf{2.4}$, and $\sigma = \sqrt{2.4} \approx \mathbf{1.549}$.
+</div>
+</details>
+:::
