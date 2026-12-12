@@ -1,0 +1,11 @@
+## Mock Exam 1
+
+::: {.callout-note icon=false}
+### Question 1 (Part A — Without Calculator)
+Write your exam question here.
+
+::: {.callout-tip collapse="true" icon=false}
+### Marking Scheme & Solution
+Write the official marking steps and final answer here.
+:::
+:::

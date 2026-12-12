@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   📂 PART 1: GLOBAL DASHBOARD SHELL & SNAKE PROGRESSION TRAIL MATRIX
+   📂 PART 1: GLOBAL DASHBOARD SHELL
    ───────────────────────────────────────────────────────────────────────────── */
 :root {
     --bg-deep: #090d16;
@@ -51,6 +51,21 @@ body {
     box-sizing: border-box;
     overflow: hidden; /* Header and stats remain securely fixed at the top */
 }
+
+/* Add a divider line and extra spacing below Course Overview */
+.sidebar-menu-container > ul > li:first-child {
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Divider line above Revision & Practice in the sidebar */
+.sidebar-menu-container > ul > li:nth-child(6) {
+  padding-top: 0.75rem;
+  margin-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
 
 /* 🚨 FORCED SCROLL Viewport Layer - Resolves Layout Collisions */
 .map-scroll-viewport {

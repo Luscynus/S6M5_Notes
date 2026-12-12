@@ -30,6 +30,11 @@ book:
         - 4_Stochastics/1_Probability/ch1_Probability.qmd
         - 4_Stochastics/2_Combinatorics/ch2_Combinatorics.qmd
         - 4_Stochastics/3_RandomVariables/ch3_RandomVariables.qmd
+    - part: "Appendices"
+      chapters:
+        - 5_Appendices/1_Revision/ch1_Revision.qmd
+        - 5_Appendices/2_MockTests/ch2_MockTests.qmd
+
 
 format:
   html:

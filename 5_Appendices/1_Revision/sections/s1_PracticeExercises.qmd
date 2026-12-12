@@ -1,0 +1,11 @@
+## 1. Topic Practice Exercises
+
+::: {.callout-note icon=false}
+### Exercise 1 — Sample Problem
+Write your question here.
+
+::: {.callout-tip collapse="true" icon=false}
+### Solution
+Write your step-by-step worked solution here.
+:::
+:::
