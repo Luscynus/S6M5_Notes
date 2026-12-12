@@ -233,6 +233,24 @@ window.Quarto = {
 </li>
       </ul>
   </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../5_Appendices/1_Revision/ch1_Revision.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Revision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../5_Appendices/2_MockTests/ch2_MockTests.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Mock Tests</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -275,6 +293,7 @@ window.Quarto = {
 <section id="sec-stoch-permutations-core" class="level2">
 <h2 class="anchored" data-anchor-id="sec-stoch-permutations-core">1. Permutations and Arrangements</h2>
 <p>We launch our combinatorics module by establishing the fundamental rules of counting. In advanced probability, finding the total number of possibilities by listing every option manually becomes impossible. To count large groups of items quickly without listing them, we introduce the <strong>Fundamental Counting Principle</strong>, <strong>factorials</strong>, and <strong>permutations</strong>. This section focuses on ordered arrangements where the specific sequence of items matters, covering both distinct objects and groups with repeated items.</p>
+<hr>
 <section id="the-multiplication-principle-and-factorials" class="level3">
 <h3 class="anchored" data-anchor-id="the-multiplication-principle-and-factorials">The Multiplication Principle and Factorials</h3>
 <p>Every counting formula builds on a step-by-step multiplication rule. If a task breaks down into separate, sequential choices, the total number of unique outcomes is the product of the choices available at each step:</p>
@@ -416,6 +435,7 @@ _{26}P_{4} = \frac{26!}{(26 - 4)!} = \frac{26!}{22!} = 26 \cdot 25 \cdot 24 \cdo
 \]</span></p>
 </div>
 </div>
+<hr>
 </section>
 <section id="arrangements-with-repeated-items" class="level3">
 <h3 class="anchored" data-anchor-id="arrangements-with-repeated-items">Arrangements with Repeated Items</h3>
@@ -439,6 +459,7 @@ N = \frac{8!}{2! \cdot 2! \cdot 2!} = \frac{40\,320}{2 \cdot 2 \cdot 2} = \frac{
 \]</span> There are <strong><span class="math inline">\(5\,040\)</span></strong> unique arrangements of the letters in CALCULUS.</p>
 </div>
 </div>
+<hr>
 </section>
 <section id="practice" class="level3">
 <h3 class="anchored" data-anchor-id="practice">Practice</h3>
@@ -548,6 +569,7 @@ Check Final Answers
 <section id="sec-stoch-permutations-constraints" class="level2">
 <h2 class="anchored" data-anchor-id="sec-stoch-permutations-constraints">2. Arrangements with Restrictions and Counting the Opposite</h2>
 <p>We expand our counting skills by handling positional rules when arranging items in a row. In exam questions, objects are rarely arranged with complete freedom—instead, specific items must sit together as a single block, remain separated, or occupy fixed end positions. To solve these restricted counting problems systematically under exam conditions, we use the <strong>Grouping Method</strong>, <strong>slot-first placement</strong>, and <strong>Counting the Opposite</strong> (the Complement Rule).</p>
+<hr>
 <section id="the-grouping-method-for-keeping-items-together" class="level3">
 <h3 class="anchored" data-anchor-id="the-grouping-method-for-keeping-items-together">The Grouping Method for Keeping Items Together</h3>
 <p>When a problem requires a specific subset of <span class="math inline">\(m\)</span> items to sit next to each other in a row, we use the <strong>Grouping Method</strong>, gluing those <span class="math inline">\(m\)</span> items together into one combined “super-block”:</p>
@@ -692,6 +714,7 @@ N_{\text{Together}} = 5! \cdot 2! = 120 \cdot 2 = \mathbf{240}
 \]</span></p>
 </div>
 </div>
+<hr>
 </section>
 <section id="the-complement-rule-and-separating-items" class="level3">
 <h3 class="anchored" data-anchor-id="the-complement-rule-and-separating-items">The Complement Rule and Separating Items</h3>
@@ -717,6 +740,7 @@ N_{\text{Separated}} = N_{\text{Total}} - N_{\text{Together}} = 720 - 240 = \mat
 \]</span> There are <strong><span class="math inline">\(480\)</span></strong> valid seating arrangements where <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> remain apart.</p>
 </div>
 </div>
+<hr>
 </section>
 <section id="practice-1" class="level3">
 <h3 class="anchored" data-anchor-id="practice-1">Practice</h3>
@@ -851,6 +875,7 @@ Check Final Answers
 <section id="sec-stoch-combinations" class="level2">
 <h2 class="anchored" data-anchor-id="sec-stoch-combinations">3. Combinations and Selection Groups</h2>
 <p>We complete our counting sections by moving from ordered sequences to unordered groups: <strong>Combinations</strong>. In many probability problems, the order in which items are selected has no meaning at all—only which items end up in the final group matters. By dividing out the <span class="math inline">\(k!\)</span> internal rearrangements of the chosen items, we obtain the binomial coefficient <span class="math inline">\(\binom{n}{k}\)</span>, allowing us to solve large selection probability problems without drawing massive tree diagrams.</p>
+<hr>
 <section id="the-formula-for-choosing-groups-where-order-does-not-matter" class="level3">
 <h3 class="anchored" data-anchor-id="the-formula-for-choosing-groups-where-order-does-not-matter">The Formula for Choosing Groups Where Order Does Not Matter</h3>
 <p>When selecting <span class="math inline">\(k\)</span> items from <span class="math inline">\(n\)</span> distinct objects where order does not matter, the permutation formula <span class="math inline">\(_{n}P_{k}\)</span> counts every <span class="math inline">\(k\)</span>-item subset <span class="math inline">\(k!\)</span> times. Dividing by <span class="math inline">\(k!\)</span> eliminates those duplicate orderings:</p>
@@ -1001,6 +1026,7 @@ N = \binom{9}{4} = \frac{9!}{4! \cdot (9 - 4)!} = \frac{9 \cdot 8 \cdot 7 \cdot 
 \]</span> <em>(Check: <span class="math inline">\(84 + 126 = 210\)</span>, confirming Pascal’s identity <span class="math inline">\(\binom{9}{3} + \binom{9}{4} = \binom{10}{4}\)</span> because every committee either includes or excludes that person.)</em></p>
 </div>
 </div>
+<hr>
 </section>
 <section id="calculating-probabilities-using-combinations" class="level3">
 <h3 class="anchored" data-anchor-id="calculating-probabilities-using-combinations">Calculating Probabilities Using Combinations</h3>
@@ -1030,6 +1056,7 @@ Multiply the ways to select <span class="math inline">\(2\)</span> girls from <s
 \]</span></p>
 </div>
 </div>
+<hr>
 </section>
 <section id="practice-2" class="level3">
 <h3 class="anchored" data-anchor-id="practice-2">Practice</h3>
@@ -1187,6 +1214,7 @@ Check Final Answers
 <section id="sec-stoch-mixed-combinatorics" class="level2">
 <h2 class="anchored" data-anchor-id="sec-stoch-mixed-combinatorics">4. Choosing Between Permutations and Combinations</h2>
 <p>We combine all our counting tools together by establishing a clear framework to decide when to use permutations and when to use combinations. In exam probability problems, questions rarely state which formula to apply—a small change in wording can turn an ordered sequence into an unordered group. To ensure complete accuracy under exam conditions, we diagnose each counting problem step by step.</p>
+<hr>
 <section id="the-decision-tree-for-counting-problems" class="level3">
 <h3 class="anchored" data-anchor-id="the-decision-tree-for-counting-problems">The Decision Tree for Counting Problems</h3>
 <p>Before writing down any factorial or fraction formula, ask whether changing the order of the chosen items changes the final outcome:</p>
@@ -1252,6 +1280,7 @@ N = \binom{26}{5} = \frac{26!}{5! \cdot 21!} = \frac{26 \cdot 25 \cdot 24 \cdot 
 \]</span></p>
 </div>
 </div>
+<hr>
 </section>
 <section id="practice-3" class="level3">
 <h3 class="anchored" data-anchor-id="practice-3">Practice</h3>
@@ -1430,6 +1459,7 @@ Check Final Answers
 <section id="sec-stoch-partitions-theorems" class="level2">
 <h2 class="anchored" data-anchor-id="sec-stoch-partitions-theorems">5. Advanced Counting, Stars-and-Bars, and the Binomial Theorem</h2>
 <p>We conclude our counting module by studying combinations with repetition and algebraic bracket expansions. While standard combinations choose distinct items from a set, many probability problems require distributing <strong>identical</strong> items into distinct groups, or expanding binomial powers <span class="math inline">\((a + b)^n\)</span>. To solve these problems systematically, we introduce the <strong>Stars-and-Bars Method</strong> and the <strong>Binomial Theorem</strong>.</p>
+<hr>
 <section id="the-stars-and-bars-method-combinations-with-repetition" class="level3">
 <h3 class="anchored" data-anchor-id="the-stars-and-bars-method-combinations-with-repetition">The Stars-and-Bars Method (Combinations with Repetition)</h3>
 <p>When distributing <span class="math inline">\(n\)</span> identical items (represented as <strong>stars</strong>, <span class="math inline">\(\star\)</span>) into <span class="math inline">\(k\)</span> distinct groups separated by <span class="math inline">\(k - 1\)</span> dividers (represented as <strong>bars</strong>, <span class="math inline">\(\mid\)</span>), every arrangement of the <span class="math inline">\(n\)</span> stars and <span class="math inline">\(k - 1\)</span> bars corresponds to a unique distribution:</p>
@@ -1460,6 +1490,7 @@ N = \binom{n + k - 1}{k - 1} = \binom{7 + 3 - 1}{3 - 1} = \binom{9}{2} = \frac{9
 \]</span> There are <strong><span class="math inline">\(36\)</span></strong> unique non-negative integer triples <span class="math inline">\((x, y, z)\)</span> satisfying <span class="math inline">\(x + y + z = 7\)</span>.</p>
 </div>
 </div>
+<hr>
 </section>
 <section id="the-binomial-theorem-and-bracket-expansions" class="level3">
 <h3 class="anchored" data-anchor-id="the-binomial-theorem-and-bracket-expansions">The Binomial Theorem and Bracket Expansions</h3>
@@ -1494,6 +1525,7 @@ Set the exponent of <span class="math inline">\(x\)</span> equal to <span class=
 \]</span></p>
 </div>
 </div>
+<hr>
 </section>
 <section id="practice-4" class="level3">
 <h3 class="anchored" data-anchor-id="practice-4">Practice</h3>

@@ -36,6 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
+<link href="../../5_Appendices/1_Revision/ch1_Revision.html" rel="next">
 <link href="../../4_Stochastics/2_Combinatorics/ch2_Combinatorics.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -232,6 +233,24 @@ window.Quarto = {
 </li>
       </ul>
   </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../5_Appendices/1_Revision/ch1_Revision.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Revision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../5_Appendices/2_MockTests/ch2_MockTests.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Mock Tests</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -274,6 +293,7 @@ window.Quarto = {
 <section id="sec-stoch-variables-pmf" class="level2">
 <h2 class="anchored" data-anchor-id="sec-stoch-variables-pmf">1. Discrete Random Variables and Probability Distributions</h2>
 <p>We begin our next unit on probability by moving from lists of outcomes to numerical functions. Previously, random outcomes were written as lists of words or geometric regions. By matching each outcome <span class="math inline">\(\omega \in \Omega\)</span> directly with a real number, we create a <strong>Random Variable</strong>, allowing us to model random events with equations, tables, and probability bar charts.</p>
+<hr>
 <section id="what-is-a-random-variable" class="level3">
 <h3 class="anchored" data-anchor-id="what-is-a-random-variable">What is a Random Variable?</h3>
 <p>A random variable is not an unknown algebra letter to solve for—it is a rule that assigns a specific real number to every outcome in a probability experiment:</p>
@@ -439,6 +459,7 @@ Each individual outcome has probability <span class="math inline">\(\frac{1}{4}\
 \]</span> Because the sum equals <span class="math inline">\(1\)</span> and all entries lie between <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span>, the distribution is valid.</p>
 </div>
 </div>
+<hr>
 </section>
 <section id="finding-unknown-values-in-a-probability-distribution" class="level3">
 <h3 class="anchored" data-anchor-id="finding-unknown-values-in-a-probability-distribution">Finding Unknown Values in a Probability Distribution</h3>
@@ -464,6 +485,7 @@ Sum the probabilities for all values strictly greater than <span class="math inl
 \]</span></p>
 </div>
 </div>
+<hr>
 </section>
 <section id="practice" class="level3">
 <h3 class="anchored" data-anchor-id="practice">Practice</h3>
@@ -657,6 +679,7 @@ Check Final Answers
 <section id="sec-stoch-expectation-cdf" class="level2">
 <h2 class="anchored" data-anchor-id="sec-stoch-expectation-cdf">2. Cumulative Probability, Expected Value, and Linear Changes</h2>
 <p>We expand our work on discrete random variables by introducing cumulative probabilities and long-term averages. While the probability mass function <span class="math inline">\(p(x)\)</span> assigns probabilities to individual outcomes separately, summarizing an entire distribution requires tracking running totals up to a cutoff and computing a weighted center. In this section, we define the <strong>Cumulative Distribution Function (CDF)</strong>, calculate the <strong>Expected Value (<span class="math inline">\(\mathbb{E}[X]\)</span>)</strong>, and apply the <strong>Linearity of Expectation</strong> to shifted and scaled data.</p>
+<hr>
 <section id="cumulative-probabilities-and-long-term-averages" class="level3">
 <h3 class="anchored" data-anchor-id="cumulative-probabilities-and-long-term-averages">Cumulative Probabilities and Long-Term Averages</h3>
 <p>The Cumulative Distribution Function, denoted by capital <span class="math inline">\(F(x)\)</span>, tracks the total running probability up to and including a value <span class="math inline">\(x\)</span>:</p>
@@ -863,6 +886,7 @@ Sum the probabilities sequentially across the intervals:</p>
 \]</span></p>
 </div>
 </div>
+<hr>
 </section>
 <section id="the-linearity-properties-of-expected-value" class="level3">
 <h3 class="anchored" data-anchor-id="the-linearity-properties-of-expected-value">The Linearity Properties of Expected Value</h3>
@@ -890,6 +914,7 @@ Sum the probabilities sequentially across the intervals:</p>
 \]</span></p>
 </div>
 </div>
+<hr>
 </section>
 <section id="practice-1" class="level3">
 <h3 class="anchored" data-anchor-id="practice-1">Practice</h3>
@@ -1117,6 +1142,7 @@ Check Final Answers
 <section id="sec-stoch-variance-deviation" class="level2">
 <h2 class="anchored" data-anchor-id="sec-stoch-variance-deviation">3. Variance and Standard Deviation</h2>
 <p>We complete our work on discrete probability distributions by measuring how spread out values are around the mean. While the expected value identifies the central balancing point, evaluating the consistency or risk of a distribution requires measuring how far individual outcomes deviate from that center. In this section, we define <strong>Variance (<span class="math inline">\(\text{Var}(X)\)</span>)</strong> and <strong>Standard Deviation (<span class="math inline">\(\sigma\)</span>)</strong>, and prove how linear transformations <span class="math inline">\(aX + b\)</span> affect spread.</p>
+<hr>
 <section id="measuring-the-spread-of-a-distribution" class="level3">
 <h3 class="anchored" data-anchor-id="measuring-the-spread-of-a-distribution">Measuring the Spread of a Distribution</h3>
 <p>Variance measures the probability-weighted average of the squared distances of each outcome from the mean <span class="math inline">\(\mu = \mathbb{E}[X]\)</span>. Squaring each deviation prevents positive and negative differences from cancelling out:</p>
@@ -1308,6 +1334,7 @@ Square each <span class="math inline">\(x_i\)</span> value before multiplying by
 \]</span></p>
 </div>
 </div>
+<hr>
 </section>
 <section id="how-shifting-and-multiplying-affects-variance" class="level3">
 <h3 class="anchored" data-anchor-id="how-shifting-and-multiplying-affects-variance">How Shifting and Multiplying Affects Variance</h3>
@@ -1335,6 +1362,7 @@ Let <span class="math inline">\(\mu = \mathbb{E}[X]\)</span>. By linearity of ex
 \]</span></p>
 </div>
 </div>
+<hr>
 </section>
 <section id="practice-2" class="level3">
 <h3 class="anchored" data-anchor-id="practice-2">Practice</h3>
@@ -1570,6 +1598,7 @@ Thus <span class="math inline">\(\text{Var}(X) = 8.7 - (2.7)^2 = 8.7 - 7.29 = \m
 <section id="sec-stoch-binomial-engine" class="level2">
 <h2 class="anchored" data-anchor-id="sec-stoch-binomial-engine">4. Bernoulli Trials and the Binomial Distribution</h2>
 <p>We complete our work on discrete probability distributions by combining sequential probability paths with group counting rules. When an experiment consists of independent, repeated trials with only two possible outcomes, drawing a full tree diagram quickly becomes too large to fit on a page. To express these multi-stage experiments in one compact formula, we introduce <strong>Bernoulli trials</strong> and the <strong>Binomial Distribution</strong>.</p>
+<hr>
 <section id="two-outcome-trials-and-the-binomial-formula" class="level3">
 <h3 class="anchored" data-anchor-id="two-outcome-trials-and-the-binomial-formula">Two-Outcome Trials and the Binomial Formula</h3>
 <p>A Bernoulli process relies on a sequence of identical, independent trials where each single trial has exactly two possible outcomes:</p>
@@ -1746,6 +1775,7 @@ Substitute <span class="math inline">\(k = 3\)</span> into <span class="math inl
 \]</span></p>
 </div>
 </div>
+<hr>
 </section>
 <section id="practice-3" class="level3">
 <h3 class="anchored" data-anchor-id="practice-3">Practice</h3>
@@ -1922,6 +1952,7 @@ Check Final Answers
 <section id="sec-stoch-cumulative-synthesis" class="level2">
 <h2 class="anchored" data-anchor-id="sec-stoch-cumulative-synthesis">5. Long Probability Problems (Grand Synthesis)</h2>
 <p>We conclude our work on probability and statistics by combining our counting, tree diagram, and random variable tools into one unified exam strategy. Under exam conditions, multi-part questions rarely test a single isolated formula—instead, a single scenario requires you to count outcomes, compute conditional or Binomial probabilities, build a distribution table, and evaluate transformed means and variances.</p>
+<hr>
 <section id="exam-strategy-the-flow-of-a-connected-probability-problem" class="level3">
 <h3 class="anchored" data-anchor-id="exam-strategy-the-flow-of-a-connected-probability-problem">Exam Strategy: The Flow of a Connected Probability Problem</h3>
 <p>To solve long, multi-step probability problems without cascading arithmetic errors, treat each part as a connected checkpoint. A single mistake when setting up the initial probabilities will carry through into your distribution table, expected value, and variance:</p>
@@ -1988,6 +2019,7 @@ The test consists of <span class="math inline">\(n = 3\)</span> independent tria
 \]</span></p>
 </div>
 </div>
+<hr>
 </section>
 <section id="practice-4" class="level3">
 <h3 class="anchored" data-anchor-id="practice-4">Practice</h3>
@@ -2855,6 +2887,9 @@ Thus <span class="math inline">\(\text{Var}(X) = 18.4 - 4.0^2 = \mathbf{2.4}\)</
       </a>          
   </div>
   <div class="nav-page nav-page-next">
+      <a href="../../5_Appendices/1_Revision/ch1_Revision.html" class="pagination-link" aria-label="Revision">
+        <span class="nav-page-text"><span class="chapter-title">Revision</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
   </div>
 </nav>
 </div> <!-- /content -->
