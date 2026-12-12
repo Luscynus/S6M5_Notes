@@ -1,0 +1,7 @@
+# Complex Numbers
+
+{{< include sections/s1_ComplexNumbers.qmd >}}
+
+{{< include sections/s2_ComplexPlaneConjugates.qmd >}}
+
+{{< include sections/s3_ComplexQuadratics.qmd >}}

@@ -13,19 +13,23 @@ book:
     background: "#0d1321"
   chapters:
     - index.qmd
-    - part: "Part I: Algebra & Analysis"
+    - part: "Part I: Algebra"
       chapters:
-        - 1_Algebra/1_Complex_Sequences/ch1_ComplexSequences.qmd
-        - 1_Algebra/2_Analysis_Foundation/ch2_Analysis.qmd
-        - 1_Algebra/3_Exp_Log_Functions/ch3_ExpLogCalculus.qmd
-    - part: "Part II: Geometry"
+        - 1_Algebra/1_ComplexNumbers/ch1_ComplexNumbers.qmd
+        - 1_Algebra/2_Sequences/ch2_Sequences.qmd
+    - part: "Part II: Analysis"
       chapters:
-        - 2_Geometry/1_Vectors/ch1_Vectors.qmd
-    - part: "Part III: Stochastics"
+        - 2_Analysis/1_AnalysisFoundation/ch1_AnalysisFoundation.qmd
+        - 2_Analysis/2_ExpLogFunctions/ch2_ExpLogFunctions.qmd
+    - part: "Part III: Geometry"
       chapters:
-        - 3_Stochastics/1_Probability/ch1_Probability.qmd
-        - 3_Stochastics/2_Combinatorics/ch2_Combinatorics.qmd
-        - 3_Stochastics/3_RandomVariables/ch3_RandomVariables.qmd
+        - 3_Geometry/1_2DVectors/ch1_2DVectors.qmd
+        - 3_Geometry/2_Circles/ch2_Circles.qmd
+    - part: "Part IV: Stochastics"
+      chapters:
+        - 4_Stochastics/1_Probability/ch1_Probability.qmd
+        - 4_Stochastics/2_Combinatorics/ch2_Combinatorics.qmd
+        - 4_Stochastics/3_RandomVariables/ch3_RandomVariables.qmd
 
 format:
   html:

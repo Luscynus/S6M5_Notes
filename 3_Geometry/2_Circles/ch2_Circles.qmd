@@ -1,0 +1,7 @@
+# Circles
+
+{{< include sections/s1_CircleFoundation.qmd >}}
+
+{{< include sections/s2_CircleIntersections.qmd >}}
+
+{{< include sections/s3_Synthesis.qmd >}}

@@ -1,0 +1,2815 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>2D Vectors – Mathematics — S6M5</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../3_Geometry/2_Circles/ch2_Circles.html" rel="next">
+<link href="../../2_Analysis/2_ExpLogFunctions/ch2_ExpLogFunctions.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-21e47eb8cda4ba76cb6ca935b31e0e96.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+</head><body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><div style="display:none;">
+$$
+\let\oldmathbf\mathbf
+\renewcommand{\mathbf}[1]{\class{math-bold}{\oldmathbf{#1}}}
+$$
+</div>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../assets/style.css">
+
+
+
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../3_Geometry/1_2DVectors/ch1_2DVectors.html">Part III: Geometry</a></li><li class="breadcrumb-item"><a href="../../3_Geometry/1_2DVectors/ch1_2DVectors.html"><span class="chapter-title">2D Vectors</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Mathematics — S6M5</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Course Overview</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I: Algebra</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../1_Algebra/1_ComplexNumbers/ch1_ComplexNumbers.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Complex Numbers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../1_Algebra/2_Sequences/ch2_Sequences.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Sequences</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II: Analysis</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../2_Analysis/1_AnalysisFoundation/ch1_AnalysisFoundation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Analysis Foundations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../2_Analysis/2_ExpLogFunctions/ch2_ExpLogFunctions.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Exponential and Logarithmic Calculus</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III: Geometry</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../3_Geometry/1_2DVectors/ch1_2DVectors.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">2D Vectors</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../3_Geometry/2_Circles/ch2_Circles.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Circles</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV: Stochastics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../4_Stochastics/1_Probability/ch1_Probability.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../4_Stochastics/2_Combinatorics/ch2_Combinatorics.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Combinatorics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../4_Stochastics/3_RandomVariables/ch3_RandomVariables.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Random Variables</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../3_Geometry/1_2DVectors/ch1_2DVectors.html">Part III: Geometry</a></li><li class="breadcrumb-item"><a href="../../3_Geometry/1_2DVectors/ch1_2DVectors.html"><span class="chapter-title">2D Vectors</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">2D Vectors</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+<nav id="TOC" role="doc-toc" aria-labelledby="toc-title">
+    <h2 id="toc-title">Chapter Contents</h2>
+   
+  <ul>
+  <li><a href="#sec-geom-2d-vectors" id="toc-sec-geom-2d-vectors">1. Introduction to 2D Vectors and Lines</a></li>
+  <li><a href="#sec-geom-dot-product" id="toc-sec-geom-dot-product">2. The Dot Product and Line Relationships</a></li>
+  <li><a href="#sec-geom-intersections-angles" id="toc-sec-geom-intersections-angles">3. Angles Between Lines and Intersection Points</a></li>
+  <li><a href="#sec-geom-point-line-distance" id="toc-sec-geom-point-line-distance">4. Distance from a Point to a Line</a></li>
+  <li><a href="#sec-geom-velocity-vectors" id="toc-sec-geom-velocity-vectors">5. Velocity Vectors and Speed</a></li>
+  </ul>
+</nav>
+<section id="sec-geom-2d-vectors" class="level2">
+<h2 class="anchored" data-anchor-id="sec-geom-2d-vectors">1. Introduction to 2D Vectors and Lines</h2>
+<p>We begin our study of coordinate geometry by learning the rules of vectors. By using coordinates to describe positions and movements across the two-dimensional plane <span class="math inline">\(\mathbb{R}^2\)</span>, we gain an algebraic toolset for analyzing lines and geometric shapes. In this section, we explore how vectors combine under addition and scalar multiplication, and how they define straight lines in three equivalent forms.</p>
+<section id="vector-notation-and-basic-operations" class="level3">
+<h3 class="anchored" data-anchor-id="vector-notation-and-basic-operations">Vector Notation and Basic Operations</h3>
+<p>A vector <span class="math inline">\(\vec{v}\)</span> in the two-dimensional plane <span class="math inline">\(\mathbb{R}^2\)</span> represents a displacement (a change in position), written as an ordered pair of coordinates <span class="math inline">\((x, y)\)</span> either horizontally as a row or vertically as a column:</p>
+<div class="block-definition">
+<p><strong>The Column Form of a Vector</strong> <span class="math display">\[
+\vec{v} = (x, \; y) \iff \vec{v} = \begin{pmatrix} x \\ y \end{pmatrix}
+\]</span></p>
+</div>
+<p>Geometrically, every vector has both a <strong>length</strong> (called its <strong>magnitude</strong>) and a <strong>direction</strong>. When a vector starts at point <span class="math inline">\(A(x_1, y_1)\)</span> and ends at point <span class="math inline">\(B(x_2, y_2)\)</span>, its components measure the horizontal and vertical steps needed to travel from <span class="math inline">\(A\)</span> to <span class="math inline">\(B\)</span>:</p>
+<div class="block-theorem">
+<p><strong>Basic Rules for 2D Vectors</strong></p>
+<ul>
+<li><strong>Vector Between Two Points:</strong> <span class="math inline">\(\vec{AB} = \begin{pmatrix} x_2 - x_1 \\ y_2 - y_1 \end{pmatrix}\)</span></li>
+<li><strong>Length of a Vector (Magnitude):</strong> <span class="math inline">\(\|\vec{v}\| = \sqrt{x^2 + y^2}\)</span></li>
+<li><strong>Adding Two Vectors:</strong> <span class="math inline">\(\vec{v} + \vec{u} = \begin{pmatrix} x_1 + x_2 \\ y_1 + y_2 \end{pmatrix}\)</span></li>
+<li><strong>Multiplying a Vector by a Scalar (<span class="math inline">\(k \in \mathbb{R}\)</span>):</strong> <span class="math inline">\(k \cdot \vec{v} = \begin{pmatrix} k \cdot x \\ k \cdot y \end{pmatrix}\)</span></li>
+</ul>
+</div>
+<div class="block-attention">
+<p><strong>🚨 Common Trap: Always Subtract “End Minus Start”</strong></p>
+<p>When computing the displacement vector <span class="math inline">\(\vec{AB}\)</span> from <span class="math inline">\(A\)</span> to <span class="math inline">\(B\)</span>, you <strong>must</strong> subtract the coordinates of the starting point <span class="math inline">\(A\)</span> from the ending point <span class="math inline">\(B\)</span>:</p>
+<p><span class="math display">\[
+\vec{AB} = B - A = \begin{pmatrix} x_B - x_A \\ y_B - y_A \end{pmatrix}
+\]</span> Reversing the order gives <span class="math inline">\(\vec{BA} = -\vec{AB}\)</span>, which has the exact same length but points in the <strong>opposite direction</strong>.</p>
+</div>
+<div class="block-example">
+<p><strong>Example 1: Computing Components and Magnitude</strong></p>
+<p>Given two points <span class="math inline">\(A(1, \; 5)\)</span> and <span class="math inline">\(B(3, \; 2)\)</span> in the plane, find the components of the vector <span class="math inline">\(\vec{AB}\)</span> and calculate its exact length.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Calculate the horizontal and vertical components</strong><br>
+Subtract the coordinates of the starting point <span class="math inline">\(A(1, 5)\)</span> from the ending point <span class="math inline">\(B(3, 2)\)</span>: <span class="math display">\[
+\vec{AB} = \begin{pmatrix} x_2 - x_1 \\ y_2 - y_1 \end{pmatrix} = \begin{pmatrix} 3 - 1 \\ 2 - 5 \end{pmatrix} = \mathbf{\begin{pmatrix} 2 \\ -3 \end{pmatrix}}
+\]</span></p>
+<p><strong>Step 2: Calculate the exact magnitude</strong><br>
+Substitute the components into the vector length formula: <span class="math display">\[
+\|\vec{AB}\| = \sqrt{(2)^2 + (-3)^2} = \sqrt{4 + 9} = \mathbf{\sqrt{13}}
+\]</span></p>
+</div>
+</div>
+</section>
+<section id="the-three-forms-of-a-line-equation" class="level3">
+<h3 class="anchored" data-anchor-id="the-three-forms-of-a-line-equation">The Three Forms of a Line Equation</h3>
+<p>Using vectors, a straight line is uniquely determined by a <strong>fixed starting point</strong> <span class="math inline">\(P(x_0, y_0)\)</span> and a <strong>direction vector</strong> <span class="math inline">\(\vec{v} = \begin{pmatrix} x_1 \\ y_1 \end{pmatrix}\)</span> showing its orientation. By varying a real parameter <span class="math inline">\(\lambda \in \mathbb{R}\)</span>, we slide forward and backward along the line to reach every point <span class="math inline">\((x, y)\)</span> on it:</p>
+<div class="block-theorem">
+<p><strong>Three Equivalent Forms of a Line Equation</strong></p>
+<p>For a straight line passing through <span class="math inline">\(P(x_0, y_0)\)</span> parallel to <span class="math inline">\(\vec{v} = \begin{pmatrix} x_1 \\ y_1 \end{pmatrix}\)</span>:</p>
+<ol type="1">
+<li><strong>Vector Equation:</strong> <span class="math inline">\(\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} x_0 \\ y_0 \end{pmatrix} + \lambda \begin{pmatrix} x_1 \\ y_1 \end{pmatrix}\)</span></li>
+<li><strong>Parametric Equations:</strong> <span class="math inline">\(\begin{cases} x = x_0 + \lambda x_1 \\ y = y_0 + \lambda y_1 \end{cases}\)</span></li>
+<li><strong>Cartesian Equation</strong> <em>(when <span class="math inline">\(x_1 \neq 0\)</span> and <span class="math inline">\(y_1 \neq 0\)</span>)</em>: <span class="math inline">\(\dfrac{x - x_0}{x_1} = \dfrac{y - y_0}{y_1}\)</span></li>
+</ol>
+</div>
+<!-- 📐 INTERACTIVE VECTOR LINE GENERATOR -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    📐 INTERACTIVE LAB: TRACING A LINE WITH PARAMETER λ
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Slide <strong style="color: var(--neon-amber);">λ</strong> in <strong style="color: var(--neon-cyan);">(x, y) = (1, 1) + λ(2, 1)</strong> to see how scaling the direction vector <strong style="color: #a855f7;">v⃗ = (2, 1)</strong> generates every point along the line.
+  </div>
+
+  <!-- Preset Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px;">
+    <button class="g1-s1-btn" data-l="-1.5" style="background: #1e293b; color: #94a3b8; border: 1px solid #64748b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">λ = −1.5 (Reverse)</button>
+    <button class="g1-s1-btn" data-l="0" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">λ = 0 (Anchor P)</button>
+    <button class="g1-s1-btn" data-l="1" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">λ = 1 (+1 v⃗)</button>
+    <button class="g1-s1-btn" data-l="2" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">λ = 2 (+2 v⃗)</button>
+  </div>
+
+  <!-- Slider & Readout Badges -->
+  <div style="width: 100%; max-width: 480px; margin: 0 auto 10px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="g1-s1-lout" class="readout-badge" style="color: var(--neon-amber);">λ = 1.0</span>
+      <span id="g1-s1-stepout" class="readout-badge" style="color: #a855f7;">λv⃗ = (2.0, 1.0)</span>
+      <span id="g1-s1-ptout" class="readout-badge" style="color: var(--neon-cyan);">Point M = (3.0, 2.0)</span>
+    </div>
+    <input id="g1-s1-slider" class="slider-control" type="range" min="-2.0" max="2.5" step="0.5" value="1.0">
+  </div>
+
+  <!-- Interactive Coordinate Grid SVG -->
+  <svg id="g1-s1-svg" viewbox="-100 -105 260 175" width="100%" style="max-width: 410px; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="g1-s1-status" style="margin-top: 8px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 1.5em;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("g1-s1-slider");
+  const lOut = document.getElementById("g1-s1-lout");
+  const stepOut = document.getElementById("g1-s1-stepout");
+  const ptOut = document.getElementById("g1-s1-ptout");
+  const svg = document.getElementById("g1-s1-svg");
+  const statusEl = document.getElementById("g1-s1-status");
+  const btns = document.querySelectorAll(".g1-s1-btn");
+
+  const s = 22;
+  const x0 = 1, y0 = 1, vx = 2, vy = 1;
+
+  function fmt(n) {
+    const str = Number.isInteger(n) ? n.toString() : n.toFixed(1);
+    return n < 0 ? `−${Math.abs(n)}` : str;
+  }
+
+  function renderLine() {
+    const lam = parseFloat(slider.value);
+    const sx = lam * vx;
+    const sy = lam * vy;
+    const mx = x0 + sx;
+    const my = y0 + sy;
+
+    lOut.textContent = `λ = ${fmt(lam)}`;
+    stepOut.textContent = `λv⃗ = (${fmt(sx)}, ${fmt(sy)})`;
+    ptOut.textContent = `M = (${fmt(mx)}, ${fmt(my)})`;
+
+    if (Math.abs(lam) < 0.01) {
+      statusEl.style.color = "#10b981";
+      statusEl.textContent = "✅ At λ = 0, no step is added: M lands directly on the anchor point P(1, 1).";
+    } else if (lam > 0) {
+      statusEl.style.color = "#06b6d4";
+      statusEl.textContent = `✅ Forward step: P(1, 1) + ${fmt(lam)}·(2, 1) = (${fmt(mx)}, ${fmt(my)}) along the direction of v⃗.`;
+    } else {
+      statusEl.style.color = "#f59e0b";
+      statusEl.textContent = `✅ Reverse step (λ < 0): moves opposite to v⃗ to reach (${fmt(mx)}, ${fmt(my)}).`;
+    }
+
+    const px0 = x0 * s, py0 = -y0 * s;
+    const pmx = mx * s, pmy = -my * s;
+    const mLabelY = Math.abs(lam) < 0.01 ? pmy - 11 : pmy - 10;
+
+    svg.innerHTML = `
+      <defs>
+        <pattern id="g1-s1-grid" width="22" height="22" patternUnits="userSpaceOnUse">
+          <path d="M 22 0 L 0 0 0 22" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+        </pattern>
+        <marker id="g1-s1-arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7"/>
+        </marker>
+        <marker id="g1-s1-arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+        </marker>
+      </defs>
+
+      <!-- Grid -->
+      <rect x="-77" y="-88" width="220" height="132" fill="url(#g1-s1-grid)" />
+
+      <!-- Axes -->
+      <line x1="-82" y1="0" x2="148" y2="0" stroke="#64748b" stroke-width="1.3"/>
+      <text x="153" y="4" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+      <line x1="0" y1="-92" x2="0" y2="48" stroke="#64748b" stroke-width="1.3"/>
+      <text x="0" y="-97" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">y</text>
+
+      <!-- Axis Ticks -->
+      <text x="-44" y="12" fill="#64748b" font-size="8.5" text-anchor="middle">−2</text>
+      <text x="44" y="12" fill="#64748b" font-size="8.5" text-anchor="middle">2</text>
+      <text x="88" y="12" fill="#64748b" font-size="8.5" text-anchor="middle">4</text>
+      <text x="132" y="12" fill="#64748b" font-size="8.5" text-anchor="middle">6</text>
+      <text x="-6" y="-41" fill="#64748b" font-size="8.5" text-anchor="end">2</text>
+      <text x="-6" y="-85" fill="#64748b" font-size="8.5" text-anchor="end">4</text>
+
+      <!-- Infinite Line Trace -->
+      <line x1="${-3.5 * s}" y1="${1.25 * s}" x2="${6.5 * s}" y2="${-3.75 * s}" stroke="rgba(6, 182, 212, 0.35)" stroke-width="1.6" stroke-dasharray="5,3"/>
+
+      <!-- Position Vector OP -->
+      <line x1="0" y1="0" x2="${px0}" y2="${py0}" stroke="#10b981" stroke-width="1.6" stroke-dasharray="3,2" marker-end="url(#g1-s1-arr-g)"/>
+
+      <!-- Scaled Direction Vector lambda * v from P to M -->
+      ${Math.abs(lam) > 0.01 ? `<line x1="${px0}" y1="${py0}" x2="${pmx}" y2="${pmy}" stroke="#a855f7" stroke-width="2.6" marker-end="url(#g1-s1-arr-p)"/>` : ""}
+
+      <!-- Anchor Point P -->
+      <circle cx="${px0}" cy="${py0}" r="4.5" fill="#10b981" stroke="#090d16" stroke-width="1.4"/>
+      <text x="${px0 + 8}" y="${py0 + 13}" fill="#10b981" font-size="9.5" font-weight="bold" text-anchor="start">P(1, 1)</text>
+
+      <!-- Generated Point M -->
+      <circle cx="${pmx}" cy="${pmy}" r="5" fill="#06b6d4" stroke="#090d16" stroke-width="1.5"/>
+      <text x="${pmx}" y="${mLabelY}" fill="#06b6d4" font-size="9.5" font-weight="bold" text-anchor="middle">M(${fmt(mx)}, ${fmt(my)})</text>
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      slider.value = btn.getAttribute("data-l");
+      renderLine();
+    });
+  });
+
+  slider.addEventListener("input", renderLine);
+  renderLine();
+})();
+</script>
+
+<div class="block-example">
+<p><strong>Example 2: Finding All Three Forms of a Line Equation</strong></p>
+<p>Find all three forms of the equation representing the straight line passing through the points <span class="math inline">\(A(1, \; 5)\)</span> and <span class="math inline">\(B(3, \; 2)\)</span>.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Choose an anchor point and find the direction vector</strong><br>
+Use <span class="math inline">\(A(1, \; 5)\)</span> as the starting point. From Example 1, the direction vector along the line is <span class="math inline">\(\vec{v} = \vec{AB} = \begin{pmatrix} 2 \\ -3 \end{pmatrix}\)</span>.</p>
+<p><strong>Step 2: Write the Vector and Parametric equations</strong><br>
+Substitute <span class="math inline">\(P = \begin{pmatrix} 1 \\ 5 \end{pmatrix}\)</span> and <span class="math inline">\(\vec{v} = \begin{pmatrix} 2 \\ -3 \end{pmatrix}\)</span> directly into the line formulas: <span class="math display">\[
+\text{Vector Equation:} \quad \mathbf{\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 1 \\ 5 \end{pmatrix} + \lambda \begin{pmatrix} 2 \\ -3 \end{pmatrix}}
+\]</span> <span class="math display">\[
+\text{Parametric Equations:} \quad \mathbf{\begin{cases} x = 1 + 2\lambda \\ y = 5 - 3\lambda \end{cases}}
+\]</span></p>
+<p><strong>Step 3: Eliminate <span class="math inline">\(\lambda\)</span> to find the Cartesian equation</strong><br>
+Solve both parametric equations for <span class="math inline">\(\lambda\)</span> and set them equal: <span class="math display">\[
+\lambda = \frac{x - 1}{2} = \frac{y - 5}{-3} \implies \mathbf{\frac{x - 1}{2} = \frac{y - 5}{-3}}
+\]</span></p>
+</div>
+</div>
+</section>
+<section id="practice" class="level3">
+<h3 class="anchored" data-anchor-id="practice">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Computing Vector Magnitudes</strong></p>
+<p>Calculate the exact length (magnitude) <span class="math inline">\(\|\vec{v}\|\)</span> for each two-dimensional vector:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(\vec{v} = \begin{pmatrix} 3 \\ 4 \end{pmatrix}\)</span></li>
+<li><span class="math inline">\(\vec{v} = \begin{pmatrix} 12 \\ -5 \end{pmatrix}\)</span></li>
+<li><span class="math inline">\(\vec{v} = \begin{pmatrix} 8 \\ -6 \end{pmatrix}\)</span></li>
+<li><span class="math inline">\(\vec{v} = \begin{pmatrix} -8 \\ -15 \end{pmatrix}\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\|\vec{v}\| = \sqrt{3^2 + 4^2} = 5\)</span></li>
+<li><span class="math inline">\(\|\vec{v}\| = \sqrt{12^2 + (-5)^2} = 13\)</span></li>
+<li><span class="math inline">\(\|\vec{v}\| = \sqrt{8^2 + (-6)^2} = 10\)</span></li>
+<li><span class="math inline">\(\|\vec{v}\| = \sqrt{(-8)^2 + (-15)^2} = 17\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Line Equation from a Point and Direction Vector</strong></p>
+<p>Find the <strong>Vector Equation</strong>, the <strong>Parametric Equations</strong>, and the <strong>Cartesian Equation</strong> for the straight line passing through <span class="math inline">\(P(2, \; 3)\)</span> parallel to <span class="math inline">\(\vec{v} = \begin{pmatrix} 5 \\ 1 \end{pmatrix}\)</span>.</p>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ul>
+<li><strong>Vector:</strong> <span class="math inline">\(\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 2 \\ 3 \end{pmatrix} + \lambda \begin{pmatrix} 5 \\ 1 \end{pmatrix}\)</span></li>
+<li><strong>Parametric:</strong> <span class="math inline">\(\begin{cases} x = 2 + 5\lambda \\ y = 3 + \lambda \end{cases}\)</span></li>
+<li><strong>Cartesian:</strong> <span class="math inline">\(\dfrac{x - 2}{5} = y - 3\)</span></li>
+</ul>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Line Equations Through Two Points</strong></p>
+<p>Find the direction vector <span class="math inline">\(\vec{v} = \vec{AB}\)</span> to determine all three forms of the line equation passing through each pair of points <em>(using <span class="math inline">\(A\)</span> as the starting point)</em>:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(A(-1, \; -2) \text{ and } B(4, \; 2)\)</span></li>
+<li><span class="math inline">\(A(1, \; 5) \text{ and } B(3, \; 1)\)</span></li>
+<li><span class="math inline">\(A(7, \; -2) \text{ and } B(-1, \; 3)\)</span></li>
+<li><span class="math inline">\(A(4, \; -1) \text{ and } B(8, \; 2)\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\vec{v} = \begin{pmatrix} 5 \\ 4 \end{pmatrix} \implies \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -1 \\ -2 \end{pmatrix} + \lambda\begin{pmatrix} 5 \\ 4 \end{pmatrix}, \quad \begin{cases} x = -1 + 5\lambda \\ y = -2 + 4\lambda \end{cases}, \quad \dfrac{x + 1}{5} = \dfrac{y + 2}{4}\)</span></li>
+<li><span class="math inline">\(\vec{v} = \begin{pmatrix} 2 \\ -4 \end{pmatrix} \implies \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 1 \\ 5 \end{pmatrix} + \lambda\begin{pmatrix} 2 \\ -4 \end{pmatrix}, \quad \begin{cases} x = 1 + 2\lambda \\ y = 5 - 4\lambda \end{cases}, \quad \dfrac{x - 1}{2} = \dfrac{y - 5}{-4}\)</span></li>
+<li><span class="math inline">\(\vec{v} = \begin{pmatrix} -8 \\ 5 \end{pmatrix} \implies \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 7 \\ -2 \end{pmatrix} + \lambda\begin{pmatrix} -8 \\ 5 \end{pmatrix}, \quad \begin{cases} x = 7 - 8\lambda \\ y = -2 + 5\lambda \end{cases}, \quad \dfrac{x - 7}{-8} = \dfrac{y + 2}{5}\)</span></li>
+<li><span class="math inline">\(\vec{v} = \begin{pmatrix} 4 \\ 3 \end{pmatrix} \implies \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 4 \\ -1 \end{pmatrix} + \lambda\begin{pmatrix} 4 \\ 3 \end{pmatrix}, \quad \begin{cases} x = 4 + 4\lambda \\ y = -1 + 3\lambda \end{cases}, \quad \dfrac{x - 4}{4} = \dfrac{y + 1}{3}\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: Converting Between Equivalent Forms</strong></p>
+<p>Convert each line equation into its other two equivalent forms:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(\ell : \dfrac{x - 3}{2} = y + 5\)</span></li>
+<li><span class="math inline">\(r : \begin{cases} x = 1 - 3\lambda \\ y = 2 \end{cases}\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><strong>Vector:</strong> <span class="math inline">\(\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 3 \\ -5 \end{pmatrix} + \lambda\begin{pmatrix} 2 \\ 1 \end{pmatrix}\)</span>; <strong>Parametric:</strong> <span class="math inline">\(\begin{cases} x = 3 + 2\lambda \\ y = -5 + \lambda \end{cases}\)</span></li>
+<li><strong>Vector:</strong> <span class="math inline">\(\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 1 \\ 2 \end{pmatrix} + \lambda\begin{pmatrix} -3 \\ 0 \end{pmatrix}\)</span>; <strong>Cartesian:</strong> <span class="math inline">\(y = 2\)</span> <em>(horizontal line; <span class="math inline">\(y_1 = 0\)</span> so no fraction for <span class="math inline">\(y\)</span>)</em></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: Testing Point Membership</strong></p>
+<p>Determine whether the specified point lies on the given line by checking if a single value of <span class="math inline">\(\lambda\)</span> satisfies both parametric equations:</p>
+<ol type="1">
+<li>Test whether <span class="math inline">\(P(3, \; 5)\)</span> lies on <span class="math inline">\(r : \begin{cases} x = -5 + 2\lambda \\ y = 6 - \lambda \end{cases}\)</span></li>
+<li>Test whether <span class="math inline">\(Q(-2, \; 12)\)</span> lies on <span class="math inline">\(s : \begin{cases} x = 2 + 4\lambda \\ y = 5 - 7\lambda \end{cases}\)</span></li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><strong>No:</strong> <span class="math inline">\(x = 3 \implies \lambda = 4\)</span>, whereas <span class="math inline">\(y = 5 \implies \lambda = 1\)</span> (<span class="math inline">\(4 \neq 1\)</span>, so <span class="math inline">\(P \notin r\)</span>).</li>
+<li><strong>Yes:</strong> Both equations yield <span class="math inline">\(\lambda = -1\)</span> (<span class="math inline">\(2 + 4(-1) = -2\)</span> and <span class="math inline">\(5 - 7(-1) = 12\)</span>, so <span class="math inline">\(Q \in s\)</span>).</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 6: [Advanced Challenge] Reading a Line from a Graph</strong></p>
+<p>A straight line <span class="math inline">\(\ell\)</span> with parameter <span class="math inline">\(\lambda \in \mathbb{R}\)</span> is shown on the grid below:</p>
+<ol type="1">
+<li>Read the starting anchor point coordinates and the direction column vector directly from the graph.</li>
+<li>Write the Cartesian equation of the line, and calculate the coordinates of three points on <span class="math inline">\(\ell\)</span> corresponding to <span class="math inline">\(\lambda = 0, 1, 2\)</span>.</li>
+</ol>
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px; text-align: center;">
+    LINE ℓ WITH STARTING POINT AND DIRECTION VECTOR
+  </div>
+  <svg viewbox="-45 -45 215 175" width="100%" style="max-width: 350px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="g1-s1-ex6-grid" width="24" height="24" patternunits="userSpaceOnUse">
+        <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(6, 182, 212, 0.22)" stroke-width="0.8"></path>
+      </pattern>
+      <marker id="g1-s1-ex6-arr" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"></path>
+      </marker>
+    </defs>
+
+    <!-- Grid: x in [-1..5.5] (-24..132), y in [-4.5..1.5] (-36..108) -->
+    <rect x="-24" y="-36" width="156" height="144" fill="url(#g1-s1-ex6-grid)"></rect>
+
+    <!-- Axes -->
+    <line x1="-28" y1="0" x2="136" y2="0" stroke="#64748b" stroke-width="1.3"></line>
+    <text x="142" y="4" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+    <line x1="0" y1="-40" x2="0" y2="112" stroke="#64748b" stroke-width="1.3"></line>
+    <text x="0" y="-45" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">y</text>
+
+    <!-- X Ticks -->
+    <text x="24" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">1</text>
+    <text x="48" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">2</text>
+    <text x="72" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">3</text>
+    <text x="96" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">4</text>
+    <text x="120" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">5</text>
+
+    <!-- Y Ticks -->
+    <text x="-6" y="-21" fill="#94a3b8" font-size="8.5" text-anchor="end">1</text>
+    <text x="-6" y="27" fill="#94a3b8" font-size="8.5" text-anchor="end">−1</text>
+    <text x="-6" y="51" fill="#94a3b8" font-size="8.5" text-anchor="end">−2</text>
+    <text x="-6" y="75" fill="#94a3b8" font-size="8.5" text-anchor="end">−3</text>
+    <text x="-6" y="99" fill="#94a3b8" font-size="8.5" text-anchor="end">−4</text>
+
+    <!-- Line l -->
+    <line x1="54" y1="-36" x2="125" y2="106" stroke="#06b6d4" stroke-width="2.2" stroke-dasharray="5,3"></line>
+    <text x="64" y="-22" fill="#06b6d4" font-size="9.5" font-weight="bold">Line ℓ</text>
+
+    <!-- Direction Vector Arrow (Unlabeled so student reads it from grid) -->
+    <line x1="120" y1="96" x2="96" y2="48" stroke="#f59e0b" stroke-width="2.4" marker-end="url(#g1-s1-ex6-arr)"></line>
+    <text x="95" y="76" fill="#f59e0b" font-size="9.5" font-weight="bold" text-anchor="end">v⃗</text>
+
+    <!-- Anchor Point Dot (Unlabeled so student reads coordinates from grid) -->
+    <circle cx="120" cy="96" r="4.8" fill="#ef4444" stroke="#090d16" stroke-width="1.4"></circle>
+    <text x="127" y="99" fill="#ef4444" font-size="9.5" font-weight="bold">P₀</text>
+  </svg>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li>Starting point <span class="math inline">\(P_0(5, \; -4)\)</span> and direction vector <span class="math inline">\(\vec{v} = \begin{pmatrix} -1 \\ 2 \end{pmatrix}\)</span>.</li>
+<li><strong>Cartesian Equation:</strong> <span class="math inline">\(\dfrac{x - 5}{-1} = \dfrac{y + 4}{2}\)</span> <em>(or <span class="math inline">\(y =-2x + 6\)</span>)</em>; points: <span class="math inline">\(\lambda = 0 \to (5, -4)\)</span>, <span class="math inline">\(\lambda = 1 \to (4, -2)\)</span>, <span class="math inline">\(\lambda = 2 \to (3, 0)\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+</section>
+</section>
+<section id="sec-geom-dot-product" class="level2">
+<h2 class="anchored" data-anchor-id="sec-geom-dot-product">2. The Dot Product and Line Relationships</h2>
+<p>We expand our vector toolkit by introducing a multiplication rule called the <strong>dot product</strong> (or <strong>scalar product</strong>). Unlike vector addition or scalar multiplication—which produce a new vector—the dot product combines two vectors to output a <strong>single real number</strong>. That single number gives us an immediate algebraic test to check whether two lines are parallel or meet at a right angle (<span class="math inline">\(90^\circ\)</span>).</p>
+<section id="calculating-the-dot-product" class="level3">
+<h3 class="anchored" data-anchor-id="calculating-the-dot-product">Calculating the Dot Product</h3>
+<p>The dot product of two vectors <span class="math inline">\(\vec{v}\)</span> and <span class="math inline">\(\vec{u}\)</span> multiplies their corresponding coordinates and adds the results together:</p>
+<div class="block-theorem">
+<p><strong>The Dot Product Formula &amp; Self-Product Property</strong></p>
+<p>For any two vectors <span class="math inline">\(\vec{v} = \begin{pmatrix} x_1 \\ y_1 \end{pmatrix}\)</span> and <span class="math inline">\(\vec{u} = \begin{pmatrix} x_2 \\ y_2 \end{pmatrix}\)</span>: <span class="math display">\[
+\vec{v} \cdot \vec{u} = \begin{pmatrix} x_1 \\ y_1 \end{pmatrix} \cdot \begin{pmatrix} x_2 \\ y_2 \end{pmatrix} = x_1 \cdot x_2 + y_1 \cdot y_2
+\]</span></p>
+<ul>
+<li><strong>Connection to Magnitude:</strong> Multiplying a vector by itself gives the square of its length: <span class="math display">\[
+\vec{v} \cdot \vec{v} = x^2 + y^2 = \|\vec{v}\|^2 \geq 0
+\]</span> <em>(with <span class="math inline">\(\vec{v} \cdot \vec{v} = 0\)</span> if and only if <span class="math inline">\(\vec{v} = \vec{0}\)</span>).</em></li>
+</ul>
+</div>
+<div class="block-attention">
+<p><strong>🚨 Common Trap: Always Output a Single Number (Scalar), Never a Vector</strong></p>
+<p>The dot product turns two vectors into <strong>one single number</strong>. Do <strong>not</strong> leave the answer as a coordinate pair like <span class="math inline">\((x_1x_2, \; y_1y_2)\)</span>—always add the two products together into a single scalar value <span class="math inline">\(x_1x_2 + y_1y_2\)</span>.</p>
+</div>
+<div class="block-example">
+<p><strong>Example 1: Computing a Dot Product</strong></p>
+<p>Calculate the exact dot product <span class="math inline">\(\vec{v} \cdot \vec{u}\)</span> for the two vectors: <span class="math display">\[
+\vec{v} = \begin{pmatrix} -3 \\ 2 \end{pmatrix} \qquad \text{and} \qquad \vec{u} = \begin{pmatrix} 4 \\ 5 \end{pmatrix}
+\]</span></p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Multiply corresponding components</strong><br>
+Multiply the horizontal components together and the vertical components together: <span class="math display">\[
+x_1 \cdot x_2 = (-3) \cdot (4) = -12 \qquad \text{and} \qquad y_1 \cdot y_2 = (2) \cdot (5) = 10
+\]</span></p>
+<p><strong>Step 2: Add the products into a single scalar</strong><br>
+<span class="math display">\[
+\vec{v} \cdot \vec{u} = -12 + 10 = \mathbf{-2}
+\]</span></p>
+</div>
+</div>
+</section>
+<section id="parallel-and-perpendicular-lines" class="level3">
+<h3 class="anchored" data-anchor-id="parallel-and-perpendicular-lines">Parallel and Perpendicular Lines</h3>
+<p>Determining the relative position of two lines in the plane reduces entirely to comparing their <strong>direction vectors</strong> <span class="math inline">\(\vec{v}_r\)</span> and <span class="math inline">\(\vec{v}_s\)</span>:</p>
+<div class="block-theorem">
+<p><strong>Geometric Relationships via Direction Vectors</strong></p>
+<ul>
+<li><strong>Parallel Lines (<span class="math inline">\(r \parallel s\)</span>):</strong> Two lines run in the same (or exact opposite) direction if and only if one direction vector is a non-zero scalar multiple of the other: <span class="math display">\[
+\vec{v}_r = k \cdot \vec{v}_s \quad (k \in \mathbb{R} \setminus \{0\})
+\]</span></li>
+<li><strong>Perpendicular Lines (<span class="math inline">\(r \perp s\)</span>):</strong> Two lines meet at a right angle (<span class="math inline">\(90^\circ\)</span>) if and only if the dot product of their direction vectors is zero: <span class="math display">\[
+\vec{v}_r \perp \vec{v}_s \iff \vec{v}_r \cdot \vec{v}_s = 0
+\]</span></li>
+</ul>
+</div>
+<div class="block-preview">
+<p><strong>💡 Pro-Tip: The Instant <span class="math inline">\(90^\circ\)</span> “Swap &amp; Flip” Trick</strong></p>
+<p>Need a vector perpendicular to <span class="math inline">\(\vec{v} = \begin{pmatrix} a \\ b \end{pmatrix}\)</span>? <strong>Swap the two coordinates and flip one sign</strong>:</p>
+<p><span class="math display">\[
+\vec{u} = \begin{pmatrix} -b \\ a \end{pmatrix} \quad \text{or} \quad \begin{pmatrix} b \\ -a \end{pmatrix}
+\]</span> Checking the dot product proves it immediately: <span class="math inline">\(a(-b) + b(a) = -ab + ab = 0\)</span>!</p>
+</div>
+<!-- 📐 INTERACTIVE DOT PRODUCT & ORTHOGONALITY LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    📐 INTERACTIVE LAB: DOT PRODUCT &amp; PERPENDICULARITY TEST
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Fix <strong style="color: var(--neon-cyan);">v⃗ = (2, 1)</strong> and vary <strong style="color: #a855f7;">u⃗ = (x₂, y₂)</strong> to see when <strong style="color: var(--neon-amber);">v⃗ · u⃗ = 0</strong> locks the two vectors into a <strong style="color: var(--neon-green);">90° right angle</strong>.
+  </div>
+
+  <!-- Preset Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px;">
+    <button class="g1-s2-btn" data-x="2" data-y="3" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Acute (v⃗·u⃗ &gt; 0)</button>
+    <button class="g1-s2-btn" data-x="-1" data-y="2" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">90° Swap &amp; Flip (−1, 2)</button>
+    <button class="g1-s2-btn" data-x="1" data-y="-2" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">90° Opposite (1, −2)</button>
+    <button class="g1-s2-btn" data-x="-3" data-y="1" style="background: #1e293b; color: #f59e0b; border: 1px solid #f59e0b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Obtuse (v⃗·u⃗ &lt; 0)</button>
+  </div>
+
+  <!-- Dual Sliders & Readout Badges -->
+  <div style="width: 100%; max-width: 480px; margin: 0 auto 10px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 8px; flex-wrap: wrap;">
+      <span class="readout-badge" style="color: var(--neon-cyan);">v⃗ = (2, 1)</span>
+      <span id="g1-s2-uout" class="readout-badge" style="color: #a855f7;">u⃗ = (−1, 2)</span>
+      <span id="g1-s2-dotout" class="readout-badge" style="color: var(--neon-green);">v⃗ · u⃗ = 0</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+      <div>
+        <div style="display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--text-muted); margin-bottom: 3px;">
+          <span>Component <strong style="color: #a855f7;">x₂</strong></span>
+          <span id="g1-s2-xlbl" style="color: #a855f7; font-weight: 700;">−1</span>
+        </div>
+        <input id="g1-s2-xslider" class="slider-control" type="range" min="-3" max="3" step="1" value="-1">
+      </div>
+      <div>
+        <div style="display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--text-muted); margin-bottom: 3px;">
+          <span>Component <strong style="color: #a855f7;">y₂</strong></span>
+          <span id="g1-s2-ylbl" style="color: #a855f7; font-weight: 700;">2</span>
+        </div>
+        <input id="g1-s2-yslider" class="slider-control" type="range" min="-3" max="3" step="1" value="2">
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Vector Plane SVG -->
+  <svg id="g1-s2-svg" viewbox="-115 -105 230 210" width="100%" style="max-width: 340px; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="g1-s2-status" style="margin-top: 8px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 1.5em;"></div>
+</div>
+
+<script>
+(function() {
+  const xSlider = document.getElementById("g1-s2-xslider");
+  const ySlider = document.getElementById("g1-s2-yslider");
+  const xLbl = document.getElementById("g1-s2-xlbl");
+  const yLbl = document.getElementById("g1-s2-ylbl");
+  const uOut = document.getElementById("g1-s2-uout");
+  const dotOut = document.getElementById("g1-s2-dotout");
+  const svg = document.getElementById("g1-s2-svg");
+  const statusEl = document.getElementById("g1-s2-status");
+  const btns = document.querySelectorAll(".g1-s2-btn");
+
+  const s = 26;
+  const vx = 2, vy = 1;
+
+  function fmt(n) {
+    return n < 0 ? `−${Math.abs(n)}` : `${n}`;
+  }
+
+  function renderDot() {
+    const ux = parseInt(xSlider.value, 10);
+    const uy = parseInt(ySlider.value, 10);
+    const dot = vx * ux + vy * uy;
+
+    xLbl.textContent = fmt(ux);
+    yLbl.textContent = fmt(uy);
+    uOut.textContent = `u⃗ = (${fmt(ux)}, ${fmt(uy)})`;
+    dotOut.textContent = `v⃗ · u⃗ = ${fmt(dot)}`;
+
+    const isZeroVec = ux === 0 && uy === 0;
+    const isPerp = !isZeroVec && dot === 0;
+
+    if (isZeroVec) {
+      dotOut.style.color = "#94a3b8";
+      statusEl.style.color = "#94a3b8";
+      statusEl.textContent = "⚪ Zero vector u⃗ = (0, 0): dot product is 0, but direction is undefined.";
+    } else if (isPerp) {
+      dotOut.style.color = "#10b981";
+      statusEl.style.color = "#10b981";
+      statusEl.textContent = `✅ Perpendicular (90°): 2(${fmt(ux)}) + 1(${fmt(uy)}) = 0!`;
+    } else if (dot > 0) {
+      dotOut.style.color = "#06b6d4";
+      statusEl.style.color = "#06b6d4";
+      statusEl.textContent = `📐 Acute angle (< 90°): v⃗ · u⃗ = 2(${fmt(ux)}) + 1(${fmt(uy)}) = ${fmt(dot)} > 0.`;
+    } else {
+      dotOut.style.color = "#f59e0b";
+      statusEl.style.color = "#f59e0b";
+      statusEl.textContent = `📐 Obtuse angle (> 90°): v⃗ · u⃗ = 2(${fmt(ux)}) + 1(${fmt(uy)}) = ${fmt(dot)} < 0.`;
+    }
+
+    const pvx = vx * s, pvy = -vy * s;
+    const pux = ux * s, puy = -uy * s;
+
+    // Right-angle marker box when perpendicular
+    let perpBox = "";
+    if (isPerp) {
+      const lenV = Math.hypot(pvx, pvy);
+      const lenU = Math.hypot(pux, puy);
+      const sz = 11;
+      const uvx = (pvx / lenV) * sz, uvy = (pvy / lenV) * sz;
+      const uux = (pux / lenU) * sz, uuy = (puy / lenU) * sz;
+      perpBox = `<polyline points="${uvx.toFixed(1)},${uvy.toFixed(1)} ${(uvx + uux).toFixed(1)},${(uvy + uuy).toFixed(1)} ${uux.toFixed(1)},${uuy.toFixed(1)}" fill="none" stroke="#10b981" stroke-width="1.6"/>`;
+    }
+
+    const uAnchor = ux >= 0 ? "start" : "end";
+    const uDx = ux >= 0 ? 7 : -7;
+    const uDy = uy >= 0 ? -6 : 12;
+
+    svg.innerHTML = `
+      <defs>
+        <pattern id="g1-s2-grid" width="26" height="26" patternUnits="userSpaceOnUse" x="-78" y="-78">
+          <path d="M 26 0 L 0 0 0 26" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+        </pattern>
+        <marker id="g1-s2-ac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#06b6d4"/>
+        </marker>
+        <marker id="g1-s2-ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7"/>
+        </marker>
+      </defs>
+
+      <rect x="-78" y="-78" width="156" height="156" fill="url(#g1-s2-grid)" />
+      <line x1="-84" y1="0" x2="86" y2="0" stroke="#64748b" stroke-width="1.2"/>
+      <text x="91" y="4" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+      <line x1="0" y1="-84" x2="0" y2="86" stroke="#64748b" stroke-width="1.2"/>
+      <text x="0" y="-89" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">y</text>
+
+      ${perpBox}
+
+      <!-- Fixed Vector v = (2, 1) -->
+      <line x1="0" y1="0" x2="${pvx}" y2="${pvy}" stroke="#06b6d4" stroke-width="2.5" marker-end="url(#g1-s2-ac)"/>
+      <text x="${pvx + 7}" y="${pvy - 5}" fill="#06b6d4" font-size="9.5" font-weight="bold">v⃗(2, 1)</text>
+
+      <!-- Adjustable Vector u -->
+      ${!isZeroVec ? `
+        <line x1="0" y1="0" x2="${pux}" y2="${puy}" stroke="#a855f7" stroke-width="2.5" marker-end="url(#g1-s2-ap)"/>
+        <text x="${pux + uDx}" y="${puy + uDy}" fill="#a855f7" font-size="9.5" font-weight="bold" text-anchor="${uAnchor}">u⃗(${fmt(ux)}, ${fmt(uy)})</text>
+      ` : `<circle cx="0" cy="0" r="4.5" fill="#a855f7"/>`}
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      xSlider.value = btn.getAttribute("data-x");
+      ySlider.value = btn.getAttribute("data-y");
+      renderDot();
+    });
+  });
+
+  xSlider.addEventListener("input", renderDot);
+  ySlider.addEventListener("input", renderDot);
+  renderDot();
+})();
+</script>
+<div class="block-example">
+<p><strong>Example 2: Proving Two Lines Are Perpendicular</strong></p>
+<p>Prove that the two lines given below cross each other at a right angle (<span class="math inline">\(90^\circ\)</span>): <span class="math display">\[
+r : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 4 \\ -2 \end{pmatrix} + \lambda \begin{pmatrix} -3 \\ 6 \end{pmatrix} \qquad \text{and} \qquad s : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 2 \\ 5 \end{pmatrix} + \kappa \begin{pmatrix} 8 \\ 4 \end{pmatrix}
+\]</span></p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Extract the direction vectors of both lines</strong><br>
+Read the vectors multiplied by the parameters <span class="math inline">\(\lambda\)</span> and <span class="math inline">\(\kappa\)</span>: <span class="math display">\[
+\vec{v}_r = \begin{pmatrix} -3 \\ 6 \end{pmatrix} \qquad \text{and} \qquad \vec{v}_s = \begin{pmatrix} 8 \\ 4 \end{pmatrix}
+\]</span></p>
+<p><strong>Step 2: Compute their dot product</strong><br>
+<span class="math display">\[
+\vec{v}_r \cdot \vec{v}_s = (-3) \cdot (8) + (6) \cdot (4) = -24 + 24 = \mathbf{0}
+\]</span> Because <span class="math inline">\(\vec{v}_r \cdot \vec{v}_s = 0\)</span>, the two lines are proven to be <strong>perpendicular</strong> (<span class="math inline">\(r \perp s\)</span>).</p>
+</div>
+</div>
+</section>
+<section id="practice-1" class="level3">
+<h3 class="anchored" data-anchor-id="practice-1">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Computing Dot Products</strong></p>
+<p>Calculate the exact dot product <span class="math inline">\(\vec{v} \cdot \vec{u}\)</span> for each pair of vectors:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(\vec{v} = \begin{pmatrix} 1 \\ 3 \end{pmatrix} \text{ and } \vec{u} = \begin{pmatrix} -5 \\ -4 \end{pmatrix}\)</span></li>
+<li><span class="math inline">\(\vec{v} = \begin{pmatrix} -2 \\ 7 \end{pmatrix} \text{ and } \vec{u} = \begin{pmatrix} 3 \\ 1 \end{pmatrix}\)</span></li>
+<li><span class="math inline">\(\vec{v} = \begin{pmatrix} 6 \\ -1 \end{pmatrix} \text{ and } \vec{u} = \begin{pmatrix} 2 \\ 12 \end{pmatrix}\)</span></li>
+<li><span class="math inline">\(\vec{v} = \begin{pmatrix} 0 \\ 5 \end{pmatrix} \text{ and } \vec{u} = \begin{pmatrix} -4 \\ 0 \end{pmatrix}\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(1(-5) + 3(-4) = -17\)</span></li>
+<li><span class="math inline">\((-2)(3) + 7(1) = 1\)</span></li>
+<li><span class="math inline">\(6(2) + (-1)(12) = 0\)</span></li>
+<li><span class="math inline">\(0(-4) + 5(0) = 0\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Testing for Parallel Lines</strong></p>
+<p>Check the direction vectors to determine whether the given pairs of lines are parallel (<span class="math inline">\(\parallel\)</span>):</p>
+<ol type="1">
+<li><span class="math inline">\(r : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 6 \\ -5 \end{pmatrix} + \lambda \begin{pmatrix} 2 \\ 7 \end{pmatrix} \quad \text{and} \quad s : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 7 \\ 4 \end{pmatrix} + \kappa \begin{pmatrix} -6 \\ -21 \end{pmatrix}\)</span></li>
+<li><span class="math inline">\(r : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 1 \\ 4 \end{pmatrix} + \lambda \begin{pmatrix} 2 \\ 5 \end{pmatrix} \quad \text{and} \quad s : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 7 \\ 1 \end{pmatrix} + \kappa \begin{pmatrix} 6 \\ 12 \end{pmatrix}\)</span></li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><strong>Yes (<span class="math inline">\(r \parallel s\)</span>):</strong> <span class="math inline">\(\vec{v}_s = \begin{pmatrix} -6 \\ -21 \end{pmatrix} = -3 \cdot \begin{pmatrix} 2 \\ 7 \end{pmatrix} = -3\vec{v}_r\)</span>.</li>
+<li><strong>No (<span class="math inline">\(r \nparallel s\)</span>):</strong> <span class="math inline">\(\frac{6}{2} = 3\)</span> while <span class="math inline">\(\frac{12}{5} = 2.4 \neq 3\)</span>, so no single scalar <span class="math inline">\(k\)</span> relates the two vectors.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Proving Perpendicularity</strong></p>
+<p>Calculate the dot product <span class="math inline">\(\vec{v}_r \cdot \vec{v}_s\)</span> to determine whether the given lines meet at a right angle (<span class="math inline">\(\perp\)</span>):</p>
+<ol type="1">
+<li><span class="math inline">\(r : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -10 \\ 22 \end{pmatrix} + \lambda \begin{pmatrix} 5 \\ 12 \end{pmatrix} \quad \text{and} \quad s : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -3.4 \\ 1.6 \end{pmatrix} + \kappa \begin{pmatrix} -6 \\ 3 \end{pmatrix}\)</span></li>
+<li><span class="math inline">\(r : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 4 \\ -2 \end{pmatrix} + \lambda \begin{pmatrix} -3 \\ 6 \end{pmatrix} \quad \text{and} \quad s : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 2 \\ 5 \end{pmatrix} + \kappa \begin{pmatrix} 8 \\ 4 \end{pmatrix}\)</span></li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><strong>No:</strong> <span class="math inline">\(\vec{v}_r \cdot \vec{v}_s = 5(-6) + 12(3) = -30 + 36 = 6 \neq 0\)</span>.</li>
+<li><strong>Yes (<span class="math inline">\(r \perp s\)</span>):</strong> <span class="math inline">\(\vec{v}_r \cdot \vec{v}_s = (-3)(8) + 6(4) = -24 + 24 = 0\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: Constructing Parallel and Perpendicular Lines</strong></p>
+<p>Consider the line given by: <span class="math display">\[
+r : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -5 \\ 7 \end{pmatrix} + \lambda \begin{pmatrix} 2 \\ 1 \end{pmatrix}
+\]</span></p>
+<ol type="1">
+<li>Find the Vector Equation of a new line <span class="math inline">\(\ell_1\)</span> passing through <span class="math inline">\(P(-1, \; 4)\)</span> and parallel (<span class="math inline">\(\parallel\)</span>) to <span class="math inline">\(r\)</span>.</li>
+<li>Find the Vector Equation of a second line <span class="math inline">\(\ell_2\)</span> passing through <span class="math inline">\(P(-1, \; 4)\)</span> and perpendicular (<span class="math inline">\(\perp\)</span>) to <span class="math inline">\(r\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\ell_1 : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -1 \\ 4 \end{pmatrix} + \lambda \begin{pmatrix} 2 \\ 1 \end{pmatrix}\)</span></li>
+<li><span class="math inline">\(\ell_2 : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -1 \\ 4 \end{pmatrix} + \kappa \begin{pmatrix} -1 \\ 2 \end{pmatrix}\)</span> <em>(or any non-zero multiple of <span class="math inline">\(\begin{pmatrix} -1 \\ 2 \end{pmatrix}\)</span>)</em></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: Algebraic Proofs of Vector Properties</strong></p>
+<p>Write out complete algebraic proofs to verify the vector rules below:</p>
+<ol type="1">
+<li>Prove that if two vectors are perpendicular (<span class="math inline">\(\vec{v} \perp \vec{u}\)</span>), then <span class="math inline">\(\vec{v}\)</span> remains perpendicular to any scalar multiple of <span class="math inline">\(\vec{u}\)</span>, meaning <span class="math inline">\(\vec{v} \perp (k \cdot \vec{u})\)</span> for all <span class="math inline">\(k \in \mathbb{R}\)</span>.</li>
+<li>Prove the identity <span class="math inline">\(\vec{v} \cdot \vec{v} = \|\vec{v}\|^2\)</span> for any vector <span class="math inline">\(\vec{v} = \begin{pmatrix} x \\ y \end{pmatrix}\)</span>, and explain why <span class="math inline">\(\vec{v} \cdot \vec{v}\)</span> can never be negative.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li>Let <span class="math inline">\(\vec{v} = \begin{pmatrix} x_1 \\ y_1 \end{pmatrix}\)</span> and <span class="math inline">\(\vec{u} = \begin{pmatrix} x_2 \\ y_2 \end{pmatrix}\)</span> with <span class="math inline">\(\vec{v} \cdot \vec{u} = x_1x_2 + y_1y_2 = 0\)</span>. Then: <span class="math display">\[\vec{v} \cdot (k\vec{u}) = x_1(kx_2) + y_1(ky_2) = k(x_1x_2 + y_1y_2) = k(0) = 0 \implies \vec{v} \perp (k\vec{u})\]</span></li>
+<li><span class="math inline">\(\vec{v} \cdot \vec{v} = x \cdot x + y \cdot y = x^2 + y^2 = \left(\sqrt{x^2 + y^2}\right)^2 = \|\vec{v}\|^2\)</span>. <br> Since <span class="math inline">\(x^2 \ge 0\)</span> and <span class="math inline">\(y^2 \ge 0\)</span> for all <span class="math inline">\(x, y \in \mathbb{R}\)</span>, their sum is always <span class="math inline">\(\ge 0\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 6: [Advanced Challenge] Constructing and Verifying a Perpendicular Line</strong></p>
+<p>A straight line <span class="math inline">\(s\)</span> passes through the point <span class="math inline">\(P(8, \; 2)\)</span> and is perpendicular (<span class="math inline">\(\perp\)</span>) to the given line: <span class="math display">\[
+r : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 1 \\ 4 \end{pmatrix} + \lambda \begin{pmatrix} 2 \\ 5 \end{pmatrix}
+\]</span></p>
+<ol type="1">
+<li>Find a perpendicular direction vector <span class="math inline">\(\vec{v}_s\)</span> satisfying <span class="math inline">\(\vec{v}_r \cdot \vec{v}_s = 0\)</span>, and write down the complete Vector Equation for line <span class="math inline">\(s\)</span>.</li>
+<li>Verify your equation by checking the path of line <span class="math inline">\(s\)</span> and its <span class="math inline">\(90^\circ\)</span> intersection with line <span class="math inline">\(r\)</span> on the grid below.</li>
+</ol>
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px; text-align: center;">
+    PERPENDICULAR LINE s THROUGH P(8, 2)
+  </div>
+  <svg viewbox="-35 -125 225 165" width="100%" style="max-width: 380px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="g1-s2-ex6-grid" width="18" height="18" patternunits="userSpaceOnUse">
+        <path d="M 18 0 L 0 0 0 18" fill="none" stroke="rgba(6, 182, 212, 0.16)" stroke-width="0.7"></path>
+      </pattern>
+    </defs>
+
+    <!-- Grid: x in [-1..9] (-18..162), y in [-1..6] (-108..18) -->
+    <rect x="-18" y="-108" width="180" height="126" fill="url(#g1-s2-ex6-grid)"></rect>
+
+    <!-- Axes -->
+    <line x1="-22" y1="0" x2="168" y2="0" stroke="#64748b" stroke-width="1.2"></line>
+    <text x="174" y="4" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+    <line x1="0" y1="-112" x2="0" y2="22" stroke="#64748b" stroke-width="1.2"></line>
+    <text x="0" y="-117" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">y</text>
+
+    <!-- X Ticks (2, 4, 6, 8) -->
+    <text x="36" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">2</text>
+    <text x="72" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">4</text>
+    <text x="108" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">6</text>
+    <text x="144" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">8</text>
+
+    <!-- Y Ticks (2, 4, 6) -->
+    <text x="-6" y="-33" fill="#94a3b8" font-size="8.5" text-anchor="end">2</text>
+    <text x="-6" y="-69" fill="#94a3b8" font-size="8.5" text-anchor="end">4</text>
+    <text x="-6" y="-105" fill="#94a3b8" font-size="8.5" text-anchor="end">6</text>
+
+    <!-- Line r: y = 2.5x + 1.5 from x = -1 (-18, 18) to x = 1.8 (32.4, -108) -->
+    <line x1="-18" y1="18" x2="32.4" y2="-108" stroke="#a855f7" stroke-width="2.1"></line>
+    <text x="38" y="-98" fill="#a855f7" font-size="9.5" font-weight="bold">Line r</text>
+
+    <!-- Line s: y = -0.4x + 5.2 from x = -1 (-18, -100.8) to x = 9 (162, -28.8) -->
+    <line x1="-18" y1="-100.8" x2="162" y2="-28.8" stroke="#06b6d4" stroke-width="2.1" stroke-dasharray="5,3"></line>
+    <text x="115" y="-58" fill="#06b6d4" font-size="9.5" font-weight="bold">Line s</text>
+
+    <!-- Right-Angle Marker at Intersection (1.28, 4.69) -> (22.96, -84.41) -->
+    <g transform="translate(22.96, -84.41) rotate(-68.2)">
+      <polyline points="0,8 8,8 8,0" fill="none" stroke="#10b981" stroke-width="1.4"></polyline>
+    </g>
+    <circle cx="22.96" cy="-84.41" r="3.6" fill="#10b981"></circle>
+
+    <!-- Anchor Point P(8, 2) -> (144, -36) -->
+    <circle cx="144" cy="-36" r="4.5" fill="#ef4444" stroke="#090d16" stroke-width="1.4"></circle>
+    <text x="148" y="-23" fill="#ef4444" font-size="9" font-weight="bold" text-anchor="middle">P(8, 2)</text>
+  </svg>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li>Using the Swap &amp; Flip rule on <span class="math inline">\(\vec{v}_r = \begin{pmatrix} 2 \\ 5 \end{pmatrix}\)</span> gives <span class="math inline">\(\vec{v}_s = \begin{pmatrix} -5 \\ 2 \end{pmatrix}\)</span> <em>(or <span class="math inline">\(\begin{pmatrix} 5 \\ -2 \end{pmatrix}\)</span>)</em>, giving: <span class="math display">\[s : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 8 \\ 2 \end{pmatrix} + \kappa \begin{pmatrix} -5 \\ 2 \end{pmatrix}\]</span></li>
+<li>At <span class="math inline">\(\kappa = 1\)</span>, <span class="math inline">\(s\)</span> passes through <span class="math inline">\((3, 4)\)</span>; at <span class="math inline">\(\kappa = 1.6\)</span>, it reaches <span class="math inline">\((0, 5.2)\)</span>, matching the dashed cyan line <span class="math inline">\(s\)</span> crossing <span class="math inline">\(r\)</span> at <span class="math inline">\(90^\circ\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+</section>
+</section>
+<section id="sec-geom-intersections-angles" class="level2">
+<h2 class="anchored" data-anchor-id="sec-geom-intersections-angles">3. Angles Between Lines and Intersection Points</h2>
+<p>We complete our introductory section on vectors by learning how to find where straight lines cross and the exact angle between them. When two lines intersect at a non-right angle, we combine their direction vectors using the dot product to compute the acute angle between them. To find the exact coordinates of their intersection point, we equate their parametric equations and solve a system of two simultaneous equations.</p>
+<section id="formula-for-the-angle-between-two-vectors" class="level3">
+<h3 class="anchored" data-anchor-id="formula-for-the-angle-between-two-vectors">Formula for the Angle Between Two Vectors</h3>
+<p>The geometric form of the dot product links two vectors directly to their magnitudes and the cosine of the angle <span class="math inline">\(\theta\)</span> between them:</p>
+<p><span class="math display">\[
+\vec{v} \cdot \vec{u} = \|\vec{v}\| \cdot \|\vec{u}\| \cdot \cos(\theta)
+\]</span> Rearranging for <span class="math inline">\(\cos(\theta)\)</span> and wrapping the numerator in absolute value bars yields the standard formula for the <strong>acute angle</strong> (<span class="math inline">\(0^\circ \leq \theta \leq 90^\circ\)</span>) between two intersecting lines:</p>
+<div class="block-theorem">
+<p><strong>The Formula for the Acute Angle Between Two Lines</strong></p>
+<p>For two lines with direction vectors <span class="math inline">\(\vec{v} = \begin{pmatrix} x_1 \\ y_1 \end{pmatrix}\)</span> and <span class="math inline">\(\vec{u} = \begin{pmatrix} x_2 \\ y_2 \end{pmatrix}\)</span>, the acute angle <span class="math inline">\(\theta \in [0^\circ, 90^\circ]\)</span> between them satisfies: <span class="math display">\[
+\cos(\theta) = \frac{|\vec{v} \cdot \vec{u}|}{\|\vec{v}\| \cdot \|\vec{u}\|} = \frac{|x_1x_2 + y_1y_2|}{\sqrt{x_1^2 + y_1^2} \cdot \sqrt{x_2^2 + y_2^2}}
+\]</span></p>
+</div>
+<div class="block-attention">
+<p><strong>🚨 Common Trap: Always Keep the Absolute Value Bars <span class="math inline">\(|\vec{v} \cdot \vec{u}|\)</span></strong></p>
+<p>Two crossing lines form two pairs of vertical angles—one <strong>acute</strong> (<span class="math inline">\(\theta \le 90^\circ\)</span>) and one <strong>obtuse</strong> (<span class="math inline">\(180^\circ - \theta\)</span>). Depending on which way the direction vectors point, <span class="math inline">\(\vec{v} \cdot \vec{u}\)</span> can be negative, which would return the obtuse angle. Taking <span class="math inline">\(|\vec{v} \cdot \vec{u}| &gt; 0\)</span> guarantees you always get the <strong>acute</strong> angle required in exams.</p>
+</div>
+<div class="block-example">
+<p><strong>Example 1: Finding the Exact Acute Angle Between Two Vectors</strong></p>
+<p>Calculate the exact acute angle <span class="math inline">\(\theta\)</span> between the two lines given by the direction vectors: <span class="math display">\[
+\vec{v} = \begin{pmatrix} 3 \\ 1 \end{pmatrix} \qquad \text{and} \qquad \vec{u} = \begin{pmatrix} 2 \\ 4 \end{pmatrix}
+\]</span></p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Compute the absolute value of the dot product</strong><br>
+$$</p>
+<p>| | = |(3) (2) + (1) (4)| = |6 + 4| = $$ <strong>Step 2: Calculate the magnitudes of both vectors</strong></p>
+<p><span class="math display">\[
+\|\vec{v}\| = \sqrt{3^2 + 1^2} = \mathbf{\sqrt{10}} \qquad \text{and} \qquad \|\vec{u}\| = \sqrt{2^2 + 4^2} = \sqrt{20} = \mathbf{2\sqrt{5}}
+\]</span></p>
+<p><strong>Step 3: Substitute into the angle formula and solve for <span class="math inline">\(\theta\)</span></strong><br>
+<span class="math display">\[
+\cos(\theta) = \frac{10}{\sqrt{10} \cdot \sqrt{20}} = \frac{10}{\sqrt{200}} = \frac{10}{10\sqrt{2}} = \frac{1}{\sqrt{2}} = \mathbf{\frac{\sqrt{2}}{2}}
+\]</span> Taking the inverse cosine gives the exact angle in degrees and radians: <span class="math display">\[
+\theta = \arccos\left(\frac{\sqrt{2}}{2}\right) = \mathbf{45^\circ} \quad \left(\mathbf{\frac{\pi}{4} \text{ rad}}\right)
+\]</span></p>
+</div>
+</div>
+<!-- 📐 INTERACTIVE ACUTE ANGLE BETWEEN LINES LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    📐 INTERACTIVE LAB: WHY ABSOLUTE VALUES GIVE THE ACUTE ANGLE
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Rotate the direction vector <strong style="color: #a855f7;">u⃗</strong> of line <strong style="color: #a855f7;">s</strong> against horizontal line <strong style="color: var(--neon-cyan);">r (v⃗ = (1, 0))</strong> to see how <strong style="color: var(--neon-green);">|v⃗ · u⃗|</strong> always selects the acute angle <strong style="color: var(--neon-green);">θ ≤ 90°</strong>.
+  </div>
+
+  <!-- Preset Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px;">
+    <button class="g1-s3-btn" data-ang="30" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">30° (v⃗·u⃗ &gt; 0)</button>
+    <button class="g1-s3-btn" data-ang="60" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">60° (v⃗·u⃗ &gt; 0)</button>
+    <button class="g1-s3-btn" data-ang="120" style="background: #1e293b; color: #f59e0b; border: 1px solid #f59e0b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">120° Vector → 60° Line</button>
+    <button class="g1-s3-btn" data-ang="150" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">150° Vector → 30° Line</button>
+  </div>
+
+  <!-- Slider & Readout Badges -->
+  <div style="width: 100%; max-width: 490px; margin: 0 auto 10px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="g1-s3-vecout" class="readout-badge" style="color: #a855f7;">Vector Angle: 120°</span>
+      <span id="g1-s3-dotout" class="readout-badge" style="color: var(--neon-amber);">v⃗ · u⃗ = −0.50</span>
+      <span id="g1-s3-angout" class="readout-badge" style="color: var(--neon-green);">Acute Line θ = 60°</span>
+    </div>
+    <input id="g1-s3-slider" class="slider-control" type="range" min="10" max="170" step="5" value="120">
+  </div>
+
+  <!-- Interactive Crossing Lines SVG -->
+  <svg id="g1-s3-svg" viewbox="-120 -85 240 170" width="100%" style="max-width: 350px; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="g1-s3-status" style="margin-top: 8px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 2.3em;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("g1-s3-slider");
+  const vecOut = document.getElementById("g1-s3-vecout");
+  const dotOut = document.getElementById("g1-s3-dotout");
+  const angOut = document.getElementById("g1-s3-angout");
+  const svg = document.getElementById("g1-s3-svg");
+  const statusEl = document.getElementById("g1-s3-status");
+  const btns = document.querySelectorAll(".g1-s3-btn");
+
+  function renderAngle() {
+    const phi = parseInt(slider.value, 10);
+    const rad = (phi * Math.PI) / 180;
+    const ux = Math.cos(rad);
+    const uy = Math.sin(rad);
+    const acute = phi <= 90 ? phi : 180 - phi;
+
+    vecOut.textContent = `Vector Angle: ${phi}°`;
+    dotOut.textContent = `v⃗ · u⃗ = ${ux >= 0 ? "" : "−"}${Math.abs(ux).toFixed(2)}`;
+    angOut.textContent = `Acute Line θ = ${acute}°`;
+
+    if (phi === 90) {
+      dotOut.style.color = "#10b981";
+      statusEl.style.color = "#10b981";
+      statusEl.textContent = "✅ Orthogonal (90°): v⃗ · u⃗ = 0, so both angles equal 90°.";
+    } else if (phi < 90) {
+      dotOut.style.color = "#06b6d4";
+      statusEl.style.color = "#06b6d4";
+      statusEl.textContent = `✅ Acute vector orientation (v⃗ · u⃗ > 0): vector angle and acute line angle match at θ = ${acute}°.`;
+    } else {
+      dotOut.style.color = "#f59e0b";
+      statusEl.style.color = "#10b981";
+      statusEl.textContent = `✅ Obtuse vector orientation (${phi}°): v⃗ · u⃗ < 0, so taking |v⃗ · u⃗| flips to the acute angle θ = 180° − ${phi}° = ${acute}°!`;
+    }
+
+    const rLine = 95;
+    const lx = rLine * ux;
+    const ly = -rLine * uy;
+
+    const rVec = 58;
+    const vxPx = rVec * ux;
+    const vyPx = -rVec * uy;
+
+    // Acute arc from 0° to acute° (if phi <= 90) or from (180 - acute)° to 180° (if phi > 90)
+    const arcR = 26;
+    let arcPath = "";
+    let lblX = 36, lblY = -10;
+    if (phi <= 90) {
+      const ax = (arcR * Math.cos(rad)).toFixed(1);
+      const ay = (-arcR * Math.sin(rad)).toFixed(1);
+      arcPath = `M ${arcR} 0 A ${arcR} ${arcR} 0 0 0 ${ax} ${ay}`;
+      const mid = rad / 2;
+      lblX = ((arcR + 14) * Math.cos(mid)).toFixed(1);
+      lblY = (-(arcR + 14) * Math.sin(mid) + 3).toFixed(1);
+    } else {
+      const ax = (arcR * Math.cos(rad)).toFixed(1);
+      const ay = (-arcR * Math.sin(rad)).toFixed(1);
+      arcPath = `M ${ax} ${ay} A ${arcR} ${arcR} 0 0 0 ${-arcR} 0`;
+      const mid = (rad + Math.PI) / 2;
+      lblX = ((arcR + 15) * Math.cos(mid)).toFixed(1);
+      lblY = (-(arcR + 15) * Math.sin(mid) + 3).toFixed(1);
+    }
+
+    svg.innerHTML = `
+      <defs>
+        <marker id="g1-s3-ac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#06b6d4"/>
+        </marker>
+        <marker id="g1-s3-ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7"/>
+        </marker>
+      </defs>
+
+      <!-- Full Infinite Lines r and s -->
+      <line x1="-100" y1="0" x2="100" y2="0" stroke="rgba(6, 182, 212, 0.35)" stroke-width="1.6" stroke-dasharray="4,3"/>
+      <line x1="${(-lx).toFixed(1)}" y1="${(-ly).toFixed(1)}" x2="${lx.toFixed(1)}" y2="${ly.toFixed(1)}" stroke="rgba(168, 85, 247, 0.35)" stroke-width="1.6" stroke-dasharray="4,3"/>
+
+      <!-- Acute Angle Highlight Arc -->
+      <path d="${arcPath}" fill="none" stroke="#10b981" stroke-width="2"/>
+      <text x="${lblX}" y="${lblY}" fill="#10b981" font-size="9.5" font-weight="bold" text-anchor="middle">θ = ${acute}°</text>
+
+      <!-- Direction Vector v on Line r -->
+      <line x1="0" y1="0" x2="${rVec}" y2="0" stroke="#06b6d4" stroke-width="2.6" marker-end="url(#g1-s3-ac)"/>
+      <text x="${rVec + 6}" y="13" fill="#06b6d4" font-size="9.5" font-weight="bold">v⃗</text>
+
+      <!-- Direction Vector u on Line s -->
+      <line x1="0" y1="0" x2="${vxPx.toFixed(1)}" y2="${vyPx.toFixed(1)}" stroke="#a855f7" stroke-width="2.6" marker-end="url(#g1-s3-ap)"/>
+      <text x="${(vxPx * 1.16).toFixed(1)}" y="${(vyPx * 1.16).toFixed(1)}" fill="#a855f7" font-size="9.5" font-weight="bold" text-anchor="middle">u⃗</text>
+
+      <!-- Intersection Center -->
+      <circle cx="0" cy="0" r="3.8" fill="#ef4444" stroke="#090d16" stroke-width="1.2"/>
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      slider.value = btn.getAttribute("data-ang");
+      renderAngle();
+    });
+  });
+
+  slider.addEventListener("input", renderAngle);
+  renderAngle();
+})();
+</script>
+</section>
+<section id="finding-the-coordinates-of-an-intersection-point" class="level3">
+<h3 class="anchored" data-anchor-id="finding-the-coordinates-of-an-intersection-point">Finding the Coordinates of an Intersection Point</h3>
+<p>To find the exact coordinates of the point <span class="math inline">\(I(x, y)\)</span> where two straight lines cross, we set their parametric equations equal to each other. This produces a system of two simultaneous linear equations in the two line parameters <span class="math inline">\(\lambda\)</span> and <span class="math inline">\(\kappa\)</span>:</p>
+<div class="block-example">
+<p><strong>Example 2: Solving for an Intersection Point</strong></p>
+<p>Find the exact coordinates of the intersection point <span class="math inline">\(I(x, y)\)</span> for the two crossing lines: <span class="math display">\[
+r : \begin{cases} x = 1 + 2\lambda \\ y = 5 - 3\lambda \end{cases} \qquad \text{and} \qquad s : \begin{cases} x = 5 + \kappa \\ y = -1 + 2\kappa \end{cases}
+\]</span></p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Equate the <span class="math inline">\(x\)</span>- and <span class="math inline">\(y\)</span>-parametric equations</strong><br>
+Because <span class="math inline">\(I(x, y)\)</span> lies on both lines simultaneously, its coordinates must match for a single pair <span class="math inline">\((\lambda, \kappa)\)</span>: <span class="math display">\[
+\begin{cases}
+1 + 2\lambda = 5 + \kappa &amp; \implies \mathbf{2\lambda - \kappa = 4} \\
+5 - 3\lambda = -1 + 2\kappa &amp; \implies \mathbf{-3\lambda - 2\kappa = -6}
+\end{cases}
+\]</span></p>
+<p><strong>Step 2: Solve the simultaneous system for <span class="math inline">\(\lambda\)</span> and <span class="math inline">\(\kappa\)</span></strong><br>
+Isolate <span class="math inline">\(\kappa = 2\lambda - 4\)</span> from the first equation and substitute into the second:</p>
+<p><span class="math display">\[
+-3\lambda - 2(2\lambda - 4) = -6 \implies -7\lambda + 8 = -6 \implies -7\lambda = -14 \implies \mathbf{\lambda = 2}
+\]</span> Substituting back gives <span class="math inline">\(\kappa = 2(2) - 4 = \mathbf{0}\)</span>.</p>
+<p><strong>Step 3: Substitute back into the parametric equations to find <span class="math inline">\(I(x, y)\)</span></strong><br>
+Using <span class="math inline">\(\lambda = 2\)</span> in line <span class="math inline">\(r\)</span>:</p>
+<p><span class="math display">\[
+x_I = 1 + 2(2) = \mathbf{5} \qquad \text{and} \qquad y_I = 5 - 3(2) = \mathbf{-1}
+\]</span> <em>(Quick check with <span class="math inline">\(\kappa = 0\)</span> in line <span class="math inline">\(s\)</span>: <span class="math inline">\(x_I = 5 + 0 = 5\)</span> and <span class="math inline">\(y_I = -1 + 0 = -1\)</span>.)</em> Thus, the lines cross at <span class="math inline">\(\mathbf{I(5, \; -1)}\)</span>.</p>
+</div>
+</div>
+</section>
+<section id="practice-2" class="level3">
+<h3 class="anchored" data-anchor-id="practice-2">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Exact Acute Angle Between Vectors</strong></p>
+<p>Use the angle formula to find the exact acute angle <span class="math inline">\(\theta\)</span> (in degrees and radians) between each pair of vectors:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(\vec{v} = \begin{pmatrix} 1 \\ 0 \end{pmatrix} \text{ and } \vec{u} = \begin{pmatrix} 1 \\ \sqrt{3} \end{pmatrix}\)</span></li>
+<li><span class="math inline">\(\vec{v} = \begin{pmatrix} 0 \\ 4 \end{pmatrix} \text{ and } \vec{u} = \begin{pmatrix} -3 \\ 3 \end{pmatrix}\)</span></li>
+<li><span class="math inline">\(\vec{v} = \begin{pmatrix} 2 \\ 2 \end{pmatrix} \text{ and } \vec{u} = \begin{pmatrix} 0 \\ -5 \end{pmatrix}\)</span></li>
+<li><span class="math inline">\(\vec{v} = \begin{pmatrix} -1 \\ 3 \end{pmatrix} \text{ and } \vec{u} = \begin{pmatrix} 2 \\ 1 \end{pmatrix}\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\cos(\theta) = \dfrac{1}{1 \cdot 2} = \dfrac{1}{2} \implies 60^\circ \; (\frac{\pi}{3}\text{ rad})\)</span></li>
+<li><span class="math inline">\(\cos(\theta) = \dfrac{12}{4 \cdot 3\sqrt{2}} = \dfrac{\sqrt{2}}{2} \implies 45^\circ \; (\frac{\pi}{4}\text{ rad})\)</span></li>
+<li><span class="math inline">\(\cos(\theta) = \dfrac{|-10|}{2\sqrt{2} \cdot 5} = \dfrac{\sqrt{2}}{2} \implies 45^\circ \; (\frac{\pi}{4}\text{ rad})\)</span></li>
+<li><span class="math inline">\(\cos(\theta) = \dfrac{|-2 + 3|}{\sqrt{10} \cdot \sqrt{5}} = \dfrac{1}{5\sqrt{2}} = \dfrac{\sqrt{2}}{10} \implies \arccos\left(\dfrac{\sqrt{2}}{10}\right) \approx 81.9^\circ\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Approximate Acute Angle Between Lines</strong></p>
+<p>Extract the direction vectors of both lines and calculate the acute angle <span class="math inline">\(\theta\)</span> rounded to the nearest tenth of a degree:</p>
+<ol type="1">
+<li><span class="math inline">\(r : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 1 \\ 5 \end{pmatrix} + \lambda \begin{pmatrix} 4 \\ 2 \end{pmatrix} \quad \text{and} \quad s : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -3 \\ 0 \end{pmatrix} + \kappa \begin{pmatrix} 1 \\ 3 \end{pmatrix}\)</span></li>
+<li><span class="math inline">\(r : \begin{cases} x = 2 - \lambda \\ y = 4 + 3\lambda \end{cases} \quad \text{and} \quad s : \begin{cases} x = 5 + 2\kappa \\ y = -1 + \kappa \end{cases}\)</span></li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\cos(\theta) = \dfrac{|4(1) + 2(3)|}{\sqrt{20} \cdot \sqrt{10}} = \dfrac{10}{10\sqrt{2}} = \dfrac{\sqrt{2}}{2} \implies 45.0^\circ\)</span> <em>(exact)</em></li>
+<li><span class="math inline">\(\vec{v}_r = \begin{pmatrix} -1 \\ 3 \end{pmatrix}, \; \vec{v}_s = \begin{pmatrix} 2 \\ 1 \end{pmatrix} \implies \cos(\theta) = \dfrac{|-2 + 3|}{\sqrt{10} \cdot \sqrt{5}} = \dfrac{1}{\sqrt{50}} \implies 81.9^\circ\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Solving Parametric Systems for Intersection Points</strong></p>
+<p>Set the parametric equations equal to form a simultaneous system, solve for <span class="math inline">\(\lambda\)</span> and <span class="math inline">\(\kappa\)</span>, and find the exact intersection point <span class="math inline">\(I(x, y)\)</span>:</p>
+<ol type="1">
+<li><span class="math inline">\(r : \begin{cases} x = 2 + 3\lambda \\ y = 1 - \lambda \end{cases} \quad \text{and} \quad s : \begin{cases} x = -1 + \kappa \\ y = 4 + 2\kappa \end{cases}\)</span></li>
+<li><span class="math inline">\(r : \begin{cases} x = \lambda \\ y = 3 - 2\lambda \end{cases} \quad \text{and} \quad s : \begin{cases} x = 4 - 3\kappa \\ y = -1 + \kappa \end{cases}\)</span></li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\lambda = -1, \; \kappa = 0 \implies I(-1, \; 4)\)</span></li>
+<li><span class="math inline">\(\lambda = 1, \; \kappa = 1 \implies I(1, \; 1)\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: Intersections from Cartesian Equations</strong></p>
+<p>Convert each Cartesian equation into parametric form (or rearrange directly) to find the exact coordinates of the shared intersection point:</p>
+<ol type="1">
+<li><span class="math inline">\(\ell_1 : \dfrac{x - 1}{2} = y - 3 \quad \text{and} \quad \ell_2 : x + 2 = \dfrac{y - 1}{-2}\)</span></li>
+<li><span class="math inline">\(\ell_1 : x - 4 = \dfrac{y + 2}{3} \quad \text{and} \quad \ell_2 : \dfrac{x + 1}{2} = \dfrac{y - 5}{-1}\)</span></li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\ell_1 : y = \frac{1}{2}x + \frac{5}{2}\)</span> and <span class="math inline">\(\ell_2 : y = -2x - 3 \implies I\!\left(-\dfrac{11}{5}, \; \dfrac{7}{5}\right)\)</span> <em>(or <span class="math inline">\((-2.2, \; 1.4)\)</span>)</em></li>
+<li><span class="math inline">\(\ell_1 : y = 3x - 14\)</span> and <span class="math inline">\(\ell_2 : y = -\frac{1}{2}x + \frac{9}{2} \implies I\!\left(\dfrac{37}{7}, \; \dfrac{13}{7}\right)\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: [Advanced Challenge] Parallel vs.&nbsp;Orthogonal Line Systems</strong></p>
+<p>Consider the line given by: <span class="math display">\[
+r : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 3 \\ 1 \end{pmatrix} + \lambda \begin{pmatrix} 1 \\ 2 \end{pmatrix}
+\]</span></p>
+<ol type="1">
+<li>Prove that a second line <span class="math inline">\(s : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -1 \\ 5 \end{pmatrix} + \kappa \begin{pmatrix} -2 \\ -4 \end{pmatrix}\)</span> is parallel (<span class="math inline">\(\parallel\)</span>) to line <span class="math inline">\(r\)</span>, and state how many intersection points exist between <span class="math inline">\(r\)</span> and <span class="math inline">\(s\)</span>.</li>
+<li>A third line <span class="math inline">\(t\)</span> crosses line <span class="math inline">\(r\)</span> at a right angle (<span class="math inline">\(\perp\)</span>) at the point where <span class="math inline">\(\lambda = 0\)</span>. Find the Vector Equation of line <span class="math inline">\(t\)</span> and state the exact coordinates of this intersection point.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\vec{v}_s = \begin{pmatrix} -2 \\ -4 \end{pmatrix} = -2\begin{pmatrix} 1 \\ 2 \end{pmatrix} = -2\vec{v}_r \implies r \parallel s\)</span>. Testing <span class="math inline">\((-1, 5)\)</span> in <span class="math inline">\(r\)</span> gives <span class="math inline">\(\lambda = -4 \implies y = 1 + 2(-4) = -7 \neq 5\)</span>, so the lines are <strong>distinct parallel lines</strong> with <strong>0 intersection points</strong>.</li>
+<li>At <span class="math inline">\(\lambda = 0\)</span>, the intersection point on <span class="math inline">\(r\)</span> is <span class="math inline">\(I(3, \; 1)\)</span>. Using the Swap &amp; Flip rule on <span class="math inline">\(\vec{v}_r = \begin{pmatrix} 1 \\ 2 \end{pmatrix}\)</span> gives <span class="math inline">\(\vec{v}_t = \begin{pmatrix} -2 \\ 1 \end{pmatrix}\)</span>, so: <span class="math display">\[t : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 3 \\ 1 \end{pmatrix} + \mu \begin{pmatrix} -2 \\ 1 \end{pmatrix}\]</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 6: [Advanced Challenge] Intersection &amp; Acute Angle Verification</strong></p>
+<p>Two straight lines given by:</p>
+<p><span class="math display">\[
+r : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 0 \\ 2 \end{pmatrix} + \lambda \begin{pmatrix} 3 \\ -1 \end{pmatrix} \qquad \text{and} \qquad s : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 4 \\ 3 \end{pmatrix} + \kappa \begin{pmatrix} -1 \\ -2 \end{pmatrix}
+\]</span> cross each other on the coordinate grid below:</p>
+<ol type="1">
+<li>Set up and solve simultaneous equations to prove that <span class="math inline">\(r\)</span> and <span class="math inline">\(s\)</span> intersect at <span class="math inline">\(I(3, \; 1)\)</span>.</li>
+<li>Calculate the exact value of <span class="math inline">\(\cos(\theta)\)</span> for the acute angle <span class="math inline">\(\theta\)</span> between their direction vectors, and verify that <span class="math inline">\(\theta\)</span> matches the acute angle marked on the graph.</li>
+</ol>
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px; text-align: center;">
+    INTERSECTION OF LINES r AND s WITH ACUTE ANGLE θ
+  </div>
+  <svg viewbox="-35 -125 205 165" width="100%" style="max-width: 350px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="g1-s3-ex6-grid" width="22" height="22" patternunits="userSpaceOnUse">
+        <path d="M 22 0 L 0 0 0 22" fill="none" stroke="rgba(6, 182, 212, 0.16)" stroke-width="0.7"></path>
+      </pattern>
+    </defs>
+
+    <!-- Grid: x in [-1..6] (-22..132), y in [-1..5] (-110..22) -->
+    <rect x="-22" y="-110" width="154" height="132" fill="url(#g1-s3-ex6-grid)"></rect>
+
+    <!-- Axes -->
+    <line x1="-26" y1="0" x2="138" y2="0" stroke="#64748b" stroke-width="1.2"></line>
+    <text x="143" y="4" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+    <line x1="0" y1="-114" x2="0" y2="26" stroke="#64748b" stroke-width="1.2"></line>
+    <text x="0" y="-119" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">y</text>
+
+    <!-- X Ticks (2, 4, 6) -->
+    <text x="44" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">2</text>
+    <text x="88" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">4</text>
+    <text x="132" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">6</text>
+
+    <!-- Y Ticks (2, 4) -->
+    <text x="-8" y="-41" fill="#94a3b8" font-size="8.5" text-anchor="end">2</text>
+    <text x="-8" y="-85" fill="#94a3b8" font-size="8.5" text-anchor="end">4</text>
+
+    <!-- Line r: y = -1/3 x + 2 -->
+    <line x1="-22" y1="-51.3" x2="132" y2="0" stroke="#06b6d4" stroke-width="2.1"></line>
+    <text x="136" y="-6" fill="#06b6d4" font-size="9.5" font-weight="bold" text-anchor="start">Line r</text>
+
+    <!-- Line s: y = 2x - 5 (passes through (3,1) and (5,5)) -->
+    <line x1="44" y1="22" x2="110" y2="-110" stroke="#a855f7" stroke-width="2.1"></line>
+    <text x="115" y="-98" fill="#a855f7" font-size="9.5" font-weight="bold">Line s</text>
+
+    <!-- Acute Angle Arc at I(3, 1) -> (66, -22) -->
+    <path d="M 73.2 -36.3 A 16 16 0 0 1 81.2 -16.9" fill="none" stroke="#10b981" stroke-width="1.6"></path>
+    <text x="85" y="-25" fill="#10b981" font-size="9.5" font-weight="bold">θ</text>
+
+    <!-- Intersection Point I(3, 1) -> (66, -22) -->
+    <circle cx="66" cy="-22" r="4.2" fill="#ef4444" stroke="#090d16" stroke-width="1.4"></circle>
+    <text x="60" y="-15" fill="#ef4444" font-size="9" font-weight="bold" text-anchor="end">I(3, 1)</text>
+
+  </svg>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li>Equating coordinates gives <span class="math inline">\(\begin{cases} 3\lambda = 4 - \kappa \\ 2 - \lambda = 4 - 2\kappa \end{cases} \implies \lambda = 1, \; \kappa = 1 \implies I(3, \; 1)\)</span>.</li>
+<li><span class="math inline">\(\cos(\theta) = \dfrac{|3(-1) + (-1)(-2)|}{\sqrt{10} \cdot \sqrt{5}} = \dfrac{|-3 + 2|}{\sqrt{50}} = \dfrac{1}{5\sqrt{2}} = \dfrac{\sqrt{2}}{10}\)</span> (<span class="math inline">\(\theta \approx 81.9^\circ &lt; 90^\circ\)</span>, matching the marked acute angle).</li>
+</ol>
+</div>
+</details>
+</div>
+</section>
+</section>
+<section id="sec-geom-point-line-distance" class="level2">
+<h2 class="anchored" data-anchor-id="sec-geom-point-line-distance">4. Distance from a Point to a Line</h2>
+<p>We expand our coordinate geometry skills by finding the shortest distance between a point and a straight line. Because the shortest path from an external point to a line always meets the line at a right angle (<span class="math inline">\(90^\circ\)</span>), this geometric distance problem turns directly into a perpendicular dot-product calculation. We will find the exact coordinates of this orthogonal landing point and use it to measure both point-to-line and line-to-line distances.</p>
+<section id="finding-the-perpendicular-projection" class="level3">
+<h3 class="anchored" data-anchor-id="finding-the-perpendicular-projection">Finding the Perpendicular Projection</h3>
+<p>The shortest path from a point <span class="math inline">\(P(x_0, y_0)\)</span> to a line <span class="math inline">\(\ell\)</span> meets <span class="math inline">\(\ell\)</span> at a <span class="math inline">\(90^\circ\)</span> right angle. This landing point on the line is called the <strong>perpendicular projection</strong> <span class="math inline">\(Q\)</span>. Because <span class="math inline">\(Q\)</span> lies on <span class="math inline">\(\ell\)</span>, we write its coordinates in terms of the line’s parameter <span class="math inline">\(s\)</span> and apply the dot-product perpendicularity condition:</p>
+<div class="block-theorem">
+<p><strong>The Perpendicular Projection Condition</strong></p>
+<p>For an external point <span class="math inline">\(P(x_0, y_0)\)</span> and a line <span class="math inline">\(\ell\)</span> with direction vector <span class="math inline">\(\vec{v}_\ell\)</span>, the perpendicular projection point <span class="math inline">\(Q \in \ell\)</span> is uniquely determined by: <span class="math display">\[
+\vec{PQ} \perp \ell \iff \vec{PQ} \cdot \vec{v}_{\ell} = 0
+\]</span> where the shortest distance from <span class="math inline">\(P\)</span> to <span class="math inline">\(\ell\)</span> is the magnitude <span class="math inline">\(\|\vec{PQ}\|\)</span>.</p>
+</div>
+<div class="block-preview">
+<p><strong>🧭 3-Step Exam Protocol: Point-to-Line Distance</strong></p>
+<ol type="1">
+<li><strong>Parameterize <span class="math inline">\(Q\)</span> and build <span class="math inline">\(\vec{PQ}\)</span>:</strong> Write <span class="math inline">\(Q(x(s), y(s))\)</span> from the rows of line <span class="math inline">\(\ell\)</span>, then subtract <span class="math inline">\(\vec{PQ} = Q - P\)</span>.</li>
+<li><strong>Solve <span class="math inline">\(\vec{PQ} \cdot \vec{v}_\ell = 0\)</span> for <span class="math inline">\(s\)</span>:</strong> Enforce the <span class="math inline">\(90^\circ\)</span> condition to find the exact parameter <span class="math inline">\(s\)</span>.</li>
+<li><strong>Evaluate <span class="math inline">\(Q\)</span> and <span class="math inline">\(\|\vec{PQ}\|\)</span>:</strong> Substitute <span class="math inline">\(s\)</span> back to obtain <span class="math inline">\(Q\)</span> and compute <span class="math inline">\(\|\vec{PQ}\| = \sqrt{(\Delta x)^2 + (\Delta y)^2}\)</span>.</li>
+</ol>
+</div>
+<div class="block-attention">
+<p><strong>🚨 Common Trap: Check If <span class="math inline">\(P\)</span> Already Lies on the Line</strong></p>
+<p>Before running the 3-step projection protocol, check whether <span class="math inline">\(P\)</span> already lies directly on <span class="math inline">\(\ell\)</span>. If substituting <span class="math inline">\(P\)</span>’s coordinates into the parametric equations of <span class="math inline">\(\ell\)</span> gives a single consistent value of <span class="math inline">\(s\)</span>, then <span class="math inline">\(Q \equiv P\)</span>, <span class="math inline">\(\vec{PQ} = \vec{0}\)</span>, and the shortest distance is simply <strong><span class="math inline">\(\|\vec{PQ}\| = 0\)</span></strong>.</p>
+</div>
+<div class="block-example">
+<p><strong>Example 1: Finding the Perpendicular Projection and Distance</strong></p>
+<p>Find the coordinates of the perpendicular projection point <span class="math inline">\(Q\)</span> and calculate the shortest distance from the point <span class="math inline">\(P(4, \; -9)\)</span> to the line: <span class="math display">\[
+\ell : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 1 \\ 2 \end{pmatrix} + s \begin{pmatrix} 3 \\ -1 \end{pmatrix}
+\]</span></p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Write <span class="math inline">\(\vec{PQ}\)</span> in terms of parameter <span class="math inline">\(s\)</span></strong><br>
+Any point <span class="math inline">\(Q\)</span> on line <span class="math inline">\(\ell\)</span> has coordinates <span class="math inline">\(Q(1 + 3s, \; 2 - s)\)</span>. Subtracting <span class="math inline">\(P(4, -9)\)</span> from <span class="math inline">\(Q\)</span> gives: <span class="math display">\[
+\vec{PQ} = \begin{pmatrix} (1 + 3s) - 4 \\ (2 - s) - (-9) \end{pmatrix} = \mathbf{\begin{pmatrix} 3s - 3 \\ 11 - s \end{pmatrix}}
+\]</span></p>
+<p><strong>Step 2: Solve for <span class="math inline">\(s\)</span> using <span class="math inline">\(\vec{PQ} \cdot \vec{v}_\ell = 0\)</span></strong><br>
+Set the dot product of <span class="math inline">\(\vec{PQ}\)</span> with the line’s direction vector <span class="math inline">\(\vec{v}_\ell = \begin{pmatrix} 3 \\ -1 \end{pmatrix}\)</span> equal to zero: <span class="math display">\[
+(3s - 3) \cdot 3 + (11 - s) \cdot (-1) = 0 \implies 9s - 9 - 11 + s = 0 \implies 10s = 20 \implies \mathbf{s = 2}
+\]</span></p>
+<p><strong>Step 3: Calculate <span class="math inline">\(Q\)</span> and the shortest distance <span class="math inline">\(\|\vec{PQ}\|\)</span></strong><br>
+Substitute <span class="math inline">\(s = 2\)</span> back into <span class="math inline">\(Q\)</span> and <span class="math inline">\(\vec{PQ}\)</span>: <span class="math display">\[
+Q = \begin{pmatrix} 1 + 3(2) \\ 2 - 2 \end{pmatrix} = \mathbf{(7, \; 0)} \qquad \text{and} \qquad \vec{PQ} = \begin{pmatrix} 3(2) - 3 \\ 11 - 2 \end{pmatrix} = \begin{pmatrix} 3 \\ 9 \end{pmatrix}
+\]</span> <span class="math display">\[
+\|\vec{PQ}\| = \sqrt{3^2 + 9^2} = \sqrt{9 + 81} = \sqrt{90} = \mathbf{3\sqrt{10}}
+\]</span></p>
+</div>
+</div>
+<!-- 📐 INTERACTIVE PERPENDICULAR PROJECTION LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    📐 INTERACTIVE LAB: FINDING THE PERPENDICULAR PROJECTION Q
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Slide <strong style="color: var(--neon-amber);">s</strong> to move <strong style="color: var(--neon-cyan);">Q(s) = (0, 1) + s(2, 1)</strong> along line <strong style="color: var(--neon-cyan);">ℓ</strong> and see how the shortest distance from <strong style="color: #ef4444;">P(1, 4)</strong> occurs exactly when <strong style="color: var(--neon-green);">PQ⃗ · v⃗ = 0</strong>.
+  </div>
+
+  <!-- Preset Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px;">
+    <button class="g1-s4-btn" data-s="0" style="background: #1e293b; color: #94a3b8; border: 1px solid #64748b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">s = 0 (Too Left)</button>
+    <button class="g1-s4-btn" data-s="1" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">s = 1 (90° Minimum!)</button>
+    <button class="g1-s4-btn" data-s="2" style="background: #1e293b; color: #f59e0b; border: 1px solid #f59e0b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">s = 2 (Too Right)</button>
+  </div>
+
+  <!-- Slider & Readout Badges -->
+  <div style="width: 100%; max-width: 490px; margin: 0 auto 10px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="g1-s4-sout" class="readout-badge" style="color: var(--neon-amber);">s = 0.0</span>
+      <span id="g1-s4-dotout" class="readout-badge" style="color: #a855f7;">PQ⃗ · v⃗ = −5.0</span>
+      <span id="g1-s4-distout" class="readout-badge" style="color: var(--neon-cyan);">‖PQ⃗‖ = 3.16</span>
+    </div>
+    <input id="g1-s4-slider" class="slider-control" type="range" min="-0.5" max="2.5" step="0.25" value="0">
+  </div>
+
+  <!-- Interactive Projection SVG -->
+  <svg id="g1-s4-svg" viewbox="-45 -125 220 160" width="100%" style="max-width: 370px; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="g1-s4-status" style="margin-top: 8px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 1.5em;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("g1-s4-slider");
+  const sOut = document.getElementById("g1-s4-sout");
+  const dotOut = document.getElementById("g1-s4-dotout");
+  const distOut = document.getElementById("g1-s4-distout");
+  const svg = document.getElementById("g1-s4-svg");
+  const statusEl = document.getElementById("g1-s4-status");
+  const btns = document.querySelectorAll(".g1-s4-btn");
+
+  const sc = 24;
+  // External point P(1, 4), Line l: (0, 1) + s(2, 1) -> PQ = (2s - 1, s - 3)
+  // PQ . v = 2(2s - 1) + 1(s - 3) = 5s - 5 = 0 => s = 1 -> Q(2, 2), dist = sqrt(5) ≈ 2.24
+  const px = 1, py = 4;
+
+  function renderProj() {
+    const s = parseFloat(slider.value);
+    const qx = 2 * s;
+    const qy = 1 + s;
+    const dx = qx - px;
+    const dy = qy - py;
+    const dot = 2 * dx + 1 * dy;
+    const dist = Math.hypot(dx, dy);
+    const isPerp = Math.abs(dot) < 0.01;
+
+    sOut.textContent = `s = ${s.toFixed(2)}`;
+    dotOut.textContent = `PQ⃗ · v⃗ = ${dot >= 0 ? "" : "−"}${Math.abs(dot).toFixed(1)}`;
+    distOut.textContent = `‖PQ⃗‖ = ${dist.toFixed(2)}`;
+
+    if (isPerp) {
+      dotOut.style.color = "#10b981";
+      distOut.style.color = "#10b981";
+      statusEl.style.color = "#10b981";
+      statusEl.textContent = "✅ Minimum distance reached! PQ⃗ · v⃗ = 0 locks Q(2, 2) at an exact 90° angle (‖PQ⃗‖ = √5 ≈ 2.24).";
+    } else {
+      dotOut.style.color = "#a855f7";
+      distOut.style.color = "#06b6d4";
+      statusEl.style.color = "#f59e0b";
+      statusEl.textContent = `📏 Slanted path (PQ⃗ · v⃗ ≠ 0): distance ${dist.toFixed(2)} > √5 (2.24). Slide toward s = 1!`;
+    }
+
+    const pPx = px * sc, pPy = -py * sc;
+    const qPx = qx * sc, qPy = -qy * sc;
+
+    // Right angle marker when s = 1
+    let rightAngle = "";
+    if (isPerp) {
+      // Unit vectors along line (2,1)/sqrt(5) and toward P (-1,2)/sqrt(5)
+      const u1x = (2 / Math.sqrt(5)) * 10, u1y = -(1 / Math.sqrt(5)) * 10;
+      const u2x = (-1 / Math.sqrt(5)) * 10, u2y = -(2 / Math.sqrt(5)) * 10;
+      rightAngle = `<polyline points="${(qPx + u1x).toFixed(1)},${(qPy + u1y).toFixed(1)} ${(qPx + u1x + u2x).toFixed(1)},${(qPy + u1y + u2y).toFixed(1)} ${(qPx + u2x).toFixed(1)},${(qPy + u2y).toFixed(1)}" fill="none" stroke="#10b981" stroke-width="1.6"/>`;
+    }
+
+    svg.innerHTML = `
+      <defs>
+        <pattern id="g1-s4-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+          <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+        </pattern>
+      </defs>
+
+      <!-- Grid: x in [-1..6] (-24..144), y in [0..4.5] (-108..0) -->
+      <rect x="-24" y="-108" width="168" height="108" fill="url(#g1-s4-grid)" />
+
+      <!-- Axes -->
+      <line x1="-28" y1="0" x2="150" y2="0" stroke="#64748b" stroke-width="1.2"/>
+      <text x="155" y="4" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+      <line x1="0" y1="-112" x2="0" y2="14" stroke="#64748b" stroke-width="1.2"/>
+      <text x="0" y="-116" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">y</text>
+
+      <!-- Line l: y = 0.5x + 1 from x = -1 (-24, -12) to x = 6 (144, -96) -->
+      <line x1="-24" y1="-12" x2="144" y2="-96" stroke="#06b6d4" stroke-width="2.1"/>
+      <text x="148" y="-92" fill="#06b6d4" font-size="9.5" font-weight="bold">Line ℓ</text>
+
+      ${rightAngle}
+
+      <!-- Segment PQ -->
+      <line x1="${pPx}" y1="${pPy}" x2="${qPx.toFixed(1)}" y2="${qPy.toFixed(1)}" stroke="${isPerp ? "#10b981" : "#f59e0b"}" stroke-width="2" stroke-dasharray="4,3"/>
+
+      <!-- Fixed Point P(1, 4) -->
+      <circle cx="${pPx}" cy="${pPy}" r="4.5" fill="#ef4444" stroke="#090d16" stroke-width="1.4"/>
+      <text x="${pPx}" y="${pPy - 8}" fill="#ef4444" font-size="9.5" font-weight="bold" text-anchor="middle">P(1, 4)</text>
+
+      <!-- Moving Point Q(s) -->
+      <circle cx="${qPx.toFixed(1)}" cy="${qPy.toFixed(1)}" r="4.8" fill="${isPerp ? "#10b981" : "#a855f7"}" stroke="#090d16" stroke-width="1.4"/>
+      <text x="${(qPx + 7).toFixed(1)}" y="${(qPy + 13).toFixed(1)}" fill="${isPerp ? "#10b981" : "#a855f7"}" font-size="9.5" font-weight="bold">Q(${qx.toFixed(1)}, ${qy.toFixed(1)})</text>
+    `;
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      slider.value = btn.getAttribute("data-s");
+      renderProj();
+    });
+  });
+
+  slider.addEventListener("input", renderProj);
+  renderProj();
+})();
+</script>
+</section>
+<section id="distance-between-parallel-lines" class="level3">
+<h3 class="anchored" data-anchor-id="distance-between-parallel-lines">Distance Between Parallel Lines</h3>
+<p>Because two parallel lines maintain a constant separation everywhere along their length, finding the distance between <span class="math inline">\(\ell_1\)</span> and <span class="math inline">\(\ell_2\)</span> requires no new formula: simply <strong>pick any point <span class="math inline">\(P\)</span> on one line</strong> (such as its starting anchor point) and compute its <strong>point-to-line distance</strong> to the other line.</p>
+<p>If the chosen point <span class="math inline">\(P \in \ell_2\)</span> turns out to already lie on <span class="math inline">\(\ell_1\)</span>, then the two parallel lines overlap completely—they are <strong>coincident</strong>—and the distance between them is <strong><span class="math inline">\(0\)</span></strong>.</p>
+<div class="block-example">
+<p><strong>Example 2: Finding the Distance Between Two Parallel Lines</strong></p>
+<p>Calculate the exact distance between the two parallel lines: <span class="math display">\[
+\ell_1 : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -2 \\ 5 \end{pmatrix} + s \begin{pmatrix} 3 \\ 1 \end{pmatrix} \qquad \text{and} \qquad \ell_2 : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 6 \\ 11 \end{pmatrix} + \kappa \begin{pmatrix} 6 \\ 2 \end{pmatrix}
+\]</span></p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Pick a point <span class="math inline">\(P\)</span> on <span class="math inline">\(\ell_2\)</span> and parameterize <span class="math inline">\(Q\)</span> on <span class="math inline">\(\ell_1\)</span></strong><br>
+Choose the anchor point <span class="math inline">\(P(6, \; 11)\)</span> from <span class="math inline">\(\ell_2\)</span>, and write a general point on <span class="math inline">\(\ell_1\)</span> as <span class="math inline">\(Q(-2 + 3s, \; 5 + s)\)</span>. Subtracting gives: <span class="math display">\[
+\vec{PQ} = \begin{pmatrix} (-2 + 3s) - 6 \\ (5 + s) - 11 \end{pmatrix} = \mathbf{\begin{pmatrix} 3s - 8 \\ s - 6 \end{pmatrix}}
+\]</span></p>
+<p><strong>Step 2: Solve <span class="math inline">\(\vec{PQ} \cdot \vec{v}_1 = 0\)</span> for <span class="math inline">\(s\)</span></strong><br>
+Using the direction vector <span class="math inline">\(\vec{v}_1 = \begin{pmatrix} 3 \\ 1 \end{pmatrix}\)</span> of line <span class="math inline">\(\ell_1\)</span>: <span class="math display">\[
+(3s - 8) \cdot 3 + (s - 6) \cdot 1 = 0 \implies 9s - 24 + s - 6 = 0 \implies 10s = 30 \implies \mathbf{s = 3}
+\]</span></p>
+<p><strong>Step 3: Evaluate <span class="math inline">\(\vec{PQ}\)</span> and compute its magnitude</strong><br>
+Substituting <span class="math inline">\(s = 3\)</span> yields <span class="math inline">\(Q(7, \; 8)\)</span> and: <span class="math display">\[
+\vec{PQ} = \begin{pmatrix} 3(3) - 8 \\ 3 - 6 \end{pmatrix} = \begin{pmatrix} 1 \\ -3 \end{pmatrix} \implies \|\vec{PQ}\| = \sqrt{1^2 + (-3)^2} = \mathbf{\sqrt{10}}
+\]</span></p>
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px; text-align: center;">
+    PERPENDICULAR DISTANCE BETWEEN PARALLEL LINES ℓ₁ AND ℓ₂
+  </div>
+  <svg viewbox="-35 -155 185 185" width="100%" style="max-width: 330px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="g1-s4-ex2-grid" width="11" height="11" patternunits="userSpaceOnUse">
+        <path d="M 11 0 L 0 0 0 11" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.6"></path>
+      </pattern>
+    </defs>
+
+    <!-- Grid: 11px/unit -> x in [-2..10] (-22..110), y in [0..13] (-143..0) -->
+    <rect x="-22" y="-143" width="132" height="143" fill="url(#g1-s4-ex2-grid)"></rect>
+
+    <!-- Axes -->
+    <line x1="-26" y1="0" x2="116" y2="0" stroke="#64748b" stroke-width="1.2"></line>
+    <text x="121" y="4" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+    <line x1="0" y1="-147" x2="0" y2="12" stroke="#64748b" stroke-width="1.2"></line>
+    <text x="0" y="-151" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">y</text>
+
+    <!-- Line l1: y = 1/3 x + 17/3 from x = -2 (-22, -55) to x = 10 (110, -99) -->
+    <line x1="-22" y1="-55" x2="110" y2="-99" stroke="#06b6d4" stroke-width="2.1"></line>
+    <text x="-18" y="-40" fill="#06b6d4" font-size="9.5" font-weight="bold">Line ℓ₁</text>
+
+
+    <!-- Line l2: y = 1/3 x + 9 from x = 0 (0, -99) to x = 10 (110, -135.7) -->
+    <line x1="0" y1="-99" x2="110" y2="-135.7" stroke="#a855f7" stroke-width="2.1"></line>
+    <text x="6" y="-118" fill="#a855f7" font-size="9.5" font-weight="bold">Line ℓ₂</text>
+
+    <!-- Perpendicular Segment PQ from P(6, 11) -> (66, -121) to Q(7, 8) -> (77, -88) -->
+    <line x1="66" y1="-121" x2="77" y2="-88" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="4,3"></line>
+
+    <!-- Right-Angle Marker at Q(7, 8) -> (77, -88) aligned with slope -1/3 in SVG (-18.435 deg) -->
+    <g transform="translate(77, -88) rotate(-18.435)">
+      <polyline points="-7,0 -7,-7 0,-7" fill="none" stroke="#10b981" stroke-width="1.4"></polyline>
+    </g>
+
+    <!-- Points P and Q -->
+    <circle cx="66" cy="-121" r="4" fill="#ef4444" stroke="#090d16" stroke-width="1.3"></circle>
+    <text x="60" y="-128" fill="#ef4444" font-size="9" font-weight="bold" text-anchor="end">P(6, 11)</text>
+
+    <circle cx="77" cy="-88" r="4" fill="#10b981" stroke="#090d16" stroke-width="1.3"></circle>
+    <text x="83" y="-81" fill="#10b981" font-size="9" font-weight="bold">Q(7, 8)</text>
+  </svg>
+</div>
+</div>
+</div>
+</section>
+<section id="practice-3" class="level3">
+<h3 class="anchored" data-anchor-id="practice-3">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Shortest Distance from a Point to a Line</strong></p>
+<p>Write down the vector <span class="math inline">\(\vec{PQ}\)</span> pointing from <span class="math inline">\(P\)</span> to <span class="math inline">\(\ell\)</span> using parameter <span class="math inline">\(s\)</span>, apply <span class="math inline">\(\vec{PQ} \cdot \vec{v} = 0\)</span> to solve for <span class="math inline">\(s\)</span>, and calculate the exact minimum distance:</p>
+<ol type="1">
+<li><span class="math inline">\(P(8, \; -13)\)</span> to <span class="math inline">\(\ell: \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 3 \\ -4 \end{pmatrix} + s \begin{pmatrix} 7 \\ -2 \end{pmatrix}\)</span></li>
+<li><span class="math inline">\(P(-3, \; -1)\)</span> to <span class="math inline">\(\ell: \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 2 \\ 3 \end{pmatrix} + s \begin{pmatrix} 1 \\ -1 \end{pmatrix}\)</span></li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\vec{PQ} = \begin{pmatrix} 7s - 5 \\ -2s + 9 \end{pmatrix} \implies 53s - 53 = 0 \implies s = 1 \implies \vec{PQ} = \begin{pmatrix} 2 \\ 7 \end{pmatrix} \implies \|\vec{PQ}\| = \sqrt{53}\)</span></li>
+<li><span class="math inline">\(\vec{PQ} = \begin{pmatrix} s + 5 \\ -s + 4 \end{pmatrix} \implies 2s + 1 = 0 \implies s = -\dfrac{1}{2} \implies \vec{PQ} = \begin{pmatrix} 4.5 \\ 4.5 \end{pmatrix} \implies \|\vec{PQ}\| = \dfrac{9\sqrt{2}}{2}\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Finding Perpendicular Projection Coordinates</strong></p>
+<p>Find the exact coordinates of the perpendicular projection point <span class="math inline">\(Q\)</span> from point <span class="math inline">\(P\)</span> onto the given line <span class="math inline">\(\ell\)</span>:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(P(3, \; 2)\)</span> onto <span class="math inline">\(\ell: \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 2 \\ 3 \end{pmatrix} + t \begin{pmatrix} 1 \\ 2 \end{pmatrix}\)</span></li>
+<li><span class="math inline">\(P(-1, \; 1)\)</span> onto <span class="math inline">\(\ell: \begin{cases} x = t \\ y = 1 - t \end{cases}\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(t = -\dfrac{1}{5} \implies Q\!\left(\dfrac{9}{5}, \; \dfrac{13}{5}\right)\)</span></li>
+<li><span class="math inline">\(t = -\dfrac{1}{2} \implies Q\!\left(-\dfrac{1}{2}, \; \dfrac{3}{2}\right)\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Distance Between Parallel Lines</strong></p>
+<p>Verify that the two lines are parallel (<span class="math inline">\(\parallel\)</span>), select a starting point on one line, and calculate its shortest distance to the other line:</p>
+<ol type="1">
+<li><span class="math inline">\(\ell_1: \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -5 \\ 2 \end{pmatrix} + s \begin{pmatrix} 3 \\ 5 \end{pmatrix} \quad \text{and} \quad \ell_2: \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 12 \\ -15 \end{pmatrix} + t \begin{pmatrix} -6 \\ -10 \end{pmatrix}\)</span></li>
+<li><span class="math inline">\(\ell_1: \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 6 \\ 5 \end{pmatrix} + s \begin{pmatrix} 9 \\ -21 \end{pmatrix} \quad \text{and} \quad \ell_2: \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -12 \\ 47 \end{pmatrix} + t \begin{pmatrix} -3 \\ 7 \end{pmatrix}\)</span></li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\vec{v}_2 = -2\vec{v}_1 \implies \ell_1 \parallel \ell_2\)</span>. Projecting <span class="math inline">\(P(12, -15)\)</span> onto <span class="math inline">\(\ell_1\)</span> gives <span class="math inline">\(s = -1 \implies \vec{PQ} = \begin{pmatrix} -20 \\ 12 \end{pmatrix} \implies \|\vec{PQ}\| = \sqrt{544} = 4\sqrt{34}\)</span>.</li>
+<li><span class="math inline">\(\vec{v}_1 = -3\vec{v}_2 \implies \ell_1 \parallel \ell_2\)</span>. Note that <span class="math inline">\(P(-12, 47)\)</span> lies directly on <span class="math inline">\(\ell_1\)</span> (<span class="math inline">\(s = -2\)</span>), so the lines are <strong>coincident</strong> and their distance is <span class="math inline">\(0\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+</section>
+</section>
+<section id="sec-geom-velocity-vectors" class="level2">
+<h2 class="anchored" data-anchor-id="sec-geom-velocity-vectors">5. Velocity Vectors and Speed</h2>
+<p>We connect vector geometry directly to kinematics by modeling objects moving at constant velocity along straight paths. By replacing the abstract line parameter <span class="math inline">\(\lambda\)</span> with elapsed time <span class="math inline">\(t \geq 0\)</span>, a vector line equation tracks the exact position of a moving object at any second, while its direction vector represents its <strong>velocity vector</strong>.</p>
+<section id="the-position-equation-with-time" class="level3">
+<h3 class="anchored" data-anchor-id="the-position-equation-with-time">The Position Equation with Time</h3>
+<p>For an object starting at initial position <span class="math inline">\(\vec{r}_0 = \begin{pmatrix} x_0 \\ y_0 \end{pmatrix}\)</span> at <span class="math inline">\(t = 0\)</span> and moving with constant velocity <span class="math inline">\(\vec{v} = \begin{pmatrix} v_x \\ v_y \end{pmatrix}\)</span>, its position at time <span class="math inline">\(t\)</span> is given by:</p>
+<div class="block-theorem">
+<p><strong>Straight-Line Motion &amp; Speed Formulas</strong></p>
+<ul>
+<li><strong>Position Equation (<span class="math inline">\(t \geq 0\)</span>):</strong> <span class="math display">\[
+\begin{pmatrix} x(t) \\ y(t) \end{pmatrix} = \begin{pmatrix} x_0 \\ y_0 \end{pmatrix} + t \begin{pmatrix} v_x \\ v_y \end{pmatrix}
+\]</span></li>
+<li><strong>Speed (Magnitude of Velocity):</strong> <span class="math display">\[
+\text{Speed} = \|\vec{v}\| = \sqrt{v_x^2 + v_y^2}
+\]</span></li>
+<li><strong>Rescaling Speed in the Same Direction:</strong> To set a new speed <span class="math inline">\(s_{\text{new}} &gt; 0\)</span> without changing direction, normalize <span class="math inline">\(\vec{v}\)</span> to a unit vector and multiply by <span class="math inline">\(s_{\text{new}}\)</span>: <span class="math display">\[
+\vec{v}_{\text{new}} = \frac{s_{\text{new}}}{\|\vec{v}\|} \cdot \vec{v}
+\]</span></li>
+</ul>
+</div>
+<div class="block-attention">
+<p><strong>🚨 Common Trap: Velocity (Vector) vs.&nbsp;Speed (Scalar)</strong></p>
+<ul>
+<li><strong>Velocity (<span class="math inline">\(\vec{v}\)</span>)</strong> is a <strong>vector</strong> with both direction and magnitude—written as a column <span class="math inline">\(\begin{pmatrix} v_x \\ v_y \end{pmatrix}\)</span>.</li>
+<li><strong>Speed (<span class="math inline">\(\|\vec{v}\|\)</span>)</strong> is a single non-negative <strong>number</strong> (scalar) measuring how fast the object moves per unit of time. Two objects moving in opposite directions (<span class="math inline">\(\vec{v}\)</span> and <span class="math inline">\(-\vec{v}\)</span>) have different velocities but the <strong>exact same speed</strong>.</li>
+</ul>
+</div>
+<!-- 🚀 INTERACTIVE KINEMATICS & SPEED RESCALING LAB -->
+<div class="visual-wrapper" style="margin: 14px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
+    🚀 INTERACTIVE LAB: VELOCITY VECTORS &amp; SPEED RESCALING
+  </div>
+  <div style="font-size: 0.82rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 12px auto; text-align: center; line-height: 1.45;">
+    Slide elapsed time <strong style="color: var(--neon-amber);">t</strong> from <strong style="color: var(--neon-cyan);">r⃗₀ = (1, 1)</strong> and switch between <strong style="color: var(--neon-cyan);">v⃗ = (3, 4)</strong> (5 m/s) and <strong style="color: #a855f7;">v⃗_new = (6, 8)</strong> (10 m/s) to see how rescaling speed stretches each 1-second stride.
+  </div>
+
+  <!-- Speed Mode & Time Preset Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px;">
+    <button class="g1-s5-mode" data-mult="1" style="background: #1e293b; color: #06b6d4; border: 1px solid #06b6d4; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Speed = 5 m/s: v⃗ = (3, 4)</button>
+    <button class="g1-s5-mode" data-mult="2" style="background: #1e293b; color: #a855f7; border: 1px solid #a855f7; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Speed = 10 m/s: v⃗_new = (6, 8)</button>
+    <button class="g1-s5-time" data-t="0" style="background: #1e293b; color: #94a3b8; border: 1px solid #64748b; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">t = 0s (Start)</button>
+    <button class="g1-s5-time" data-t="1.5" style="background: #1e293b; color: #10b981; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">t = 1.5s</button>
+  </div>
+
+  <!-- Slider & Readout Badges -->
+  <div style="width: 100%; max-width: 490px; margin: 0 auto 10px auto;">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 6px; flex-wrap: wrap;">
+      <span id="g1-s5-tout" class="readout-badge" style="color: var(--neon-amber);">Time t = 1.0 s</span>
+      <span id="g1-s5-spdout" class="readout-badge" style="color: var(--neon-cyan);">Speed ‖v⃗‖ = 5 m/s</span>
+      <span id="g1-s5-posout" class="readout-badge" style="color: var(--neon-green);">Pos = (4.0, 5.0)</span>
+    </div>
+    <input id="g1-s5-slider" class="slider-control" type="range" min="0" max="2.0" step="0.25" value="1.0">
+  </div>
+
+  <!-- Interactive Kinematics SVG -->
+  <svg id="g1-s5-svg" viewbox="-30 -205 215 230" width="100%" style="max-width: 370px; font-family: sans-serif; overflow: visible;"></svg>
+
+  <div id="g1-s5-status" style="margin-top: 8px; font-size: 0.84rem; font-weight: 600; text-align: center; min-height: 1.5em;"></div>
+</div>
+
+<script>
+(function() {
+  const slider = document.getElementById("g1-s5-slider");
+  const tOut = document.getElementById("g1-s5-tout");
+  const spdOut = document.getElementById("g1-s5-spdout");
+  const posOut = document.getElementById("g1-s5-posout");
+  const svg = document.getElementById("g1-s5-svg");
+  const statusEl = document.getElementById("g1-s5-status");
+  const modeBtns = document.querySelectorAll(".g1-s5-mode");
+  const timeBtns = document.querySelectorAll(".g1-s5-time");
+
+  let mult = 1;
+  const sc = 10; // 10px per meter -> x in [0..15] (0..150), y in [0..19] (-190..0)
+
+  function renderMotion() {
+    const t = parseFloat(slider.value);
+    const vx = 3 * mult;
+    const vy = 4 * mult;
+    const speed = 5 * mult;
+    const px = 1 + vx * t;
+    const py = 1 + vy * t;
+    const dist = speed * t;
+
+    const accent = mult === 1 ? "#06b6d4" : "#a855f7";
+    tOut.textContent = `Time t = ${t.toFixed(2)} s`;
+    spdOut.style.color = accent;
+    spdOut.textContent = `v⃗ = (${vx}, ${vy}) · ‖v⃗‖ = ${speed} m/s`;
+    posOut.textContent = `Pos = (${px.toFixed(1)}, ${py.toFixed(1)})`;
+
+    statusEl.style.color = accent;
+    statusEl.textContent = t === 0
+      ? "🏁 At t = 0 s, the object is at its initial position r⃗₀ = (1, 1) regardless of speed."
+      : `🚀 After ${t.toFixed(2)} s at ${speed} m/s, distance traveled = ‖v⃗‖·t = ${dist.toFixed(2)} m along the exact same ray.`;
+
+    const x0Px = 1 * sc, y0Px = -1 * sc;
+    const curXPx = px * sc, curYPx = -py * sc;
+    const vTipXPx = (1 + vx) * sc, vTipYPx = -(1 + vy) * sc;
+
+    let secDots = "";
+    for (let sec = 1; sec <= 2; sec++) {
+      const sx = (1 + vx * sec) * sc;
+      const sy = -(1 + vy * sec) * sc;
+      if (sx <= 150 && sy >= -190) {
+        secDots += `<circle cx="${sx}" cy="${sy}" r="2.6" fill="#64748b"/>`;
+      }
+    }
+
+    svg.innerHTML = `
+      <defs>
+        <pattern id="g1-s5-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+          <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(6, 182, 212, 0.14)" stroke-width="0.7"/>
+        </pattern>
+        <marker id="g1-s5-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+        </marker>
+      </defs>
+
+      <!-- Grid: 0..15m x 0..19m -->
+      <rect x="0" y="-190" width="150" height="190" fill="url(#g1-s5-grid)" />
+
+      <!-- Axes -->
+      <line x1="-8" y1="0" x2="156" y2="0" stroke="#64748b" stroke-width="1.2"/>
+      <text x="162" y="4" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+      <line x1="0" y1="-194" x2="0" y2="10" stroke="#64748b" stroke-width="1.2"/>
+      <text x="0" y="-198" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">y</text>
+
+      <!-- Axis Ticks (5, 10, 15) -->
+      <text x="50" y="12" fill="#64748b" font-size="8.5" text-anchor="middle">5</text>
+      <text x="100" y="12" fill="#64748b" font-size="8.5" text-anchor="middle">10</text>
+      <text x="150" y="12" fill="#64748b" font-size="8.5" text-anchor="middle">15</text>
+      <text x="-7" y="-47" fill="#64748b" font-size="8.5" text-anchor="end">5</text>
+      <text x="-7" y="-97" fill="#64748b" font-size="8.5" text-anchor="end">10</text>
+      <text x="-7" y="-147" fill="#64748b" font-size="8.5" text-anchor="end">15</text>
+
+      <!-- Ray Path up to t=2 at 10m/s -> (13, 17) -->
+      <line x1="10" y1="-10" x2="130" y2="-170" stroke="rgba(148, 163, 184, 0.35)" stroke-width="1.6" stroke-dasharray="4,3"/>
+      ${secDots}
+
+      <!-- Active Traveled Segment -->
+      <line x1="${x0Px}" y1="${y0Px}" x2="${curXPx.toFixed(1)}" y2="${curYPx.toFixed(1)}" stroke="${accent}" stroke-width="2.6"/>
+
+      <!-- 1-Second Velocity Stride Vector v -->
+      <line x1="${x0Px}" y1="${y0Px}" x2="${vTipXPx}" y2="${vTipYPx}" stroke="#f59e0b" stroke-width="2" marker-end="url(#g1-s5-arr)"/>
+      <text x="${vTipXPx + 6}" y="${vTipYPx + 4}" fill="#f59e0b" font-size="8.8" font-weight="bold">v⃗(${vx},${vy})</text>
+
+      <!-- Start Point (1, 1) -->
+      <circle cx="${x0Px}" cy="${y0Px}" r="4" fill="#10b981" stroke="#090d16" stroke-width="1.2"/>
+      <text x="16" y="-6" fill="#10b981" font-size="8.8" font-weight="bold">r⃗₀(1, 1)</text>
+
+      <!-- Current Position Dot -->
+      <circle cx="${curXPx.toFixed(1)}" cy="${curYPx.toFixed(1)}" r="4.8" fill="#ef4444" stroke="#090d16" stroke-width="1.4"/>
+      <text x="${(curXPx - 7).toFixed(1)}" y="${(curYPx - 6).toFixed(1)}" fill="#ef4444" font-size="9" font-weight="bold" text-anchor="end">(${px.toFixed(1)}, ${py.toFixed(1)})</text>
+    `;
+  }
+
+  modeBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      mult = parseInt(btn.getAttribute("data-mult"), 10);
+      renderMotion();
+    });
+  });
+
+  timeBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      slider.value = btn.getAttribute("data-t");
+      renderMotion();
+    });
+  });
+
+  slider.addEventListener("input", renderMotion);
+  renderMotion();
+})();
+</script>
+<div class="block-example">
+<p><strong>Example 1: Modeling Particle Motion</strong></p>
+<p>An object starts at coordinates <span class="math inline">\((7, \; 0)\)</span> at time <span class="math inline">\(t = 0\text{ s}\)</span> and moves with a constant velocity vector <span class="math inline">\(\vec{v} = \begin{pmatrix} 5 \\ -12 \end{pmatrix}\text{ m/s}\)</span>.</p>
+<ol type="1">
+<li>Write down the vector equation representing its position at time <span class="math inline">\(t\)</span>.</li>
+<li>Calculate the exact speed of the object.</li>
+<li>Find the exact time when the object reaches a <span class="math inline">\(y\)</span>-coordinate of <span class="math inline">\(-60\text{ m}\)</span>.</li>
+</ol>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Part (a): Write the position equation</strong><br>
+Substitute <span class="math inline">\(\vec{r}_0 = \begin{pmatrix} 7 \\ 0 \end{pmatrix}\)</span> and <span class="math inline">\(\vec{v} = \begin{pmatrix} 5 \\ -12 \end{pmatrix}\)</span> into the motion formula: <span class="math display">\[
+\mathbf{\begin{pmatrix} x(t) \\ y(t) \end{pmatrix} = \begin{pmatrix} 7 \\ 0 \end{pmatrix} + t \begin{pmatrix} 5 \\ -12 \end{pmatrix}}
+\]</span></p>
+<p><strong>Part (b): Calculate the speed</strong><br>
+Compute the magnitude of the velocity vector <span class="math inline">\(\vec{v}\)</span>: <span class="math display">\[
+\text{Speed} = \|\vec{v}\| = \sqrt{5^2 + (-12)^2} = \sqrt{25 + 144} = \sqrt{169} = \mathbf{13\text{ m/s}}
+\]</span></p>
+<p><strong>Part (c): Solve for the time when <span class="math inline">\(y(t) = -60\)</span></strong><br>
+Read the second row (<span class="math inline">\(y\)</span>-component) of the motion equation and set it equal to <span class="math inline">\(-60\)</span>: <span class="math display">\[
+y(t) = 0 - 12t = -60 \implies t = \frac{-60}{-12} = \mathbf{5\text{ seconds}}
+\]</span></p>
+</div>
+</div>
+</section>
+<section id="practice-4" class="level3">
+<h3 class="anchored" data-anchor-id="practice-4">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Initial Position, Velocity, and Speed</strong></p>
+<p>A moving object travels across a coordinate grid following the equations <span class="math inline">\(x(t) = 1 + 2t\)</span> and <span class="math inline">\(y(t) = 2 - 5t\)</span> for <span class="math inline">\(t \geq 0\)</span> (in centimetres and seconds):</p>
+<ol type="1">
+<li>Find the initial coordinates of the object at <span class="math inline">\(t = 0\)</span>.</li>
+<li>Write down the complete Vector Equation representing the motion of the object.</li>
+<li>State the velocity vector <span class="math inline">\(\vec{v}\)</span> and calculate the exact speed of the object in <span class="math inline">\(\text{cm/s}\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li>At <span class="math inline">\(t = 0\)</span>: <strong><span class="math inline">\((1, \; 2)\)</span></strong>.</li>
+<li><span class="math inline">\(\begin{pmatrix} x(t) \\ y(t) \end{pmatrix} = \begin{pmatrix} 1 \\ 2 \end{pmatrix} + t\begin{pmatrix} 2 \\ -5 \end{pmatrix}\)</span>.</li>
+<li><span class="math inline">\(\vec{v} = \begin{pmatrix} 2 \\ -5 \end{pmatrix}\)</span>, and <span class="math inline">\(\text{Speed} = \|\vec{v}\| = \sqrt{2^2 + (-5)^2} = \mathbf{\sqrt{29}\text{ cm/s}}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Comparing Two Moving Paths</strong></p>
+<p>The paths of two birds are given for time <span class="math inline">\(t \geq 0\)</span> (in metres and seconds) by: <span class="math display">\[
+\text{Bird 1:} \quad \frac{x - 3}{2} = \frac{y - 5}{4} = t \qquad \text{and} \qquad \text{Bird 2:} \quad \begin{cases} x = 5 - 4t \\ y = 6 + 8t \end{cases}
+\]</span></p>
+<ol type="1">
+<li>Find the starting coordinates for each bird at <span class="math inline">\(t = 0\)</span>.</li>
+<li>Extract the constant velocity vector for each bird.</li>
+<li>Calculate the exact speed of both birds and determine which bird is flying faster.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><strong>Bird 1:</strong> <span class="math inline">\((3, \; 5)\)</span>; <strong>Bird 2:</strong> <span class="math inline">\((5, \; 6)\)</span>.</li>
+<li><span class="math inline">\(\vec{v}_1 = \begin{pmatrix} 2 \\ 4 \end{pmatrix}\)</span> and <span class="math inline">\(\vec{v}_2 = \begin{pmatrix} -4 \\ 8 \end{pmatrix}\)</span>.</li>
+<li><span class="math inline">\(\|\vec{v}_1\| = \sqrt{20} = \mathbf{2\sqrt{5}\text{ m/s}}\)</span> and <span class="math inline">\(\|\vec{v}_2\| = \sqrt{80} = \mathbf{4\sqrt{5}\text{ m/s}}\)</span>, so <strong>Bird 2</strong> flies twice as fast.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Positions Over Time &amp; Speed Rescaling</strong></p>
+<p>An object moves according to the straight-line motion equation: <span class="math display">\[
+\ell : \begin{pmatrix} x(t) \\ y(t) \end{pmatrix} = \begin{pmatrix} 1 \\ 9 \end{pmatrix} + t \begin{pmatrix} 3 \\ -4 \end{pmatrix}
+\]</span></p>
+<ol type="1">
+<li>State the starting position vector <span class="math inline">\(\vec{r}_0\)</span> and compute the object’s coordinates at <span class="math inline">\(t = 1\)</span>, <span class="math inline">\(t = 2\)</span>, and <span class="math inline">\(t = 3\text{ seconds}\)</span>.</li>
+<li>Calculate the exact speed of the object in <span class="math inline">\(\text{m/s}\)</span>.</li>
+<li>Find the new velocity vector <span class="math inline">\(\vec{v}_{\text{new}}\)</span> if the object speeds up to <span class="math inline">\(30\text{ m/s}\)</span> while keeping its exact original direction.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\vec{r}_0 = \begin{pmatrix} 1 \\ 9 \end{pmatrix}\)</span>; <span class="math inline">\(t = 1 \to (4, \; 5)\)</span>, <span class="math inline">\(t = 2 \to (7, \; 1)\)</span>, <span class="math inline">\(t = 3 \to (10, \; -3)\)</span>.</li>
+<li><span class="math inline">\(\text{Speed} = \|\vec{v}\| = \sqrt{3^2 + (-4)^2} = \mathbf{5\text{ m/s}}\)</span>.</li>
+<li><span class="math inline">\(\vec{v}_{\text{new}} = \dfrac{30}{5}\begin{pmatrix} 3 \\ -4 \end{pmatrix} = 6\begin{pmatrix} 3 \\ -4 \end{pmatrix} = \mathbf{\begin{pmatrix} 18 \\ -24 \end{pmatrix}}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: Proof of the Scalar Magnitude Rule</strong></p>
+<p>Prove the vector magnitude identity: if <span class="math inline">\(\|\vec{v}\| = L\)</span>, then <span class="math inline">\(\|k \cdot \vec{v}\| = |k| \cdot L\)</span> for any real scalar <span class="math inline">\(k \in \mathbb{R}\)</span>. Explain why the absolute value bars around <span class="math inline">\(k\)</span> are essential.</p>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<p>Let <span class="math inline">\(\vec{v} = \begin{pmatrix} x \\ y \end{pmatrix}\)</span> with <span class="math inline">\(\sqrt{x^2 + y^2} = L\)</span>. Scaling by <span class="math inline">\(k\)</span> gives <span class="math inline">\(k\vec{v} = \begin{pmatrix} kx \\ ky \end{pmatrix}\)</span>, so: <span class="math display">\[\|k\vec{v}\| = \sqrt{(kx)^2 + (ky)^2} = \sqrt{k^2(x^2 + y^2)} = \sqrt{k^2}\sqrt{x^2 + y^2} = |k| \cdot L\]</span> Because length (magnitude) can never be negative—even when <span class="math inline">\(k &lt; 0\)</span> reverses the vector’s direction—we must use <span class="math inline">\(\sqrt{k^2} = |k| \ge 0\)</span>.</p>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: [Advanced Challenge] Drone Flight Path Verification</strong></p>
+<p>A drone takes off from starting point <span class="math inline">\(A(1, \; 3)\)</span> at time <span class="math inline">\(t = 0\)</span> and travels along a straight path with constant velocity vector <span class="math inline">\(\vec{v} = \begin{pmatrix} 2 \\ 1 \end{pmatrix}\text{ m/s}\)</span>, as shown on the grid below:</p>
+<ol type="1">
+<li>Write down the parametric equations for the motion of the drone and calculate its exact coordinates at <span class="math inline">\(t = 1\)</span>, <span class="math inline">\(t = 2\)</span>, and <span class="math inline">\(t = 3\text{ seconds}\)</span>.</li>
+<li>Verify your calculated coordinates by matching them with the positions marked along the flight path on the grid below.</li>
+</ol>
+<div class="visual-wrapper" style="margin: 12px 0;">
+  <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 8px; letter-spacing: 0.4px; text-align: center;">
+    DRONE FLIGHT CORRIDOR FROM A(1, 3) AT 1-SECOND INTERVALS
+  </div>
+  <svg viewbox="-28 -145 205 170" width="100%" style="max-width: 370px; font-family: sans-serif; overflow: visible;">
+    <defs>
+      <pattern id="g1-s5-ex5-grid" width="20" height="20" patternunits="userSpaceOnUse">
+        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(6, 182, 212, 0.16)" stroke-width="0.7"></path>
+      </pattern>
+      <marker id="g1-s5-ex5-arr" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="5.5" markerheight="5.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"></path>
+      </marker>
+    </defs>
+
+    <!-- Grid: 20px/unit -> x in [0..8] (0..160), y in [0..7] (-140..0) -->
+    <rect x="0" y="-140" width="160" height="140" fill="url(#g1-s5-ex5-grid)"></rect>
+
+    <!-- Axes -->
+    <line x1="-6" y1="0" x2="166" y2="0" stroke="#64748b" stroke-width="1.2"></line>
+    <text x="171" y="4" fill="#94a3b8" font-size="10" font-weight="bold">x</text>
+    <line x1="0" y1="-144" x2="0" y2="8" stroke="#64748b" stroke-width="1.2"></line>
+    <text x="0" y="-148" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">y</text>
+
+    <!-- X Ticks (2, 4, 6, 8) -->
+    <text x="40" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">2</text>
+    <text x="80" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">4</text>
+    <text x="120" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">6</text>
+    <text x="160" y="12" fill="#94a3b8" font-size="8.5" text-anchor="middle">8</text>
+
+    <!-- Y Ticks (2, 4, 6) -->
+    <text x="-6" y="-37" fill="#94a3b8" font-size="8.5" text-anchor="end">2</text>
+    <text x="-6" y="-77" fill="#94a3b8" font-size="8.5" text-anchor="end">4</text>
+    <text x="-6" y="-117" fill="#94a3b8" font-size="8.5" text-anchor="end">6</text>
+
+    <!-- Flight Corridor Line: y = 0.5x + 2.5 from x = 0 (0, -50) to x = 8 (160, -130) -->
+    <line x1="0" y1="-50" x2="160" y2="-130" stroke="rgba(6, 182, 212, 0.45)" stroke-width="2" stroke-dasharray="5,3"></line>
+    <text x="115" y="-124" fill="#06b6d4" font-size="9" font-weight="bold">Corridor ℓ</text>
+
+    <!-- Velocity Stride Vector from A(1,3) -> (20, -60) to (3,4) -> (60, -80) -->
+    <line x1="20" y1="-60" x2="60" y2="-80" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#g1-s5-ex5-arr)"></line>
+    <text x="36" y="-77" fill="#f59e0b" font-size="9" font-weight="bold" text-anchor="end">v⃗</text>
+
+    <!-- Time Step Markers (t = 0, 1, 2, 3) -->
+    <circle cx="20" cy="-60" r="4.2" fill="#ef4444" stroke="#090d16" stroke-width="1.3"></circle>
+    <text x="18" y="-45" fill="#ef4444" font-size="8.5" font-weight="bold" text-anchor="middle">A (t=0)</text>
+
+    <circle cx="60" cy="-80" r="3.8" fill="#a855f7" stroke="#090d16" stroke-width="1.2"></circle>
+    <text x="64" y="-68" fill="#a855f7" font-size="8.5" font-weight="bold">t=1</text>
+
+    <circle cx="100" cy="-100" r="3.8" fill="#a855f7" stroke="#090d16" stroke-width="1.2"></circle>
+    <text x="104" y="-88" fill="#a855f7" font-size="8.5" font-weight="bold">t=2</text>
+
+    <circle cx="140" cy="-120" r="3.8" fill="#a855f7" stroke="#090d16" stroke-width="1.2"></circle>
+    <text x="144" y="-108" fill="#a855f7" font-size="8.5" font-weight="bold">t=3</text>
+  </svg>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\begin{cases} x(t) = 1 + 2t \\ y(t) = 3 + t \end{cases}\)</span>; coordinates: <span class="math inline">\(t = 1 \to \mathbf{(3, \; 4)}\)</span>, <span class="math inline">\(t = 2 \to \mathbf{(5, \; 5)}\)</span>, <span class="math inline">\(t = 3 \to \mathbf{(7, \; 6)}\)</span>.</li>
+<li>Reading the grid squares for the purple dots at <span class="math inline">\(t = 1, 2, 3\)</span> confirms <span class="math inline">\((3, 4)\)</span>, <span class="math inline">\((5, 5)\)</span>, and <span class="math inline">\((7, 6)\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<aside id="active-section-nav"></aside>
+
+<style>
+  #active-section-nav .toc-jump-wrap {
+    width: 100%;
+  }
+  #active-section-nav .toc-dropdown {
+    max-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    opacity: 0;
+    margin-top: 0;
+    padding: 0;
+    border-top: 1px solid transparent;
+    transition: max-height 0.25s ease, opacity 0.2s ease, margin-top 0.2s ease, padding-top 0.2s ease;
+  }
+  #active-section-nav .toc-jump-wrap:hover .toc-dropdown,
+  #active-section-nav .toc-jump-wrap.open .toc-dropdown {
+    max-height: 240px;
+    opacity: 1;
+    margin-top: 0.45rem;
+    padding-top: 0.45rem;
+    border-top-color: #1e293b;
+  }
+  #active-section-nav .toc-dropdown a {
+    display: block;
+    padding: 4px 6px;
+    margin: 2px 0;
+    font-size: 0.76rem;
+    line-height: 1.3;
+    border-radius: 4px;
+    color: #94a3b8;
+    text-decoration: none;
+  }
+  #active-section-nav .toc-dropdown a:hover {
+    background: rgba(59, 130, 246, 0.14);
+    color: #f8fafc;
+  }
+  #active-section-nav .toc-dropdown a.is-active {
+    color: var(--neon-cyan);
+    font-weight: 700;
+    background: rgba(6, 182, 212, 0.1);
+  }
+</style>
+
+
+<script>
+(function() {
+  const sections = [];
+  const h2List = Array.from(document.querySelectorAll("h2")).filter(h => !h.closest("#TOC"));
+
+  h2List.forEach((h2) => {
+    const wrapper = h2.closest("section.level2");
+    const secId = h2.id || (wrapper && wrapper.id) || "";
+    let subLinks = [];
+    let lastEl = h2;
+
+    if (wrapper) {
+      lastEl = wrapper.lastElementChild || h2;
+      subLinks = Array.from(wrapper.querySelectorAll("h3")).map(h3 => {
+        const sec3 = h3.closest("section.level3");
+        const id = h3.id || (sec3 && sec3.id);
+        return id ? { id, text: h3.textContent.trim() } : null;
+      }).filter(Boolean);
+    } else {
+      let el = h2.nextElementSibling;
+      while (el && el.tagName !== "H2" && el.tagName !== "H1") {
+        if (el.tagName === "H3" && el.id) {
+          subLinks.push({ id: el.id, text: el.textContent.trim() });
+        }
+        lastEl = el;
+        el = el.nextElementSibling;
+      }
+    }
+
+    const footer = document.createElement("div");
+    footer.className = "section-footer";
+
+    const backLink = document.createElement("a");
+    backLink.href = "#TOC";
+    backLink.className = "back-toc";
+    backLink.textContent = "↑ Back to Contents";
+
+    footer.appendChild(backLink);
+    lastEl.insertAdjacentElement("afterend", footer);
+
+    sections.push({ h2, id: secId, title: h2.textContent.trim(), subLinks });
+  });
+
+  const sideNav = document.getElementById("active-section-nav");
+  let lastRenderedIndex = -1;
+
+  function updateSideNav() {
+    if (!sections.length || window.innerWidth < 1250) {
+      sideNav.style.display = "none";
+      return;
+    }
+
+
+    if (sections.at(0).h2.getBoundingClientRect().top > 260) {
+      sideNav.style.opacity = "0";
+      sideNav.style.pointerEvents = "none";
+      return;
+    }
+
+    let currentIndex = 0;
+    const atBottom = (window.innerHeight + window.scrollY) >= (document.body.offsetHeight - 40);
+
+    if (atBottom) {
+      currentIndex = sections.length - 1;
+    } else {
+      sections.forEach((sec, idx) => {
+        if (sec.h2.getBoundingClientRect().top <= 260) {
+          currentIndex = idx;
+        }
+      });
+    }
+
+    const current = sections[currentIndex];
+
+    if (current.subLinks.length) {
+      sideNav.style.display = "block";
+      sideNav.style.opacity = "1";
+      sideNav.style.pointerEvents = "auto";
+
+      // Only rebuild DOM when switching sections so hover state stays rock-solid
+      if (currentIndex === lastRenderedIndex) return;
+      lastRenderedIndex = currentIndex;
+
+      const prevSec = currentIndex > 0 ? sections[currentIndex - 1] : null;
+      const nextSec = currentIndex < sections.length - 1 ? sections[currentIndex + 1] : null;
+
+      const items = current.subLinks
+        .map(l => '<a href="#' + l.id + '">' + l.text + '</a>')
+        .join("");
+
+      const allSectionsList = sections
+        .filter(s => s.id)
+        .map((s, idx) => '<a href="#' + s.id + '" class="' + (idx === currentIndex ? 'is-active' : '') + '">' + s.title + '</a>')
+        .join("");
+
+      const prevHtml = prevSec && prevSec.id
+        ? '<a href="#' + prevSec.id + '" title="Previous Section" style="flex:1; text-align:center; padding:2px 4px; color:var(--neon-blue); font-weight:600; margin:0; font-size:0.8rem;">← Prev</a>'
+        : '<span style="flex:1; text-align:center; padding:2px 4px; color:#475569; font-size:0.8rem; opacity:0.45; cursor:default;">← Prev</span>';
+
+      const nextHtml = nextSec && nextSec.id
+        ? '<a href="#' + nextSec.id + '" title="Next Section" style="flex:1; text-align:center; padding:2px 4px; color:var(--neon-blue); font-weight:600; margin:0; font-size:0.8rem;">Next →</a>'
+        : '<span style="flex:1; text-align:center; padding:2px 4px; color:#475569; font-size:0.8rem; opacity:0.45; cursor:default;">Next →</span>';
+
+      sideNav.innerHTML =
+        '<div class="side-title" style="line-height:1.35; margin-bottom:0.55rem;">' + current.title + '</div>' +
+        items +
+        '<div style="margin-top:0.6rem; padding-top:0.5rem; border-top:1px solid #1e293b;">' +
+        '<div style="display:flex; align-items:center; margin-bottom:0.35rem;">' +
+        prevHtml +
+        '<span style="color:#334155; font-size:0.75rem;">|</span>' +
+        nextHtml +
+        '</div>' +
+        '<div class="toc-jump-wrap">' +
+        '<a href="#TOC" style="display:block; text-align:center; color:var(--neon-blue); font-weight:600; margin:0; font-size:0.82rem;">↑ Chapter Contents ▾</a>' +
+        '<div class="toc-dropdown">' +
+        allSectionsList +
+        '</div>' +
+        '</div>' +
+        '</div>';
+
+    } else {
+      sideNav.style.opacity = "0";
+      sideNav.style.pointerEvents = "none";
+    }
+  }
+
+  window.addEventListener("scroll", updateSideNav, { passive: true });
+  window.addEventListener("resize", updateSideNav, { passive: true });
+  updateSideNav();
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../../2_Analysis/2_ExpLogFunctions/ch2_ExpLogFunctions.html" class="pagination-link" aria-label="Exponential and Logarithmic Calculus">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Exponential and Logarithmic Calculus</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../3_Geometry/2_Circles/ch2_Circles.html" class="pagination-link" aria-label="Circles">
+        <span class="nav-page-text"><span class="chapter-title">Circles</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
