@@ -294,7 +294,7 @@ if __name__ == "__main__":
             ("docs/2_Analysis", os.path.join(base_out, "2_Analysis"), "S6M5_Analysis.pdf"),
             ("docs/3_Geometry", os.path.join(base_out, "3_Geometry"), "S6M5_Geometry.pdf"),
             ("docs/4_Stochastics", os.path.join(base_out, "4_Stochastics"), "S6M5_Stochastics.pdf"),
-            ("docs/5_Appendices", os.path.join(base_out, "5_Appendices"), "S6M5_Appendices.pdf"),
+            # ("docs/5_Appendices", os.path.join(base_out, "5_Appendices"), "S6M5_Appendices.pdf"),
         ]
 
         for src_dir, out_dir, pdf_name in parts:
