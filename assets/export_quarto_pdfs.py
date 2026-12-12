@@ -291,9 +291,11 @@ if __name__ == "__main__":
         base_out = os.path.expanduser("~/Documents/Math Notes/Curriculum/S6M5_Quarto")
         parts = [
             ("docs/1_Algebra", os.path.join(base_out, "1_Algebra"), "S6M5_Algebra.pdf"),
-            ("docs/2_Geometry", os.path.join(base_out, "2_Geometry"), "S6M5_Geometry.pdf"),
-            ("docs/3_Stochastics", os.path.join(base_out, "3_Stochastics"), "S6M5_Stochastics.pdf"),
+            ("docs/2_Analysis", os.path.join(base_out, "2_Analysis"), "S6M5_Analysis.pdf"),
+            ("docs/3_Geometry", os.path.join(base_out, "3_Geometry"), "S6M5_Geometry.pdf"),
+            ("docs/4_Stochastics", os.path.join(base_out, "4_Stochastics"), "S6M5_Stochastics.pdf"),
+            ("docs/5_Appendices", os.path.join(base_out, "5_Appendices"), "S6M5_Appendices.pdf"),
         ]
-        for docs_dir, out_dir, pdf_name in parts:
-            if os.path.isdir(docs_dir):
-                export_part(docs_dir, out_dir, pdf_name)
+
+        for src_dir, out_dir, pdf_name in parts:
+            export_part(src_dir, out_dir, pdf_name)

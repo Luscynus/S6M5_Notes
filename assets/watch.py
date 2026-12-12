@@ -2,7 +2,7 @@ import os, glob, time, subprocess
 
 def get_mtimes():
     mtimes = {}
-    for folder in ["1_Algebra", "2_Geometry", "3_Stochastics", "assets"]:
+    for folder in ["1_Algebra", "2_Analysis", "3_Geometry", "4_Stochastics", "5_Appendices", "assets"]:
         for root, _, files in os.walk(folder):
             for f in files:
                 if f.endswith((".qmd", ".css", ".html")) and not f.startswith("ch"):
