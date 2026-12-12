@@ -2,6 +2,8 @@
 
 By using the definition of our imaginary unit $i^2 = -1$, we can now find the square roots of negative numbers. This allows us to find complex solutions for any quadratic equation $ax^2 + bx + c = 0$ when the discriminant is negative ($\Delta < 0$).
 
+---
+
 ### Square Roots of Negative Numbers
 
 When finding the square root of a negative real number, separate the negative factor to write the expression as a purely imaginary number:
@@ -34,6 +36,8 @@ We separate the imaginary unit $i = \sqrt{-1}$ and simplify the remaining positi
 3. $\sqrt{-7} = \sqrt{7} \cdot \sqrt{-1} = \mathbf{i\sqrt{7}}$
 :::
 :::
+
+---
 
 ### Solving Quadratic Equations
 
@@ -155,6 +159,8 @@ $$
 :::
 :::
 
+
+---
 
 ### Practice
 

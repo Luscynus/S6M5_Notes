@@ -2,6 +2,8 @@
 
 In the previous section, we solved exponential inequalities where the domain was all real numbers $\mathbb{R}$. When we switch to **logarithmic inequalities**, every problem carries an automatic **strict positivity boundary**: a logarithm $\ln\big(g(x)\big)$ is only defined when $g(x) > 0$. Solving a logarithmic inequality therefore always requires **intersecting two conditions**—the algebraic inequality obtained by exponentiating, and the strict domain restriction of the original logarithms.
 
+---
+
 ### Domain Restrictions & Exponentiating Inequalities
 
 Because the natural logarithm $\ln(x)$ is strictly increasing ($\nearrow$) on $(0, +\infty)$, raising base $e$ to both sides preserves the inequality direction—provided every logarithmic argument stays strictly positive:
@@ -81,6 +83,8 @@ The single most common mistake in logarithmic inequalities occurs on **"less tha
   </svg>
 </div>
 ```
+
+---
 
 ### Worked Examples
 
@@ -169,6 +173,8 @@ $$
 Thus, the valid solution set is **$x \in (3, +\infty)$**.
 :::
 :::
+
+---
 
 ### Practice
 

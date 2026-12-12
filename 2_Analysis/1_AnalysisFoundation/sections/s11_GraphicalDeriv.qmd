@@ -2,6 +2,8 @@
 
 We conclude our study of differentiation by reversing our perspective: instead of starting with an algebraic formula, we deduce the behavior of an unknown parent function $f(x)$ directly from the graph of its derivative $f'(x)$. By reading where $f'(x)$ crosses the horizontal axis and where it turns around, we can reconstruct where $f(x)$ climbs, falls, turns, and bends.
 
+---
+
 ### Finding Original Function Properties from a Derivative Graph
 
 When handed a raw derivative graph $f'(x)$, follow this two-step visual protocol to track down and map out every key landmark of the hidden parent function $f(x)$:
@@ -168,6 +170,8 @@ When handed a raw derivative graph $f'(x)$, follow this two-step visual protocol
 </script>
 ```
 
+---
+
 ### Worked Example
 
 ::: {.block-example}
@@ -291,6 +295,8 @@ The derivative graph reaches its vertex valley at **$(0, -4)$**, where its tange
 :::
 
 
+
+---
 
 ### Practice
 

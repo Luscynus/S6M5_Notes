@@ -2,6 +2,8 @@
 
 We conclude our study of exponential and logarithmic functions by unifying **complete graph analysis** and **curve sketching** for logarithmic expressions. Unlike exponential functions—which are typically defined across all real numbers $\mathbb{R}$—logarithmic functions carry strict **domain walls** wherever their inner argument $g(x) \le 0$. By identifying these domain boundaries first, evaluating one-sided limits, summarizing turning points and concavity in a **4-row Variations Chart**, and drawing directly from that table, you can sketch any logarithmic curve accurately without a graphing calculator.
 
+---
+
 ### The Analysis-to-Sketch Blueprint
 
 Every complete study of a logarithmic function follows six connected steps from algebraic setup (Steps 1–4) straight into geometric drawing (Steps 5–6):
@@ -31,6 +33,8 @@ Every complete study of a logarithmic function follows six connected steps from 
 2. **Remember $\ln(x) = 0 \iff x = 1$ (Not $x = 0$):**  
    When solving $f'(x) = 0$ or $f(x) = 0$, setting $\ln(x) = 0$ gives **$x = e^0 = 1$**, whereas $x = 0$ is the vertical asymptote where $\ln(x)$ is undefined.
 :::
+
+---
 
 ### Worked Examples
 
@@ -215,6 +219,8 @@ Thus, $f(x)$ is **strictly Concave Up ($\cup$)** across its entire domain and ha
 ```
 :::
 :::
+
+---
 
 ### Practice
 

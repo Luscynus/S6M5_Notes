@@ -2,6 +2,8 @@
 
 Functions can be combined arithmetically or nested together to build more advanced mathematical models. When the output of one function becomes the input for another function, we form a <span class="kw-inline">Composite Function</span>. Learning how these rules work in reverse allows us to take a final output and recover the original starting input via an <span class="kw-inline">Inverse Function</span>.
 
+---
+
 ### Function Composition: Chains of Operations
 
 Imagine passing a number into a machine, taking the output it produces, and dropping it directly into a second machine. This two-stage pipeline is called **function composition**.
@@ -185,6 +187,8 @@ The valid domain $\mathcal{D}_{f \circ g}$ cannot always be found just by lookin
 })();
 </script>
 ```
+
+---
 
 ### Inverse Functions ($f^{-1}$): Reversing the Machine
 
@@ -373,6 +377,8 @@ Never find the domain of $f^{-1}(x)$ just by looking at your final simplified fo
 </script>
 ```
 
+---
+
 ### Worked Examples
 
 ::: {.block-example}
@@ -464,6 +470,8 @@ y(x - 3) = 2x + 1 \implies y = \frac{2x + 1}{x - 3} \implies f^{-1}(x) = \mathbf
 $$
 :::
 :::
+
+---
 
 ### Practice
 

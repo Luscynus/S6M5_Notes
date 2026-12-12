@@ -2,6 +2,8 @@
 
 Once we know how a sequence behaves over its first few terms, the next natural question is: **what happens in the long run as $n$ grows infinitely large ($n \to +\infty$)?** Does the sequence settle down toward a single target number, or does it grow without bound or oscillate forever?
 
+---
+
 ### Long-Term Behaviour: Convergence and Divergence
 
 To describe the long-term destiny of a sequence $(u_n)$, we examine its limit as $n \to +\infty$:
@@ -84,6 +86,8 @@ Determine whether each sequence converges (and find its limit $L$) or diverges:
 3. The terms alternate endlessly between $2$ and $-2$ without approaching a single number, so $(w_n)$ **diverges** by oscillation.
 :::
 :::
+
+---
 
 ### Two Classical Sequence Models
 
@@ -205,6 +209,8 @@ Compare both plans after $5$ years ($n = 5$) and after $20$ years ($n = 20$).
   *(Over the long term, exponential growth overtakes linear growth rapidly.)*
 :::
 :::
+
+---
 
 ### Practice
 

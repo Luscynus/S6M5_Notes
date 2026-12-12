@@ -2,6 +2,8 @@
 
 We expand our algebra skills by studying symmetry in functions and learning techniques to factor higher-degree polynomials into linear parts. Recognising geometric symmetry allows us to simplify multi-step proofs, while factoring polynomials provides a solid foundation for calculating limits involving fractions.
 
+---
+
 ### Even and Odd Functions
 
 A function $f$ is classified by its <span class="kw-inline">parity</span> (whether it is even or odd) if its domain contains the negative value for every $x$ value ($\forall x \in \mathcal{D}_f \implies -x \in \mathcal{D}_f$) and it satisfies one of two basic symmetry rules:
@@ -179,6 +181,8 @@ Mastering parity unlocks major algebraic shortcuts later in integral calculus wh
 </script>
 ```
 
+---
+
 ### Polynomial Decomposition (Factoring)
 
 A <span class="kw-inline">polynomial</span> of degree $n$ is a mathematical expression written in standard decreasing power order:
@@ -286,6 +290,8 @@ where $a_n$ is the leading coefficient and $r_1, r_2, \dots, r_n$ are the **root
 ```
 :::
 
+---
+
 ### Worked Examples
 
 ::: {.block-example}
@@ -352,6 +358,8 @@ P(x) = \mathbf{(x + 1)(x - 2)(x - 3)}
 $$
 :::
 :::
+
+---
 
 ### Practice
 

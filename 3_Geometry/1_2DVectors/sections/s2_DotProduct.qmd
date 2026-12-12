@@ -2,6 +2,8 @@
 
 We expand our vector toolkit by introducing a multiplication rule called the **dot product** (or **scalar product**). Unlike vector addition or scalar multiplication—which produce a new vector—the dot product combines two vectors to output a **single real number**. That single number gives us an immediate algebraic test to check whether two lines are parallel or meet at a right angle ($90^\circ$).
 
+---
+
 ### Calculating the Dot Product
 
 The dot product of two vectors $\vec{v}$ and $\vec{u}$ multiplies their corresponding coordinates and adds the results together:
@@ -51,6 +53,8 @@ $$
 $$
 :::
 :::
+
+---
 
 ### Parallel and Perpendicular Lines
 
@@ -270,6 +274,8 @@ $$
 Because $\vec{v}_r \cdot \vec{v}_s = 0$, the two lines are proven to be **perpendicular** ($r \perp s$).
 :::
 :::
+
+---
 
 ### Practice
 

@@ -2,6 +2,8 @@
 
 Now we reverse our perspective and study how to solve equations where the unknown variable $x$ sits trapped inside a logarithm. Because the natural exponential $e^x$ and the natural logarithm $\ln(x)$ are exact inverses, raising base $e$ to both sides removes a single logarithm cleanly. When multiple logarithms appear in the same equation, we first merge them into a single logarithm using the **Condensing Laws** before exponentiating.
 
+---
+
 ### Using Exponents & Condensing Laws to Remove Logarithms
 
 Keep both the **Inverse Cancellation Property** and the **Three Condensing Laws** side by side before solving any logarithmic equation:
@@ -87,6 +89,8 @@ Condensing logarithms (such as turning $\ln(x + 2) + \ln(x - 1)$ into $\ln\big((
   </svg>
 </div>
 ```
+
+---
 
 ### Worked Examples
 
@@ -196,6 +200,8 @@ $$
 Thus, the unique real solution is **$x = 2$**.
 :::
 :::
+
+---
 
 ### Practice
 

@@ -2,6 +2,8 @@
 
 We extend our probability skills by moving from unconditional sample space fractions to restricted conditions. In many real-world scenarios, the probability of an event shifts once new information or constraints are known. To organize and solve these multi-part problems systematically during exams, we structure raw data into **Venn Diagrams** and **Two-Way Tables**, linking overlaps directly to formal conditional equations.
 
+---
+
 ### The Addition Rule & Finding Intersections
 
 When calculating the probability of a union ($\mathbb{P}(A \cup B)$, meaning event $A$ **OR** event $B$ occurs), you cannot simply add $\mathbb{P}(A) + \mathbb{P}(B)$. Because shared outcomes inside the overlap are counted twice, you must subtract the intersection once—and rearranging that rule lets you solve for unknown intersections:
@@ -37,6 +39,8 @@ $$
 Exactly **$30\%$** of households subscribe to both streaming platforms simultaneously.
 :::
 :::
+
+---
 
 ### The Definition of Conditional Probability
 
@@ -201,6 +205,8 @@ There is a **$60\%$** probability that a Python-using student also uses LaTeX.
 :::
 :::
 
+---
+
 ### Organising Data using Two-Way Tables
 
 When an experiment tracks two categories with multiple choices, Venn diagrams can quickly become cluttered. For these problems, we organize the counts into a cross-referenced **Two-Way Table**, where the horizontal rows show one characteristic and the vertical columns show the other.
@@ -241,6 +247,8 @@ $$
 $$
 :::
 :::
+
+---
 
 ### Practice
 

@@ -2,6 +2,8 @@
 
 We conclude our study of sequences by looking at more advanced methods for finding limits. When a sequence bounces back and forth in a pattern that cannot be simplified easily, we can find its limit by trapping it between two simpler sequences. We will also see how recursive formulas can approach a single constant value.
 
+---
+
 ### The Squeeze Theorem (Sandwich Theorem)
 
 When a sequence contains an oscillating part (such as $\sin(n)$ or $(-1)^n$), its values bounce back and forth, making it difficult to calculate the limit directly. If we can trap our sequence completely between two simpler sequences that approach the exact same limit $L$, then our middle sequence is forced to approach that same limit as well:
@@ -83,6 +85,8 @@ $$u_n = \frac{\cos(n)}{n^2 + 3}$$
 :::
 :::
 
+---
+
 ### Limits of Recursive Sequences
 
 When a recursive sequence $u_{n+1} = f(u_n)$ is known to be convergent, its terms approach a single fixed number $L$ as $n$ goes to infinity. At infinity, the difference between consecutive terms disappears, meaning that $$\lim\limits_{n \to +\infty} u_{n+1} = \lim\limits_{n \to +\infty} u_n = L$$
@@ -159,6 +163,8 @@ A sequence is defined recursively by the starting term $u_1 = 0$ and the formula
    $$L \geq 0 \implies L = \mathbf{4}$$
 :::
 :::
+
+---
 
 ### Practice
 

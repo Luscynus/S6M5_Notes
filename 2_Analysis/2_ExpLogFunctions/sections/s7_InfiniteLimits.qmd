@@ -2,6 +2,8 @@
 
 Now that we can solve equations and inequalities and differentiate any exponential or logarithmic expression, we turn to **end-behavior limits** as $x \to +\infty$ and $x \to -\infty$. When polynomials, exponentials ($e^x$), and logarithms ($\ln(x)$) compete inside the same fraction or product, indeterminate forms such as $\frac{\infty}{\infty}$ or $0 \cdot \infty$ appear constantly. By ranking these function families in a strict **growth hierarchy**, we can read off limits at infinity cleanly and pinpoint every horizontal asymptote.
 
+---
+
 ### Basic End-Behavior Limits & The Growth Hierarchy
 
 Before comparing mixed expressions, keep the baseline end-behavior of $e^x$, $e^{-x}$, and $\ln(x)$—along with their universal speed ranking—firmly in mind:
@@ -135,6 +137,8 @@ When evaluating $\lim_{x \to +\infty} \dfrac{\text{Top}}{\text{Bottom}}$ where m
 </script>
 ```
 
+---
+
 ### Worked Examples
 
 ::: {.block-example}
@@ -218,6 +222,8 @@ $$
 *(Geometrically, this proves that $y = 0$ is the left-hand horizontal asymptote of $f(x) = (x^2 + 3x)e^x$.)*
 :::
 :::
+
+---
 
 ### Practice
 

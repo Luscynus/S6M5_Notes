@@ -3,6 +3,8 @@
 Now that we have mastered solving both **equations** and **inequalities** involving $e^x$ and $\ln(x)$, we pivot from pure algebra back to **calculus**. In this section, we expand our differentiation toolkit to handle exponential expressions with **any positive base** $b > 0$ (such as $2^x$, $10^x$, or $(1/2)^x$) as well as composite functions where an algebraic expression sits inside the exponent (such as $e^{x^2 - x}$). By rewriting any base $b$ in terms of the natural base $e$, we can apply the Chain Rule uniformly across every exponential problem.
 
 
+---
+
 ### Converting to Base $e$
 
 Because the natural exponential function and the natural logarithm completely reverse each other, any positive number $b > 0$ can be written as $b = e^{\ln(b)}$. Substituting this identity into $b^x$ converts it directly into a base-$e$ exponential function:
@@ -28,6 +30,8 @@ $$
 When differentiating $e^{x \cdot \ln(b)}$, remember that **$\ln(b)$ is simply a fixed constant number** (just like $2$ or $5$). Do **not** apply the Product Rule to $x \cdot \ln(b)$—the derivative of $x \cdot \ln(b)$ is simply $\ln(b)$.
 :::
 
+
+---
 
 ### Worked Examples
 
@@ -104,6 +108,8 @@ Because $2^x > 0$ and $\big(\ln(2)\big)^2 > 0$ for all $x \in \mathbb{R}$, we ha
 :::
 
 :::
+
+---
 
 ### Practice
 

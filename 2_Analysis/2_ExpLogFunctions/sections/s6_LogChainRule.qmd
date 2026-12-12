@@ -2,6 +2,8 @@
 
 In the preceding section, we paired the Chain Rule with exponential functions of any base. Now we complete our non-polynomial differentiation toolkit by pairing the Chain Rule with **logarithmic functions** of the form $\ln\big(g(x)\big)$ and $\log_b\big(g(x)\big)$. Because the derivative of $\ln(u)$ is $\frac{1}{u}$, differentiating a composite logarithm always produces a clean rational fraction—putting the derivative of the inside on top and the original inner function untouched on the bottom.
 
+---
+
 ### Differentiating ln(g(x))$ and General Base Logarithms log_b(g(x))
 
 Combining the basic derivative $\big(\ln(x)\big)' = \frac{1}{x}$ with the Chain Rule—and using the change-of-base identity $\log_b(u) = \frac{\ln(u)}{\ln(b)}$ for any positive base $b > 0$ ($b \neq 1$)—yields two compact formulas:
@@ -32,6 +34,8 @@ $$
 $$
 Differentiating the expanded form takes one single line: $\dfrac{1}{2(x + 1)} - \dfrac{8}{2x - 3}$!
 :::
+
+---
 
 ### Worked Examples
 
@@ -120,6 +124,8 @@ Since $(x^2 + 1)^2 > 0$ everywhere, $f''(x) = 0 \iff 1 - x^2 = 0 \implies x = -1
 
 :::
 :::
+
+---
 
 ### Practice
 

@@ -2,6 +2,8 @@
 
 When two functions are multiplied together or divided as a fraction, you cannot find the overall derivative simply by differentiating each part on its own. To account for how the two changing parts interact with each other, we use two essential formulas: the <span class="kw-inline">Product Rule</span> and the <span class="kw-inline">Quotient Rule</span>.
 
+---
+
 ### The Product Rule
 
 Given a function $h(x) = u(x) \cdot v(x)$, where both individual pieces can be differentiated, its derivative is calculated using the following combination:
@@ -132,6 +134,8 @@ $$
 </div>
 </details>
 
+---
+
 ### The Quotient Rule
 
 When dividing one differentiable function by another in the form $q(x) = \dfrac{u(x)}{v(x)}$ (where $v(x) \neq 0$), we compute its derivative using the <span class="kw-inline">Quotient Rule</span>:
@@ -200,6 +204,8 @@ Set $q(x) = \dfrac{u(x)}{v(x)}$ so that $u(x) = q(x) \cdot v(x)$ represents the 
 </div>
 </details>
 
+---
+
 ### Worked Examples
 
 ::: {.block-example}
@@ -267,6 +273,8 @@ k'(x) = \frac{\cos(x) \cdot x - \sin(x) \cdot 1}{x^2} = \frac{x\cos(x) - \sin(x)
 $$
 :::
 :::
+
+---
 
 ### Practice
 

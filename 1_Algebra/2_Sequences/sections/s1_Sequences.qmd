@@ -2,6 +2,8 @@
 
 In many real-world patterns and financial calculations, numbers follow a predictable step-by-step order rather than changing continuously. A **sequence** provides a mathematical way to list, describe, and predict these ordered numbers.
 
+---
+
 ### Defining a Sequence
 
 A **number sequence** is an ordered list of real numbers where each entry is assigned a specific position called its **index**:
@@ -18,6 +20,8 @@ $$
 * **Index (or Rank):** The subscript $n$, indicating the term's position in the sequence.
 * **General Term:** The formula or expression $u_n$ representing the $n\text{th}$ entry.
 :::
+
+---
 
 ### Two Ways to Define a Sequence
 
@@ -98,6 +102,8 @@ We apply the recurrence rule step by step, feeding each result into the next cal
 * **For $n = 3$:** $v_4 = 2v_3 - 3 = 2(11) - 3 = \mathbf{19}$
 :::
 :::
+
+---
 
 ### Graphical Representation of a Sequence
 
@@ -188,6 +194,8 @@ We compare each term's value to its position index $n \in \{1, 2, 3, 4, 5, \dots
 3. The signs alternate starting with negative at $n = 1$: $u_n = \mathbf{(-1)^n}$
 :::
 :::
+
+---
 
 ### Practice
 

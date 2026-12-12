@@ -2,6 +2,8 @@
 
 We conclude our study of limits by examining how functions behave as the variable $x$ approaches zero from the positive side ($x \to 0^+$). When a power of $x$ is multiplied by a logarithm, directly substituting zero produces the indeterminate form $0 \cdot (-\infty)$. Using the logarithmic growth hierarchy at zero—along with careful one-sided domain checks—allows us to resolve these limits cleanly and distinguish removable **point holes** from **vertical asymptotes**.
 
+---
+
 ### The Growth Hierarchy as x Approaches Zero
 
 While our growth hierarchy at infinity compares functions as $x \to +\infty$, it also governs what happens as values shrink toward zero from the right ($x \to 0^+$). Even though $\ln(x)$ plunges toward $-\infty$ as $x \to 0^+$, any positive power $x^p$ ($p > 0$) shrinks to zero far faster—pulling the entire product down to $0$:
@@ -82,6 +84,8 @@ Because the natural logarithm $\ln(x)$ only accepts strictly positive inputs ($\
 </div>
 ```
 
+---
+
 ### Worked Examples
 
 ::: {.block-example}
@@ -141,6 +145,8 @@ $$
 Because the function dives to $-\infty$ as $x \to 0^+$, the line **$x = 0$** (the $y$-axis) is a **Vertical Asymptote** of the graph.
 :::
 :::
+
+---
 
 ### Practice
 

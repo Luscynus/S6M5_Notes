@@ -292,6 +292,7 @@ window.Quarto = {
 <section id="sec-sequences-foundations" class="level2">
 <h2 class="anchored" data-anchor-id="sec-sequences-foundations">4. Introduction to Number Sequences</h2>
 <p>In many real-world patterns and financial calculations, numbers follow a predictable step-by-step order rather than changing continuously. A <strong>sequence</strong> provides a mathematical way to list, describe, and predict these ordered numbers.</p>
+<hr>
 <section id="defining-a-sequence" class="level3">
 <h3 class="anchored" data-anchor-id="defining-a-sequence">Defining a Sequence</h3>
 <p>A <strong>number sequence</strong> is an ordered list of real numbers where each entry is assigned a specific position called its <strong>index</strong>:</p>
@@ -306,6 +307,7 @@ u : \mathbb{N} \to \mathbb{R}, \quad n \mapsto u(n) = u_n
 <li><strong>General Term:</strong> The formula or expression <span class="math inline">\(u_n\)</span> representing the <span class="math inline">\(n\text{th}\)</span> entry.</li>
 </ul>
 </div>
+<hr>
 </section>
 <section id="two-ways-to-define-a-sequence" class="level3">
 <h3 class="anchored" data-anchor-id="two-ways-to-define-a-sequence">Two Ways to Define a Sequence</h3>
@@ -372,6 +374,7 @@ v_{n+1} = 2v_n - 3
 </ul>
 </div>
 </div>
+<hr>
 </section>
 </section>
 <section id="graphical-representation-of-a-sequence" class="level3">
@@ -458,6 +461,7 @@ v_{n+1} = 2v_n - 3
 </ol>
 </div>
 </div>
+<hr>
 </section>
 <section id="practice" class="level3">
 <h3 class="anchored" data-anchor-id="practice">Practice</h3>
@@ -566,6 +570,7 @@ Check Final Answers
 <section id="sec-sequences-behaviours" class="level2">
 <h2 class="anchored" data-anchor-id="sec-sequences-behaviours">5. Behaviours of Sequences</h2>
 <p>Beyond calculating individual terms, we study how the values of a sequence behave as the position increases. We determine whether the terms move steadily in a single direction, stay trapped within specific limits, or change in more complicated ways.</p>
+<hr>
 <section id="sequence-monotonicity" class="level3">
 <h3 class="anchored" data-anchor-id="sequence-monotonicity">Sequence Monotonicity</h3>
 <p>A sequence <span class="math inline">\((u_n)\)</span> is called <strong>monotonic</strong> if its terms move in a single direction without changing course. To prove the monotonicity of a sequence algebraically, we look at whether the difference between consecutive terms is positive or negative for all <span class="math inline">\(n \in \mathbb{N}\)</span>:</p>
@@ -656,6 +661,7 @@ Because the position number satisfies <span class="math inline">\(n \geq 1\)</sp
 \]</span></p>
 </div>
 </div>
+<hr>
 </section>
 <section id="sequence-boundedness" class="level3">
 <h3 class="anchored" data-anchor-id="sequence-boundedness">Sequence Boundedness</h3>
@@ -716,6 +722,7 @@ Because the position number satisfies <span class="math inline">\(n \geq 1\)</sp
 \]</span> Since <span class="math inline">\(n \in \mathbb{N}\)</span>, the denominator <span class="math inline">\(n + 1 &gt; 0\)</span>, meaning <span class="math inline">\(\dfrac{3}{n+1} &gt; 0\)</span>. Thus, <span class="math inline">\(3 - u_n &gt; 0 \implies u_n &lt; 3\)</span>. The value <span class="math inline">\(M = 3\)</span> is a valid upper bound.</p>
 </div>
 </div>
+<hr>
 </section>
 <section id="famous-examples-of-sequences" class="level3">
 <h3 class="anchored" data-anchor-id="famous-examples-of-sequences">Famous Examples of Sequences</h3>
@@ -740,6 +747,7 @@ a_{n+1} =
 \]</span> Starting with an initial value of <span class="math inline">\(a_1 = 6\)</span> produces the following sequence of numbers before falling into a repeating cycle: <span class="math display">\[
 \mathcal{T} = \{6, \; 3, \; 10, \; 5, \; 16, \; 8, \; \mathbf{4}, \; \mathbf{2}, \; \mathbf{1}, \; \mathbf{4}, \; \mathbf{2}, \; \mathbf{1}, \; \dots\}
 \]</span></p>
+<hr>
 </section>
 </section>
 <section id="practice-1" class="level3">
@@ -857,6 +865,7 @@ Check Final Answers
 <section id="sec-sequences-limits-growth" class="level2">
 <h2 class="anchored" data-anchor-id="sec-sequences-limits-growth">6. Convergence, Divergence, and Classical Growth Models</h2>
 <p>Once we know how a sequence behaves over its first few terms, the next natural question is: <strong>what happens in the long run as <span class="math inline">\(n\)</span> grows infinitely large (<span class="math inline">\(n \to +\infty\)</span>)?</strong> Does the sequence settle down toward a single target number, or does it grow without bound or oscillate forever?</p>
+<hr>
 <section id="long-term-behaviour-convergence-and-divergence" class="level3">
 <h3 class="anchored" data-anchor-id="long-term-behaviour-convergence-and-divergence">Long-Term Behaviour: Convergence and Divergence</h3>
 <p>To describe the long-term destiny of a sequence <span class="math inline">\((u_n)\)</span>, we examine its limit as <span class="math inline">\(n \to +\infty\)</span>:</p>
@@ -935,6 +944,7 @@ Check Final Answers
 </ol>
 </div>
 </div>
+<hr>
 </section>
 <section id="two-classical-sequence-models" class="level3">
 <h3 class="anchored" data-anchor-id="two-classical-sequence-models">Two Classical Sequence Models</h3>
@@ -1049,6 +1059,7 @@ Check Final Answers
 </ul>
 </div>
 </div>
+<hr>
 </section>
 </section>
 <section id="practice-2" class="level3">
@@ -1169,6 +1180,7 @@ Check Final Answers
 <section id="sec-sequences-sandwich-recursive" class="level2">
 <h2 class="anchored" data-anchor-id="sec-sequences-sandwich-recursive">7. The Squeeze Theorem and Recursive Sequences</h2>
 <p>We conclude our study of sequences by looking at more advanced methods for finding limits. When a sequence bounces back and forth in a pattern that cannot be simplified easily, we can find its limit by trapping it between two simpler sequences. We will also see how recursive formulas can approach a single constant value.</p>
+<hr>
 <section id="the-squeeze-theorem-sandwich-theorem" class="level3">
 <h3 class="anchored" data-anchor-id="the-squeeze-theorem-sandwich-theorem">The Squeeze Theorem (Sandwich Theorem)</h3>
 <p>When a sequence contains an oscillating part (such as <span class="math inline">\(\sin(n)\)</span> or <span class="math inline">\((-1)^n\)</span>), its values bounce back and forth, making it difficult to calculate the limit directly. If we can trap our sequence completely between two simpler sequences that approach the exact same limit <span class="math inline">\(L\)</span>, then our middle sequence is forced to approach that same limit as well:</p>
@@ -1232,6 +1244,7 @@ We find the individual limits of our lower and upper sequences as <span class="m
 </ol>
 </div>
 </div>
+<hr>
 </section>
 <section id="limits-of-recursive-sequences" class="level3">
 <h3 class="anchored" data-anchor-id="limits-of-recursive-sequences">Limits of Recursive Sequences</h3>
@@ -1294,6 +1307,7 @@ Because our sequence starts with <span class="math inline">\(u_1 = 0\)</span> an
 </ol>
 </div>
 </div>
+<hr>
 </section>
 <section id="practice-3" class="level3">
 <h3 class="anchored" data-anchor-id="practice-3">Practice</h3>

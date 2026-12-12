@@ -2,6 +2,8 @@
 
 Before moving into more advanced calculus operations, we must master how to solve equations where the unknown variable $x$ sits up inside an exponent. Because the natural logarithm ($\ln$) is the exact inverse of the natural exponential ($e^x$), taking $\ln$ of both sides brings the variable down from the exponent onto a normal algebraic line. For equations with multiple exponential terms, we pair this step with factoring and substitution.
 
+---
+
 ### Using Logarithms to Remove Exponents
 
 To solve exponential equations effortlessly without getting tripped up by basic simplifications, lock in these core inverse identities first:
@@ -154,6 +156,8 @@ statusEl.textContent = Math.abs(k) < 0.001
 </script>
 ```
 
+---
+
 ### Worked Examples
 
 ::: {.block-example}
@@ -250,6 +254,8 @@ Thus, the two real solutions are **$x = 0$** and **$x = \ln(3)$**, matching the 
 :::
 :::
 
+
+---
 
 ### Practice
 

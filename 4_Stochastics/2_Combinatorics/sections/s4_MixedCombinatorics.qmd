@@ -2,6 +2,8 @@
 
 We combine all our counting tools together by establishing a clear framework to decide when to use permutations and when to use combinations. In exam probability problems, questions rarely state which formula to apply—a small change in wording can turn an ordered sequence into an unordered group. To ensure complete accuracy under exam conditions, we diagnose each counting problem step by step.
 
+---
+
 ### The Decision Tree for Counting Problems
 
 Before writing down any factorial or fraction formula, ask whether changing the order of the chosen items changes the final outcome:
@@ -79,6 +81,8 @@ N = \binom{26}{5} = \frac{26!}{5! \cdot 21!} = \frac{26 \cdot 25 \cdot 24 \cdot 
 $$
 :::
 :::
+
+---
 
 ### Practice
 

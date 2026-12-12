@@ -2,6 +2,8 @@
 
 In the preceding sections, we solved exponential and logarithmic equations to locate exact intersection points. Now we extend those methods to **exponential inequalities**—determining the exact intervals of $x$ where an exponential expression sits above or below a target threshold. While isolating terms and taking logarithms follow the exact same algebra as equations, **the base of the exponential determines whether the inequality sign stays the same or flips**.
 
+---
+
 ### Monotonicity & Direction of Exponential Inequalities
 
 Because exponential functions $f(x) = b^x$ ($b > 0, b \neq 1$) are strictly monotonic across all real numbers $\mathbb{R}$, applying a logarithm to both sides preserves or reverses the inequality depending purely on whether the base is greater than $1$ or between $0$ and $1$:
@@ -26,6 +28,8 @@ Because exponential functions $f(x) = b^x$ ($b > 0, b \neq 1$) are strictly mono
 2. **Forgetting to Flip on Fractional Bases ($0 < b < 1$):**  
    When solving $\left(\frac{1}{2}\right)^x > 8$, remember that $\ln\left(\frac{1}{2}\right) = -\ln(2) < 0$—dividing by a negative number **must reverse** $>$ to $<$, giving $x < -3$.
 :::
+
+---
 
 ### Worked Examples
 
@@ -101,6 +105,8 @@ $$
 $$
 :::
 :::
+
+---
 
 ### Practice
 

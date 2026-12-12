@@ -2,6 +2,8 @@
 
 We expand our counting skills by handling positional rules when arranging items in a row. In exam questions, objects are rarely arranged with complete freedom—instead, specific items must sit together as a single block, remain separated, or occupy fixed end positions. To solve these restricted counting problems systematically under exam conditions, we use the **Grouping Method**, **slot-first placement**, and **Counting the Opposite** (the Complement Rule).
 
+---
+
 ### The Grouping Method for Keeping Items Together
 
 When a problem requires a specific subset of $m$ items to sit next to each other in a row, we use the **Grouping Method**, gluing those $m$ items together into one combined "super-block":
@@ -163,6 +165,8 @@ $$
 :::
 :::
 
+---
+
 ### The Complement Rule and Separating Items
 
 When a problem states that two items can **never** sit next to each other, listing every separated layout directly is tedious. Instead, subtract the invalid grouped arrangements from the total number of unrestricted arrangements:
@@ -198,6 +202,8 @@ $$
 There are **$480$** valid seating arrangements where $A$ and $B$ remain apart.
 :::
 :::
+
+---
 
 ### Practice
 

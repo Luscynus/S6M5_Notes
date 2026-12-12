@@ -2,6 +2,8 @@
 
 We conclude our coordinate geometry chapter by analyzing how straight lines and circles intersect. While two distinct straight lines cross at most once, a circle equation contains squared terms ($x^2$ and $y^2$), so substituting a line into a circle produces a **quadratic equation**. Evaluating the discriminant $\Delta$ of that quadratic tells us immediately whether the line cuts through the circle twice (**secant**), grazes it at one point (**tangent**), or misses it completely (**external**).
 
+---
+
 ### Solving Intersection Problems via Substitution
 
 To find where a parametric line meets a circle, substitute the line's $x(t)$ and $y(t)$ expressions directly into the circle equation and collect like terms into $At^2 + Bt + C = 0$:
@@ -221,6 +223,8 @@ x_T = 1 \qquad \text{and} \qquad y_T = 2 - 1 = \mathbf{1} \implies \mathbf{T(1, 
 $$
 :::
 :::
+
+---
 
 ### Practice
 

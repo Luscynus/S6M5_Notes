@@ -2,6 +2,8 @@
 
 We conclude our counting module by studying combinations with repetition and algebraic bracket expansions. While standard combinations choose distinct items from a set, many probability problems require distributing **identical** items into distinct groups, or expanding binomial powers $(a + b)^n$. To solve these problems systematically, we introduce the **Stars-and-Bars Method** and the **Binomial Theorem**.
 
+---
+
 ### The Stars-and-Bars Method (Combinations with Repetition)
 
 When distributing $n$ identical items (represented as **stars**, $\star$) into $k$ distinct groups separated by $k - 1$ dividers (represented as **bars**, $\mid$), every arrangement of the $n$ stars and $k - 1$ bars corresponds to a unique distribution:
@@ -47,6 +49,8 @@ There are **$36$** unique non-negative integer triples $(x, y, z)$ satisfying $x
 :::
 :::
 
+---
+
 ### The Binomial Theorem and Bracket Expansions
 
 Counting rules form the algebraic foundation for expanding powers of a binomial $(a + b)^n$. Each term's coefficient counts the exact number of ways to select $r$ factors of $b$ and $n - r$ factors of $a$ from the $n$ brackets, matching the entries of Pascal's Triangle:
@@ -90,6 +94,8 @@ $$
 $$
 :::
 :::
+
+---
 
 ### Practice
 

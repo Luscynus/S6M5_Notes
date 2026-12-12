@@ -2,6 +2,8 @@
 
 Many real-world functions are nested inside one another like layers of an onion—such as $(3x^2 + 1)^5$, $\sqrt{4x - 7}$, or $e^{-x^2}$. To differentiate a <span class="kw-inline">composite function</span> $h(x) = f\big(g(x)\big)$, we cannot simply apply a standard rule to the outer shell and ignore what sits inside. Instead, we use the <span class="kw-inline">Chain Rule</span> to link the rates of change of every nested layer together.
 
+---
+
 ### The Chain Rule: Linking Nested Rates
 
 Think of a composite function as two connected gears: as $x$ turns the inner gear $u = g(x)$ at rate $g'(x)$, the inner gear drives the outer gear $y = f(u)$ at rate $f'(u)$. Because rates of change compound multiplicatively, the total rate of change of $y$ with respect to $x$ is the **product** of the two individual rates.
@@ -30,6 +32,8 @@ $$
 Because the inside expression $u = 3x + 2$ changes at rate $u' = 3$, you **must** multiply by $3$ at the end to get $4(3x + 2)^3 \cdot 3 = 12(3x + 2)^3$. Always check whether your inner function has a derivative other than $1$!
 :::
 
+---
+
 ### Generalized Chain Rule Patterns
 
 Once you combine the Chain Rule with your standard differentiation formulas from Section 6, every basic rule upgrades into a **generalized rule** for an inner function $u = g(x)$.
@@ -54,6 +58,8 @@ When differentiating a nested expression, work strictly from the **outside in**:
 | **Sine** | $\sin\big(u(x)\big)$ | $\cos\big(u(x)\big) \cdot u'(x)$ |
 | **Cosine** | $\cos\big(u(x)\big)$ | $-\sin\big(u(x)\big) \cdot u'(x)$ |
 
+
+---
 
 ### Worked Examples
 
@@ -116,6 +122,8 @@ $$
 :::
 :::
 
+
+---
 
 ### Practice
 

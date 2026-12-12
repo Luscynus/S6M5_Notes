@@ -2,6 +2,8 @@
 
 We begin our next unit on probability by moving from lists of outcomes to numerical functions. Previously, random outcomes were written as lists of words or geometric regions. By matching each outcome $\omega \in \Omega$ directly with a real number, we create a **Random Variable**, allowing us to model random events with equations, tables, and probability bar charts.
 
+---
+
 ### What is a Random Variable?
 
 A random variable is not an unknown algebra letter to solve for—it is a rule that assigns a specific real number to every outcome in a probability experiment:
@@ -162,6 +164,8 @@ Because the sum equals $1$ and all entries lie between $0$ and $1$, the distribu
 :::
 :::
 
+---
+
 ### Finding Unknown Values in a Probability Distribution
 
 Exam questions frequently embed an unknown constant (such as $k$ or $c$) inside a probability distribution formula or table. Setting the sum of all probabilities equal to $1$ produces an algebraic equation that isolates the unknown constant:
@@ -196,6 +200,8 @@ $$
 $$
 :::
 :::
+
+---
 
 ### Practice
 

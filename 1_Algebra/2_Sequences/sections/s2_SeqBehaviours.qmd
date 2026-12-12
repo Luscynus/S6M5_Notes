@@ -2,6 +2,8 @@
 
 Beyond calculating individual terms, we study how the values of a sequence behave as the position increases. We determine whether the terms move steadily in a single direction, stay trapped within specific limits, or change in more complicated ways.
 
+---
+
 ### Sequence Monotonicity
 
 A sequence $(u_n)$ is called **monotonic** if its terms move in a single direction without changing course. To prove the monotonicity of a sequence algebraically, we look at whether the difference between consecutive terms is positive or negative for all $n \in \mathbb{N}$:
@@ -107,6 +109,8 @@ $$
 :::
 :::
 
+---
+
 ### Sequence Boundedness
 
 We analyse whether a sequence is restricted by mathematical barriers called bounds. A sequence that is bounded both above and below is simply called **bounded**:
@@ -176,6 +180,8 @@ Since $n \in \mathbb{N}$, the denominator $n + 1 > 0$, meaning $\dfrac{3}{n+1} >
 :::
 :::
 
+---
+
 ### Famous Examples of Sequences
 
 #### The Fibonacci Sequence
@@ -205,6 +211,8 @@ Starting with an initial value of $a_1 = 6$ produces the following sequence of n
 $$
 \mathcal{T} = \{6, \; 3, \; 10, \; 5, \; 16, \; 8, \; \mathbf{4}, \; \mathbf{2}, \; \mathbf{1}, \; \mathbf{4}, \; \mathbf{2}, \; \mathbf{1}, \; \dots\}
 $$
+
+---
 
 ### Practice
 

@@ -124,6 +124,8 @@ Instead of calculating the limit definition separately for every individual poin
 </script>
 ```
 
+---
+
 ### The Power Rule and Basic Derivative Rules
 
 By applying the limit definition generally to power expressions of the form $f(x) = x^n$, we obtain fast differentiation shortcuts that eliminate the need to expand $(x + h)^n$ every time.
@@ -152,6 +154,8 @@ $$
 Never leave a standalone constant behind in your derivative expression!
 :::
 
+---
+
 ### Derivatives of Common Functions
 
 Many expressions that look intimidating at first—such as fractions with $x$ in the denominator or square roots—are simply power functions in disguise. Rewriting them into standard $x^n$ form lets you apply the Power Rule directly.
@@ -179,6 +183,8 @@ Before taking a derivative, convert radical and rational terms into clean power 
 | **Sine** | $\sin(x)$ | — | $\cos(x)$ |
 | **Cosine** | $\cos(x)$ | — | $-\sin(x)$ |
 
+
+---
 
 ### Worked Examples
 
@@ -269,6 +275,8 @@ This yields two stationary $x$-locations: **$x = 3$** and **$x = -1$**.
 The curve has horizontal tangent lines at **$(-1, 10)$** and **$(3, -22)$**.
 :::
 :::
+
+---
 
 ### Practice
 

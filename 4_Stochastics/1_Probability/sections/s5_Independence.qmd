@@ -2,6 +2,8 @@
 
 We complete our probability module by establishing the mathematical rules for independent events. While conditional probability measures how the likelihood of an event shifts given a new condition, **independence** describes two events that have zero influence on one another. Under exam conditions, there are three equivalent equations you can use to prove or disprove independence across any dataset.
 
+---
+
 ### Testing for Independence
 
 Two events $A$ and $B$ are mathematically independent if and only if the occurrence of one does not alter the probability of the other:
@@ -204,6 +206,8 @@ $$
 Because $\mathbb{P}(C \cap V) \neq \mathbb{P}(C) \cdot \mathbb{P}(V)$, the multiplication test fails—proving that the defects are **dependent**.
 :::
 :::
+
+---
 
 ### Practice
 

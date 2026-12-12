@@ -2,6 +2,8 @@
 
 We extend our work with conditional probability by modeling multi-stage random experiments. When an experiment unfolds across several sequential steps, listing every outcome manually becomes error-prone. To organize these branching paths clearly, we draw chronological **Tree Diagrams** from left to right. By labeling each branch with its step probability, we turn complex multi-stage problems into straightforward multiplication and addition.
 
+---
+
 ### Calculating Probabilities along Tree Branches
 
 A tree diagram reads chronologically from left to right. Each node splits into mutually exclusive branches whose probabilities **must always sum to $1$**:
@@ -211,6 +213,8 @@ $$
 $$
 :::
 :::
+
+---
 
 ### Practice
 

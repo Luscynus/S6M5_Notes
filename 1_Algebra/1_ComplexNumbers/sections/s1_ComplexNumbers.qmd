@@ -14,6 +14,8 @@ $$
 \mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R} \subset \mathbb{C}
 $$
 
+---
+
 ### The Cartesian Form
 
 Every complex number $z \in \mathbb{C}$ can be written in **Cartesian form** (or standard form) as a combination of a real part and an imaginary part:
@@ -79,7 +81,7 @@ When finding the imaginary part $\operatorname{Im}(z)$ of a complex number like 
 
 Find the real and imaginary parts for each of the given complex numbers:
 
-::: {.grid-2}
+::: {.grid-3}
 1. $z = 3 + 5i$
 2. $z = -2i$
 3. $z = \sqrt{2}$
@@ -93,6 +95,8 @@ Find the real and imaginary parts for each of the given complex numbers:
 3. $\operatorname{Re}(z) = \mathbf{\sqrt{2}} \quad \text{and} \qquad \operatorname{Im}(z) = \mathbf{0} \quad (\text{Real Number})$
 :::
 :::
+
+---
 
 ### Operations with Complex Numbers
 
@@ -285,6 +289,8 @@ $$
 $$
 :::
 :::
+
+---
 
 ### Practice
 

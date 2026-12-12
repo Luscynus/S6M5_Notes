@@ -2,6 +2,8 @@
 
 By treating the real part $\operatorname{Re}(z)$ and the imaginary part $\operatorname{Im}(z)$ of a complex number $z = a + bi$ as a coordinate pair $(a, b)$, we can represent complex numbers on a two-dimensional plane. This geometric grid is called the **Complex Plane** (or **Argand Diagram**).
 
+---
+
 ### The Argand Diagram
 
 In the Complex Plane, the horizontal axis represents the **Real Axis** ($\operatorname{Re}$), and the vertical axis represents the **Imaginary Axis** ($\operatorname{Im}$). Every complex number corresponds to a specific point or vector drawn from the origin:
@@ -189,6 +191,8 @@ In the Complex Plane, the horizontal axis represents the **Real Axis** ($\operat
 </script>
 ````
 
+---
+
 ### The Complex Conjugate
 
 The **complex conjugate** of a number $z = a + bi$ is written as $\bar{z}$ and is found by changing the sign of its imaginary part:
@@ -235,6 +239,8 @@ Apply the rule $z \cdot \bar{z} = a^2 + b^2$ to find each final real number:
 :::
 :::
 
+---
+
 ### Division of Complex Numbers
 
 Dividing by a complex number written as a fraction $\left(\dfrac{z_1}{z_2}\right)$ requires changing the denominator into a real number. This process is achieved by **multiplying** both the numerator and the denominator by the complex conjugate of the denominator:
@@ -270,6 +276,8 @@ z = \frac{2(3) + 2(i) + 5i(3) + 5i(i)}{3^2 + (-1)^2} = \frac{6 + 2i + 15i + 5i^2
 $$
 :::
 :::
+
+---
 
 ### Practice
 

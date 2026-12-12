@@ -2,6 +2,8 @@
 
 We begin our study of coordinate geometry by learning the rules of vectors. By using coordinates to describe positions and movements across the two-dimensional plane $\mathbb{R}^2$, we gain an algebraic toolset for analyzing lines and geometric shapes. In this section, we explore how vectors combine under addition and scalar multiplication, and how they define straight lines in three equivalent forms.
 
+---
+
 ### Vector Notation and Basic Operations
 
 A vector $\vec{v}$ in the two-dimensional plane $\mathbb{R}^2$ represents a displacement (a change in position), written as an ordered pair of coordinates $(x, y)$ either horizontally as a row or vertically as a column:
@@ -56,6 +58,8 @@ $$
 $$
 :::
 :::
+
+---
 
 ### The Three Forms of a Line Equation
 
@@ -239,6 +243,8 @@ $$
 $$
 :::
 :::
+
+---
 
 ### Practice
 

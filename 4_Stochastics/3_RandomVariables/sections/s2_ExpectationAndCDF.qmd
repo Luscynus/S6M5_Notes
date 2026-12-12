@@ -2,6 +2,8 @@
 
 We expand our work on discrete random variables by introducing cumulative probabilities and long-term averages. While the probability mass function $p(x)$ assigns probabilities to individual outcomes separately, summarizing an entire distribution requires tracking running totals up to a cutoff and computing a weighted center. In this section, we define the **Cumulative Distribution Function (CDF)**, calculate the **Expected Value ($\mathbb{E}[X]$)**, and apply the **Linearity of Expectation** to shifted and scaled data.
 
+---
+
 ### Cumulative Probabilities and Long-Term Averages
 
 The Cumulative Distribution Function, denoted by capital $F(x)$, tracks the total running probability up to and including a value $x$:
@@ -207,6 +209,8 @@ $$
 :::
 :::
 
+---
+
 ### The Linearity Properties of Expected Value
 
 When an entire dataset is scaled by a constant factor $a$ and shifted by adding or subtracting a constant $b$, you do not need to rebuild a new probability table from scratch:
@@ -243,6 +247,8 @@ $$
 $$
 :::
 :::
+
+---
 
 ### Practice
 

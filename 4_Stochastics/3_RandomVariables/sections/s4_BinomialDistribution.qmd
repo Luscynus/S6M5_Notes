@@ -2,6 +2,8 @@
 
 We complete our work on discrete probability distributions by combining sequential probability paths with group counting rules. When an experiment consists of independent, repeated trials with only two possible outcomes, drawing a full tree diagram quickly becomes too large to fit on a page. To express these multi-stage experiments in one compact formula, we introduce **Bernoulli trials** and the **Binomial Distribution**.
 
+---
+
 ### Two-Outcome Trials and the Binomial Formula
 
 A Bernoulli process relies on a sequence of identical, independent trials where each single trial has exactly two possible outcomes:
@@ -194,6 +196,8 @@ $$
 $$
 :::
 :::
+
+---
 
 ### Practice
 

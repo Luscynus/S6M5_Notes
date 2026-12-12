@@ -233,6 +233,24 @@ window.Quarto = {
 </li>
       </ul>
   </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../5_Appendices/1_Revision/ch1_Revision.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Revision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../5_Appendices/2_MockTests/ch2_MockTests.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Mock Tests</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -275,6 +293,7 @@ window.Quarto = {
 <section id="sec-stoch-sample-spaces" class="level2">
 <h2 class="anchored" data-anchor-id="sec-stoch-sample-spaces">1. Sample Spaces, Set Operations &amp; Complementary Events</h2>
 <p>We begin our probability module by introducing the mathematical framework used to track random events. Instead of guessing based on intuition, we use set theory rules to model uncertainty. By defining every possible outcome of an experiment inside a structured universe, we turn calculating probabilities into finding an exact fraction. In this section, we combine and analyze events using intersections, unions, and the law of complements.</p>
+<hr>
 <section id="sample-spaces-and-set-notation" class="level3">
 <h3 class="anchored" data-anchor-id="sample-spaces-and-set-notation">Sample Spaces and Set Notation</h3>
 <p>Every random experiment takes place inside a clearly defined set containing all possible individual results:</p>
@@ -479,6 +498,7 @@ Because the coins are fair, all 4 outcomes are equally likely: <span class="math
 \]</span></p>
 </div>
 </div>
+<hr>
 </section>
 <section id="the-law-of-complements" class="level3">
 <h3 class="anchored" data-anchor-id="the-law-of-complements">The Law of Complements</h3>
@@ -510,6 +530,7 @@ Let <span class="math inline">\(E\)</span> be <em>“at least one <span class="m
 \]</span></p>
 </div>
 </div>
+<hr>
 </section>
 <section id="practice" class="level3">
 <h3 class="anchored" data-anchor-id="practice">Practice</h3>
@@ -647,6 +668,7 @@ Check Final Answers
 <section id="sec-stoch-conditional-landscapes" class="level2">
 <h2 class="anchored" data-anchor-id="sec-stoch-conditional-landscapes">2. Conditional Probability, Venn Diagrams &amp; Two-Way Tables</h2>
 <p>We extend our probability skills by moving from unconditional sample space fractions to restricted conditions. In many real-world scenarios, the probability of an event shifts once new information or constraints are known. To organize and solve these multi-part problems systematically during exams, we structure raw data into <strong>Venn Diagrams</strong> and <strong>Two-Way Tables</strong>, linking overlaps directly to formal conditional equations.</p>
+<hr>
 <section id="the-addition-rule-finding-intersections" class="level3">
 <h3 class="anchored" data-anchor-id="the-addition-rule-finding-intersections">The Addition Rule &amp; Finding Intersections</h3>
 <p>When calculating the probability of a union (<span class="math inline">\(\mathbb{P}(A \cup B)\)</span>, meaning event <span class="math inline">\(A\)</span> <strong>OR</strong> event <span class="math inline">\(B\)</span> occurs), you cannot simply add <span class="math inline">\(\mathbb{P}(A) + \mathbb{P}(B)\)</span>. Because shared outcomes inside the overlap are counted twice, you must subtract the intersection once—and rearranging that rule lets you solve for unknown intersections:</p>
@@ -674,6 +696,7 @@ Check Final Answers
 \]</span> Exactly <strong><span class="math inline">\(30\%\)</span></strong> of households subscribe to both streaming platforms simultaneously.</p>
 </div>
 </div>
+<hr>
 </section>
 <section id="the-definition-of-conditional-probability" class="level3">
 <h3 class="anchored" data-anchor-id="the-definition-of-conditional-probability">The Definition of Conditional Probability</h3>
@@ -820,6 +843,7 @@ Treat Python (<span class="math inline">\(P\)</span>) as the restricted conditio
 \]</span> There is a <strong><span class="math inline">\(60\%\)</span></strong> probability that a Python-using student also uses LaTeX.</p>
 </div>
 </div>
+<hr>
 </section>
 <section id="organising-data-using-two-way-tables" class="level3">
 <h3 class="anchored" data-anchor-id="organising-data-using-two-way-tables">Organising Data using Two-Way Tables</h3>
@@ -881,6 +905,7 @@ Divide the shared cell <span class="math inline">\(|\text{Computing} \cap \text{
 \]</span></p>
 </div>
 </div>
+<hr>
 </section>
 <section id="practice-1" class="level3">
 <h3 class="anchored" data-anchor-id="practice-1">Practice</h3>
@@ -1057,6 +1082,7 @@ Check Final Answers
 <section id="sec-stoch-tree-diagrams" class="level2">
 <h2 class="anchored" data-anchor-id="sec-stoch-tree-diagrams">3. Tree Diagrams &amp; The Law of Total Probability</h2>
 <p>We extend our work with conditional probability by modeling multi-stage random experiments. When an experiment unfolds across several sequential steps, listing every outcome manually becomes error-prone. To organize these branching paths clearly, we draw chronological <strong>Tree Diagrams</strong> from left to right. By labeling each branch with its step probability, we turn complex multi-stage problems into straightforward multiplication and addition.</p>
+<hr>
 <section id="calculating-probabilities-along-tree-branches" class="level3">
 <h3 class="anchored" data-anchor-id="calculating-probabilities-along-tree-branches">Calculating Probabilities along Tree Branches</h3>
 <p>A tree diagram reads chronologically from left to right. Each node splits into mutually exclusive branches whose probabilities <strong>must always sum to <span class="math inline">\(1\)</span></strong>:</p>
@@ -1250,6 +1276,7 @@ The event <em>“exactly one marble of each colour”</em> occurs along two sepa
 \]</span></p>
 </div>
 </div>
+<hr>
 </section>
 <section id="practice-2" class="level3">
 <h3 class="anchored" data-anchor-id="practice-2">Practice</h3>
@@ -1397,6 +1424,7 @@ Check Final Answers
 <section id="sec-stoch-bayes-theorem" class="level2">
 <h2 class="anchored" data-anchor-id="sec-stoch-bayes-theorem">4. Bayes’ Theorem &amp; False Positives</h2>
 <p>We conclude our work on conditional probability by reversing the direction of a multi-stage experiment. In standard tree diagrams, we compute forward probabilities where an initial condition leads to a subsequent result. However, critical real-world decisions—such as medical screening and factory fault diagnosis—ask the inverse question: given that a specific final result occurred, what is the probability that it came from a particular initial cause? To answer this accurately, we use <strong>Bayes’ Theorem</strong>.</p>
+<hr>
 <section id="reversing-conditional-probabilities" class="level3">
 <h3 class="anchored" data-anchor-id="reversing-conditional-probabilities">Reversing Conditional Probabilities</h3>
 <p>Bayes’ Theorem connects a forward conditional probability <span class="math inline">\(\mathbb{P}(B \mid A)\)</span> to its reversed form <span class="math inline">\(\mathbb{P}(A \mid B)\)</span>. Substituting <span class="math inline">\(\mathbb{P}(A \cap B) = \mathbb{P}(A) \cdot \mathbb{P}(B \mid A)\)</span> into the conditional probability definition gives:</p>
@@ -1565,6 +1593,7 @@ Divide the true-positive path probability by the total positive probability: <sp
 \]</span> Even though the test is <span class="math inline">\(95\%\)</span> accurate, a person receiving a positive result has only a <strong><span class="math inline">\(16.1\%\)</span> actual chance</strong> of having the virus because false positives among the <span class="math inline">\(99\%\)</span> healthy group heavily outnumber true positives.</p>
 </div>
 </div>
+<hr>
 </section>
 <section id="practice-3" class="level3">
 <h3 class="anchored" data-anchor-id="practice-3">Practice</h3>
@@ -1731,6 +1760,7 @@ Check Final Answers
 <section id="sec-stoch-independence-proofs" class="level2">
 <h2 class="anchored" data-anchor-id="sec-stoch-independence-proofs">5. Independence &amp; Probabilistic Proofs</h2>
 <p>We complete our probability module by establishing the mathematical rules for independent events. While conditional probability measures how the likelihood of an event shifts given a new condition, <strong>independence</strong> describes two events that have zero influence on one another. Under exam conditions, there are three equivalent equations you can use to prove or disprove independence across any dataset.</p>
+<hr>
 <section id="testing-for-independence" class="level3">
 <h3 class="anchored" data-anchor-id="testing-for-independence">Testing for Independence</h3>
 <p>Two events <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are mathematically independent if and only if the occurrence of one does not alter the probability of the other:</p>
@@ -1903,6 +1933,7 @@ Compute <span class="math inline">\(\mathbb{P}(C) \cdot \mathbb{P}(V)\)</span> a
 \]</span> Because <span class="math inline">\(\mathbb{P}(C \cap V) \neq \mathbb{P}(C) \cdot \mathbb{P}(V)\)</span>, the multiplication test fails—proving that the defects are <strong>dependent</strong>.</p>
 </div>
 </div>
+<hr>
 </section>
 <section id="practice-4" class="level3">
 <h3 class="anchored" data-anchor-id="practice-4">Practice</h3>

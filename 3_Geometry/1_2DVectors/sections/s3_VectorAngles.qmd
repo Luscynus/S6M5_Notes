@@ -2,6 +2,8 @@
 
 We complete our introductory section on vectors by learning how to find where straight lines cross and the exact angle between them. When two lines intersect at a non-right angle, we combine their direction vectors using the dot product to compute the acute angle between them. To find the exact coordinates of their intersection point, we equate their parametric equations and solve a system of two simultaneous equations.
 
+---
+
 ### Formula for the Angle Between Two Vectors
 
 The geometric form of the dot product links two vectors directly to their magnitudes and the cosine of the angle $\theta$ between them:
@@ -200,6 +202,8 @@ $$
 </script>
 ```
 
+---
+
 ### Finding the Coordinates of an Intersection Point
 
 To find the exact coordinates of the point $I(x, y)$ where two straight lines cross, we set their parametric equations equal to each other. This produces a system of two simultaneous linear equations in the two line parameters $\lambda$ and $\kappa$:
@@ -242,6 +246,8 @@ $$
 
 :::
 :::
+
+---
 
 ### Practice
 

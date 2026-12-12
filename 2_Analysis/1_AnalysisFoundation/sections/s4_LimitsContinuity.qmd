@@ -2,6 +2,8 @@
 
 We formally build our calculus toolkit by moving from limits of sequences to limits of functions. Tracking the value of a function $f(x)$ as $x$ gets arbitrarily close to a target number ($x \to c$) allows us to study how a curve behaves near a point, resolve fractions that produce undefined results, and define what it means for a curve to be continuous.
 
+---
+
 ### The Limit of a Function and Indeterminate Forms
 
 A <span class="kw-inline">limit</span> tracks the output path of a function $f(x)$ as its input $x$ approaches a constant $c$. It focuses purely on how the curve behaves *near* $c$ without caring what happens at the exact point $x = c$ itself:
@@ -156,6 +158,8 @@ Plugging $x = c$ directly into a limit often produces an undefined expression ca
 </script>
 ```
 
+---
+
 ### One-Sided Limits and Continuity
 
 When a function is defined in separate pieces or has a break in its graph, the curve can approach different heights depending on which side you travel from. We use <span class="kw-inline">one-sided limits</span> to check each direction separately:
@@ -301,6 +305,8 @@ A function $f(x)$ is <span class="kw-inline">continuous</span> at a point $x = c
 If a function $f(x)$ is **continuous** across a closed interval $[a, b]$ and $f(a)$ and $f(b)$ have **opposite signs** (one is negative and the other is positive), then there must exist at least one root $c \in (a, b)$ where the graph crosses the $x$-axis ($f(c) = 0$).
 :::
 
+---
+
 ### Worked Examples
 
 ::: {.block-example}
@@ -366,6 +372,8 @@ $$
 $$
 :::
 :::
+
+---
 
 ### Practice
 

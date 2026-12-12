@@ -2,6 +2,8 @@
 
 We conclude our work on conditional probability by reversing the direction of a multi-stage experiment. In standard tree diagrams, we compute forward probabilities where an initial condition leads to a subsequent result. However, critical real-world decisions—such as medical screening and factory fault diagnosis—ask the inverse question: given that a specific final result occurred, what is the probability that it came from a particular initial cause? To answer this accurately, we use **Bayes' Theorem**.
 
+---
+
 ### Reversing Conditional Probabilities
 
 Bayes' Theorem connects a forward conditional probability $\mathbb{P}(B \mid A)$ to its reversed form $\mathbb{P}(A \mid B)$. Substituting $\mathbb{P}(A \cap B) = \mathbb{P}(A) \cdot \mathbb{P}(B \mid A)$ into the conditional probability definition gives:
@@ -185,6 +187,8 @@ $$
 Even though the test is $95\%$ accurate, a person receiving a positive result has only a **$16.1\%$ actual chance** of having the virus because false positives among the $99\%$ healthy group heavily outnumber true positives.
 :::
 :::
+
+---
 
 ### Practice
 

@@ -2,6 +2,8 @@
 
 We conclude our work on probability and statistics by combining our counting, tree diagram, and random variable tools into one unified exam strategy. Under exam conditions, multi-part questions rarely test a single isolated formula—instead, a single scenario requires you to count outcomes, compute conditional or Binomial probabilities, build a distribution table, and evaluate transformed means and variances.
 
+---
+
 ### Exam Strategy: The Flow of a Connected Probability Problem
 
 To solve long, multi-step probability problems without cascading arithmetic errors, treat each part as a connected checkpoint. A single mistake when setting up the initial probabilities will carry through into your distribution table, expected value, and variance:
@@ -62,6 +64,8 @@ $$
 $$
 :::
 :::
+
+---
 
 ### Practice
 

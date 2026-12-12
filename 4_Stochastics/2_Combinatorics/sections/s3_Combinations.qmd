@@ -2,6 +2,8 @@
 
 We complete our counting sections by moving from ordered sequences to unordered groups: **Combinations**. In many probability problems, the order in which items are selected has no meaning at all—only which items end up in the final group matters. By dividing out the $k!$ internal rearrangements of the chosen items, we obtain the binomial coefficient $\binom{n}{k}$, allowing us to solve large selection probability problems without drawing massive tree diagrams.
 
+---
+
 ### The Formula for Choosing Groups Where Order Does Not Matter
 
 When selecting $k$ items from $n$ distinct objects where order does not matter, the permutation formula $_{n}P_{k}$ counts every $k$-item subset $k!$ times. Dividing by $k!$ eliminates those duplicate orderings:
@@ -172,6 +174,8 @@ $$
 :::
 :::
 
+---
+
 ### Calculating Probabilities Using Combinations
 
 Combinatorics provides a fast way to compute classical probabilities for large groups without drawing massive tree diagrams:
@@ -211,6 +215,8 @@ $$
 $$
 :::
 :::
+
+---
 
 ### Practice
 

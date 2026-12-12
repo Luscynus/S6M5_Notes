@@ -2,6 +2,8 @@
 
 We begin our probability module by introducing the mathematical framework used to track random events. Instead of guessing based on intuition, we use set theory rules to model uncertainty. By defining every possible outcome of an experiment inside a structured universe, we turn calculating probabilities into finding an exact fraction. In this section, we combine and analyze events using intersections, unions, and the law of complements.
 
+---
+
 ### Sample Spaces and Set Notation
 
 Every random experiment takes place inside a clearly defined set containing all possible individual results:
@@ -226,6 +228,8 @@ $$
 :::
 :::
 
+---
+
 ### The Law of Complements
 
 Calculating the probability of phrases like *"at least one element satisfies a condition"* can become tedious if you try to list every successful combination. The fastest shortcut in probability is to evaluate the **Complement** ($E'$) instead:
@@ -266,6 +270,8 @@ $$
 $$
 :::
 :::
+
+---
 
 ### Practice
 

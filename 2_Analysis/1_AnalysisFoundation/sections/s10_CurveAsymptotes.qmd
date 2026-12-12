@@ -2,6 +2,8 @@
 
 We bring together every analytical tool from Sections 1 through 9—domains, intercepts, symmetry, limits, first derivatives, and second derivatives—to sketch complete, accurate graphs of complex functions by hand. Before assembling our step-by-step blueprint, we first study how curves behave near infinite breaks and at the far edges of the coordinate plane.
 
+---
+
 ### Asymptotes and Infinite End-Behavior
 
 An <span class="kw-inline">asymptote</span> is a straight boundary line that a curve approaches infinitely closely without ever merging into it as either $x$ or $y$ heads toward $\pm\infty$. In this course, rational functions display two types of asymptotic lines:
@@ -197,6 +199,8 @@ Never assume every value that makes the denominator equal to zero creates a vert
 </script>
 ```
 
+---
+
 ### Finding Horizontal Asymptotes at Infinity
 
 To find the horizontal asymptote of a rational function $f(x) = \dfrac{P(x)}{Q(x)}$ as $x \to \pm\infty$, compare the highest power of $x$ in the numerator ($\deg P$) and the denominator ($\deg Q$)—or divide top and bottom by the highest power of $x$ in the denominator:
@@ -208,6 +212,8 @@ To find the horizontal asymptote of a rational function $f(x) = \dfrac{P(x)}{Q(x
 * **Balanced Degrees ($\deg P = \deg Q$):** The highest-power terms dominate at infinity $\implies$ **Horizontal Asymptote at $y = \dfrac{a_n}{b_m}$** (the ratio of leading coefficients).
 * **Top-Heavy ($\deg P > \deg Q$):** The function grows toward $\pm\infty$ without leveling off $\implies$ **No Horizontal Asymptote**.
 :::
+
+---
 
 ### The 6-Step Master Curve Sketching Blueprint
 
@@ -227,6 +233,8 @@ When asked to analyze and sketch a function $f(x)$ completely from scratch, foll
 5. **Second Derivative & Concavity ($f''(x)$):** Solve $f''(x) = 0$ to locate **Inflection Points** and confirm concavity ($\cup$ vs. $\cap$). *(Mandatory on polynomials—even if a rational function has no inflection points, always state its concavity on each interval.)*
 6. **Assemble the Sketch:** Draw all dashed asymptotes first, plot intercepts, extrema, and inflection points, and connect them smoothly following your variation arrows.
 :::
+
+---
 
 ### Worked Examples
 
@@ -380,6 +388,8 @@ Since $f''(x) \neq 0$ everywhere, there are **no inflection points**: the curve 
 ```
 :::
 :::
+
+---
 
 ### Practice
 

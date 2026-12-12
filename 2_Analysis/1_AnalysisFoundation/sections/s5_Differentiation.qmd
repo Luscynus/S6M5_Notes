@@ -2,6 +2,8 @@
 
 We enter the study of calculus by learning how to find the instantaneous rate of change of a function. Instead of calculating the average slope between two separate points on a graph, the derivative allows us to find the exact slope of a curve at a single individual point, which provides the foundation for finding equations of tangent lines.
 
+---
+
 ### From Average Rate to Instantaneous Slope
 
 Imagine tracking a skier accelerating down a smooth slope where the distance covered (in meters) over time $t$ (in seconds) is modeled by $f(t) = t^2$. 
@@ -152,6 +154,8 @@ If we lock our anchor point at $t = 1$ and try to find the skier's exact speed *
 ```
 
 
+---
+
 ### The Derivative at a Point
 
 To bypass the zero-gap crash, we replace the second point $b$ with $c + h$, where $h$ represents a tiny horizontal step away from $c$. As $h \to 0$, the secant line rotates smoothly until it touches the curve at a single point as a <span class="kw-inline">tangent line</span>.
@@ -168,6 +172,8 @@ If this limit exists and gives a finite real number, the function $f$ is said to
 :::
 
 
+
+---
 
 ### The Equation of a Tangent Line
 
@@ -312,6 +318,8 @@ $$
 </script>
 ```
 
+---
+
 ### Worked Examples
 
 ::: {.block-example}
@@ -387,6 +395,8 @@ y - 2 = -1(x - 2) \implies y - 2 = -x + 2 \implies y = -x + 4
 $$
 :::
 :::
+
+---
 
 ### Practice
 

@@ -2,6 +2,8 @@
 
 We launch our combinatorics module by establishing the fundamental rules of counting. In advanced probability, finding the total number of possibilities by listing every option manually becomes impossible. To count large groups of items quickly without listing them, we introduce the **Fundamental Counting Principle**, **factorials**, and **permutations**. This section focuses on ordered arrangements where the specific sequence of items matters, covering both distinct objects and groups with repeated items.
 
+---
+
 ### The Multiplication Principle and Factorials
 
 Every counting formula builds on a step-by-step multiplication rule. If a task breaks down into separate, sequential choices, the total number of unique outcomes is the product of the choices available at each step:
@@ -157,6 +159,8 @@ $$
 :::
 :::
 
+---
+
 ### Arrangements with Repeated Items
 
 When arranging a collection where some items are identical, standard factorials overcount. Swapping two identical items changes their internal labels without creating a new visible sequence. Dividing $n!$ by the factorial of each repeated group size removes those duplicate orderings:
@@ -192,6 +196,8 @@ $$
 There are **$5\,040$** unique arrangements of the letters in CALCULUS.
 :::
 :::
+
+---
 
 ### Practice
 

@@ -2,6 +2,8 @@
 
 We connect vector geometry directly to kinematics by modeling objects moving at constant velocity along straight paths. By replacing the abstract line parameter $\lambda$ with elapsed time $t \geq 0$, a vector line equation tracks the exact position of a moving object at any second, while its direction vector represents its **velocity vector**.
 
+---
+
 ### The Position Equation with Time
 
 For an object starting at initial position $\vec{r}_0 = \begin{pmatrix} x_0 \\ y_0 \end{pmatrix}$ at $t = 0$ and moving with constant velocity $\vec{v} = \begin{pmatrix} v_x \\ v_y \end{pmatrix}$, its position at time $t$ is given by:
@@ -213,6 +215,8 @@ $$
 :::
 :::
 
+
+---
 
 ### Practice
 

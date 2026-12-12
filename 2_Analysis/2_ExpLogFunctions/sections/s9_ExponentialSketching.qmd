@@ -2,6 +2,8 @@
 
 Graph analysis and curve sketching are two halves of the exact same workflow. Instead of treating limits, turning points, concavity, and plotting as isolated tasks, we follow a single unified pipeline: **analyze the function algebraically**, **summarize every milestone in a 4-row Variations Chart**, and **translate that chart directly onto a coordinate grid**. By the end of this section, you will be able to sketch complex exponential curves accurately from scratch without a graphing calculator.
 
+---
+
 ### The Analysis-to-Sketch Blueprint
 
 Every complete study of an exponential function moves smoothly from algebraic analysis (Steps 1–4) straight into geometric sketching (Steps 5–6):
@@ -31,6 +33,8 @@ Every complete study of an exponential function moves smoothly from algebraic an
 2. **Check Both Ends ($x \to +\infty$ and $x \to -\infty$) Separately:**  
    Unlike rational polynomials that often share the same horizontal asymptote on both sides, exponential functions routinely approach $y = 0$ on one side while growing to $+\infty$ (or a different constant) on the other.
 :::
+
+---
 
 ### Worked Examples
 
@@ -220,6 +224,8 @@ Since $2e^x(e^x + 1) > 0$ everywhere, the sign of $f''(x)$ matches $(e^x - 1)^3$
 ```
 :::
 :::
+
+---
 
 ### Practice
 

@@ -2,6 +2,8 @@
 
 With our differentiation rules in place, we now shift from algebra to **graph analysis**. By studying the signs of the first derivative $f'(x)$ and the second derivative $f''(x)$, we can pinpoint every peak, valley, and change in curvature on a graph without plotting dozens of points by hand.
 
+---
+
 ### Monotonicity and Stationary Points
 
 Because the first derivative $f'(x)$ measures the instantaneous slope of the tangent line at $x$, its sign immediately tells us whether the curve is climbing or falling:
@@ -180,6 +182,8 @@ To classify a stationary point $x = c$ where $f'(c) = 0$, test the sign of $f'(x
 </script>
 ```
 
+---
+
 ### The Second Derivative and Concavity
 
 Differentiating the first derivative $f'(x)$ a second time produces the <span class="kw-inline">second derivative</span>, written as $f''(x)$ or $\dfrac{d^2 y}{dx^2}$. Because $f''(x)$ measures the rate at which the tangent slope $f'(x)$ is changing, its sign reveals how the curve bends—a geometric property called **concavity**.
@@ -193,6 +197,8 @@ For a twice-differentiable function $f(x)$ on an open interval:
 * **Concave Down ($f''(x) < 0$):** The slope $f'(x)$ is decreasing, causing the curve to bend downward like a cap ($\cap$) and sit **below** its tangent lines.
 * **Inflection Point:** A point $\big(c, \, f(c)\big)$ on the graph where $f''(x)$ **changes sign** (switching from concave up to concave down, or vice versa). At any smooth inflection point, $f''(c) = 0$.
 :::
+
+---
 
 ### The Second Derivative Test
 
@@ -216,6 +222,8 @@ Getting both $f'(c) = 0$ and $f''(c) = 0$ does **not** automatically guarantee a
 * **Counterexample ($f(x) = x^4$ at $x = 0$):** Here $f'(0) = 0$ and $f''(0) = 12(0)^2 = 0$, yet $f''(x) = 12x^2 > 0$ on **both** sides of $0$ (no sign change!), so $(0, 0)$ is actually a **Local Minimum**, not an inflection point.
 * **Golden Rule:** Whenever $f''(c) = 0$, always build a quick sign table around $c$ to verify whether the sign actually flips!
 :::
+
+---
 
 ### Worked Examples
 
@@ -295,6 +303,8 @@ Setting $12x(x - 2) = 0$ gives candidate inflection points at **$x = 0$** and **
 Because $g''(x)$ changes sign at both points, $g(x)$ has two inflection points: **$(0, 10)$** and **$(2, -6)$**.
 :::
 :::
+
+---
 
 ### Practice
 

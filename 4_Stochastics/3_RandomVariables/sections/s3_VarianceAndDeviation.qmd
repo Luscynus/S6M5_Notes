@@ -2,6 +2,8 @@
 
 We complete our work on discrete probability distributions by measuring how spread out values are around the mean. While the expected value identifies the central balancing point, evaluating the consistency or risk of a distribution requires measuring how far individual outcomes deviate from that center. In this section, we define **Variance ($\text{Var}(X)$)** and **Standard Deviation ($\sigma$)**, and prove how linear transformations $aX + b$ affect spread.
 
+---
+
 ### Measuring the Spread of a Distribution
 
 Variance measures the probability-weighted average of the squared distances of each outcome from the mean $\mu = \mathbb{E}[X]$. Squaring each deviation prevents positive and negative differences from cancelling out:
@@ -196,6 +198,8 @@ $$
 :::
 :::
 
+---
+
 ### How Shifting and Multiplying Affects Variance
 
 When a dataset is scaled by $a$ and shifted by $b$, adding or subtracting $b$ moves the entire distribution without changing how spread out it is, leaving variance unchanged. Multiplying by $a$ scales distances by $|a|$, multiplying variance by $a^2$:
@@ -232,6 +236,8 @@ $$
 $$
 :::
 :::
+
+---
 
 ### Practice
 
