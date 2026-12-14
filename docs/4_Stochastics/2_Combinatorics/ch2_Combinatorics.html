@@ -319,6 +319,10 @@ _{n}P_{k} = \frac{n!}{(n - k)!} = n \cdot (n - 1) \cdot \dots \cdot (n - k + 1)
 <li><strong>Order Does Not Matter (Combination):</strong> Choosing a committee or lottery numbers—swapping two selected items gives the <strong>exact same</strong> group, so using factorials alone will overcount.</li>
 </ul>
 </div>
+<div class="block-preview">
+<p><strong>NumWorks Calculator Tip (<code>Calculation</code> App — Factorials &amp; Arrangements):</strong></p>
+<p>To evaluate <span class="math inline">\(n!\)</span> or the number of <span class="math inline">\(k\)</span>-arrangements <span class="math inline">\(A_n^k = \dfrac{n!}{(n - k)!}\)</span> on NumWorks: 1. Open the <strong>Calculation</strong> app and press the <strong><code>Toolbox</code></strong> key (next to <code>OK</code>). 2. Navigate to <strong><code>Probability</code></strong> <span class="math inline">\(\to\)</span> <strong><code>Combinatorics</code></strong>: - Select <strong><code>perm(n, k)</code></strong> to compute <span class="math inline">\(A_n^k\)</span> directly (e.g., <code>perm(8, 3)</code> <span class="math inline">\(= 336\)</span>). - Or type <code>n!</code> using the <strong><code>!</code></strong> symbol in the same menu for full permutations of <span class="math inline">\(n\)</span> distinct objects.</p>
+</div>
 <!-- 🎰 INTERACTIVE SLOT-FILLING PERMUTATION LAB -->
 <div class="visual-wrapper" style="margin: 14px 0;">
   <div style="color: var(--text-main); font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; letter-spacing: 0.4px; text-align: center;">
@@ -895,6 +899,10 @@ Check Final Answers
 <p>Never expand <span class="math inline">\(18\)</span> factors in the numerator and denominator when computing <span class="math inline">\(\binom{20}{18}\)</span>. Apply the symmetry rule <span class="math inline">\(\binom{n}{k} = \binom{n}{n-k}\)</span> first: <span class="math display">\[
 \binom{20}{18} = \binom{20}{2} = \frac{20 \cdot 19}{2 \cdot 1} = 190
 \]</span> Similarly, always remember the boundary values <span class="math inline">\(\binom{n}{0} = \binom{n}{n} = 1\)</span> (since <span class="math inline">\(0! = 1\)</span>).</p>
+</div>
+<div class="block-preview">
+<p><strong>NumWorks Calculator Tip (<code>Calculation</code> App — Combinations <span class="math inline">\(\binom{n}{k}\)</span>):</strong></p>
+<p>To evaluate binomial coefficients <span class="math inline">\(\binom{n}{k} = \dfrac{n!}{k!(n - k)!}\)</span> on NumWorks: 1. Open the <strong>Calculation</strong> app and press the <strong><code>Toolbox</code></strong> key. 2. Navigate to <strong><code>Probability</code></strong> <span class="math inline">\(\to\)</span> <strong><code>Combinatorics</code></strong> <span class="math inline">\(\to\)</span> <strong><code>binomial(n, k)</code></strong> (e.g., <code>binomial(10, 4)</code> <span class="math inline">\(= 210\)</span>). 3. <em>(Shortcut: You can also type <code>binomial(n, k)</code> directly using the alpha keyboard.)</em></p>
 </div>
 <!-- 🔺 INTERACTIVE COMBINATIONS & SYMMETRY LAB -->
 <div class="visual-wrapper" style="margin: 14px 0;">
