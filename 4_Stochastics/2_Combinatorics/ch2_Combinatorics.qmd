@@ -5,4 +5,3 @@
 {{< include sections/s3_Combinations.qmd >}}
 {{< include sections/s4_MixedCombinatorics.qmd >}}
 {{< include sections/s5_StarsAndBarsBinomial.qmd >}}
-
