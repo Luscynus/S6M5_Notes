@@ -1,4 +1,4 @@
-==> 3_Stochastics/3_RandomVariables/ch3_RandomVariables.qmd <==
+==> 4_Stochastics/3_RandomVariables/ch3_RandomVariables.qmd <==
 # Random Variables
 
 {{< include sections/s1_DiscreteRandomVariables.qmd >}}
@@ -8,10 +8,12 @@
 {{< include sections/s5_GrandSynthesis.qmd >}}
 
 
-==> 3_Stochastics/3_RandomVariables/sections/s1_DiscreteRandomVariables.qmd <==
+==> 4_Stochastics/3_RandomVariables/sections/s1_DiscreteRandomVariables.qmd <==
 ## 1. Discrete Random Variables and Probability Distributions {#sec-stoch-variables-pmf}
 
 We begin our next unit on probability by moving from lists of outcomes to numerical functions. Previously, random outcomes were written as lists of words or geometric regions. By matching each outcome $\omega \in \Omega$ directly with a real number, we create a **Random Variable**, allowing us to model random events with equations, tables, and probability bar charts.
+
+---
 
 ### What is a Random Variable?
 
@@ -173,6 +175,8 @@ Because the sum equals $1$ and all entries lie between $0$ and $1$, the distribu
 :::
 :::
 
+---
+
 ### Finding Unknown Values in a Probability Distribution
 
 Exam questions frequently embed an unknown constant (such as $k$ or $c$) inside a probability distribution formula or table. Setting the sum of all probabilities equal to $1$ produces an algebraic equation that isolates the unknown constant:
@@ -207,6 +211,8 @@ $$
 $$
 :::
 :::
+
+---
 
 ### Practice
 
@@ -372,10 +378,12 @@ A computer network records the number of connection dropouts occurring during an
 </details>
 :::
 
-==> 3_Stochastics/3_RandomVariables/sections/s2_ExpectationAndCDF.qmd <==
+==> 4_Stochastics/3_RandomVariables/sections/s2_ExpectationAndCDF.qmd <==
 ## 2. Cumulative Probability, Expected Value, and Linear Changes {#sec-stoch-expectation-cdf}
 
 We expand our work on discrete random variables by introducing cumulative probabilities and long-term averages. While the probability mass function $p(x)$ assigns probabilities to individual outcomes separately, summarizing an entire distribution requires tracking running totals up to a cutoff and computing a weighted center. In this section, we define the **Cumulative Distribution Function (CDF)**, calculate the **Expected Value ($\mathbb{E}[X]$)**, and apply the **Linearity of Expectation** to shifted and scaled data.
+
+---
 
 ### Cumulative Probabilities and Long-Term Averages
 
@@ -582,6 +590,8 @@ $$
 :::
 :::
 
+---
+
 ### The Linearity Properties of Expected Value
 
 When an entire dataset is scaled by a constant factor $a$ and shifted by adding or subtracting a constant $b$, you do not need to rebuild a new probability table from scratch:
@@ -618,6 +628,8 @@ $$
 $$
 :::
 :::
+
+---
 
 ### Practice
 
@@ -795,10 +807,12 @@ A discrete random variable $X$ has a step-like Cumulative Distribution Function 
 </details>
 :::
 
-==> 3_Stochastics/3_RandomVariables/sections/s3_VarianceAndDeviation.qmd <==
+==> 4_Stochastics/3_RandomVariables/sections/s3_VarianceAndDeviation.qmd <==
 ## 3. Variance and Standard Deviation {#sec-stoch-variance-deviation}
 
 We complete our work on discrete probability distributions by measuring how spread out values are around the mean. While the expected value identifies the central balancing point, evaluating the consistency or risk of a distribution requires measuring how far individual outcomes deviate from that center. In this section, we define **Variance ($\text{Var}(X)$)** and **Standard Deviation ($\sigma$)**, and prove how linear transformations $aX + b$ affect spread.
+
+---
 
 ### Measuring the Spread of a Distribution
 
@@ -994,6 +1008,8 @@ $$
 :::
 :::
 
+---
+
 ### How Shifting and Multiplying Affects Variance
 
 When a dataset is scaled by $a$ and shifted by $b$, adding or subtracting $b$ moves the entire distribution without changing how spread out it is, leaving variance unchanged. Multiplying by $a$ scales distances by $|a|$, multiplying variance by $a^2$:
@@ -1030,6 +1046,8 @@ $$
 $$
 :::
 :::
+
+---
 
 ### Practice
 
@@ -1205,10 +1223,12 @@ A computer testing module records data from a custom sensor array. Let $X$ be th
 </details>
 :::
 
-==> 3_Stochastics/3_RandomVariables/sections/s4_BinomialDistribution.qmd <==
+==> 4_Stochastics/3_RandomVariables/sections/s4_BinomialDistribution.qmd <==
 ## 4. Bernoulli Trials and the Binomial Distribution {#sec-stoch-binomial-engine}
 
 We complete our work on discrete probability distributions by combining sequential probability paths with group counting rules. When an experiment consists of independent, repeated trials with only two possible outcomes, drawing a full tree diagram quickly becomes too large to fit on a page. To express these multi-stage experiments in one compact formula, we introduce **Bernoulli trials** and the **Binomial Distribution**.
+
+---
 
 ### Two-Outcome Trials and the Binomial Formula
 
@@ -1403,6 +1423,8 @@ $$
 :::
 :::
 
+---
+
 ### Practice
 
 ::: {.block-exercise}
@@ -1561,10 +1583,12 @@ A factory quality check monitors the success rate of building components. Let $X
 </details>
 :::
 
-==> 3_Stochastics/3_RandomVariables/sections/s5_GrandSynthesis.qmd <==
+==> 4_Stochastics/3_RandomVariables/sections/s5_GrandSynthesis.qmd <==
 ## 5. Long Probability Problems (Grand Synthesis) {#sec-stoch-cumulative-synthesis}
 
 We conclude our work on probability and statistics by combining our counting, tree diagram, and random variable tools into one unified exam strategy. Under exam conditions, multi-part questions rarely test a single isolated formula—instead, a single scenario requires you to count outcomes, compute conditional or Binomial probabilities, build a distribution table, and evaluate transformed means and variances.
+
+---
 
 ### Exam Strategy: The Flow of a Connected Probability Problem
 
@@ -1626,6 +1650,8 @@ $$
 $$
 :::
 :::
+
+---
 
 ### Practice
 

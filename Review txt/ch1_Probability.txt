@@ -1,4 +1,4 @@
-==> 3_Stochastics/1_Probability/ch1_Probability.qmd <==
+==> 4_Stochastics/1_Probability/ch1_Probability.qmd <==
 # Probability
 
 {{< include sections/s1_SampleSpaces.qmd >}}
@@ -7,10 +7,12 @@
 {{< include sections/s4_BayesTheorem.qmd >}}
 {{< include sections/s5_Independence.qmd >}}
 
-==> 3_Stochastics/1_Probability/sections/s1_SampleSpaces.qmd <==
+==> 4_Stochastics/1_Probability/sections/s1_SampleSpaces.qmd <==
 ## 1. Sample Spaces, Set Operations & Complementary Events {#sec-stoch-sample-spaces}
 
 We begin our probability module by introducing the mathematical framework used to track random events. Instead of guessing based on intuition, we use set theory rules to model uncertainty. By defining every possible outcome of an experiment inside a structured universe, we turn calculating probabilities into finding an exact fraction. In this section, we combine and analyze events using intersections, unions, and the law of complements.
+
+---
 
 ### Sample Spaces and Set Notation
 
@@ -236,6 +238,8 @@ $$
 :::
 :::
 
+---
+
 ### The Law of Complements
 
 Calculating the probability of phrases like *"at least one element satisfies a condition"* can become tedious if you try to list every successful combination. The fastest shortcut in probability is to evaluate the **Complement** ($E'$) instead:
@@ -276,6 +280,8 @@ $$
 $$
 :::
 :::
+
+---
 
 ### Practice
 
@@ -416,10 +422,12 @@ An experiment takes place within a sample space $\Omega$ containing events $A$ a
 </details>
 :::
 
-==> 3_Stochastics/1_Probability/sections/s2_ConditionalProbability.qmd <==
+==> 4_Stochastics/1_Probability/sections/s2_ConditionalProbability.qmd <==
 ## 2. Conditional Probability, Venn Diagrams & Two-Way Tables {#sec-stoch-conditional-landscapes}
 
 We extend our probability skills by moving from unconditional sample space fractions to restricted conditions. In many real-world scenarios, the probability of an event shifts once new information or constraints are known. To organize and solve these multi-part problems systematically during exams, we structure raw data into **Venn Diagrams** and **Two-Way Tables**, linking overlaps directly to formal conditional equations.
+
+---
 
 ### The Addition Rule & Finding Intersections
 
@@ -456,6 +464,8 @@ $$
 Exactly **$30\%$** of households subscribe to both streaming platforms simultaneously.
 :::
 :::
+
+---
 
 ### The Definition of Conditional Probability
 
@@ -620,6 +630,8 @@ There is a **$60\%$** probability that a Python-using student also uses LaTeX.
 :::
 :::
 
+---
+
 ### Organising Data using Two-Way Tables
 
 When an experiment tracks two categories with multiple choices, Venn diagrams can quickly become cluttered. For these problems, we organize the counts into a cross-referenced **Two-Way Table**, where the horizontal rows show one characteristic and the vertical columns show the other.
@@ -660,6 +672,8 @@ $$
 $$
 :::
 :::
+
+---
 
 ### Practice
 
@@ -786,10 +800,12 @@ An animal shelter classifies its recently adopted pets across two variables—sp
 </details>
 :::
 
-==> 3_Stochastics/1_Probability/sections/s3_TreeDiagrams.qmd <==
+==> 4_Stochastics/1_Probability/sections/s3_TreeDiagrams.qmd <==
 ## 3. Tree Diagrams & The Law of Total Probability {#sec-stoch-tree-diagrams}
 
 We extend our work with conditional probability by modeling multi-stage random experiments. When an experiment unfolds across several sequential steps, listing every outcome manually becomes error-prone. To organize these branching paths clearly, we draw chronological **Tree Diagrams** from left to right. By labeling each branch with its step probability, we turn complex multi-stage problems into straightforward multiplication and addition.
+
+---
 
 ### Calculating Probabilities along Tree Branches
 
@@ -1001,6 +1017,8 @@ $$
 :::
 :::
 
+---
+
 ### Practice
 
 ::: {.block-exercise}
@@ -1150,10 +1168,12 @@ An experiment first selects an urn at random and then draws a ball, as modeled b
 </details>
 :::
 
-==> 3_Stochastics/1_Probability/sections/s4_BayesTheorem.qmd <==
+==> 4_Stochastics/1_Probability/sections/s4_BayesTheorem.qmd <==
 ## 4. Bayes' Theorem & False Positives {#sec-stoch-bayes-theorem}
 
 We conclude our work on conditional probability by reversing the direction of a multi-stage experiment. In standard tree diagrams, we compute forward probabilities where an initial condition leads to a subsequent result. However, critical real-world decisions—such as medical screening and factory fault diagnosis—ask the inverse question: given that a specific final result occurred, what is the probability that it came from a particular initial cause? To answer this accurately, we use **Bayes' Theorem**.
+
+---
 
 ### Reversing Conditional Probabilities
 
@@ -1339,6 +1359,8 @@ Even though the test is $95\%$ accurate, a person receiving a positive result ha
 :::
 :::
 
+---
+
 ### Practice
 
 ::: {.block-exercise}
@@ -1508,10 +1530,12 @@ $$
 </details>
 :::
 
-==> 3_Stochastics/1_Probability/sections/s5_Independence.qmd <==
+==> 4_Stochastics/1_Probability/sections/s5_Independence.qmd <==
 ## 5. Independence & Probabilistic Proofs {#sec-stoch-independence-proofs}
 
 We complete our probability module by establishing the mathematical rules for independent events. While conditional probability measures how the likelihood of an event shifts given a new condition, **independence** describes two events that have zero influence on one another. Under exam conditions, there are three equivalent equations you can use to prove or disprove independence across any dataset.
+
+---
 
 ### Testing for Independence
 
@@ -1715,6 +1739,8 @@ $$
 Because $\mathbb{P}(C \cap V) \neq \mathbb{P}(C) \cdot \mathbb{P}(V)$, the multiplication test fails—proving that the defects are **dependent**.
 :::
 :::
+
+---
 
 ### Practice
 

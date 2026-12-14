@@ -32,6 +32,15 @@ $$
 Similarly, always remember the boundary values $\binom{n}{0} = \binom{n}{n} = 1$ (since $0! = 1$).
 :::
 
+::: {.block-preview}
+**NumWorks Calculator Tip (`Calculation` App — Combinations $\binom{n}{k}$):**
+
+To evaluate binomial coefficients $\binom{n}{k} = \dfrac{n!}{k!(n - k)!}$ on NumWorks:
+1. Open the **Calculation** app and press the **`Toolbox`** key.
+2. Navigate to **`Probability`** $\to$ **`Combinatorics`** $\to$ **`binomial(n, k)`** (e.g., `binomial(10, 4)` $= 210$).
+3. *(Shortcut: You can also type `binomial(n, k)` directly using the alpha keyboard.)*
+:::
+
 ```{=html}
 <!-- 🔺 INTERACTIVE COMBINATIONS & SYMMETRY LAB -->
 <div class="visual-wrapper" style="margin: 14px 0;">

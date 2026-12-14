@@ -138,6 +138,7 @@ A frequent exam mistake is treating $[AB]$ as a frozen unit and stopping at $(n 
 })();
 </script>
 ```
+
 ::: {.block-example}
 **Example 1: Seating Two Students Together**
 

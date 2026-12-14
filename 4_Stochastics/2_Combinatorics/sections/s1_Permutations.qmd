@@ -34,6 +34,17 @@ Before applying a factorial or permutation formula, ask: *"Does swapping two ite
 * **Order Does Not Matter (Combination):** Choosing a committee or lottery numbers—swapping two selected items gives the **exact same** group, so using factorials alone will overcount.
 :::
 
+::: {.block-preview}
+**NumWorks Calculator Tip (`Calculation` App — Factorials & Arrangements):**
+
+To evaluate $n!$ or the number of $k$-arrangements $A_n^k = \dfrac{n!}{(n - k)!}$ on NumWorks:
+1. Open the **Calculation** app and press the **`Toolbox`** key (next to `OK`).
+2. Navigate to **`Probability`** $\to$ **`Combinatorics`**:
+   - Select **`perm(n, k)`** to compute $A_n^k$ directly (e.g., `perm(8, 3)` $= 336$).
+   - Or type `n!` using the **`!`** symbol in the same menu for full permutations of $n$ distinct objects.
+:::
+
+
 ```{=html}
 <!-- 🎰 INTERACTIVE SLOT-FILLING PERMUTATION LAB -->
 <div class="visual-wrapper" style="margin: 14px 0;">
