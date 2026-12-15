@@ -378,8 +378,8 @@ Consider the function $f(x) = x e^{-x}$ defined on $\mathbb{R}$.
 </div>
 ```
 
-1. Evaluate $\lim_{x \to +\infty} f(x)$ and $\lim_{x \to -\infty} f(x)$ to determine any **Horizontal Asymptotes** of $f(x)$.
-2. Compute $f'(x)$ and find the exact coordinates of the **Global Maximum** of $f(x)$ before the curve decays toward its right-hand horizontal asymptote.
+a. Evaluate $\lim_{x \to +\infty} f(x)$ and $\lim_{x \to -\infty} f(x)$ to determine any **Horizontal Asymptotes** of $f(x)$.
+b. Compute $f'(x)$ and find the exact coordinates of the **Global Maximum** of $f(x)$ before the curve decays toward its right-hand horizontal asymptote.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -387,8 +387,8 @@ Consider the function $f(x) = x e^{-x}$ defined on $\mathbb{R}$.
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. As $x \to +\infty$, $\lim_{x \to +\infty} \dfrac{x}{e^x} = 0 \implies y = 0$ is a right-hand Horizontal Asymptote. As $x \to -\infty$, $x \to -\infty$ and $e^{-x} \to +\infty$, so $\lim_{x \to -\infty} x e^{-x} = -\infty$ (no left-hand asymptote). <br>
-2. $f'(x) = 1 \cdot e^{-x} + x(-e^{-x}) = (1 - x)e^{-x} = 0 \implies x = 1$, giving the Global Maximum $\left(1, \, \dfrac{1}{e}\right)$.
+a. As $x \to +\infty$, $\lim_{x \to +\infty} \dfrac{x}{e^x} = 0 \implies y = 0$ is a right-hand Horizontal Asymptote. As $x \to -\infty$, $x \to -\infty$ and $e^{-x} \to +\infty$, so $\lim_{x \to -\infty} x e^{-x} = -\infty$ (no left-hand asymptote). <br>
+b. $f'(x) = 1 \cdot e^{-x} + x(-e^{-x}) = (1 - x)e^{-x} = 0 \implies x = 1$, giving the Global Maximum $\left(1, \, \dfrac{1}{e}\right)$.
 </div>
 </details>
 :::

@@ -206,10 +206,10 @@ $$
 
 A random variable $X$ follows a standard Binomial distribution given by $X \sim \mathcal{B}(6, \; 0.3)$:
 
-1. Calculate the probability value $\mathbb{P}(X = 2)$.
-2. Calculate the probability value $\mathbb{P}(X = 0)$.
-3. Calculate the expected value (mean) $\mathbb{E}[X]$.
-4. Find the exact variance $\text{Var}(X)$ using the shortcut formula.
+a. Calculate the probability value $\mathbb{P}(X = 2)$.
+b. Calculate the probability value $\mathbb{P}(X = 0)$.
+c. Calculate the expected value (mean) $\mathbb{E}[X]$.
+d. Find the exact variance $\text{Var}(X)$ using the shortcut formula.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -217,10 +217,10 @@ A random variable $X$ follows a standard Binomial distribution given by $X \sim 
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $\mathbb{P}(X = 2) = \dbinom{6}{2}(0.3)^2(0.7)^4 = 15 \times 0.09 \times 0.2401 = \mathbf{0.324135}$ ($\approx 0.324$).
-2. $\mathbb{P}(X = 0) = \dbinom{6}{0}(0.3)^0(0.7)^6 = 1 \times 1 \times 0.117649 = \mathbf{0.117649}$ ($\approx 0.118$).
-3. $\mathbb{E}[X] = n \cdot p = 6 \times 0.3 = \mathbf{1.8}$.
-4. $\text{Var}(X) = n \cdot p \cdot (1 - p) = 6 \times 0.3 \times 0.7 = \mathbf{1.26}$.
+a. $\mathbb{P}(X = 2) = \dbinom{6}{2}(0.3)^2(0.7)^4 = 15 \times 0.09 \times 0.2401 = \mathbf{0.324135}$ ($\approx 0.324$).
+b. $\mathbb{P}(X = 0) = \dbinom{6}{0}(0.3)^0(0.7)^6 = 1 \times 1 \times 0.117649 = \mathbf{0.117649}$ ($\approx 0.118$).
+c. $\mathbb{E}[X] = n \cdot p = 6 \times 0.3 = \mathbf{1.8}$.
+d. $\text{Var}(X) = n \cdot p \cdot (1 - p) = 6 \times 0.3 \times 0.7 = \mathbf{1.26}$.
 </div>
 </details>
 :::
@@ -230,8 +230,8 @@ A random variable $X$ follows a standard Binomial distribution given by $X \sim 
 
 A computer server records that the probability of an internet data packet failing to send is always $p = 0.05$. A network engineer checks a random group of $20$ independent data packets:
 
-1. Find the long-term expected average number of failed data packets across the group.
-2. Calculate the exact probability that exactly $2$ data packets fail to send.
+a. Find the long-term expected average number of failed data packets across the group.
+b. Calculate the exact probability that exactly $2$ data packets fail to send.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -239,8 +239,8 @@ A computer server records that the probability of an internet data packet failin
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. Defining a "success" as a failed packet ($X \sim \mathcal{B}(20, 0.05)$): $\mathbb{E}[X] = 20 \times 0.05 = \mathbf{1.0\text{ packet}}$.
-2. $\mathbb{P}(X = 2) = \dbinom{20}{2}(0.05)^2(0.95)^{18} = 190 \times 0.0025 \times 0.95^{18} = 0.475 \times 0.95^{18} \approx \mathbf{0.1887}$ ($18.87\%$).
+a. Defining a "success" as a failed packet ($X \sim \mathcal{B}(20, 0.05)$): $\mathbb{E}[X] = 20 \times 0.05 = \mathbf{1.0\text{ packet}}$.
+b. $\mathbb{P}(X = 2) = \dbinom{20}{2}(0.05)^2(0.95)^{18} = 190 \times 0.0025 \times 0.95^{18} = 0.475 \times 0.95^{18} \approx \mathbf{0.1887}$ ($18.87\%$).
 </div>
 </details>
 :::
@@ -250,8 +250,8 @@ A computer server records that the probability of an internet data packet failin
 
 An archer hits the centre of a target with a constant probability $p = 0.75$ on any single shot. If the archer shoots a fixed sequence of $4$ independent arrows:
 
-1. Create the complete probability distribution table for the number of successful hits ($X \sim \mathcal{B}(4, \; 0.75)$).
-2. Use the complement rule to calculate the probability that the archer hits the centre at least once across the sequence ($\mathbb{P}(X \geq 1)$).
+a. Create the complete probability distribution table for the number of successful hits ($X \sim \mathcal{B}(4, \; 0.75)$).
+b. Use the complement rule to calculate the probability that the archer hits the centre at least once across the sequence ($\mathbb{P}(X \geq 1)$).
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -259,13 +259,13 @@ An archer hits the centre of a target with a constant probability $p = 0.75$ on 
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. **Distribution Table** *(using $\mathbb{P}(X = k) = \binom{4}{k}(0.75)^k(0.25)^{4-k}$)*:
+a. **Distribution Table** *(using $\mathbb{P}(X = k) = \binom{4}{k}(0.75)^k(0.25)^{4-k}$)*:
 
    | $k$ | $0$ | $1$ | $2$ | $3$ | $4$ |
    | :--- | :---: | :---: | :---: | :---: | :---: |
    | **$\mathbb{P}(X = k)$** | $\dfrac{1}{256}$ ($0.0039$) | $\dfrac{12}{256}$ ($0.0469$) | $\dfrac{54}{256}$ ($0.2109$) | $\dfrac{108}{256}$ ($0.4219$) | $\dfrac{81}{256}$ ($0.3164$) |
 
-2. $\mathbb{P}(X \geq 1) = 1 - \mathbb{P}(X = 0) = 1 - (0.25)^4 = 1 - \dfrac{1}{256} = \mathbf{\dfrac{255}{256}}$ ($\approx \mathbf{0.9961}$).
+b. $\mathbb{P}(X \geq 1) = 1 - \mathbb{P}(X = 0) = 1 - (0.25)^4 = 1 - \dfrac{1}{256} = \mathbf{\dfrac{255}{256}}$ ($\approx \mathbf{0.9961}$).
 </div>
 </details>
 :::
@@ -301,8 +301,8 @@ $$
 
 A factory quality check monitors the success rate of building components. Let $X$ be the random variable following a Binomial distribution $X \sim \mathcal{B}(4, \; p)$ shown on the bar chart below:
 
-1. Read the height of the bar at $k = 0$ to find the exact value of the failure probability $q$, and calculate the matching success probability $p$.
-2. Verify your parameters by calculating the standard deviation $\sigma$ of the component batch.
+a. Read the height of the bar at $k = 0$ to find the exact value of the failure probability $q$, and calculate the matching success probability $p$.
+b. Verify your parameters by calculating the standard deviation $\sigma$ of the component batch.
 
 ```{=html}
 <div class="visual-wrapper" style="margin: 12px 0;">
@@ -351,8 +351,8 @@ A factory quality check monitors the success rate of building components. Let $X
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. At $k = 0$, $\mathbb{P}(X = 0) = \dbinom{4}{0}p^0 q^4 = q^4 = 0.0625 = \dfrac{1}{16} \implies \mathbf{q = 0.5}$ and $\mathbf{p = 1 - 0.5 = 0.5}$ *(confirmed by the symmetric bell shape)*.
-2. Using the Binomial variance shortcut: $\text{Var}(X) = n \cdot p \cdot q = 4 \times 0.5 \times 0.5 = 1.0 \implies \sigma = \sqrt{1.0} = \mathbf{1.0}$.
+a. At $k = 0$, $\mathbb{P}(X = 0) = \dbinom{4}{0}p^0 q^4 = q^4 = 0.0625 = \dfrac{1}{16} \implies \mathbf{q = 0.5}$ and $\mathbf{p = 1 - 0.5 = 0.5}$ *(confirmed by the symmetric bell shape)*.
+b. Using the Binomial variance shortcut: $\text{Var}(X) = n \cdot p \cdot q = 4 \times 0.5 \times 0.5 = 1.0 \implies \sigma = \sqrt{1.0} = \mathbf{1.0}$.
 </div>
 </details>
 :::

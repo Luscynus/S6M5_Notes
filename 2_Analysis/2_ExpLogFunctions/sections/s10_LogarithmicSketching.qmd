@@ -258,9 +258,9 @@ $$
 f(x) = \frac{\ln(x) - 1}{\ln(x) + 1}
 $$
 
-1. State the exact domain $\mathcal{D}_f$ and find the exact equation of the **Vertical Asymptote (VA)**.
-2. Find the exact $x$-intercept and evaluate $\lim_{x \to +\infty} f(x)$ to identify the **Horizontal Asymptote (HA)**.
-3. Compute $f'(x)$ to prove that $f(x)$ has no turning points and state whether each branch is strictly increasing or decreasing.
+a. State the exact domain $\mathcal{D}_f$ and find the exact equation of the **Vertical Asymptote (VA)**.
+b. Find the exact $x$-intercept and evaluate $\lim_{x \to +\infty} f(x)$ to identify the **Horizontal Asymptote (HA)**.
+c. Compute $f'(x)$ to prove that $f(x)$ has no turning points and state whether each branch is strictly increasing or decreasing.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -268,9 +268,9 @@ $$
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. Requires $x > 0$ and $\ln(x) + 1 \neq 0 \implies x \neq e^{-1} = \dfrac{1}{e}$, so $\mathcal{D}_f = \left(0, \dfrac{1}{e}\right) \cup \left(\dfrac{1}{e}, +\infty\right)$ and VA is $x = \dfrac{1}{e}$. <br>
-2. Root at $\ln(x) = 1 \implies (e, 0)$; Right HA is $y = 1$ ($\lim_{x \to +\infty} f(x) = 1$). <br>
-3. $f'(x) = \dfrac{2}{x\big(\ln(x) + 1\big)^2} > 0$ on $\mathcal{D}_f$, so both branches are strictly increasing ($\nearrow$).
+a. Requires $x > 0$ and $\ln(x) + 1 \neq 0 \implies x \neq e^{-1} = \dfrac{1}{e}$, so $\mathcal{D}_f = \left(0, \dfrac{1}{e}\right) \cup \left(\dfrac{1}{e}, +\infty\right)$ and VA is $x = \dfrac{1}{e}$. <br>
+b. Root at $\ln(x) = 1 \implies (e, 0)$; Right HA is $y = 1$ ($\lim_{x \to +\infty} f(x) = 1$). <br>
+c. $f'(x) = \dfrac{2}{x\big(\ln(x) + 1\big)^2} > 0$ on $\mathcal{D}_f$, so both branches are strictly increasing ($\nearrow$).
 </div>
 </details>
 :::
@@ -280,9 +280,9 @@ $$
 
 Consider the symmetric composite logarithm $f(x) = \ln(x^2 + 4)$.
 
-1. Explain why $\mathcal{D}_f = \mathbb{R}$ and find the exact $y$-intercept and turning point of $f(x)$.
-2. Compute $f''(x)$ to locate the exact coordinates of both **Inflection Points** where concavity switches between $\cap$ and $\cup$.
-3. Sketch the curve $y = \ln(x^2 + 4)$ showing its even symmetry, turning point, and inflection points.
+a. Explain why $\mathcal{D}_f = \mathbb{R}$ and find the exact $y$-intercept and turning point of $f(x)$.
+b. Compute $f''(x)$ to locate the exact coordinates of both **Inflection Points** where concavity switches between $\cap$ and $\cup$.
+c. Sketch the curve $y = \ln(x^2 + 4)$ showing its even symmetry, turning point, and inflection points.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -290,9 +290,9 @@ Consider the symmetric composite logarithm $f(x) = \ln(x^2 + 4)$.
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $x^2 + 4 \ge 4 > 0$ for all $x \in \mathbb{R}$, so $\mathcal{D}_f = \mathbb{R}$. $f'(x) = \dfrac{2x}{x^2 + 4} = 0 \implies x = 0$, giving Global Min & $y$-int at $(0, \ln 4)$. <br>
-2. $f''(x) = \dfrac{2(4 - x^2)}{(x^2 + 4)^2} = 0 \implies x = \pm 2$, giving Inflection Points at $(-2, \ln 8)$ and $(2, \ln 8)$ (Concave Up on $(-2, 2)$, Concave Down outside). <br>
-3. Symmetric U-shaped curve bottoming out at $(0, \ln 4) \approx (0, 1.39)$, bending inward past $(\pm 2, \ln 8) \approx (\pm 2, 2.08)$, and climbing slowly toward $+\infty$ on both ends.
+a. $x^2 + 4 \ge 4 > 0$ for all $x \in \mathbb{R}$, so $\mathcal{D}_f = \mathbb{R}$. $f'(x) = \dfrac{2x}{x^2 + 4} = 0 \implies x = 0$, giving Global Min & $y$-int at $(0, \ln 4)$. <br>
+b. $f''(x) = \dfrac{2(4 - x^2)}{(x^2 + 4)^2} = 0 \implies x = \pm 2$, giving Inflection Points at $(-2, \ln 8)$ and $(2, \ln 8)$ (Concave Up on $(-2, 2)$, Concave Down outside). <br>
+c. Symmetric U-shaped curve bottoming out at $(0, \ln 4) \approx (0, 1.39)$, bending inward past $(\pm 2, \ln 8) \approx (\pm 2, 2.08)$, and climbing slowly toward $+\infty$ on both ends.
 </div>
 </details>
 :::
@@ -305,8 +305,8 @@ $$
 f(x) = \ln(x^2 - 9)
 $$
 
-1. Solve $x^2 - 9 > 0$ to state the two-branch domain $\mathcal{D}_f$ and write the equations of both **Vertical Asymptotes**.
-2. Compute $f'(x)$ and $f''(x)$ on $\mathcal{D}_f$ to determine the monotonicity and concavity on each branch.
+a. Solve $x^2 - 9 > 0$ to state the two-branch domain $\mathcal{D}_f$ and write the equations of both **Vertical Asymptotes**.
+b. Compute $f'(x)$ and $f''(x)$ on $\mathcal{D}_f$ to determine the monotonicity and concavity on each branch.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -314,8 +314,8 @@ $$
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $\mathcal{D}_f = (-\infty, -3) \cup (3, +\infty)$ with Vertical Asymptotes at $x = -3$ and $x = 3$ (and roots at $x = \pm\sqrt{10}$). <br>
-2. $f'(x) = \dfrac{2x}{x^2 - 9}$ is negative on $(-\infty, -3)$ ($\searrow$) and positive on $(3, +\infty)$ ($\nearrow$); $f''(x) = \dfrac{-2(x^2 + 9)}{(x^2 - 9)^2} < 0$ everywhere on $\mathcal{D}_f$, so both branches are strictly Concave Down ($\cap$).
+a. $\mathcal{D}_f = (-\infty, -3) \cup (3, +\infty)$ with Vertical Asymptotes at $x = -3$ and $x = 3$ (and roots at $x = \pm\sqrt{10}$). <br>
+b. $f'(x) = \dfrac{2x}{x^2 - 9}$ is negative on $(-\infty, -3)$ ($\searrow$) and positive on $(3, +\infty)$ ($\nearrow$); $f''(x) = \dfrac{-2(x^2 + 9)}{(x^2 - 9)^2} < 0$ everywhere on $\mathcal{D}_f$, so both branches are strictly Concave Down ($\cap$).
 </div>
 </details>
 :::
@@ -367,8 +367,8 @@ The graph below shows $f(x) = \big(\ln(x)\big)^2 - 2\ln(x)$ on $\mathcal{D}_f = 
 
 ```
 
-1. Solve $f(x) = 0$ algebraically to confirm the two $x$-intercepts $(1, 0)$ and $(e^2, 0)$ shown on the graph.
-2. Compute $f'(x)$ and verify that $(e, -1)$ is the **Global Minimum** of $f(x)$.
+a. Solve $f(x) = 0$ algebraically to confirm the two $x$-intercepts $(1, 0)$ and $(e^2, 0)$ shown on the graph.
+b. Compute $f'(x)$ and verify that $(e, -1)$ is the **Global Minimum** of $f(x)$.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -376,8 +376,8 @@ The graph below shows $f(x) = \big(\ln(x)\big)^2 - 2\ln(x)$ on $\mathcal{D}_f = 
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $\ln(x)\big(\ln(x) - 2\big) = 0 \implies \ln(x) = 0$ or $\ln(x) = 2 \implies x = 1$ or $x = e^2$. <br>
-2. $f'(x) = \dfrac{2\ln(x) - 2}{x} = \dfrac{2\big(\ln(x) - 1\big)}{x} = 0 \implies \ln(x) = 1 \implies x = e$, with $f(e) = 1^2 - 2(1) = -1$.
+a. $\ln(x)\big(\ln(x) - 2\big) = 0 \implies \ln(x) = 0$ or $\ln(x) = 2 \implies x = 1$ or $x = e^2$. <br>
+b. $f'(x) = \dfrac{2\ln(x) - 2}{x} = \dfrac{2\big(\ln(x) - 1\big)}{x} = 0 \implies \ln(x) = 1 \implies x = e$, with $f(e) = 1^2 - 2(1) = -1$.
 </div>
 </details>
 :::

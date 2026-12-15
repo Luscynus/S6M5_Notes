@@ -5,4 +5,3 @@
 {{< include sections/s3_VarianceAndDeviation.qmd >}}
 {{< include sections/s4_BinomialDistribution.qmd >}}
 {{< include sections/s5_GrandSynthesis.qmd >}}
-

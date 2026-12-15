@@ -247,13 +247,14 @@ Use the complement rule ($N_{\text{Separated}} = N_{\text{Total}} - N_{\text{Tog
 </div>
 </details>
 :::
+
 ::: {.block-exercise}
 **Exercise 3: Filling Restricted End Positions First**
 
 Fill the restricted outer positions first, then calculate the number of arrangements for the remaining middle positions:
 
-1. Six students sit in a row. Students $A$ and $F$ must sit at the two outer ends of the row.
-2. Rearrange the letters of the word **COMBINATION** such that the letters **C** and **N** occupy the outer ends.
+a. Six students sit in a row. Students $A$ and $F$ must sit at the two outer ends of the row.
+b. Rearrange the letters of the word **COMBINATION** such that the letters **C** and **N** occupy the outer ends.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -261,8 +262,8 @@ Fill the restricted outer positions first, then calculate the number of arrangem
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. Ends ($A, F$): $2!$ ways; middle $4$ seats: $4!$ ways $\implies 2! \cdot 4! = 2 \times 24 = \mathbf{48}$ arrangements.
-2. Ends (**C**, **N**): $2!$ ways; remaining $9$ middle letters (**O, M, B, I, N, A, T, I, O** with two **O**'s and two **I**'s): $\dfrac{9!}{2! \cdot 2!} = 90\,720 \implies 2 \times 90\,720 = \mathbf{181\,440}$ arrangements.
+a. Ends ($A, F$): $2!$ ways; middle $4$ seats: $4!$ ways $\implies 2! \cdot 4! = 2 \times 24 = \mathbf{48}$ arrangements.
+b. Ends (**C**, **N**): $2!$ ways; remaining $9$ middle letters (**O, M, B, I, N, A, T, I, O** with two **O**'s and two **I**'s): $\dfrac{9!}{2! \cdot 2!} = 90\,720 \implies 2 \times 90\,720 = \mathbf{181\,440}$ arrangements.
 </div>
 </details>
 :::
@@ -272,8 +273,8 @@ Fill the restricted outer positions first, then calculate the number of arrangem
 
 Find the total number of valid numbers place-by-place based on digit rules and repetition restrictions:
 
-1. How many different $4$-digit numbers greater than $6\,000$ can be made from the digits $\{1, 2, 4, 5, 6, 7\}$ if no digit can be repeated?
-2. How many different $5$-digit numbers can be formed from the digits $\{1, 2, 3, 4, 5\}$ if the number must be odd and no repetitions are allowed?
+a. How many different $4$-digit numbers greater than $6\,000$ can be made from the digits $\{1, 2, 4, 5, 6, 7\}$ if no digit can be repeated?
+b. How many different $5$-digit numbers can be formed from the digits $\{1, 2, 3, 4, 5\}$ if the number must be odd and no repetitions are allowed?
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -281,8 +282,8 @@ Find the total number of valid numbers place-by-place based on digit rules and r
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. First digit must be $6$ or $7$ ($2$ choices); remaining $3$ places choose from $5, 4, 3$ remaining digits $\implies 2 \times 5 \times 4 \times 3 = \mathbf{120}$ numbers.
-2. Last digit must be odd ($\{1, 3, 5\} \to 3$ choices); remaining $4$ places arrange the other $4$ digits in $4!$ ways $\implies 4! \times 3 = 24 \times 3 = \mathbf{72}$ odd numbers.
+a. First digit must be $6$ or $7$ ($2$ choices); remaining $3$ places choose from $5, 4, 3$ remaining digits $\implies 2 \times 5 \times 4 \times 3 = \mathbf{120}$ numbers.
+b. Last digit must be odd ($\{1, 3, 5\} \to 3$ choices); remaining $4$ places arrange the other $4$ digits in $4!$ ways $\implies 4! \times 3 = 24 \times 3 = \mathbf{72}$ odd numbers.
 </div>
 </details>
 :::
@@ -292,8 +293,8 @@ Find the total number of valid numbers place-by-place based on digit rules and r
 
 A $5$-character code is formed by arranging the distinct letters $\{A, B, C, D, E\}$ such that $A$ is fixed into the second position and $B$ cannot be placed in the final fifth position, as shown below:
 
-1. Use your counting rules to calculate the total number of unique valid codes that satisfy both restrictions.
-2. Find the exact probability that a random $5$-letter arrangement of $\{A, B, C, D, E\}$ satisfies both rules simultaneously.
+a. Use your counting rules to calculate the total number of unique valid codes that satisfy both restrictions.
+b. Find the exact probability that a random $5$-letter arrangement of $\{A, B, C, D, E\}$ satisfies both rules simultaneously.
 
 ```{=html}
 <div class="visual-wrapper" style="margin: 12px 0;">
@@ -335,8 +336,8 @@ A $5$-character code is formed by arranging the distinct letters $\{A, B, C, D, 
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. **Fix Position 2 ($A$):** $1$ choice. **Fill Position 5 ($\neq B$):** $3$ choices ($\{C, D, E\}$). **Fill Positions 1, 3, 4:** $3! = 6$ ways $\implies 1 \times 3 \times 3! = \mathbf{18}$ valid codes.
-2. Out of $|\Omega| = 5! = 120$ total arrangements, $\mathbb{P}(\text{Valid}) = \dfrac{18}{120} = \mathbf{\dfrac{3}{20}} = \mathbf{0.15}$.
+a. **Fix Position 2 ($A$):** $1$ choice. **Fill Position 5 ($\neq B$):** $3$ choices ($\{C, D, E\}$). **Fill Positions 1, 3, 4:** $3! = 6$ ways $\implies 1 \times 3 \times 3! = \mathbf{18}$ valid codes.
+b. Out of $|\Omega| = 5! = 120$ total arrangements, $\mathbb{P}(\text{Valid}) = \dfrac{18}{120} = \mathbf{\dfrac{3}{20}} = \mathbf{0.15}$.
 </div>
 </details>
 :::

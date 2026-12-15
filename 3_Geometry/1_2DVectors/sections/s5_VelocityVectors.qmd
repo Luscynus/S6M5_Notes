@@ -225,9 +225,9 @@ $$
 
 A moving object travels across a coordinate grid following the equations $x(t) = 1 + 2t$ and $y(t) = 2 - 5t$ for $t \geq 0$ (in centimetres and seconds):
 
-1. Find the initial coordinates of the object at $t = 0$.
-2. Write down the complete Vector Equation representing the motion of the object.
-3. State the velocity vector $\vec{v}$ and calculate the exact speed of the object in $\text{cm/s}$.
+a. Find the initial coordinates of the object at $t = 0$.
+b. Write down the complete Vector Equation representing the motion of the object.
+c. State the velocity vector $\vec{v}$ and calculate the exact speed of the object in $\text{cm/s}$.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -235,9 +235,9 @@ A moving object travels across a coordinate grid following the equations $x(t) =
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. At $t = 0$: **$(1, \; 2)$**.
-2. $\begin{pmatrix} x(t) \\ y(t) \end{pmatrix} = \begin{pmatrix} 1 \\ 2 \end{pmatrix} + t\begin{pmatrix} 2 \\ -5 \end{pmatrix}$.
-3. $\vec{v} = \begin{pmatrix} 2 \\ -5 \end{pmatrix}$, and $\text{Speed} = \|\vec{v}\| = \sqrt{2^2 + (-5)^2} = \mathbf{\sqrt{29}\text{ cm/s}}$.
+a. At $t = 0$: **$(1, \; 2)$**.
+b. $\begin{pmatrix} x(t) \\ y(t) \end{pmatrix} = \begin{pmatrix} 1 \\ 2 \end{pmatrix} + t\begin{pmatrix} 2 \\ -5 \end{pmatrix}$.
+c. $\vec{v} = \begin{pmatrix} 2 \\ -5 \end{pmatrix}$, and $\text{Speed} = \|\vec{v}\| = \sqrt{2^2 + (-5)^2} = \mathbf{\sqrt{29}\text{ cm/s}}$.
 </div>
 </details>
 :::
@@ -250,9 +250,9 @@ $$
 \text{Bird 1:} \quad \frac{x - 3}{2} = \frac{y - 5}{4} = t \qquad \text{and} \qquad \text{Bird 2:} \quad \begin{cases} x = 5 - 4t \\ y = 6 + 8t \end{cases}
 $$
 
-1. Find the starting coordinates for each bird at $t = 0$.
-2. Extract the constant velocity vector for each bird.
-3. Calculate the exact speed of both birds and determine which bird is flying faster.
+a. Find the starting coordinates for each bird at $t = 0$.
+b. Extract the constant velocity vector for each bird.
+c. Calculate the exact speed of both birds and determine which bird is flying faster.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -260,9 +260,9 @@ $$
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. **Bird 1:** $(3, \; 5)$; **Bird 2:** $(5, \; 6)$.
-2. $\vec{v}_1 = \begin{pmatrix} 2 \\ 4 \end{pmatrix}$ and $\vec{v}_2 = \begin{pmatrix} -4 \\ 8 \end{pmatrix}$.
-3. $\|\vec{v}_1\| = \sqrt{20} = \mathbf{2\sqrt{5}\text{ m/s}}$ and $\|\vec{v}_2\| = \sqrt{80} = \mathbf{4\sqrt{5}\text{ m/s}}$, so **Bird 2** flies twice as fast.
+a. **Bird 1:** $(3, \; 5)$; **Bird 2:** $(5, \; 6)$.
+b. $\vec{v}_1 = \begin{pmatrix} 2 \\ 4 \end{pmatrix}$ and $\vec{v}_2 = \begin{pmatrix} -4 \\ 8 \end{pmatrix}$.
+c. $\|\vec{v}_1\| = \sqrt{20} = \mathbf{2\sqrt{5}\text{ m/s}}$ and $\|\vec{v}_2\| = \sqrt{80} = \mathbf{4\sqrt{5}\text{ m/s}}$, so **Bird 2** flies twice as fast.
 </div>
 </details>
 :::
@@ -275,9 +275,9 @@ $$
 \ell : \begin{pmatrix} x(t) \\ y(t) \end{pmatrix} = \begin{pmatrix} 1 \\ 9 \end{pmatrix} + t \begin{pmatrix} 3 \\ -4 \end{pmatrix}
 $$
 
-1. State the starting position vector $\vec{r}_0$ and compute the object's coordinates at $t = 1$, $t = 2$, and $t = 3\text{ seconds}$.
-2. Calculate the exact speed of the object in $\text{m/s}$.
-3. Find the new velocity vector $\vec{v}_{\text{new}}$ if the object speeds up to $30\text{ m/s}$ while keeping its exact original direction.
+a. State the starting position vector $\vec{r}_0$ and compute the object's coordinates at $t = 1$, $t = 2$, and $t = 3\text{ seconds}$.
+b. Calculate the exact speed of the object in $\text{m/s}$.
+c. Find the new velocity vector $\vec{v}_{\text{new}}$ if the object speeds up to $30\text{ m/s}$ while keeping its exact original direction.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -285,9 +285,9 @@ $$
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $\vec{r}_0 = \begin{pmatrix} 1 \\ 9 \end{pmatrix}$; $t = 1 \to (4, \; 5)$, $t = 2 \to (7, \; 1)$, $t = 3 \to (10, \; -3)$.
-2. $\text{Speed} = \|\vec{v}\| = \sqrt{3^2 + (-4)^2} = \mathbf{5\text{ m/s}}$.
-3. $\vec{v}_{\text{new}} = \dfrac{30}{5}\begin{pmatrix} 3 \\ -4 \end{pmatrix} = 6\begin{pmatrix} 3 \\ -4 \end{pmatrix} = \mathbf{\begin{pmatrix} 18 \\ -24 \end{pmatrix}}$.
+a. $\vec{r}_0 = \begin{pmatrix} 1 \\ 9 \end{pmatrix}$; $t = 1 \to (4, \; 5)$, $t = 2 \to (7, \; 1)$, $t = 3 \to (10, \; -3)$.
+b. $\text{Speed} = \|\vec{v}\| = \sqrt{3^2 + (-4)^2} = \mathbf{5\text{ m/s}}$.
+c. $\vec{v}_{\text{new}} = \dfrac{30}{5}\begin{pmatrix} 3 \\ -4 \end{pmatrix} = 6\begin{pmatrix} 3 \\ -4 \end{pmatrix} = \mathbf{\begin{pmatrix} 18 \\ -24 \end{pmatrix}}$.
 </div>
 </details>
 :::
@@ -315,8 +315,8 @@ Because length (magnitude) can never be negative—even when $k < 0$ reverses th
 
 A drone takes off from starting point $A(1, \; 3)$ at time $t = 0$ and travels along a straight path with constant velocity vector $\vec{v} = \begin{pmatrix} 2 \\ 1 \end{pmatrix}\text{ m/s}$, as shown on the grid below:
 
-1. Write down the parametric equations for the motion of the drone and calculate its exact coordinates at $t = 1$, $t = 2$, and $t = 3\text{ seconds}$.
-2. Verify your calculated coordinates by matching them with the positions marked along the flight path on the grid below.
+a. Write down the parametric equations for the motion of the drone and calculate its exact coordinates at $t = 1$, $t = 2$, and $t = 3\text{ seconds}$.
+b. Verify your calculated coordinates by matching them with the positions marked along the flight path on the grid below.
 
 ```{=html}
 <div class="visual-wrapper" style="margin: 12px 0;">
@@ -383,8 +383,8 @@ A drone takes off from starting point $A(1, \; 3)$ at time $t = 0$ and travels a
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $\begin{cases} x(t) = 1 + 2t \\ y(t) = 3 + t \end{cases}$; coordinates: $t = 1 \to \mathbf{(3, \; 4)}$, $t = 2 \to \mathbf{(5, \; 5)}$, $t = 3 \to \mathbf{(7, \; 6)}$.
-2. Reading the grid squares for the purple dots at $t = 1, 2, 3$ confirms $(3, 4)$, $(5, 5)$, and $(7, 6)$.
+a. $\begin{cases} x(t) = 1 + 2t \\ y(t) = 3 + t \end{cases}$; coordinates: $t = 1 \to \mathbf{(3, \; 4)}$, $t = 2 \to \mathbf{(5, \; 5)}$, $t = 3 \to \mathbf{(7, \; 6)}$.
+b. Reading the grid squares for the purple dots at $t = 1, 2, 3$ confirms $(3, 4)$, $(5, 5)$, and $(7, 6)$.
 </div>
 </details>
 :::

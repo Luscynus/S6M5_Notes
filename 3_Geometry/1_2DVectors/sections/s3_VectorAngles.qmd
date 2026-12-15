@@ -345,8 +345,8 @@ $$
 r : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 3 \\ 1 \end{pmatrix} + \lambda \begin{pmatrix} 1 \\ 2 \end{pmatrix}
 $$
 
-1. Prove that a second line $s : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -1 \\ 5 \end{pmatrix} + \kappa \begin{pmatrix} -2 \\ -4 \end{pmatrix}$ is parallel ($\parallel$) to line $r$, and state how many intersection points exist between $r$ and $s$.
-2. A third line $t$ crosses line $r$ at a right angle ($\perp$) at the point where $\lambda = 0$. Find the Vector Equation of line $t$ and state the exact coordinates of this intersection point.
+a. Prove that a second line $s : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -1 \\ 5 \end{pmatrix} + \kappa \begin{pmatrix} -2 \\ -4 \end{pmatrix}$ is parallel ($\parallel$) to line $r$, and state how many intersection points exist between $r$ and $s$.
+b. A third line $t$ crosses line $r$ at a right angle ($\perp$) at the point where $\lambda = 0$. Find the Vector Equation of line $t$ and state the exact coordinates of this intersection point.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -354,8 +354,8 @@ $$
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $\vec{v}_s = \begin{pmatrix} -2 \\ -4 \end{pmatrix} = -2\begin{pmatrix} 1 \\ 2 \end{pmatrix} = -2\vec{v}_r \implies r \parallel s$. Testing $(-1, 5)$ in $r$ gives $\lambda = -4 \implies y = 1 + 2(-4) = -7 \neq 5$, so the lines are **distinct parallel lines** with **0 intersection points**.
-2. At $\lambda = 0$, the intersection point on $r$ is $I(3, \; 1)$. Using the Swap &amp; Flip rule on $\vec{v}_r = \begin{pmatrix} 1 \\ 2 \end{pmatrix}$ gives $\vec{v}_t = \begin{pmatrix} -2 \\ 1 \end{pmatrix}$, so:
+a. $\vec{v}_s = \begin{pmatrix} -2 \\ -4 \end{pmatrix} = -2\begin{pmatrix} 1 \\ 2 \end{pmatrix} = -2\vec{v}_r \implies r \parallel s$. Testing $(-1, 5)$ in $r$ gives $\lambda = -4 \implies y = 1 + 2(-4) = -7 \neq 5$, so the lines are **distinct parallel lines** with **0 intersection points**.
+b. At $\lambda = 0$, the intersection point on $r$ is $I(3, \; 1)$. Using the Swap &amp; Flip rule on $\vec{v}_r = \begin{pmatrix} 1 \\ 2 \end{pmatrix}$ gives $\vec{v}_t = \begin{pmatrix} -2 \\ 1 \end{pmatrix}$, so:
    $$t : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 3 \\ 1 \end{pmatrix} + \mu \begin{pmatrix} -2 \\ 1 \end{pmatrix}$$
 </div>
 </details>
@@ -371,8 +371,8 @@ r : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 0 \\ 2 \end{pmatrix} 
 $$
 cross each other on the coordinate grid below:
 
-1. Set up and solve simultaneous equations to prove that $r$ and $s$ intersect at $I(3, \; 1)$.
-2. Calculate the exact value of $\cos(\theta)$ for the acute angle $\theta$ between their direction vectors, and verify that $\theta$ matches the acute angle marked on the graph.
+a. Set up and solve simultaneous equations to prove that $r$ and $s$ intersect at $I(3, \; 1)$.
+b. Calculate the exact value of $\cos(\theta)$ for the acute angle $\theta$ between their direction vectors, and verify that $\theta$ matches the acute angle marked on the graph.
 
 ```{=html}
 <div class="visual-wrapper" style="margin: 12px 0;">
@@ -430,8 +430,8 @@ cross each other on the coordinate grid below:
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. Equating coordinates gives $\begin{cases} 3\lambda = 4 - \kappa \\ 2 - \lambda = 4 - 2\kappa \end{cases} \implies \lambda = 1, \; \kappa = 1 \implies I(3, \; 1)$.
-2. $\cos(\theta) = \dfrac{|3(-1) + (-1)(-2)|}{\sqrt{10} \cdot \sqrt{5}} = \dfrac{|-3 + 2|}{\sqrt{50}} = \dfrac{1}{5\sqrt{2}} = \dfrac{\sqrt{2}}{10}$ ($\theta \approx 81.9^\circ < 90^\circ$, matching the marked acute angle).
+a. Equating coordinates gives $\begin{cases} 3\lambda = 4 - \kappa \\ 2 - \lambda = 4 - 2\kappa \end{cases} \implies \lambda = 1, \; \kappa = 1 \implies I(3, \; 1)$.
+b. $\cos(\theta) = \dfrac{|3(-1) + (-1)(-2)|}{\sqrt{10} \cdot \sqrt{5}} = \dfrac{|-3 + 2|}{\sqrt{50}} = \dfrac{1}{5\sqrt{2}} = \dfrac{\sqrt{2}}{10}$ ($\theta \approx 81.9^\circ < 90^\circ$, matching the marked acute angle).
 </div>
 </details>
 :::

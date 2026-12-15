@@ -345,8 +345,8 @@ Convert each line equation into its other two equivalent forms:
 
 Determine whether the specified point lies on the given line by checking if a single value of $\lambda$ satisfies both parametric equations:
 
-1. Test whether $P(3, \; 5)$ lies on $r : \begin{cases} x = -5 + 2\lambda \\ y = 6 - \lambda \end{cases}$
-2. Test whether $Q(-2, \; 12)$ lies on $s : \begin{cases} x = 2 + 4\lambda \\ y = 5 - 7\lambda \end{cases}$
+a. Test whether $P(3, \; 5)$ lies on $r : \begin{cases} x = -5 + 2\lambda \\ y = 6 - \lambda \end{cases}$
+b. Test whether $Q(-2, \; 12)$ lies on $s : \begin{cases} x = 2 + 4\lambda \\ y = 5 - 7\lambda \end{cases}$
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -354,8 +354,8 @@ Determine whether the specified point lies on the given line by checking if a si
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. **No:** $x = 3 \implies \lambda = 4$, whereas $y = 5 \implies \lambda = 1$ ($4 \neq 1$, so $P \notin r$).
-2. **Yes:** Both equations yield $\lambda = -1$ ($2 + 4(-1) = -2$ and $5 - 7(-1) = 12$, so $Q \in s$).
+a. **No:** $x = 3 \implies \lambda = 4$, whereas $y = 5 \implies \lambda = 1$ ($4 \neq 1$, so $P \notin r$).
+b. **Yes:** Both equations yield $\lambda = -1$ ($2 + 4(-1) = -2$ and $5 - 7(-1) = 12$, so $Q \in s$).
 </div>
 </details>
 :::
@@ -365,8 +365,8 @@ Determine whether the specified point lies on the given line by checking if a si
 
 A straight line $\ell$ with parameter $\lambda \in \mathbb{R}$ is shown on the grid below:
 
-1. Read the starting anchor point coordinates and the direction column vector directly from the graph.
-2. Write the Cartesian equation of the line, and calculate the coordinates of three points on $\ell$ corresponding to $\lambda = 0, 1, 2$.
+a. Read the starting anchor point coordinates and the direction column vector directly from the graph.
+b. Write the Cartesian equation of the line, and calculate the coordinates of three points on $\ell$ corresponding to $\lambda = 0, 1, 2$.
 
 ```{=html}
 <div class="visual-wrapper" style="margin: 12px 0;">
@@ -427,8 +427,8 @@ A straight line $\ell$ with parameter $\lambda \in \mathbb{R}$ is shown on the g
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. Starting point $P_0(5, \; -4)$ and direction vector $\vec{v} = \begin{pmatrix} -1 \\ 2 \end{pmatrix}$.
-2. **Cartesian Equation:** $\dfrac{x - 5}{-1} = \dfrac{y + 4}{2}$ *(or $y =-2x + 6$)*; points: $\lambda = 0 \to (5, -4)$, $\lambda = 1 \to (4, -2)$, $\lambda = 2 \to (3, 0)$.
+a. Starting point $P_0(5, \; -4)$ and direction vector $\vec{v} = \begin{pmatrix} -1 \\ 2 \end{pmatrix}$.
+b. **Cartesian Equation:** $\dfrac{x - 5}{-1} = \dfrac{y + 4}{2}$ *(or $y =-2x + 6$)*; points: $\lambda = 0 \to (5, -4)$, $\lambda = 1 \to (4, -2)$, $\lambda = 2 \to (3, 0)$.
 </div>
 </details>
 :::

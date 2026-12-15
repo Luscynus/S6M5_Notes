@@ -219,8 +219,8 @@ There are **$5\,040$** unique arrangements of the letters in CALCULUS.
 
 Use the fundamental counting principle to calculate the total number of possible outcomes for each step-by-step scenario:
 
-1. A set menu lets you choose one starter from $4$ options, one main dish from $6$ options, and one dessert from $3$ options.
-2. A bicycle lock requires a three-digit code chosen from $0$ to $9$, where digits may repeat freely.
+a. A set menu lets you choose one starter from $4$ options, one main dish from $6$ options, and one dessert from $3$ options.
+b. A bicycle lock requires a three-digit code chosen from $0$ to $9$, where digits may repeat freely.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -228,8 +228,8 @@ Use the fundamental counting principle to calculate the total number of possible
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $4 \times 6 \times 3 = \mathbf{72}$ complete meals.
-2. $10 \times 10 \times 10 = 10^3 = \mathbf{1\,000}$ possible codes.
+a. $4 \times 6 \times 3 = \mathbf{72}$ complete meals.
+b. $10 \times 10 \times 10 = 10^3 = \mathbf{1\,000}$ possible codes.
 </div>
 </details>
 :::
@@ -239,8 +239,8 @@ Use the fundamental counting principle to calculate the total number of possible
 
 Calculate each arrangement using factorial multiplication:
 
-1. In how many different seating orders can a group of $6$ students sit in a row of $6$ classroom chairs?
-2. An encyclopedia set consists of $7$ distinct volumes. In how many different ways can they be arranged from left to right on a shelf?
+a. In how many different seating orders can a group of $6$ students sit in a row of $6$ classroom chairs?
+b. An encyclopedia set consists of $7$ distinct volumes. In how many different ways can they be arranged from left to right on a shelf?
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -248,8 +248,8 @@ Calculate each arrangement using factorial multiplication:
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $6! = 6 \times 5 \times 4 \times 3 \times 2 \times 1 = \mathbf{720}$ seating orders.
-2. $7! = 7 \times 6! = \mathbf{5\,040}$ shelf arrangements.
+a. $6! = 6 \times 5 \times 4 \times 3 \times 2 \times 1 = \mathbf{720}$ seating orders.
+b. $7! = 7 \times 6! = \mathbf{5\,040}$ shelf arrangements.
 </div>
 </details>
 :::
@@ -259,8 +259,8 @@ Calculate each arrangement using factorial multiplication:
 
 Find the total number of unique outcomes when items are selected from a larger group without repetition using the permutation formula $_{n}P_{k} = \frac{n!}{(n-k)!}$:
 
-1. In a running race with $12$ runners, in how many different ways can the gold, silver, and bronze medals be awarded?
-2. A classroom contains $8$ students but only $3$ available chairs standing in a single row. How many different seating arrangements can be made?
+a. In a running race with $12$ runners, in how many different ways can the gold, silver, and bronze medals be awarded?
+b. A classroom contains $8$ students but only $3$ available chairs standing in a single row. How many different seating arrangements can be made?
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -268,8 +268,8 @@ Find the total number of unique outcomes when items are selected from a larger g
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $_{12}P_{3} = \dfrac{12!}{9!} = 12 \times 11 \times 10 = \mathbf{1\,320}$ podium outcomes.
-2. $_{8}P_{3} = \dfrac{8!}{5!} = 8 \times 7 \times 6 = \mathbf{336}$ seating arrangements.
+a. $_{12}P_{3} = \dfrac{12!}{9!} = 12 \times 11 \times 10 = \mathbf{1\,320}$ podium outcomes.
+b. $_{8}P_{3} = \dfrac{8!}{5!} = 8 \times 7 \times 6 = \mathbf{336}$ seating arrangements.
 </div>
 </details>
 :::
@@ -305,8 +305,8 @@ Count the total letters and repeated letters to calculate the number of distinct
 
 Five objects must be placed in a row: $3$ identical blue blocks and $2$ identical green boxes:
 
-1. Find the total number of objects and repeated counts to calculate how many distinct layout orderings can be formed.
-2. If the $5$ objects are placed in a row completely at random, find the exact probability that the $3$ blue blocks end up occupying the first $3$ left-most positions.
+a. Find the total number of objects and repeated counts to calculate how many distinct layout orderings can be formed.
+b. If the $5$ objects are placed in a row completely at random, find the exact probability that the $3$ blue blocks end up occupying the first $3$ left-most positions.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -314,8 +314,8 @@ Five objects must be placed in a row: $3$ identical blue blocks and $2$ identica
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $N = \dfrac{5!}{3! \cdot 2!} = \dfrac{120}{6 \times 2} = \mathbf{10}$ distinct layouts.
-2. Only **$1$** single layout ($B, B, B, G, G$) places all three blue blocks in the first three positions, so $\mathbb{P}(BBBGG) = \mathbf{\dfrac{1}{10}} = \mathbf{0.10}$.
+a. $N = \dfrac{5!}{3! \cdot 2!} = \dfrac{120}{6 \times 2} = \mathbf{10}$ distinct layouts.
+b. Only **$1$** single layout ($B, B, B, G, G$) places all three blue blocks in the first three positions, so $\mathbb{P}(BBBGG) = \mathbf{\dfrac{1}{10}} = \mathbf{0.10}$.
 </div>
 </details>
 :::

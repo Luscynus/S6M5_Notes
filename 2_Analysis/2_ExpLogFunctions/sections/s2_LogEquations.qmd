@@ -331,9 +331,9 @@ The graph below shows the shifted logarithmic curve $f(x) = \ln(x - 1)$ alongsid
 </div>
 ```
 
-1. State the exact domain $\mathcal{D}_f$ of $f(x) = \ln(x - 1)$ and explain why the vertical asymptote sits at $x = 1$.
-2. Solve $f(x) = 0$ algebraically to confirm the $x$-intercept $(2, 0)$ shown on the graph.
-3. Solve $f(x) = 1$ algebraically to find the exact $x$-coordinate where the curve reaches height $y = 1$.
+a. State the exact domain $\mathcal{D}_f$ of $f(x) = \ln(x - 1)$ and explain why the vertical asymptote sits at $x = 1$.
+b. Solve $f(x) = 0$ algebraically to confirm the $x$-intercept $(2, 0)$ shown on the graph.
+c. Solve $f(x) = 1$ algebraically to find the exact $x$-coordinate where the curve reaches height $y = 1$.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -341,9 +341,9 @@ The graph below shows the shifted logarithmic curve $f(x) = \ln(x - 1)$ alongsid
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. Domain: $x - 1 > 0 \implies \mathcal{D}_f = \mathbf{(1, +\infty)}$. As $x \to 1^+$, $x - 1 \to 0^+$ and $\ln(x - 1) \to -\infty$, creating the vertical asymptote $\mathbf{x = 1}$. <br>
-2. $\ln(x - 1) = 0 \implies x - 1 = e^0 = 1 \implies x = 2 \implies \mathbf{(2, 0)}$. <br>
-3. $\ln(x - 1) = 1 \implies x - 1 = e^1 = e \implies \mathbf{x = e + 1 \approx 3.72}$.
+a. Domain: $x - 1 > 0 \implies \mathcal{D}_f = \mathbf{(1, +\infty)}$. As $x \to 1^+$, $x - 1 \to 0^+$ and $\ln(x - 1) \to -\infty$, creating the vertical asymptote $\mathbf{x = 1}$. <br>
+b. $\ln(x - 1) = 0 \implies x - 1 = e^0 = 1 \implies x = 2 \implies \mathbf{(2, 0)}$. <br>
+c. $\ln(x - 1) = 1 \implies x - 1 = e^1 = e \implies \mathbf{x = e + 1 \approx 3.72}$.
 </div>
 
 </details>
@@ -354,8 +354,8 @@ The graph below shows the shifted logarithmic curve $f(x) = \ln(x - 1)$ alongsid
 
 Consider the product function $g(x) = x^2 \ln(x)$ defined on $\mathcal{D}_g = (0, +\infty)$.
 
-1. Given that $g''(x) = 2\ln(x) + 3$, solve $g''(x) = 0$ to find the exact $x$-coordinate of the **Inflection Point** of $g(x)$.
-2. Compute the exact $y$-coordinate $g(x)$ at this inflection point and simplify your answer using logarithm laws.
+a. Given that $g''(x) = 2\ln(x) + 3$, solve $g''(x) = 0$ to find the exact $x$-coordinate of the **Inflection Point** of $g(x)$.
+b. Compute the exact $y$-coordinate $g(x)$ at this inflection point and simplify your answer using logarithm laws.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -363,8 +363,8 @@ Consider the product function $g(x) = x^2 \ln(x)$ defined on $\mathcal{D}_g = (0
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $2\ln(x) + 3 = 0 \implies \ln(x) = -\dfrac{3}{2} \implies x = e^{-3/2} = \mathbf{\dfrac{1}{e\sqrt{e}}}$ (valid since $x > 0$). <br>
-2. $g\left(e^{-3/2}\right) = \left(e^{-3/2}\right)^2 \cdot \ln\left(e^{-3/2}\right) = e^{-3} \cdot \left(-\dfrac{3}{2}\right) = \mathbf{-\dfrac{3}{2e^3}}$.
+a. $2\ln(x) + 3 = 0 \implies \ln(x) = -\dfrac{3}{2} \implies x = e^{-3/2} = \mathbf{\dfrac{1}{e\sqrt{e}}}$ (valid since $x > 0$). <br>
+b. $g\left(e^{-3/2}\right) = \left(e^{-3/2}\right)^2 \cdot \ln\left(e^{-3/2}\right) = e^{-3} \cdot \left(-\dfrac{3}{2}\right) = \mathbf{-\dfrac{3}{2e^3}}$.
 </div>
 </details>
 :::

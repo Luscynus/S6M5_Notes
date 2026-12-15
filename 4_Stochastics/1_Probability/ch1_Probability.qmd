@@ -5,3 +5,4 @@
 {{< include sections/s3_TreeDiagrams.qmd >}}
 {{< include sections/s4_BayesTheorem.qmd >}}
 {{< include sections/s5_Independence.qmd >}}
+

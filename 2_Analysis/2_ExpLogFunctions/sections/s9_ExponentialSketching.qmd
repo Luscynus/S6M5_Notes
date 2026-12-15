@@ -260,8 +260,8 @@ For each function below, find the domain, intercepts, asymptotes, stationary poi
 
 Consider the exponential product $f(x) = (2x - 1)e^x$ defined on $\mathbb{R}$.
 
-1. Compute $f'(x)$ and $f''(x)$ in fully factored form.
-2. Find the exact $x$-coordinates of the $x$-intercept $x_{\text{root}}$, the local extremum $x_{\text{ext}}$, and the inflection point $x_{\text{infl}}$, and verify that they are equally spaced along the $x$-axis.
+a. Compute $f'(x)$ and $f''(x)$ in fully factored form.
+b. Find the exact $x$-coordinates of the $x$-intercept $x_{\text{root}}$, the local extremum $x_{\text{ext}}$, and the inflection point $x_{\text{infl}}$, and verify that they are equally spaced along the $x$-axis.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -269,8 +269,8 @@ Consider the exponential product $f(x) = (2x - 1)e^x$ defined on $\mathbb{R}$.
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $f'(x) = (2x + 1)e^x$ and $f''(x) = (2x + 3)e^x$. <br>
-2. $x_{\text{root}} = \dfrac{1}{2}$, $x_{\text{ext}} = -\dfrac{1}{2}$ (Local Min at $(-1/2, -2e^{-1/2})$), <br> $x_{\text{infl}} = -\dfrac{3}{2}$ (Inflection at $(-3/2, -4e^{-3/2})$) <br> Conclusion: Each landmark is shifted left by exactly $1$ unit.
+a. $f'(x) = (2x + 1)e^x$ and $f''(x) = (2x + 3)e^x$. <br>
+b. $x_{\text{root}} = \dfrac{1}{2}$, $x_{\text{ext}} = -\dfrac{1}{2}$ (Local Min at $(-1/2, -2e^{-1/2})$), <br> $x_{\text{infl}} = -\dfrac{3}{2}$ (Inflection at $(-3/2, -4e^{-3/2})$) <br> Conclusion: Each landmark is shifted left by exactly $1$ unit.
 </div>
 </details>
 :::
@@ -280,9 +280,9 @@ Consider the exponential product $f(x) = (2x - 1)e^x$ defined on $\mathbb{R}$.
 
 Consider the function $f(x) = (x^2 - 4)e^x$ on $\mathbb{R}$.
 
-1. Determine the intercepts and both end-behavior limits ($\lim_{x \to +\infty} f(x)$ and $\lim_{x \to -\infty} f(x)$).
-2. Solve $f'(x) = 0$ and $f''(x) = 0$ to find the exact coordinates of all turning points and inflection points.
-3. Assemble the 4-row Variations Chart and sketch $y = f(x)$ showing its left-hand horizontal asymptote, turning points, and intercepts.
+a. Determine the intercepts and both end-behavior limits ($\lim_{x \to +\infty} f(x)$ and $\lim_{x \to -\infty} f(x)$).
+b. Solve $f'(x) = 0$ and $f''(x) = 0$ to find the exact coordinates of all turning points and inflection points.
+c. Assemble the 4-row Variations Chart and sketch $y = f(x)$ showing its left-hand horizontal asymptote, turning points, and intercepts.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -290,9 +290,9 @@ Consider the function $f(x) = (x^2 - 4)e^x$ on $\mathbb{R}$.
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $y$-int $(0, -4)$, $x$-ints $(-2, 0)$ and $(2, 0)$, <br> $\lim_{x \to +\infty} f(x) = +\infty$, Left HA $y = 0$ ($\lim_{x \to -\infty} f(x) = 0$). <br>
-2. $f'(x) = (x^2 + 2x - 4)e^x = 0 \implies x = -1 \pm \sqrt{5}$: <br> Local Max at $(-1 - \sqrt{5}, (2 + 2\sqrt{5})e^{-1-\sqrt{5}})$ and Local Min at $(-1 + \sqrt{5}, (2 - 2\sqrt{5})e^{-1+\sqrt{5}})$. <br> $f''(x) = (x^2 + 4x - 2)e^x = 0 \implies$ Inflection points at $x = -2 \pm \sqrt{6}$. <br>
-3. From left to right: starts just above $y = 0$, rises ($\nearrow$) to Local Max at $x = -1 - \sqrt{5}$, crosses $x = -2$, falls ($\searrow$) through $(0, -4)$ to Local Min at $x = -1 + \sqrt{5}$, crosses $x = 2$, and rises ($\nearrow$) to $+\infty$.
+a. $y$-int $(0, -4)$, $x$-ints $(-2, 0)$ and $(2, 0)$, <br> $\lim_{x \to +\infty} f(x) = +\infty$, Left HA $y = 0$ ($\lim_{x \to -\infty} f(x) = 0$). <br>
+b. $f'(x) = (x^2 + 2x - 4)e^x = 0 \implies x = -1 \pm \sqrt{5}$: <br> Local Max at $(-1 - \sqrt{5}, (2 + 2\sqrt{5})e^{-1-\sqrt{5}})$ and Local Min at $(-1 + \sqrt{5}, (2 - 2\sqrt{5})e^{-1+\sqrt{5}})$. <br> $f''(x) = (x^2 + 4x - 2)e^x = 0 \implies$ Inflection points at $x = -2 \pm \sqrt{6}$. <br>
+c. From left to right: starts just above $y = 0$, rises ($\nearrow$) to Local Max at $x = -1 - \sqrt{5}$, crosses $x = -2$, falls ($\searrow$) through $(0, -4)$ to Local Min at $x = -1 + \sqrt{5}$, crosses $x = 2$, and rises ($\nearrow$) to $+\infty$.
 </div>
 </details>
 :::
@@ -305,9 +305,9 @@ $$
 f(x) = \frac{3e^x + 6}{e^x - 2}
 $$
 
-1. State the exact domain $\mathcal{D}_f$ and find the exact equation of the **Vertical Asymptote (VA)**.
-2. Evaluate $\lim_{x \to +\infty} f(x)$ and $\lim_{x \to -\infty} f(x)$ to identify **both Horizontal Asymptotes (HA)**.
-3. Compute $f'(x)$ to prove that $f(x)$ has no turning points and state whether each branch is increasing or decreasing.
+a. State the exact domain $\mathcal{D}_f$ and find the exact equation of the **Vertical Asymptote (VA)**.
+b. Evaluate $\lim_{x \to +\infty} f(x)$ and $\lim_{x \to -\infty} f(x)$ to identify **both Horizontal Asymptotes (HA)**.
+c. Compute $f'(x)$ to prove that $f(x)$ has no turning points and state whether each branch is increasing or decreasing.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -315,9 +315,9 @@ $$
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $e^x - 2 = 0 \implies x = \ln(2)$, so $\mathcal{D}_f = \mathbb{R} \setminus \{\ln(2)\}$ and VA is $x = \ln(2)$. <br>
-2. Right HA ($x \to +\infty$): $y = 3$; Left HA ($x \to -\infty$): $\dfrac{0 + 6}{0 - 2} = -3 \implies y = -3$. <br>
-3. $f'(x) = \dfrac{-12e^x}{(e^x - 2)^2} < 0$ for all $x \neq \ln(2)$, so both branches are strictly decreasing ($\searrow$).
+a. $e^x - 2 = 0 \implies x = \ln(2)$, so $\mathcal{D}_f = \mathbb{R} \setminus \{\ln(2)\}$ and VA is $x = \ln(2)$. <br>
+b. Right HA ($x \to +\infty$): $y = 3$; Left HA ($x \to -\infty$): $\dfrac{0 + 6}{0 - 2} = -3 \implies y = -3$. <br>
+c. $f'(x) = \dfrac{-12e^x}{(e^x - 2)^2} < 0$ for all $x \neq \ln(2)$, so both branches are strictly decreasing ($\searrow$).
 </div>
 </details>
 :::
@@ -374,8 +374,8 @@ The graph below shows $f(x) = 4x \cdot e^{-0.5x}$ on $\mathbb{R}$, rising from $
 </div>
 ```
 
-1. Compute $f'(x)$ and verify algebraically that the **Global Maximum** sits at $\left(2, \, \dfrac{8}{e}\right)$.
-2. Compute $f''(x)$ and verify algebraically that the **Inflection Point** sits at $\left(4, \, \dfrac{16}{e^2}\right)$, where the curve switches from concave down ($\cap$) to concave up ($\cup$) as it approaches $y = 0$.
+b. Compute $f'(x)$ and verify algebraically that the **Global Maximum** sits at $\left(2, \, \dfrac{8}{e}\right)$.
+a. Compute $f''(x)$ and verify algebraically that the **Inflection Point** sits at $\left(4, \, \dfrac{16}{e^2}\right)$, where the curve switches from concave down ($\cap$) to concave up ($\cup$) as it approaches $y = 0$.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -383,8 +383,8 @@ The graph below shows $f(x) = 4x \cdot e^{-0.5x}$ on $\mathbb{R}$, rising from $
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $f'(x) = 4e^{-0.5x} + 4x(-0.5e^{-0.5x}) = (4 - 2x)e^{-0.5x} = 0 \implies x = 2$, with $f(2) = \dfrac{8}{e}$. <br>
-2. $f''(x) = -2e^{-0.5x} + (4 - 2x)(-0.5e^{-0.5x}) = (x - 4)e^{-0.5x} = 0 \implies x = 4$, with $f(4) = \dfrac{16}{e^2}$.
+a. $f'(x) = 4e^{-0.5x} + 4x(-0.5e^{-0.5x}) = (4 - 2x)e^{-0.5x} = 0 \implies x = 2$, with $f(2) = \dfrac{8}{e}$. <br>
+b. $f''(x) = -2e^{-0.5x} + (4 - 2x)(-0.5e^{-0.5x}) = (x - 4)e^{-0.5x} = 0 \implies x = 4$, with $f(4) = \dfrac{16}{e^2}$.
 </div>
 </details>
 :::

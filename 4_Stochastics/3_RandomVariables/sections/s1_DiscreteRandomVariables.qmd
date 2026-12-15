@@ -210,9 +210,9 @@ $$
 
 A bag contains $4$ white balls and $2$ black balls. A student chooses three balls completely at random without replacement. Let the random variable $X$ represent the total number of black balls selected:
 
-1. Use a tree diagram or combinations to determine the set of possible values $X(\Omega)$.
-2. Construct the complete probability distribution table for $X$.
-3. Calculate the probability that the student chooses at least one black ball ($\mathbb{P}(X \geq 1)$).
+a. Use a tree diagram or combinations to determine the set of possible values $X(\Omega)$.
+b. Construct the complete probability distribution table for $X$.
+c. Calculate the probability that the student chooses at least one black ball ($\mathbb{P}(X \geq 1)$).
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -220,12 +220,12 @@ A bag contains $4$ white balls and $2$ black balls. A student chooses three ball
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.88rem;">
-1. Since there are only $2$ black balls total, $X(\Omega) = \mathbf{\{0, 1, 2\}}$.
-2. Total ways to choose $3$ balls from $6$: $\binom{6}{3} = 20$.
+a. Since there are only $2$ black balls total, $X(\Omega) = \mathbf{\{0, 1, 2\}}$.
+b. Total ways to choose $3$ balls from $6$: $\binom{6}{3} = 20$.
    * $\mathbb{P}(X = 0) = \dfrac{\binom{4}{3}\binom{2}{0}}{20} = \dfrac{4}{20} = \mathbf{\dfrac{1}{5}}$
    * $\mathbb{P}(X = 1) = \dfrac{\binom{4}{2}\binom{2}{1}}{20} = \dfrac{12}{20} = \mathbf{\dfrac{3}{5}}$
    * $\mathbb{P}(X = 2) = \dfrac{\binom{4}{1}\binom{2}{2}}{20} = \dfrac{4}{20} = \mathbf{\dfrac{1}{5}}$
-3. $\mathbb{P}(X \geq 1) = 1 - \mathbb{P}(X = 0) = 1 - \dfrac{1}{5} = \mathbf{\dfrac{4}{5}}$ ($0.80$).
+c. $\mathbb{P}(X \geq 1) = 1 - \mathbb{P}(X = 0) = 1 - \dfrac{1}{5} = \mathbf{\dfrac{4}{5}}$ ($0.80$).
 </div>
 </details>
 :::
@@ -235,9 +235,9 @@ A bag contains $4$ white balls and $2$ black balls. A student chooses three ball
 
 A fair six-sided die is rolled twice in a row. Let the random variable $Y$ represent the absolute (positive) difference between the two scores:
 
-1. State the complete set of possible values $Y(\Omega)$.
-2. Count the matching pairs out of the $36$ equally likely outcomes to build the probability distribution table for $Y$.
-3. Calculate the exact probability that the difference between the two dice is strictly less than $3$ ($\mathbb{P}(Y < 3)$).
+a. State the complete set of possible values $Y(\Omega)$.
+b. Count the matching pairs out of the $36$ equally likely outcomes to build the probability distribution table for $Y$.
+c. Calculate the exact probability that the difference between the two dice is strictly less than $3$ ($\mathbb{P}(Y < 3)$).
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -245,9 +245,9 @@ A fair six-sided die is rolled twice in a row. Let the random variable $Y$ repre
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $Y(\Omega) = \mathbf{\{0, 1, 2, 3, 4, 5\}}$.
-2. Counts out of $36$: $y = 0 \to \frac{6}{36}$, $y = 1 \to \frac{10}{36}$, $y = 2 \to \frac{8}{36}$, $y = 3 \to \frac{6}{36}$, $y = 4 \to \frac{4}{36}$, $y = 5 \to \frac{2}{36}$.
-3. $\mathbb{P}(Y < 3) = \mathbb{P}(Y = 0) + \mathbb{P}(Y = 1) + \mathbb{P}(Y = 2) = \dfrac{6 + 10 + 8}{36} = \dfrac{24}{36} = \mathbf{\dfrac{2}{3}}$.
+a. $Y(\Omega) = \mathbf{\{0, 1, 2, 3, 4, 5\}}$.
+b. Counts out of $36$: $y = 0 \to \frac{6}{36}$, $y = 1 \to \frac{10}{36}$, $y = 2 \to \frac{8}{36}$, $y = 3 \to \frac{6}{36}$, $y = 4 \to \frac{4}{36}$, $y = 5 \to \frac{2}{36}$.
+c. $\mathbb{P}(Y < 3) = \mathbb{P}(Y = 0) + \mathbb{P}(Y = 1) + \mathbb{P}(Y = 2) = \dfrac{6 + 10 + 8}{36} = \dfrac{24}{36} = \mathbf{\dfrac{2}{3}}$.
 </div>
 </details>
 :::
@@ -261,9 +261,9 @@ A random variable $X$ has its probabilities spread over the range $X(\Omega) = \
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **$\mathbb{P}(X = x)$** | $c$ | $2c$ | $2c$ | $3c$ | $c^2$ | $2c^2$ |
 
-1. Use the Total Probability Rule to write down a standard quadratic equation for the unknown constant $c$.
-2. Solve the quadratic equation, explain why negative roots must be rejected, and state the single valid value for $c$.
-3. Calculate the interval probability $\mathbb{P}(1 \leq X \leq 3.5)$.
+a. Use the Total Probability Rule to write down a standard quadratic equation for the unknown constant $c$.
+b. Solve the quadratic equation, explain why negative roots must be rejected, and state the single valid value for $c$.
+c. Calculate the interval probability $\mathbb{P}(1 \leq X \leq 3.5)$.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -271,9 +271,9 @@ A random variable $X$ has its probabilities spread over the range $X(\Omega) = \
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $c + 2c + 2c + 3c + c^2 + 2c^2 = 1 \implies \mathbf{3c^2 + 8c - 1 = 0}$.
-2. Using the quadratic formula: $c = \dfrac{-8 \pm \sqrt{64 - 4(3)(-1)}}{6} = \dfrac{-8 \pm \sqrt{76}}{6} = \dfrac{-4 \pm \sqrt{19}}{3}$. Because probabilities cannot be negative ($\mathbb{P}(X = 0) = c \geq 0$), we reject $\frac{-4 - \sqrt{19}}{3} < 0$, leaving $\mathbf{c = \dfrac{-4 + \sqrt{19}}{3}}$ ($\approx 0.1196$).
-3. $\mathbb{P}(1 \leq X \leq 3.5) = \mathbb{P}(X = 1) + \mathbb{P}(X = 2) + \mathbb{P}(X = 3) = 2c + 2c + 3c = 7c = \mathbf{\dfrac{7(\sqrt{19} - 4)}{3}}$ ($\approx 0.837$).
+a. $c + 2c + 2c + 3c + c^2 + 2c^2 = 1 \implies \mathbf{3c^2 + 8c - 1 = 0}$.
+b. Using the quadratic formula: $c = \dfrac{-8 \pm \sqrt{64 - 4(3)(-1)}}{6} = \dfrac{-8 \pm \sqrt{76}}{6} = \dfrac{-4 \pm \sqrt{19}}{3}$. Because probabilities cannot be negative ($\mathbb{P}(X = 0) = c \geq 0$), we reject $\frac{-4 - \sqrt{19}}{3} < 0$, leaving $\mathbf{c = \dfrac{-4 + \sqrt{19}}{3}}$ ($\approx 0.1196$).
+c. $\mathbb{P}(1 \leq X \leq 3.5) = \mathbb{P}(X = 1) + \mathbb{P}(X = 2) + \mathbb{P}(X = 3) = 2c + 2c + 3c = 7c = \mathbf{\dfrac{7(\sqrt{19} - 4)}{3}}$ ($\approx 0.837$).
 </div>
 </details>
 :::
@@ -307,8 +307,8 @@ $$
 
 A computer network records the number of connection dropouts occurring during an experiment. Let $X$ be the random variable representing the number of dropouts, as shown on the probability bar chart below:
 
-1. Read the individual probabilities directly from the vertical heights on the bar chart to build the complete probability distribution table for $X$.
-2. Calculate the exact probability that the network experiences between $1$ and $3$ dropouts inclusive ($\mathbb{P}(1 \leq X \leq 3)$).
+a. Read the individual probabilities directly from the vertical heights on the bar chart to build the complete probability distribution table for $X$.
+b. Calculate the exact probability that the network experiences between $1$ and $3$ dropouts inclusive ($\mathbb{P}(1 \leq X \leq 3)$).
 
 ```{=html}
 <div class="visual-wrapper" style="margin: 12px 0;">
@@ -356,13 +356,13 @@ A computer network records the number of connection dropouts occurring during an
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. **Distribution Table** *(check sum: $0.1 + 0.3 + 0.4 + 0.2 = 1.0$)*:
+a. **Distribution Table** *(check sum: $0.1 + 0.3 + 0.4 + 0.2 = 1.0$)*:
 
    | $x$ | $0$ | $1$ | $2$ | $3$ |
    | :--- | :---: | :---: | :---: | :---: |
    | **$\mathbb{P}(X = x)$** | $0.1$ | $0.3$ | $0.4$ | $0.2$ |
 
-2. $\mathbb{P}(1 \leq X \leq 3) = \mathbb{P}(X = 1) + \mathbb{P}(X = 2) + \mathbb{P}(X = 3) = 0.3 + 0.4 + 0.2 = \mathbf{0.9}$ *(or $1 - \mathbb{P}(X = 0) = 1 - 0.1 = 0.9$)*.
+b. $\mathbb{P}(1 \leq X \leq 3) = \mathbb{P}(X = 1) + \mathbb{P}(X = 2) + \mathbb{P}(X = 3) = 0.3 + 0.4 + 0.2 = \mathbf{0.9}$ *(or $1 - \mathbb{P}(X = 0) = 1 - 0.1 = 0.9$)*.
 </div>
 </details>
 :::

@@ -487,8 +487,8 @@ Substitute the given coordinate into the circle equation and solve the resulting
 
 A circle with radius $r = 5$ passes through the points $A(2, \; 5)$ and $B(4, \; 3)$. Its center is located at $O(2, \; k)$:
 
-1. Write the standard circle equation containing $k$, and substitute the coordinates of point $A$ to find the exact value of $k$ *(note: check which value of $k$ also keeps $B(4, 3)$ on the circle)*.
-2. Find the vector equation of the straight line passing through $A$ and $B$, and calculate the coordinates of the point $M$ on this line that lies closest to the center $O$.
+a. Write the standard circle equation containing $k$, and substitute the coordinates of point $A$ to find the exact value of $k$ *(note: check which value of $k$ also keeps $B(4, 3)$ on the circle)*.
+b. Find the vector equation of the straight line passing through $A$ and $B$, and calculate the coordinates of the point $M$ on this line that lies closest to the center $O$.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -496,8 +496,8 @@ A circle with radius $r = 5$ passes through the points $A(2, \; 5)$ and $B(4, \;
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $(x - 2)^2 + (y - k)^2 = 25$. Substituting $A(2, 5)$ gives $(5 - k)^2 = 25 \implies k = 0$ or $k = 10$. Testing $B(4, 3)$ gives $4 + (3 - k)^2 = 25 \implies (3 - k)^2 = 21$ *(so $k = 0$ is the valid integer solution if only $A$ is constrained, or note that $A$ and $B$ both lie on the circle centered at $O(2, 0)$ if $r = \sqrt{13}$; using $A(2, 5)$ with $r = 5$ gives $k = 0$ or $k = 10$)*.
-2. Line $AB$: $\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 2 \\ 5 \end{pmatrix} + \lambda\begin{pmatrix} 1 \\ -1 \end{pmatrix}$. Because $OA = OB$ (or projecting $O(2, 0)$ onto $AB$ via $\vec{OM} \cdot \begin{pmatrix} 1 \\ -1 \end{pmatrix} = 0$), the closest point on chord $AB$ is its midpoint $\mathbf{M(3, \; 4)}$.
+a. $(x - 2)^2 + (y - k)^2 = 25$. Substituting $A(2, 5)$ gives $(5 - k)^2 = 25 \implies k = 0$ or $k = 10$. Testing $B(4, 3)$ gives $4 + (3 - k)^2 = 25 \implies (3 - k)^2 = 21$ *(so $k = 0$ is the valid integer solution if only $A$ is constrained, or note that $A$ and $B$ both lie on the circle centered at $O(2, 0)$ if $r = \sqrt{13}$; using $A(2, 5)$ with $r = 5$ gives $k = 0$ or $k = 10$)*.
+b. Line $AB$: $\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 2 \\ 5 \end{pmatrix} + \lambda\begin{pmatrix} 1 \\ -1 \end{pmatrix}$. Because $OA = OB$ (or projecting $O(2, 0)$ onto $AB$ via $\vec{OM} \cdot \begin{pmatrix} 1 \\ -1 \end{pmatrix} = 0$), the closest point on chord $AB$ is its midpoint $\mathbf{M(3, \; 4)}$.
 </div>
 </details>
 :::
@@ -507,8 +507,8 @@ A circle with radius $r = 5$ passes through the points $A(2, \; 5)$ and $B(4, \;
 
 A circle $\mathcal{C}$ has its center at $O(2, \; 2)$ and radius $r = 3$, as shown on the coordinate grid below:
 
-1. Write down the standard Cartesian equation representing circle $\mathcal{C}$.
-2. Prove algebraically that the points $P(5, \; 2)$, $Q(2, \; 5)$, and $R(-1, \; 2)$ all lie on circle $\mathcal{C}$. Then compute the vectors $\vec{QP}$ and $\vec{QR}$, and use the dot product rule to prove that $\vec{QP} \perp \vec{QR}$ (Thales' Theorem).
+a. Write down the standard Cartesian equation representing circle $\mathcal{C}$.
+b. Prove algebraically that the points $P(5, \; 2)$, $Q(2, \; 5)$, and $R(-1, \; 2)$ all lie on circle $\mathcal{C}$. Then compute the vectors $\vec{QP}$ and $\vec{QR}$, and use the dot product rule to prove that $\vec{QP} \perp \vec{QR}$ (Thales' Theorem).
 
 ```{=html}
 <div class="visual-wrapper" style="margin: 12px 0;">
@@ -575,8 +575,8 @@ A circle $\mathcal{C}$ has its center at $O(2, \; 2)$ and radius $r = 3$, as sho
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $\mathbf{(x - 2)^2 + (y - 2)^2 = 9}$.
-2. Substituting each point into $(x - 2)^2 + (y - 2)^2$ yields $9$:
+a. $\mathbf{(x - 2)^2 + (y - 2)^2 = 9}$.
+b. Substituting each point into $(x - 2)^2 + (y - 2)^2$ yields $9$:
    * $P(5, 2): 3^2 + 0^2 = 9$; $Q(2, 5): 0^2 + 3^2 = 9$; $R(-1, 2): (-3)^2 + 0^2 = 9$.
    * Vectors: $\vec{QP} = \begin{pmatrix} 3 \\ -3 \end{pmatrix}$ and $\vec{QR} = \begin{pmatrix} -3 \\ -3 \end{pmatrix}$.
    * Dot product: $\vec{QP} \cdot \vec{QR} = 3(-3) + (-3)(-3) = -9 + 9 = \mathbf{0} \implies \vec{QP} \perp \vec{QR}$.

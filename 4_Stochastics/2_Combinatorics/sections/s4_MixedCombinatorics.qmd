@@ -109,9 +109,9 @@ An exam period distributes tests over $6$ days with $3$ different exam slots per
 
 A password system generates $10$-letter codes using the $26$ lowercase letters of the alphabet. Find the number of unique codes available under each rule:
 
-1. Letters can be repeated freely across all positions.
-2. Letters must be completely different with no repetition allowed.
-3. Every letter must be different and written in strict alphabetical order.
+a. Letters can be repeated freely across all positions.
+b. Letters must be completely different with no repetition allowed.
+c. Every letter must be different and written in strict alphabetical order.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -119,9 +119,9 @@ A password system generates $10$-letter codes using the $26$ lowercase letters o
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. **With repetition:** $\mathbf{26^{10}}$ ($\approx 1.41 \times 10^{14}$).
-2. **Without repetition (order matters):** $_{26}P_{10} = \mathbf{\dfrac{26!}{16!}}$ ($\approx 1.93 \times 10^{13}$).
-3. **Strict alphabetical order (only $1$ ordering per subset):** $\dbinom{26}{10} = \mathbf{\dfrac{26!}{10! \cdot 16!}} = \mathbf{5\,311\,735}$.
+a. **With repetition:** $\mathbf{26^{10}}$ ($\approx 1.41 \times 10^{14}$).
+b. **Without repetition (order matters):** $_{26}P_{10} = \mathbf{\dfrac{26!}{16!}}$ ($\approx 1.93 \times 10^{13}$).
+c. **Strict alphabetical order (only $1$ ordering per subset):** $\dbinom{26}{10} = \mathbf{\dfrac{26!}{10! \cdot 16!}} = \mathbf{5\,311\,735}$.
 </div>
 </details>
 :::
@@ -182,8 +182,8 @@ $$\binom{10}{4} = \frac{10 \times 9 \times 8 \times 7}{4 \times 3 \times 2 \time
 
 A group of $10$ different people consisting of $5$ married couples must be arranged in a single row of $10$ chairs:
 
-1. Calculate the total number of unrestricted arrangements available if seats are assigned completely at random.
-2. Use the grouping method to find the number of unique seating arrangements where every single couple sits directly next to their partner.
+a. Calculate the total number of unrestricted arrangements available if seats are assigned completely at random.
+b. Use the grouping method to find the number of unique seating arrangements where every single couple sits directly next to their partner.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -191,8 +191,8 @@ A group of $10$ different people consisting of $5$ married couples must be arran
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. **Unrestricted:** $10! = \mathbf{3\,628\,800}$ arrangements.
-2. **Each couple glued together:** Treat the $5$ couples as $5$ super-blocks ($5!$ external orders), and multiply by $2!$ internal swaps for *each* of the $5$ couples:
+a. **Unrestricted:** $10! = \mathbf{3\,628\,800}$ arrangements.
+b. **Each couple glued together:** Treat the $5$ couples as $5$ super-blocks ($5!$ external orders), and multiply by $2!$ internal swaps for *each* of the $5$ couples:
    $$N = 5! \cdot (2!)^5 = 120 \times 32 = \mathbf{3\,840}$$
 </div>
 </details>
@@ -203,8 +203,8 @@ A group of $10$ different people consisting of $5$ married couples must be arran
 
 A security code consists of $10$ characters formed from the $26$ lowercase letters of the alphabet and the $10$ digits $\{0, 1, 2, \dots, 9\}$. Calculate the total number of unique valid codes that can be made under each rule:
 
-1. Every character must be a lowercase letter, and letters can be repeated freely across all positions.
-2. The characters must consist of $5$ lowercase letters and $5$ digits alternating in a row, with the condition that all $10$ characters are completely different.
+a. Every character must be a lowercase letter, and letters can be repeated freely across all positions.
+b. The characters must consist of $5$ lowercase letters and $5$ digits alternating in a row, with the condition that all $10$ characters are completely different.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -212,8 +212,8 @@ A security code consists of $10$ characters formed from the $26$ lowercase lette
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. **10 lowercase letters with repetition:** $\mathbf{26^{10}}$ ($\approx 1.41 \times 10^{14}$).
-2. **Alternating 5 letters and 5 digits without repetition:** The code can start with either a letter ($L\,D\,L\,D\,L\,D\,L\,D\,L\,D$) or a digit ($D\,L\,D\,L\,D\,L\,D\,L\,D\,L$)—giving $2$ alternating patterns—multiplied by $_{26}P_{5}$ letter arrangements and $_{10}P_{5}$ digit arrangements:
+a. **10 lowercase letters with repetition:** $\mathbf{26^{10}}$ ($\approx 1.41 \times 10^{14}$).
+b. **Alternating 5 letters and 5 digits without repetition:** The code can start with either a letter ($L\,D\,L\,D\,L\,D\,L\,D\,L\,D$) or a digit ($D\,L\,D\,L\,D\,L\,D\,L\,D\,L$)—giving $2$ alternating patterns—multiplied by $_{26}P_{5}$ letter arrangements and $_{10}P_{5}$ digit arrangements:
    $$N = 2 \cdot {}_{26}P_{5} \cdot {}_{10}P_{5} = 2 \cdot \frac{26!}{21!} \cdot \frac{10!}{5!} = 2 \times 7\,893\,600 \times 30\,240 = \mathbf{477\,404\,928\,000}$$
 </div>
 </details>
@@ -224,8 +224,8 @@ A security code consists of $10$ characters formed from the $26$ lowercase lette
 
 A class of $18$ students must be split into two study groups to prepare for upcoming exams. Calculate the number of different ways to form the groups under each situation:
 
-1. The class is divided into two teams of $9$ students each, where the teams are completely unlabelled and have the exact same purpose.
-2. The class is divided into two teams of $9$ students each, but the groups are clearly labelled (**Team Alpha** and **Team Beta**).
+a. The class is divided into two teams of $9$ students each, where the teams are completely unlabelled and have the exact same purpose.
+b. The class is divided into two teams of $9$ students each, but the groups are clearly labelled (**Team Alpha** and **Team Beta**).
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -233,9 +233,9 @@ A class of $18$ students must be split into two study groups to prepare for upco
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. **Unlabelled equal teams:** Choosing $9$ students automatically forms the second group of $9$, counting every split twice (Group $A$ vs. Group $B$ is identical to Group $B$ vs. Group $A$), so divide by $2!$:
+a. **Unlabelled equal teams:** Choosing $9$ students automatically forms the second group of $9$, counting every split twice (Group $A$ vs. Group $B$ is identical to Group $B$ vs. Group $A$), so divide by $2!$:
    $$N = \frac{1}{2}\binom{18}{9} = \frac{48\,620}{2} = \mathbf{24\,310}$$
-2. **Labelled teams (Team Alpha & Team Beta):** Swapping which group gets which label produces a distinct assignment, so do **not** divide by $2$:
+b. **Labelled teams (Team Alpha & Team Beta):** Swapping which group gets which label produces a distinct assignment, so do **not** divide by $2$:
    $$N = \binom{18}{9} = \mathbf{48\,620}$$
 </div>
 </details>
@@ -246,8 +246,8 @@ A class of $18$ students must be split into two study groups to prepare for upco
 
 A row of $6$ classroom seats is to be taken by $3$ girls and $3$ boys. Calculate the number of unique seating arrangements that satisfy each rule:
 
-1. The $3$ boys are required to sit directly next to each other as a single group.
-2. No two boys are allowed to sit next to each other anywhere along the row of chairs.
+a. The $3$ boys are required to sit directly next to each other as a single group.
+b. No two boys are allowed to sit next to each other anywhere along the row of chairs.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -255,9 +255,9 @@ A row of $6$ classroom seats is to be taken by $3$ girls and $3$ boys. Calculate
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. **All 3 boys together:** Glue $[B_1B_2B_3]$ into $1$ super-block alongside the $3$ girls ($4$ external units $\to 4!$), and arrange the $3$ boys internally ($3!$):
+a. **All 3 boys together:** Glue $[B_1B_2B_3]$ into $1$ super-block alongside the $3$ girls ($4$ external units $\to 4!$), and arrange the $3$ boys internally ($3!$):
    $$N = 4! \cdot 3! = 24 \times 6 = \mathbf{144}$$
-2. **No two boys adjacent (Gap Method):** Seat the $3$ girls first ($3! = 6$ ways), creating $4$ gaps around and between them ($\_ \, G_1 \, \_ \, G_2 \, \_ \, G_3 \, \_$). Choose $3$ of those $4$ gaps for the boys ($\binom{4}{3} = 4$) and arrange the $3$ boys in those chosen gaps ($3! = 6$):
+b. **No two boys adjacent (Gap Method):** Seat the $3$ girls first ($3! = 6$ ways), creating $4$ gaps around and between them ($\_ \, G_1 \, \_ \, G_2 \, \_ \, G_3 \, \_$). Choose $3$ of those $4$ gaps for the boys ($\binom{4}{3} = 4$) and arrange the $3$ boys in those chosen gaps ($3! = 6$):
    $$N = 3! \cdot \binom{4}{3} \cdot 3! = 6 \times 4 \times 6 = \mathbf{144}$$
 </div>
 </details>
@@ -268,9 +268,9 @@ A row of $6$ classroom seats is to be taken by $3$ girls and $3$ boys. Calculate
 
 A committee of $10$ members must be chosen from a large group of $100$ candidates, where exactly $40$ are men and $60$ are women. If the selection is made completely at random, determine:
 
-1. The total number of unrestricted committee groups available to be chosen from the entire group.
-2. The number of different ways to choose the committee members such that the group has exactly $5$ men and $5$ women.
-3. The exact probability (in combination notation and rounded to $3$ decimal places) that a randomly chosen committee consists of exactly $5$ men and $5$ women.
+a. The total number of unrestricted committee groups available to be chosen from the entire group.
+b. The number of different ways to choose the committee members such that the group has exactly $5$ men and $5$ women.
+c. The exact probability (in combination notation and rounded to $3$ decimal places) that a randomly chosen committee consists of exactly $5$ men and $5$ women.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -278,9 +278,9 @@ A committee of $10$ members must be chosen from a large group of $100$ candidate
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. **Total unrestricted committees:** $\mathbf{\dbinom{100}{10}}$ ($\approx 1.731 \times 10^{13}$).
-2. **Committees with 5 men and 5 women:** $\mathbf{\dbinom{40}{5} \cdot \dbinom{60}{5}}$ ($658\,008 \times 5\,461\,512 \approx 3.594 \times 10^{12}$).
-3. **Probability:**
+a. **Total unrestricted committees:** $\mathbf{\dbinom{100}{10}}$ ($\approx 1.731 \times 10^{13}$).
+b. **Committees with 5 men and 5 women:** $\mathbf{\dbinom{40}{5} \cdot \dbinom{60}{5}}$ ($658\,008 \times 5\,461\,512 \approx 3.594 \times 10^{12}$).
+c. **Probability:**
    $$\mathbb{P}(\text{5 Men, 5 Women}) = \mathbf{\frac{\binom{40}{5} \cdot \binom{60}{5}}{\binom{100}{10}}} \approx \mathbf{0.208} \quad (20.8\%)$$
 </div>
 </details>

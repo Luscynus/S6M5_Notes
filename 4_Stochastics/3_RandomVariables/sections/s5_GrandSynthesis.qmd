@@ -74,10 +74,10 @@ $$
 
 A bank computer system records transaction failures. In a large batch of requests, $5\%$ experience a network delay. A system inspector checks a random sample of $4$ independent transactions, and $X$ counts the number of delayed requests:
 
-1. State the parameters of the Binomial distribution for $X$.
-2. Calculate the exact probability $\mathbb{P}(X = 0)$.
-3. Calculate the probability that at least one request experiences a delay ($\mathbb{P}(X \geq 1)$).
-4. Find the expected value $\mathbb{E}[X]$ and standard deviation $\sigma$.
+a. State the parameters of the Binomial distribution for $X$.
+b. Calculate the exact probability $\mathbb{P}(X = 0)$.
+c. Calculate the probability that at least one request experiences a delay ($\mathbb{P}(X \geq 1)$).
+d. Find the expected value $\mathbb{E}[X]$ and standard deviation $\sigma$.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -85,10 +85,10 @@ A bank computer system records transaction failures. In a large batch of request
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $\mathbf{X \sim \mathcal{B}(4, \; 0.05)}$ ($n = 4, \; p = 0.05$).
-2. $\mathbb{P}(X = 0) = \dbinom{4}{0}(0.05)^0(0.95)^4 = (0.95)^4 = \mathbf{0.81450625}$ ($\approx 0.815$).
-3. $\mathbb{P}(X \geq 1) = 1 - \mathbb{P}(X = 0) = 1 - 0.81450625 = \mathbf{0.18549375}$ ($\approx 0.185$).
-4. $\mathbb{E}[X] = 4 \times 0.05 = \mathbf{0.20}$, and $\text{Var}(X) = 4 \times 0.05 \times 0.95 = 0.19 \implies \sigma = \sqrt{0.19} \approx \mathbf{0.4359}$.
+a. $\mathbf{X \sim \mathcal{B}(4, \; 0.05)}$ ($n = 4, \; p = 0.05$).
+b. $\mathbb{P}(X = 0) = \dbinom{4}{0}(0.05)^0(0.95)^4 = (0.95)^4 = \mathbf{0.81450625}$ ($\approx 0.815$).
+c. $\mathbb{P}(X \geq 1) = 1 - \mathbb{P}(X = 0) = 1 - 0.81450625 = \mathbf{0.18549375}$ ($\approx 0.185$).
+d. $\mathbb{E}[X] = 4 \times 0.05 = \mathbf{0.20}$, and $\text{Var}(X) = 4 \times 0.05 \times 0.95 = 0.19 \implies \sigma = \sqrt{0.19} \approx \mathbf{0.4359}$.
 </div>
 </details>
 :::
@@ -98,9 +98,9 @@ A bank computer system records transaction failures. In a large batch of request
 
 A scholarship panel interviews a group of students consisting of $8$ mathematics students and $4$ history students. A committee of $3$ students is chosen completely at random without replacement, and $Y$ counts the number of history students selected:
 
-1. Create the complete probability distribution table for $Y$.
-2. Calculate the exact expected value $\mathbb{E}[Y]$ from your table.
-3. Calculate the exact variance $\text{Var}(Y)$ using $\text{Var}(Y) = \mathbb{E}[Y^2] - \big(\mathbb{E}[Y]\big)^2$.
+a. Create the complete probability distribution table for $Y$.
+b. Calculate the exact expected value $\mathbb{E}[Y]$ from your table.
+c. Calculate the exact variance $\text{Var}(Y)$ using $\text{Var}(Y) = \mathbb{E}[Y^2] - \big(\mathbb{E}[Y]\big)^2$.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -108,14 +108,14 @@ A scholarship panel interviews a group of students consisting of $8$ mathematics
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. Total committees: $\dbinom{12}{3} = 220$. Evaluating $\mathbb{P}(Y = y) = \dfrac{\binom{4}{y}\binom{8}{3-y}}{220}$ gives:
+a. Total committees: $\dbinom{12}{3} = 220$. Evaluating $\mathbb{P}(Y = y) = \dfrac{\binom{4}{y}\binom{8}{3-y}}{220}$ gives:
 
    | $y$ | $0$ | $1$ | $2$ | $3$ |
    | :--- | :---: | :---: | :---: | :---: |
    | **$\mathbb{P}(Y = y)$** | $\dfrac{56}{220} = \dfrac{14}{55}$ | $\dfrac{112}{220} = \dfrac{28}{55}$ | $\dfrac{48}{220} = \dfrac{12}{55}$ | $\dfrac{4}{220} = \dfrac{1}{55}$ |
 
-2. $\mathbb{E}[Y] = 0\left(\dfrac{14}{55}\right) + 1\left(\dfrac{28}{55}\right) + 2\left(\dfrac{12}{55}\right) + 3\left(\dfrac{1}{55}\right) = \dfrac{28 + 24 + 3}{55} = \dfrac{55}{55} = \mathbf{1}$.
-3. $\mathbb{E}[Y^2] = 0\left(\dfrac{14}{55}\right) + 1\left(\dfrac{28}{55}\right) + 4\left(\dfrac{12}{55}\right) + 9\left(\dfrac{1}{55}\right) = \dfrac{28 + 48 + 9}{55} = \dfrac{85}{55} = \dfrac{17}{11} \implies \text{Var}(Y) = \dfrac{17}{11} - 1^2 = \mathbf{\dfrac{6}{11}}$ ($\approx 0.545$).
+b. $\mathbb{E}[Y] = 0\left(\dfrac{14}{55}\right) + 1\left(\dfrac{28}{55}\right) + 2\left(\dfrac{12}{55}\right) + 3\left(\dfrac{1}{55}\right) = \dfrac{28 + 24 + 3}{55} = \dfrac{55}{55} = \mathbf{1}$.
+c. $\mathbb{E}[Y^2] = 0\left(\dfrac{14}{55}\right) + 1\left(\dfrac{28}{55}\right) + 4\left(\dfrac{12}{55}\right) + 9\left(\dfrac{1}{55}\right) = \dfrac{28 + 48 + 9}{55} = \dfrac{85}{55} = \dfrac{17}{11} \implies \text{Var}(Y) = \dfrac{17}{11} - 1^2 = \mathbf{\dfrac{6}{11}}$ ($\approx 0.545$).
 </div>
 </details>
 :::
@@ -125,10 +125,10 @@ A scholarship panel interviews a group of students consisting of $8$ mathematics
 
 An experiment has a random variable $X$ with known mean $\mathbb{E}[X] = 1.5$ and variance $\text{Var}(X) = 1.25$:
 
-1. Calculate $\mathbb{E}[4X - 3]$.
-2. Calculate $\text{Var}(-2X + 8)$.
-3. Find the standard deviation of the transformed variable $Y = 5X - 12$.
-4. Calculate the expected value of $X$ squared, $\mathbb{E}[X^2]$.
+a. Calculate $\mathbb{E}[4X - 3]$.
+b. Calculate $\text{Var}(-2X + 8)$.
+c. Find the standard deviation of the transformed variable $Y = 5X - 12$.
+d. Calculate the expected value of $X$ squared, $\mathbb{E}[X^2]$.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -136,10 +136,10 @@ An experiment has a random variable $X$ with known mean $\mathbb{E}[X] = 1.5$ an
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $\mathbb{E}[4X - 3] = 4(1.5) - 3 = 6 - 3 = \mathbf{3}$.
-2. $\text{Var}(-2X + 8) = (-2)^2 \cdot \text{Var}(X) = 4 \times 1.25 = \mathbf{5}$.
-3. $\text{Var}(5X - 12) = 5^2 \cdot 1.25 = 31.25 \implies \sigma_Y = \sqrt{31.25} = 5\sqrt{1.25} = \mathbf{\dfrac{5\sqrt{5}}{2}}$ ($\approx \mathbf{5.590}$).
-4. Rearranging $\text{Var}(X) = \mathbb{E}[X^2] - \big(\mathbb{E}[X]\big)^2 \implies \mathbb{E}[X^2] = 1.25 + (1.5)^2 = 1.25 + 2.25 = \mathbf{3.5}$.
+a. $\mathbb{E}[4X - 3] = 4(1.5) - 3 = 6 - 3 = \mathbf{3}$.
+b. $\text{Var}(-2X + 8) = (-2)^2 \cdot \text{Var}(X) = 4 \times 1.25 = \mathbf{5}$.
+c. $\text{Var}(5X - 12) = 5^2 \cdot 1.25 = 31.25 \implies \sigma_Y = \sqrt{31.25} = 5\sqrt{1.25} = \mathbf{\dfrac{5\sqrt{5}}{2}}$ ($\approx \mathbf{5.590}$).
+d. Rearranging $\text{Var}(X) = \mathbb{E}[X^2] - \big(\mathbb{E}[X]\big)^2 \implies \mathbb{E}[X^2] = 1.25 + (1.5)^2 = 1.25 + 2.25 = \mathbf{3.5}$.
 </div>
 </details>
 :::
@@ -149,9 +149,9 @@ An experiment has a random variable $X$ with known mean $\mathbb{E}[X] = 1.5$ an
 
 A diagnostic scanner checks for a rare machine error that occurs with probability $\mathbb{P}(E) = 0.005$. The scanner has a true-positive rate of $98\%$ ($\mathbb{P}(+ \mid E) = 0.98$) and a false-positive rate among clean machines of $2\%$ ($\mathbb{P}(+ \mid E') = 0.02$):
 
-1. Sketch a tree diagram showing all four branches and their probabilities.
-2. Calculate the total probability $\mathbb{P}(+)$ that a scanned machine receives a positive alert.
-3. Given that a machine receives a positive alert, calculate the conditional probability $\mathbb{P}(E' \mid +)$ that the machine is actually clean and error-free (a false alarm).
+a. Sketch a tree diagram showing all four branches and their probabilities.
+b. Calculate the total probability $\mathbb{P}(+)$ that a scanned machine receives a positive alert.
+c. Given that a machine receives a positive alert, calculate the conditional probability $\mathbb{P}(E' \mid +)$ that the machine is actually clean and error-free (a false alarm).
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -159,9 +159,9 @@ A diagnostic scanner checks for a rare machine error that occurs with probabilit
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. **Stage 1:** $\mathbb{P}(E) = 0.005, \; \mathbb{P}(E') = 0.995$; **Stage 2:** $\mathbb{P}(+ \mid E) = 0.98, \; \mathbb{P}(- \mid E) = 0.02$ and $\mathbb{P}(+ \mid E') = 0.02, \; \mathbb{P}(- \mid E') = 0.98$.
-2. $\mathbb{P}(+) = (0.005 \times 0.98) + (0.995 \times 0.02) = 0.0049 + 0.0199 = \mathbf{0.0248}$ ($2.48\%$).
-3. $\mathbb{P}(E' \mid +) = \dfrac{0.995 \times 0.02}{0.0248} = \dfrac{0.0199}{0.0248} = \mathbf{\dfrac{199}{248}}$ ($\approx \mathbf{0.8024}$ or $80.2\%$).
+a. **Stage 1:** $\mathbb{P}(E) = 0.005, \; \mathbb{P}(E') = 0.995$; **Stage 2:** $\mathbb{P}(+ \mid E) = 0.98, \; \mathbb{P}(- \mid E) = 0.02$ and $\mathbb{P}(+ \mid E') = 0.02, \; \mathbb{P}(- \mid E') = 0.98$.
+b. $\mathbb{P}(+) = (0.005 \times 0.98) + (0.995 \times 0.02) = 0.0049 + 0.0199 = \mathbf{0.0248}$ ($2.48\%$).
+c. $\mathbb{P}(E' \mid +) = \dfrac{0.995 \times 0.02}{0.0248} = \dfrac{0.0199}{0.0248} = \mathbf{\dfrac{199}{248}}$ ($\approx \mathbf{0.8024}$ or $80.2\%$).
 </div>
 </details>
 :::
@@ -171,8 +171,8 @@ A diagnostic scanner checks for a rare machine error that occurs with probabilit
 
 A random variable $X$ has a step-like Cumulative Distribution Function $F(x)$ shown on the graph below:
 
-1. Use the step heights shown on the graph to find the individual probabilities and write down the complete probability distribution table for $X$.
-2. Calculate the exact expected value $\mathbb{E}[X]$, variance $\text{Var}(X)$, and standard deviation $\sigma$ of the random variable.
+a. Use the step heights shown on the graph to find the individual probabilities and write down the complete probability distribution table for $X$.
+b. Calculate the exact expected value $\mathbb{E}[X]$, variance $\text{Var}(X)$, and standard deviation $\sigma$ of the random variable.
 
 ```{=html}
 <div class="visual-wrapper" style="margin: 12px 0;">
@@ -228,13 +228,13 @@ A random variable $X$ has a step-like Cumulative Distribution Function $F(x)$ sh
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. Subtracting consecutive jump heights gives $\mathbb{P}(X = 2) = 0.3 - 0 = 0.3$, $\mathbb{P}(X = 4) = 0.7 - 0.3 = 0.4$, and $\mathbb{P}(X = 6) = 1.0 - 0.7 = 0.3$:
+a. Subtracting consecutive jump heights gives $\mathbb{P}(X = 2) = 0.3 - 0 = 0.3$, $\mathbb{P}(X = 4) = 0.7 - 0.3 = 0.4$, and $\mathbb{P}(X = 6) = 1.0 - 0.7 = 0.3$:
 
    | $x$ | $2$ | $4$ | $6$ |
    | :--- | :---: | :---: | :---: |
    | **$\mathbb{P}(X = x)$** | $0.3$ | $0.4$ | $0.3$ |
 
-2. $\mathbb{E}[X] = 2(0.3) + 4(0.4) + 6(0.3) = 0.6 + 1.6 + 1.8 = \mathbf{4.0}$, and $\mathbb{E}[X^2] = 4(0.3) + 16(0.4) + 36(0.3) = 1.2 + 6.4 + 10.8 = 18.4$.  
+b. $\mathbb{E}[X] = 2(0.3) + 4(0.4) + 6(0.3) = 0.6 + 1.6 + 1.8 = \mathbf{4.0}$, and $\mathbb{E}[X^2] = 4(0.3) + 16(0.4) + 36(0.3) = 1.2 + 6.4 + 10.8 = 18.4$.  
    Thus $\text{Var}(X) = 18.4 - 4.0^2 = \mathbf{2.4}$, and $\sigma = \sqrt{2.4} \approx \mathbf{1.549}$.
 </div>
 </details>

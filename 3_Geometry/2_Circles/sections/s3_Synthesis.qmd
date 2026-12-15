@@ -68,10 +68,10 @@ $$
 
 Consider two fixed points $A(1, \; 2)$ and $B(5, \; 4)$ in the plane:
 
-1. Find the exact coordinates of the midpoint $M$ of segment $AB$, and calculate the components of $\vec{AB}$.
-2. Find a perpendicular direction vector $\vec{v}_{\perp}$ satisfying $\vec{AB} \cdot \vec{v}_{\perp} = 0$.
-3. Write down the parametric equations for the line $\ell$ passing through $M$ parallel to $\vec{v}_{\perp}$ *(the perpendicular bisector of $AB$)*.
-4. Substitute the equations of $\ell$ into the circle $\mathcal{C}: x^2 + y^2 = 13$ to find the exact coordinates of both points where the perpendicular bisector cuts through the circle.
+a. Find the exact coordinates of the midpoint $M$ of segment $AB$, and calculate the components of $\vec{AB}$.
+b. Find a perpendicular direction vector $\vec{v}_{\perp}$ satisfying $\vec{AB} \cdot \vec{v}_{\perp} = 0$.
+c. Write down the parametric equations for the line $\ell$ passing through $M$ parallel to $\vec{v}_{\perp}$ *(the perpendicular bisector of $AB$)*.
+d. Substitute the equations of $\ell$ into the circle $\mathcal{C}: x^2 + y^2 = 13$ to find the exact coordinates of both points where the perpendicular bisector cuts through the circle.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -79,10 +79,10 @@ Consider two fixed points $A(1, \; 2)$ and $B(5, \; 4)$ in the plane:
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $M = \left(\dfrac{1+5}{2}, \; \dfrac{2+4}{2}\right) = \mathbf{(3, \; 3)}$ and $\vec{AB} = \mathbf{\begin{pmatrix} 4 \\ 2 \end{pmatrix}}$.
-2. Using the Swap &amp; Flip rule gives $\vec{v}_{\perp} = \mathbf{\begin{pmatrix} -1 \\ 2 \end{pmatrix}}$ *(or $\begin{pmatrix} -2 \\ 4 \end{pmatrix}$)*.
-3. $\ell : \begin{cases} x = 3 - t \\ y = 3 + 2t \end{cases}$.
-4. Substituting into $x^2 + y^2 = 13$ gives $(3 - t)^2 + (3 + 2t)^2 = 13 \implies 5t^2 + 6t + 5 = 13 \implies 5t^2 + 6t - 8 = 0 \implies (5t - 4)(t + 2) = 0$:
+a. $M = \left(\dfrac{1+5}{2}, \; \dfrac{2+4}{2}\right) = \mathbf{(3, \; 3)}$ and $\vec{AB} = \mathbf{\begin{pmatrix} 4 \\ 2 \end{pmatrix}}$.
+b. Using the Swap &amp; Flip rule gives $\vec{v}_{\perp} = \mathbf{\begin{pmatrix} -1 \\ 2 \end{pmatrix}}$ *(or $\begin{pmatrix} -2 \\ 4 \end{pmatrix}$)*.
+c. $\ell : \begin{cases} x = 3 - t \\ y = 3 + 2t \end{cases}$.
+d. Substituting into $x^2 + y^2 = 13$ gives $(3 - t)^2 + (3 + 2t)^2 = 13 \implies 5t^2 + 6t + 5 = 13 \implies 5t^2 + 6t - 8 = 0 \implies (5t - 4)(t + 2) = 0$:
    * $t_1 = \dfrac{4}{5} \implies \mathbf{I_1\!\left(\dfrac{11}{5}, \; \dfrac{23}{5}\right)}$ *(or $(2.2, \; 4.6)$)*
    * $t_2 = -2 \implies \mathbf{I_2(5, \; -1)}$
 </div>
@@ -94,9 +94,9 @@ Consider two fixed points $A(1, \; 2)$ and $B(5, \; 4)$ in the plane:
 
 A circle is defined by $\mathcal{C}: (x - 3)^2 + (y - 2)^2 = 25$, and three points are located at $A(-1, \; -1)$, $B(7, \; 5)$, and $C(0, \; 6)$:
 
-1. Substitute the coordinates of $A$, $B$, and $C$ into the circle equation to prove that all three points lie on $\mathcal{C}$.
-2. Compute the column vectors $\vec{CA}$ and $\vec{CB}$, and use the dot product rule to prove that $\vec{CA} \perp \vec{CB}$.
-3. Use Thales' Theorem to explain why segment $AB$ must be a diameter of circle $\mathcal{C}$, and verify this by calculating $\|\vec{AB}\|$.
+a. Substitute the coordinates of $A$, $B$, and $C$ into the circle equation to prove that all three points lie on $\mathcal{C}$.
+b. Compute the column vectors $\vec{CA}$ and $\vec{CB}$, and use the dot product rule to prove that $\vec{CA} \perp \vec{CB}$.
+c. Use Thales' Theorem to explain why segment $AB$ must be a diameter of circle $\mathcal{C}$, and verify this by calculating $\|\vec{AB}\|$.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -104,10 +104,10 @@ A circle is defined by $\mathcal{C}: (x - 3)^2 + (y - 2)^2 = 25$, and three poin
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. All three satisfy $(x - 3)^2 + (y - 2)^2 = 25$:
+a. All three satisfy $(x - 3)^2 + (y - 2)^2 = 25$:
    * $A(-1, -1): (-4)^2 + (-3)^2 = 25$; $B(7, 5): 4^2 + 3^2 = 25$; $C(0, 6): (-3)^2 + 4^2 = 25$.
-2. $\vec{CA} = \begin{pmatrix} -1 \\ -7 \end{pmatrix}$ and $\vec{CB} = \begin{pmatrix} 7 \\ -1 \end{pmatrix} \implies \vec{CA} \cdot \vec{CB} = (-1)(7) + (-7)(-1) = -7 + 7 = \mathbf{0} \implies \vec{CA} \perp \vec{CB}$.
-3. By Thales' Theorem, an inscribed angle of $90^\circ$ ($\angle ACB = 90^\circ$) always subtends a diameter, so $AB$ is a diameter. Checking its length confirms $\|\vec{AB}\| = \sqrt{8^2 + 6^2} = \mathbf{10} = 2r$ (since $r = \sqrt{25} = 5$).
+b. $\vec{CA} = \begin{pmatrix} -1 \\ -7 \end{pmatrix}$ and $\vec{CB} = \begin{pmatrix} 7 \\ -1 \end{pmatrix} \implies \vec{CA} \cdot \vec{CB} = (-1)(7) + (-7)(-1) = -7 + 7 = \mathbf{0} \implies \vec{CA} \perp \vec{CB}$.
+c. By Thales' Theorem, an inscribed angle of $90^\circ$ ($\angle ACB = 90^\circ$) always subtends a diameter, so $AB$ is a diameter. Checking its length confirms $\|\vec{AB}\| = \sqrt{8^2 + 6^2} = \mathbf{10} = 2r$ (since $r = \sqrt{25} = 5$).
 </div>
 </details>
 :::
@@ -117,8 +117,8 @@ A circle is defined by $\mathcal{C}: (x - 3)^2 + (y - 2)^2 = 25$, and three poin
 
 A straight line $\ell$ passes through $P(1, \; 3)$ parallel to $\vec{v} = \begin{pmatrix} 2 \\ -1 \end{pmatrix}$ and meets the circle $\mathcal{C}: x^2 + (y - 1)^2 = 5$ centered at $O(0, \; 1)$, as shown on the grid below:
 
-1. Write down the parametric equations for line $\ell$, and substitute them into circle $\mathcal{C}$ to prove that $\ell$ touches the circle at a single point ($\Delta = 0$).
-2. Calculate the exact coordinates of the tangent contact point $T$, and verify that $T$ matches the perpendicular contact point marked on the graph.
+a. Write down the parametric equations for line $\ell$, and substitute them into circle $\mathcal{C}$ to prove that $\ell$ touches the circle at a single point ($\Delta = 0$).
+b. Calculate the exact coordinates of the tangent contact point $T$, and verify that $T$ matches the perpendicular contact point marked on the graph.
 
 ```{=html}
 <div class="visual-wrapper" style="margin: 12px 0;">
@@ -184,8 +184,8 @@ A straight line $\ell$ passes through $P(1, \; 3)$ parallel to $\vec{v} = \begin
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $\ell : \begin{cases} x = 1 + 2t \\ y = 3 - t \end{cases}$. Substituting into $x^2 + (y - 1)^2 = 5$ gives $(1 + 2t)^2 + (2 - t)^2 = 5 \implies (1 + 4t + 4t^2) + (4 - 4t + t^2) = 5 \implies 5t^2 = 0 \implies \Delta = 0^2 - 4(5)(0) = \mathbf{0}$ (tangent line).
-2. Solving $5t^2 = 0$ gives $t = 0 \implies \mathbf{T(1, \; 3)}$, matching the red contact point $T$ one unit right and three units up from the origin.
+a. $\ell : \begin{cases} x = 1 + 2t \\ y = 3 - t \end{cases}$. Substituting into $x^2 + (y - 1)^2 = 5$ gives $(1 + 2t)^2 + (2 - t)^2 = 5 \implies (1 + 4t + 4t^2) + (4 - 4t + t^2) = 5 \implies 5t^2 = 0 \implies \Delta = 0^2 - 4(5)(0) = \mathbf{0}$ (tangent line).
+b. Solving $5t^2 = 0$ gives $t = 0 \implies \mathbf{T(1, \; 3)}$, matching the red contact point $T$ one unit right and three units up from the origin.
 </div>
 </details>
 :::

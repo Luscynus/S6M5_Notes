@@ -216,8 +216,8 @@ Using the Binomial Theorem, completely expand and simplify each expression:
 
 A security system distributes $6$ identical encryption keys across $3$ distinct channels, as illustrated below:
 
-1. Write down the Stars-and-Bars combination formula to calculate the total number of distinct ways these $6$ identical keys can be distributed (allowing empty channels).
-2. Find the number of distinct distributions if every single channel must receive **at least $1$ key**.
+a. Write down the Stars-and-Bars combination formula to calculate the total number of distinct ways these $6$ identical keys can be distributed (allowing empty channels).
+b. Find the number of distinct distributions if every single channel must receive **at least $1$ key**.
 
 ```{=html}
 <div class="visual-wrapper" style="margin: 12px 0;">
@@ -255,8 +255,8 @@ A security system distributes $6$ identical encryption keys across $3$ distinct 
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. Sharing $n = 6$ identical keys into $k = 3$ channels (allowing zeros): $\dbinom{6 + 3 - 1}{3 - 1} = \dbinom{8}{2} = \mathbf{28}$ ways.
-2. Pre-assigning $1$ key to each of the $3$ channels leaves $6 - 3 = 3$ keys to distribute freely: $\dbinom{3 + 3 - 1}{3 - 1} = \dbinom{5}{2} = \mathbf{10}$ ways.
+a. Sharing $n = 6$ identical keys into $k = 3$ channels (allowing zeros): $\dbinom{6 + 3 - 1}{3 - 1} = \dbinom{8}{2} = \mathbf{28}$ ways.
+b. Pre-assigning $1$ key to each of the $3$ channels leaves $6 - 3 = 3$ keys to distribute freely: $\dbinom{3 + 3 - 1}{3 - 1} = \dbinom{5}{2} = \mathbf{10}$ ways.
 </div>
 </details>
 :::

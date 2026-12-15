@@ -259,8 +259,8 @@ Substitute each line equation into the given circle formula, expand into standar
 
 Consider the circle $\mathcal{C}: (x - 1)^2 + (y - 2)^2 = 10$ and the line $r: \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 0 \\ 4 \end{pmatrix} + t \begin{pmatrix} 1 \\ 1 \end{pmatrix}$:
 
-1. Substitute line $r$ into circle $\mathcal{C}$ to form a quadratic equation and show that $\Delta > 0$.
-2. Solve for both parameter values $t_1$ and $t_2$, and calculate the exact coordinates of both intersection points $I_1$ and $I_2$.
+a. Substitute line $r$ into circle $\mathcal{C}$ to form a quadratic equation and show that $\Delta > 0$.
+b. Solve for both parameter values $t_1$ and $t_2$, and calculate the exact coordinates of both intersection points $I_1$ and $I_2$.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -268,8 +268,8 @@ Consider the circle $\mathcal{C}: (x - 1)^2 + (y - 2)^2 = 10$ and the line $r: \
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $(t - 1)^2 + (t + 2)^2 = 10 \implies 2t^2 + 2t - 5 = 0 \implies \Delta = 4 - 4(2)(-5) = \mathbf{44 > 0}$.
-2. $t = \dfrac{-2 \pm \sqrt{44}}{4} = \dfrac{-1 \pm \sqrt{11}}{2} \implies \mathbf{I_1\!\left(\dfrac{-1 + \sqrt{11}}{2}, \; \dfrac{7 + \sqrt{11}}{2}\right)}$ and $\mathbf{I_2\!\left(\dfrac{-1 - \sqrt{11}}{2}, \; \dfrac{7 - \sqrt{11}}{2}\right)}$.
+a. $(t - 1)^2 + (t + 2)^2 = 10 \implies 2t^2 + 2t - 5 = 0 \implies \Delta = 4 - 4(2)(-5) = \mathbf{44 > 0}$.
+b. $t = \dfrac{-2 \pm \sqrt{44}}{4} = \dfrac{-1 \pm \sqrt{11}}{2} \implies \mathbf{I_1\!\left(\dfrac{-1 + \sqrt{11}}{2}, \; \dfrac{7 + \sqrt{11}}{2}\right)}$ and $\mathbf{I_2\!\left(\dfrac{-1 - \sqrt{11}}{2}, \; \dfrac{7 - \sqrt{11}}{2}\right)}$.
 </div>
 </details>
 :::
@@ -279,8 +279,8 @@ Consider the circle $\mathcal{C}: (x - 1)^2 + (y - 2)^2 = 10$ and the line $r: \
 
 Consider the circle $\mathcal{C}: (x - 2)^2 + (y - 3)^2 = 8$ and the straight line $s: \begin{cases} x = t \\ y = t + 5 \end{cases}$:
 
-1. Expand the substituted equation into standard quadratic form and prove that $\Delta = 0$, confirming that $s$ is tangent to $\mathcal{C}$.
-2. Find the unique parameter $t$ and calculate the exact coordinates of the single tangent point $T(x, y)$.
+a. Expand the substituted equation into standard quadratic form and prove that $\Delta = 0$, confirming that $s$ is tangent to $\mathcal{C}$.
+b. Find the unique parameter $t$ and calculate the exact coordinates of the single tangent point $T(x, y)$.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -288,8 +288,8 @@ Consider the circle $\mathcal{C}: (x - 2)^2 + (y - 3)^2 = 8$ and the straight li
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $(t - 2)^2 + (t + 2)^2 = 8 \implies 2t^2 + 8 = 8 \implies 2t^2 = 0 \implies \Delta = \mathbf{0}$.
-2. $t = 0 \implies \mathbf{T(0, \; 5)}$.
+a. $(t - 2)^2 + (t + 2)^2 = 8 \implies 2t^2 + 8 = 8 \implies 2t^2 = 0 \implies \Delta = \mathbf{0}$.
+b. $t = 0 \implies \mathbf{T(0, \; 5)}$.
 </div>
 </details>
 :::
@@ -299,8 +299,8 @@ Consider the circle $\mathcal{C}: (x - 2)^2 + (y - 3)^2 = 8$ and the straight li
 
 Consider a horizontal line $r: \begin{cases} x = t \\ y = k \end{cases}$ where $k \in \mathbb{R}$ is an unknown constant, and a circle centered at the origin $\mathcal{C}: x^2 + y^2 = 9$:
 
-1. Substitute line $r$ into circle $\mathcal{C}$ to form a quadratic equation in $t$, and write an expression for the discriminant $\Delta$ in terms of $k$.
-2. Solve $\Delta > 0$ to find the range of values of $k$ for which $r$ is a **secant line**, and find the two exact values of $k$ for which $r$ is a **tangent line**.
+a. Substitute line $r$ into circle $\mathcal{C}$ to form a quadratic equation in $t$, and write an expression for the discriminant $\Delta$ in terms of $k$.
+b. Solve $\Delta > 0$ to find the range of values of $k$ for which $r$ is a **secant line**, and find the two exact values of $k$ for which $r$ is a **tangent line**.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -308,8 +308,8 @@ Consider a horizontal line $r: \begin{cases} x = t \\ y = k \end{cases}$ where $
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $t^2 + (k^2 - 9) = 0 \implies \Delta = 0^2 - 4(1)(k^2 - 9) = \mathbf{36 - 4k^2}$.
-2. **Secant ($\Delta > 0$):** $36 - 4k^2 > 0 \implies k^2 < 9 \implies \mathbf{-3 < k < 3}$. **Tangent ($\Delta = 0$):** $\mathbf{k = 3}$ and $\mathbf{k = -3}$.
+a. $t^2 + (k^2 - 9) = 0 \implies \Delta = 0^2 - 4(1)(k^2 - 9) = \mathbf{36 - 4k^2}$.
+b. **Secant ($\Delta > 0$):** $36 - 4k^2 > 0 \implies k^2 < 9 \implies \mathbf{-3 < k < 3}$. **Tangent ($\Delta = 0$):** $\mathbf{k = 3}$ and $\mathbf{k = -3}$.
 </div>
 </details>
 :::
@@ -319,8 +319,8 @@ Consider a horizontal line $r: \begin{cases} x = t \\ y = k \end{cases}$ where $
 
 A ray of light travels along the line $\ell: \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -3 \\ 1 \end{pmatrix} + t \begin{pmatrix} 3 \\ 1 \end{pmatrix}$ and crosses a circular radar zone $\mathcal{C}: x^2 + y^2 = 10$, as shown on the grid below:
 
-1. Substitute the parametric equations of $\ell$ into $\mathcal{C}$ and solve the resulting quadratic equation to find both parameter values $t_1$ and $t_2$ where the ray crosses the boundary.
-2. Calculate the exact coordinates of both intersection points $I_1$ and $I_2$, and verify that they match the crossing points highlighted on the grid.
+a. Substitute the parametric equations of $\ell$ into $\mathcal{C}$ and solve the resulting quadratic equation to find both parameter values $t_1$ and $t_2$ where the ray crosses the boundary.
+b. Calculate the exact coordinates of both intersection points $I_1$ and $I_2$, and verify that they match the crossing points highlighted on the grid.
 
 ```{=html}
 <div class="visual-wrapper" style="margin: 12px 0;">
@@ -378,8 +378,8 @@ A ray of light travels along the line $\ell: \begin{pmatrix} x \\ y \end{pmatrix
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $(-3 + 3t)^2 + (1 + t)^2 = 10 \implies (9 - 18t + 9t^2) + (1 + 2t + t^2) = 10 \implies 10t^2 - 16t = 0 \implies 2t(5t - 8) = 0 \implies \mathbf{t_1 = 0}$ and $\mathbf{t_2 = 1.6}$ *(or $\frac{8}{5}$)*.
-2. Substituting back into $\ell$:
+a. $(-3 + 3t)^2 + (1 + t)^2 = 10 \implies (9 - 18t + 9t^2) + (1 + 2t + t^2) = 10 \implies 10t^2 - 16t = 0 \implies 2t(5t - 8) = 0 \implies \mathbf{t_1 = 0}$ and $\mathbf{t_2 = 1.6}$ *(or $\frac{8}{5}$)*.
+b. Substituting back into $\ell$:
    * $t_1 = 0 \implies \mathbf{I_1(-3, \; 1)}$
    * $t_2 = 1.6 \implies \mathbf{I_2(1.8, \; 2.6)}$ *(or $\left(\frac{9}{5}, \; \frac{13}{5}\right)$)*
 </div>

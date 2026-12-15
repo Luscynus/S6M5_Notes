@@ -197,8 +197,8 @@ Even though the test is $95\%$ accurate, a person receiving a positive result ha
 
 Apply Bayes' Theorem to find each reversed conditional probability:
 
-1. Given $\mathbb{P}(A) = 0.3$, $\mathbb{P}(B \mid A) = 0.8$, and the total probability $\mathbb{P}(B) = 0.4$, calculate the exact conditional probability $\mathbb{P}(A \mid B)$.
-2. Given $\mathbb{P}(X) = 0.6$, $\mathbb{P}(Y \mid X) = 0.2$, and $\mathbb{P}(Y \mid X') = 0.5$, calculate the total probability $\mathbb{P}(Y)$ and find the conditional probability $\mathbb{P}(X \mid Y)$.
+a. Given $\mathbb{P}(A) = 0.3$, $\mathbb{P}(B \mid A) = 0.8$, and the total probability $\mathbb{P}(B) = 0.4$, calculate the exact conditional probability $\mathbb{P}(A \mid B)$.
+b. Given $\mathbb{P}(X) = 0.6$, $\mathbb{P}(Y \mid X) = 0.2$, and $\mathbb{P}(Y \mid X') = 0.5$, calculate the total probability $\mathbb{P}(Y)$ and find the conditional probability $\mathbb{P}(X \mid Y)$.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -206,8 +206,8 @@ Apply Bayes' Theorem to find each reversed conditional probability:
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $\mathbb{P}(A \mid B) = \dfrac{0.3 \times 0.8}{0.4} = \dfrac{0.24}{0.4} = \mathbf{0.6}$ ($\frac{3}{5}$).
-2. $\mathbb{P}(Y) = (0.6 \times 0.2) + (0.4 \times 0.5) = 0.12 + 0.20 = \mathbf{0.32}$, so $\mathbb{P}(X \mid Y) = \dfrac{0.12}{0.32} = \mathbf{0.375}$ ($\frac{3}{8}$).
+a. $\mathbb{P}(A \mid B) = \dfrac{0.3 \times 0.8}{0.4} = \dfrac{0.24}{0.4} = \mathbf{0.6}$ ($\frac{3}{5}$).
+b. $\mathbb{P}(Y) = (0.6 \times 0.2) + (0.4 \times 0.5) = 0.12 + 0.20 = \mathbf{0.32}$, so $\mathbb{P}(X \mid Y) = \dfrac{0.12}{0.32} = \mathbf{0.375}$ ($\frac{3}{8}$).
 </div>
 </details>
 :::
@@ -217,8 +217,8 @@ Apply Bayes' Theorem to find each reversed conditional probability:
 
 A printing facility uses three independent machines for production: Machine 1 handles $50\%$ of total output, Machine 2 processes $30\%$, and Machine 3 handles the remaining $20\%$. Quality records show that the defect rates for each machine are $1\%$, $2\%$, and $4\%$, respectively:
 
-1. Apply the Law of Total Probability to calculate the total probability $\mathbb{P}(D)$ that a randomly selected printed item is defective.
-2. An inspector selects a completed item and confirms it is defective. Calculate the exact probability that this item was manufactured by Machine 3.
+a. Apply the Law of Total Probability to calculate the total probability $\mathbb{P}(D)$ that a randomly selected printed item is defective.
+b. An inspector selects a completed item and confirms it is defective. Calculate the exact probability that this item was manufactured by Machine 3.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -226,8 +226,8 @@ A printing facility uses three independent machines for production: Machine 1 ha
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $\mathbb{P}(D) = (0.50 \times 0.01) + (0.30 \times 0.02) + (0.20 \times 0.04) = 0.005 + 0.006 + 0.008 = \mathbf{0.019}$ ($1.9\%$).
-2. $\mathbb{P}(M_3 \mid D) = \dfrac{0.008}{0.019} = \mathbf{\dfrac{8}{19}}$ ($\approx 0.421$).
+a. $\mathbb{P}(D) = (0.50 \times 0.01) + (0.30 \times 0.02) + (0.20 \times 0.04) = 0.005 + 0.006 + 0.008 = \mathbf{0.019}$ ($1.9\%$).
+b. $\mathbb{P}(M_3 \mid D) = \dfrac{0.008}{0.019} = \mathbf{\dfrac{8}{19}}$ ($\approx 0.421$).
 </div>
 </details>
 :::
@@ -237,8 +237,8 @@ A printing facility uses three independent machines for production: Machine 1 ha
 
 An email server uses an automated filter to flag spam messages. Records confirm that $40\%$ of all incoming emails are spam ($S$), while the remaining $60\%$ are legitimate messages ($S'$). The filter correctly flags $90\%$ of spam emails ($\mathbb{P}(\text{Flag} \mid S) = 0.90$), but has a false-positive rate of $5\%$ among legitimate emails ($\mathbb{P}(\text{Flag} \mid S') = 0.05$):
 
-1. Calculate the total probability $\mathbb{P}(\text{Flag})$ that an incoming email is flagged by the filter.
-2. Calculate the exact conditional probability that an email flagged by the server is actually a legitimate message.
+a. Calculate the total probability $\mathbb{P}(\text{Flag})$ that an incoming email is flagged by the filter.
+b. Calculate the exact conditional probability that an email flagged by the server is actually a legitimate message.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -246,8 +246,8 @@ An email server uses an automated filter to flag spam messages. Records confirm 
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $\mathbb{P}(\text{Flag}) = (0.40 \times 0.90) + (0.60 \times 0.05) = 0.36 + 0.03 = \mathbf{0.39}$ ($39\%$).
-2. $\mathbb{P}(S' \mid \text{Flag}) = \dfrac{0.60 \times 0.05}{0.39} = \dfrac{0.03}{0.39} = \mathbf{\dfrac{1}{13}}$ ($\approx 0.0769$ or $7.7\%$).
+a. $\mathbb{P}(\text{Flag}) = (0.40 \times 0.90) + (0.60 \times 0.05) = 0.36 + 0.03 = \mathbf{0.39}$ ($39\%$).
+b. $\mathbb{P}(S' \mid \text{Flag}) = \dfrac{0.60 \times 0.05}{0.39} = \dfrac{0.03}{0.39} = \mathbf{\dfrac{1}{13}}$ ($\approx 0.0769$ or $7.7\%$).
 </div>
 </details>
 :::
@@ -256,9 +256,9 @@ An email server uses an automated filter to flag spam messages. Records confirm 
 
 A medical clinic screens individuals for a very rare condition that affects $0.1\%$ of the local population ($D$). A blood test has a correct positive rate of $99\%$ ($\mathbb{P}(+ \mid D) = 0.99$) and a correct negative rate of $98\%$ ($\mathbb{P}(- \mid D') = 0.98$):
 
-1. Sketch a complete tree diagram showing how the population splits across the true-positive, false-positive, true-negative, and false-negative branches.
-2. Calculate the total probability that a randomly tested person receives a positive test result.
-3. Calculate the conditional probability that a person who tests positive actually has the condition, and explain how false positives drive this result.
+a. Sketch a complete tree diagram showing how the population splits across the true-positive, false-positive, true-negative, and false-negative branches.
+b. Calculate the total probability that a randomly tested person receives a positive test result.
+c. Calculate the conditional probability that a person who tests positive actually has the condition, and explain how false positives drive this result.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -266,9 +266,9 @@ A medical clinic screens individuals for a very rare condition that affects $0.1
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. **Stage 1:** $\mathbb{P}(D) = 0.001, \; \mathbb{P}(D') = 0.999$; **Stage 2:** $\mathbb{P}(+ \mid D) = 0.99, \; \mathbb{P}(- \mid D) = 0.01$ and $\mathbb{P}(+ \mid D') = 0.02, \; \mathbb{P}(- \mid D') = 0.98$.
-2. $\mathbb{P}(+) = (0.001 \times 0.99) + (0.999 \times 0.02) = 0.00099 + 0.01998 = \mathbf{0.02097}$ ($2.097\%$).
-3. $\mathbb{P}(D \mid +) = \dfrac{0.00099}{0.02097} = \dfrac{99}{2097} = \mathbf{\dfrac{11}{233}}$ ($\approx \mathbf{0.0472}$ or $4.7\%$). Because $99.9\%$ of the population is healthy, a $2\%$ false-positive rate produces roughly $20$ times more false alarms ($0.01998$) than true positives ($0.00099$).
+a. **Stage 1:** $\mathbb{P}(D) = 0.001, \; \mathbb{P}(D') = 0.999$; **Stage 2:** $\mathbb{P}(+ \mid D) = 0.99, \; \mathbb{P}(- \mid D) = 0.01$ and $\mathbb{P}(+ \mid D') = 0.02, \; \mathbb{P}(- \mid D') = 0.98$.
+b. $\mathbb{P}(+) = (0.001 \times 0.99) + (0.999 \times 0.02) = 0.00099 + 0.01998 = \mathbf{0.02097}$ ($2.097\%$).
+c. $\mathbb{P}(D \mid +) = \dfrac{0.00099}{0.02097} = \dfrac{99}{2097} = \mathbf{\dfrac{11}{233}}$ ($\approx \mathbf{0.0472}$ or $4.7\%$). Because $99.9\%$ of the population is healthy, a $2\%$ false-positive rate produces roughly $20$ times more false alarms ($0.01998$) than true positives ($0.00099$).
 </div>
 </details>
 :::
@@ -278,8 +278,8 @@ A medical clinic screens individuals for a very rare condition that affects $0.1
 
 A study monitors flight cancellations due to winter snowstorms using the tree diagram shown below:
 
-1. Multiply along the relevant branches and apply the Law of Total Probability to find the total probability $\mathbb{P}(C)$ that a randomly selected flight is cancelled.
-2. Given that a flight is known to be cancelled ($C$), calculate the reversed conditional probability $\mathbb{P}(S \mid C)$ that there was a snowstorm on that day.
+a. Multiply along the relevant branches and apply the Law of Total Probability to find the total probability $\mathbb{P}(C)$ that a randomly selected flight is cancelled.
+b. Given that a flight is known to be cancelled ($C$), calculate the reversed conditional probability $\mathbb{P}(S \mid C)$ that there was a snowstorm on that day.
 
 ```{=html}
 <div class="visual-wrapper" style="margin: 12px 0;">
@@ -328,8 +328,8 @@ A study monitors flight cancellations due to winter snowstorms using the tree di
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $\mathbb{P}(C) = \mathbb{P}(S \cap C) + \mathbb{P}(S' \cap C) = (0.15 \times 0.70) + (0.85 \times 0.04) = 0.1050 + 0.0340 = \mathbf{0.139}$ ($13.9\%$).
-2. $\mathbb{P}(S \mid C) = \dfrac{0.1050}{0.1390} = \mathbf{\dfrac{105}{139}}$ ($\approx \mathbf{0.755}$ or $75.5\%$).
+a. $\mathbb{P}(C) = \mathbb{P}(S \cap C) + \mathbb{P}(S' \cap C) = (0.15 \times 0.70) + (0.85 \times 0.04) = 0.1050 + 0.0340 = \mathbf{0.139}$ ($13.9\%$).
+b. $\mathbb{P}(S \mid C) = \dfrac{0.1050}{0.1390} = \mathbf{\dfrac{105}{139}}$ ($\approx \mathbf{0.755}$ or $75.5\%$).
 </div>
 </details>
 :::
@@ -342,9 +342,9 @@ $$
 \mathbb{P}(C \mid L) = 0.02, \qquad \mathbb{P}(C \mid M) = 0.08, \qquad \mathbb{P}(C \mid H) = 0.30
 $$
 
-1. Apply the Law of Total Probability to calculate the exact total probability $\mathbb{P}(C)$ that a randomly selected client files a high-value claim.
-2. A claims manager reviews a newly submitted file and confirms it is a high-value claim. Calculate the exact conditional probability that this claim was filed by a client in the Low Risk category.
-3. Calculate the conditional probability that the claim was filed by a client in the High Risk category, and explain how the initial distribution of clients affects these results.
+a. Apply the Law of Total Probability to calculate the exact total probability $\mathbb{P}(C)$ that a randomly selected client files a high-value claim.
+b. A claims manager reviews a newly submitted file and confirms it is a high-value claim. Calculate the exact conditional probability that this claim was filed by a client in the Low Risk category.
+c. Calculate the conditional probability that the claim was filed by a client in the High Risk category, and explain how the initial distribution of clients affects these results.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -352,9 +352,9 @@ $$
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $\mathbb{P}(C) = (0.60 \times 0.02) + (0.30 \times 0.08) + (0.10 \times 0.30) = 0.012 + 0.024 + 0.030 = \mathbf{0.066}$ ($6.6\%$).
-2. $\mathbb{P}(L \mid C) = \dfrac{0.012}{0.066} = \mathbf{\dfrac{2}{11}}$ ($\approx \mathbf{0.182}$ or $18.2\%$).
-3. $\mathbb{P}(H \mid C) = \dfrac{0.030}{0.066} = \mathbf{\dfrac{5}{11}}$ ($\approx \mathbf{0.455}$ or $45.5\%$). Even though High Risk drivers make up only $10\%$ of clients, their $30\%$ claim rate produces more total claims ($3.0\%$) than the $60\%$ Low Risk group ($1.2\%$).
+a. $\mathbb{P}(C) = (0.60 \times 0.02) + (0.30 \times 0.08) + (0.10 \times 0.30) = 0.012 + 0.024 + 0.030 = \mathbf{0.066}$ ($6.6\%$).
+b. $\mathbb{P}(L \mid C) = \dfrac{0.012}{0.066} = \mathbf{\dfrac{2}{11}}$ ($\approx \mathbf{0.182}$ or $18.2\%$).
+c. $\mathbb{P}(H \mid C) = \dfrac{0.030}{0.066} = \mathbf{\dfrac{5}{11}}$ ($\approx \mathbf{0.455}$ or $45.5\%$). Even though High Risk drivers make up only $10\%$ of clients, their $30\%$ claim rate produces more total claims ($3.0\%$) than the $60\%$ Low Risk group ($1.2\%$).
 </div>
 </details>
 :::

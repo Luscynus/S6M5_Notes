@@ -373,8 +373,8 @@ $$
 
 Write out complete algebraic proofs to verify the vector rules below:
 
-1. Prove that if two vectors are perpendicular ($\vec{v} \perp \vec{u}$), then $\vec{v}$ remains perpendicular to any scalar multiple of $\vec{u}$, meaning $\vec{v} \perp (k \cdot \vec{u})$ for all $k \in \mathbb{R}$.
-2. Prove the identity $\vec{v} \cdot \vec{v} = \|\vec{v}\|^2$ for any vector $\vec{v} = \begin{pmatrix} x \\ y \end{pmatrix}$, and explain why $\vec{v} \cdot \vec{v}$ can never be negative.
+a. Prove that if two vectors are perpendicular ($\vec{v} \perp \vec{u}$), then $\vec{v}$ remains perpendicular to any scalar multiple of $\vec{u}$, meaning $\vec{v} \perp (k \cdot \vec{u})$ for all $k \in \mathbb{R}$.
+b. Prove the identity $\vec{v} \cdot \vec{v} = \|\vec{v}\|^2$ for any vector $\vec{v} = \begin{pmatrix} x \\ y \end{pmatrix}$, and explain why $\vec{v} \cdot \vec{v}$ can never be negative.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -382,9 +382,9 @@ Write out complete algebraic proofs to verify the vector rules below:
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. Let $\vec{v} = \begin{pmatrix} x_1 \\ y_1 \end{pmatrix}$ and $\vec{u} = \begin{pmatrix} x_2 \\ y_2 \end{pmatrix}$ with $\vec{v} \cdot \vec{u} = x_1x_2 + y_1y_2 = 0$. Then:
+a. Let $\vec{v} = \begin{pmatrix} x_1 \\ y_1 \end{pmatrix}$ and $\vec{u} = \begin{pmatrix} x_2 \\ y_2 \end{pmatrix}$ with $\vec{v} \cdot \vec{u} = x_1x_2 + y_1y_2 = 0$. Then:
    $$\vec{v} \cdot (k\vec{u}) = x_1(kx_2) + y_1(ky_2) = k(x_1x_2 + y_1y_2) = k(0) = 0 \implies \vec{v} \perp (k\vec{u})$$
-2. $\vec{v} \cdot \vec{v} = x \cdot x + y \cdot y = x^2 + y^2 = \left(\sqrt{x^2 + y^2}\right)^2 = \|\vec{v}\|^2$. <br> Since $x^2 \ge 0$ and $y^2 \ge 0$ for all $x, y \in \mathbb{R}$, their sum is always $\ge 0$.
+b. $\vec{v} \cdot \vec{v} = x \cdot x + y \cdot y = x^2 + y^2 = \left(\sqrt{x^2 + y^2}\right)^2 = \|\vec{v}\|^2$. <br> Since $x^2 \ge 0$ and $y^2 \ge 0$ for all $x, y \in \mathbb{R}$, their sum is always $\ge 0$.
 </div>
 </details>
 :::
@@ -397,8 +397,8 @@ $$
 r : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 1 \\ 4 \end{pmatrix} + \lambda \begin{pmatrix} 2 \\ 5 \end{pmatrix}
 $$
 
-1. Find a perpendicular direction vector $\vec{v}_s$ satisfying $\vec{v}_r \cdot \vec{v}_s = 0$, and write down the complete Vector Equation for line $s$.
-2. Verify your equation by checking the path of line $s$ and its $90^\circ$ intersection with line $r$ on the grid below.
+a. Find a perpendicular direction vector $\vec{v}_s$ satisfying $\vec{v}_r \cdot \vec{v}_s = 0$, and write down the complete Vector Equation for line $s$.
+b. Verify your equation by checking the path of line $s$ and its $90^\circ$ intersection with line $r$ on the grid below.
 
 ```{=html}
 <div class="visual-wrapper" style="margin: 12px 0;">
@@ -459,9 +459,9 @@ $$
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. Using the Swap &amp; Flip rule on $\vec{v}_r = \begin{pmatrix} 2 \\ 5 \end{pmatrix}$ gives $\vec{v}_s = \begin{pmatrix} -5 \\ 2 \end{pmatrix}$ *(or $\begin{pmatrix} 5 \\ -2 \end{pmatrix}$)*, giving:
+a. Using the Swap &amp; Flip rule on $\vec{v}_r = \begin{pmatrix} 2 \\ 5 \end{pmatrix}$ gives $\vec{v}_s = \begin{pmatrix} -5 \\ 2 \end{pmatrix}$ *(or $\begin{pmatrix} 5 \\ -2 \end{pmatrix}$)*, giving:
    $$s : \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 8 \\ 2 \end{pmatrix} + \kappa \begin{pmatrix} -5 \\ 2 \end{pmatrix}$$
-2. At $\kappa = 1$, $s$ passes through $(3, 4)$; at $\kappa = 1.6$, it reaches $(0, 5.2)$, matching the dashed cyan line $s$ crossing $r$ at $90^\circ$.
+b. At $\kappa = 1$, $s$ passes through $(3, 4)$; at $\kappa = 1.6$, it reaches $(0, 5.2)$, matching the dashed cyan line $s$ crossing $r$ at $90^\circ$.
 </div>
 </details>
 :::

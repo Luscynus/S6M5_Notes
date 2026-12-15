@@ -492,7 +492,7 @@ Sum the probabilities for all values strictly greater than <span class="math inl
 <div class="block-exercise">
 <p><strong>Exercise 1: Drawing Balls Without Replacement</strong></p>
 <p>A bag contains <span class="math inline">\(4\)</span> white balls and <span class="math inline">\(2\)</span> black balls. A student chooses three balls completely at random without replacement. Let the random variable <span class="math inline">\(X\)</span> represent the total number of black balls selected:</p>
-<ol type="1">
+<ol type="a">
 <li>Use a tree diagram or combinations to determine the set of possible values <span class="math inline">\(X(\Omega)\)</span>.</li>
 <li>Construct the complete probability distribution table for <span class="math inline">\(X\)</span>.</li>
 <li>Calculate the probability that the student chooses at least one black ball (<span class="math inline">\(\mathbb{P}(X \geq 1)\)</span>).</li>
@@ -502,7 +502,7 @@ Sum the probabilities for all values strictly greater than <span class="math inl
 Check Final Answers
 </summary>
 <div style="margin-top: 0.6rem; font-size: 0.88rem;">
-<ol type="1">
+<ol type="a">
 <li>Since there are only <span class="math inline">\(2\)</span> black balls total, <span class="math inline">\(X(\Omega) = \mathbf{\{0, 1, 2\}}\)</span>.</li>
 <li>Total ways to choose <span class="math inline">\(3\)</span> balls from <span class="math inline">\(6\)</span>: <span class="math inline">\(\binom{6}{3} = 20\)</span>.
 <ul>
@@ -518,7 +518,7 @@ Check Final Answers
 <div class="block-exercise">
 <p><strong>Exercise 2: Positive Difference of Two Dice</strong></p>
 <p>A fair six-sided die is rolled twice in a row. Let the random variable <span class="math inline">\(Y\)</span> represent the absolute (positive) difference between the two scores:</p>
-<ol type="1">
+<ol type="a">
 <li>State the complete set of possible values <span class="math inline">\(Y(\Omega)\)</span>.</li>
 <li>Count the matching pairs out of the <span class="math inline">\(36\)</span> equally likely outcomes to build the probability distribution table for <span class="math inline">\(Y\)</span>.</li>
 <li>Calculate the exact probability that the difference between the two dice is strictly less than <span class="math inline">\(3\)</span> (<span class="math inline">\(\mathbb{P}(Y &lt; 3)\)</span>).</li>
@@ -528,7 +528,7 @@ Check Final Answers
 Check Final Answers
 </summary>
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-<ol type="1">
+<ol type="a">
 <li><span class="math inline">\(Y(\Omega) = \mathbf{\{0, 1, 2, 3, 4, 5\}}\)</span>.</li>
 <li>Counts out of <span class="math inline">\(36\)</span>: <span class="math inline">\(y = 0 \to \frac{6}{36}\)</span>, <span class="math inline">\(y = 1 \to \frac{10}{36}\)</span>, <span class="math inline">\(y = 2 \to \frac{8}{36}\)</span>, <span class="math inline">\(y = 3 \to \frac{6}{36}\)</span>, <span class="math inline">\(y = 4 \to \frac{4}{36}\)</span>, <span class="math inline">\(y = 5 \to \frac{2}{36}\)</span>.</li>
 <li><span class="math inline">\(\mathbb{P}(Y &lt; 3) = \mathbb{P}(Y = 0) + \mathbb{P}(Y = 1) + \mathbb{P}(Y = 2) = \dfrac{6 + 10 + 8}{36} = \dfrac{24}{36} = \mathbf{\dfrac{2}{3}}\)</span>.</li>
@@ -563,7 +563,7 @@ Check Final Answers
 </tr>
 </tbody>
 </table>
-<ol type="1">
+<ol type="a">
 <li>Use the Total Probability Rule to write down a standard quadratic equation for the unknown constant <span class="math inline">\(c\)</span>.</li>
 <li>Solve the quadratic equation, explain why negative roots must be rejected, and state the single valid value for <span class="math inline">\(c\)</span>.</li>
 <li>Calculate the interval probability <span class="math inline">\(\mathbb{P}(1 \leq X \leq 3.5)\)</span>.</li>
@@ -573,7 +573,7 @@ Check Final Answers
 Check Final Answers
 </summary>
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-<ol type="1">
+<ol type="a">
 <li><span class="math inline">\(c + 2c + 2c + 3c + c^2 + 2c^2 = 1 \implies \mathbf{3c^2 + 8c - 1 = 0}\)</span>.</li>
 <li>Using the quadratic formula: <span class="math inline">\(c = \dfrac{-8 \pm \sqrt{64 - 4(3)(-1)}}{6} = \dfrac{-8 \pm \sqrt{76}}{6} = \dfrac{-4 \pm \sqrt{19}}{3}\)</span>. Because probabilities cannot be negative (<span class="math inline">\(\mathbb{P}(X = 0) = c \geq 0\)</span>), we reject <span class="math inline">\(\frac{-4 - \sqrt{19}}{3} &lt; 0\)</span>, leaving <span class="math inline">\(\mathbf{c = \dfrac{-4 + \sqrt{19}}{3}}\)</span> (<span class="math inline">\(\approx 0.1196\)</span>).</li>
 <li><span class="math inline">\(\mathbb{P}(1 \leq X \leq 3.5) = \mathbb{P}(X = 1) + \mathbb{P}(X = 2) + \mathbb{P}(X = 3) = 2c + 2c + 3c = 7c = \mathbf{\dfrac{7(\sqrt{19} - 4)}{3}}\)</span> (<span class="math inline">\(\approx 0.837\)</span>).</li>
@@ -601,7 +601,7 @@ Check Final Answers
 <div class="block-exercise">
 <p><strong>Exercise 5: [Advanced Challenge] Reading a PMF Bar Chart</strong></p>
 <p>A computer network records the number of connection dropouts occurring during an experiment. Let <span class="math inline">\(X\)</span> be the random variable representing the number of dropouts, as shown on the probability bar chart below:</p>
-<ol type="1">
+<ol type="a">
 <li>Read the individual probabilities directly from the vertical heights on the bar chart to build the complete probability distribution table for <span class="math inline">\(X\)</span>.</li>
 <li>Calculate the exact probability that the network experiences between <span class="math inline">\(1\)</span> and <span class="math inline">\(3\)</span> dropouts inclusive (<span class="math inline">\(\mathbb{P}(1 \leq X \leq 3)\)</span>).</li>
 </ol>
@@ -647,7 +647,7 @@ Check Final Answers
 Check Final Answers
 </summary>
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-<ol type="1">
+<ol type="a">
 <li><p><strong>Distribution Table</strong> <em>(check sum: <span class="math inline">\(0.1 + 0.3 + 0.4 + 0.2 = 1.0\)</span>)</em>:</p>
 <table class="caption-top table">
 <thead>
@@ -941,7 +941,7 @@ Sum the probabilities sequentially across the intervals:</p>
 </tr>
 </tbody>
 </table>
-<ol type="1">
+<ol type="a">
 <li>Calculate the exact expected value <span class="math inline">\(\mathbb{E}[X]\)</span>.</li>
 <li>Write down the step-by-step inequalities for the cumulative distribution function <span class="math inline">\(F(x)\)</span>.</li>
 <li>Find the cumulative value <span class="math inline">\(F(2.5)\)</span>.</li>
@@ -952,7 +952,7 @@ Sum the probabilities sequentially across the intervals:</p>
 Check Final Answers
 </summary>
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-<ol type="1">
+<ol type="a">
 <li><span class="math inline">\(\mathbb{E}[X] = (-1)(0.15) + 0(0.35) + 2(0.40) + 5(0.10) = -0.15 + 0 + 0.80 + 0.50 = \mathbf{1.15}\)</span>.</li>
 <li><span class="math inline">\(F(x) = 0\)</span> for <span class="math inline">\(x &lt; -1\)</span>; <span class="math inline">\(F(x) = 0.15\)</span> for <span class="math inline">\(-1 \leq x &lt; 0\)</span>; <span class="math inline">\(F(x) = 0.50\)</span> for <span class="math inline">\(0 \leq x &lt; 2\)</span>; <span class="math inline">\(F(x) = 0.90\)</span> for <span class="math inline">\(2 \leq x &lt; 5\)</span>; <span class="math inline">\(F(x) = 1.00\)</span> for <span class="math inline">\(x \geq 5\)</span>.</li>
 <li>Since <span class="math inline">\(2 \leq 2.5 &lt; 5\)</span>, <span class="math inline">\(F(2.5) = \mathbf{0.90}\)</span>.</li>
@@ -982,7 +982,7 @@ Check Final Answers
 </tr>
 </tbody>
 </table>
-<ol type="1">
+<ol type="a">
 <li>Calculate the expected prize payout value <span class="math inline">\(\mathbb{E}[X]\)</span> for a single ticket.</li>
 <li>If each raffle ticket costs exactly <span class="math inline">\(3\text{ €}\)</span>, calculate the net expected financial outcome for a player who buys one ticket, and state whether the game is profitable for the player.</li>
 </ol>
@@ -991,7 +991,7 @@ Check Final Answers
 Check Final Answers
 </summary>
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-<ol type="1">
+<ol type="a">
 <li><span class="math inline">\(\mathbb{E}[X] = (0 \cdot 0.85) + (10 \cdot 0.12) + (50 \cdot 0.03) = 0 + 1.20 + 1.50 = \mathbf{2.70\text{ €}}\)</span>.</li>
 <li>Net gain <span class="math inline">\(G = X - 3 \implies \mathbb{E}[G] = \mathbb{E}[X] - 3 = 2.70 - 3.00 = \mathbf{-0.30\text{ €}}\)</span>. Because the expected net gain is negative, the game is <strong>not profitable</strong> for the player (on average, the player loses <span class="math inline">\(30\text{ cents}\)</span> per ticket).</li>
 </ol>
@@ -1019,7 +1019,7 @@ Check Final Answers
 </tr>
 </tbody>
 </table>
-<ol type="1">
+<ol type="a">
 <li>Write down an algebraic expression for <span class="math inline">\(\mathbb{E}[Y]\)</span> in terms of the unknown variable <span class="math inline">\(a\)</span>.</li>
 <li>Given that the long-term expected average of the experiment is exactly <span class="math inline">\(4.3\)</span>, find the exact numerical value of <span class="math inline">\(a\)</span>.</li>
 </ol>
@@ -1028,7 +1028,7 @@ Check Final Answers
 Check Final Answers
 </summary>
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-<ol type="1">
+<ol type="a">
 <li><span class="math inline">\(\mathbb{E}[Y] = (2 \cdot 0.3) + (a \cdot 0.5) + (6 \cdot 0.2) = 0.6 + 0.5a + 1.2 = \mathbf{0.5a + 1.8}\)</span>.</li>
 <li><span class="math inline">\(0.5a + 1.8 = 4.3 \implies 0.5a = 2.5 \implies \mathbf{a = 5}\)</span>.</li>
 </ol>
@@ -1058,7 +1058,7 @@ Check Final Answers
 <div class="block-exercise">
 <p><strong>Exercise 5: [Advanced Challenge] Recovering a PMF from a CDF Step Graph</strong></p>
 <p>A discrete random variable <span class="math inline">\(X\)</span> has a step-like Cumulative Distribution Function <span class="math inline">\(F(x)\)</span> shown on the graph below:</p>
-<ol type="1">
+<ol type="a">
 <li>Use the jump heights shown on the graph to determine the individual probabilities and write down the complete probability distribution table for <span class="math inline">\(X\)</span>.</li>
 <li>Calculate the exact expected value <span class="math inline">\(\mathbb{E}[X]\)</span> of the random variable.</li>
 </ol>
@@ -1112,7 +1112,7 @@ Check Final Answers
 Check Final Answers
 </summary>
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-<ol type="1">
+<ol type="a">
 <li><p>Subtracting consecutive step heights (<span class="math inline">\(\mathbb{P}(X = x_i) = F(x_i) - F(x_{i-1})\)</span>) gives <span class="math inline">\(\mathbb{P}(X = 1) = 0.2 - 0 = 0.2\)</span>, <span class="math inline">\(\mathbb{P}(X = 2) = 0.6 - 0.2 = 0.4\)</span>, and <span class="math inline">\(\mathbb{P}(X = 3) = 1.0 - 0.6 = 0.4\)</span>:</p>
 <table class="caption-top table">
 <thead>
@@ -1389,7 +1389,7 @@ Let <span class="math inline">\(\mu = \mathbb{E}[X]\)</span>. By linearity of ex
 </tr>
 </tbody>
 </table>
-<ol type="1">
+<ol type="a">
 <li>Calculate the exact mean value <span class="math inline">\(\mathbb{E}[X]\)</span>.</li>
 <li>Find the expected value of <span class="math inline">\(X\)</span> squared, <span class="math inline">\(\mathbb{E}[X^2]\)</span>.</li>
 <li>Calculate the variance <span class="math inline">\(\text{Var}(X)\)</span>.</li>
@@ -1400,7 +1400,7 @@ Let <span class="math inline">\(\mu = \mathbb{E}[X]\)</span>. By linearity of ex
 Check Final Answers
 </summary>
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-<ol type="1">
+<ol type="a">
 <li><span class="math inline">\(\mathbb{E}[X] = (-2)(0.1) + 0(0.3) + 1(0.4) + 4(0.2) = -0.2 + 0 + 0.4 + 0.8 = \mathbf{1.0}\)</span>.</li>
 <li><span class="math inline">\(\mathbb{E}[X^2] = (-2)^2(0.1) + 0^2(0.3) + 1^2(0.4) + 4^2(0.2) = 0.4 + 0 + 0.4 + 3.2 = \mathbf{4.0}\)</span>.</li>
 <li><span class="math inline">\(\text{Var}(X) = \mathbb{E}[X^2] - \big(\mathbb{E}[X]\big)^2 = 4.0 - (1.0)^2 = \mathbf{3.0}\)</span>.</li>
@@ -1448,7 +1448,7 @@ Check Final Answers
 </tr>
 </tbody>
 </table>
-<ol type="1">
+<ol type="a">
 <li>Calculate the expected value for both systems to show that they share the exact same mean (<span class="math inline">\(\mathbb{E}[X] = \mathbb{E}[Y]\)</span>).</li>
 <li>Calculate <span class="math inline">\(\text{Var}(X)\)</span> and <span class="math inline">\(\text{Var}(Y)\)</span>, and determine which system is more spread out.</li>
 </ol>
@@ -1457,7 +1457,7 @@ Check Final Answers
 Check Final Answers
 </summary>
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-<ol type="1">
+<ol type="a">
 <li><span class="math inline">\(\mathbb{E}[X] = 10(0.25) + 20(0.50) + 30(0.25) = \mathbf{20}\)</span> and <span class="math inline">\(\mathbb{E}[Y] = 5(0.20) + 20(0.60) + 35(0.20) = \mathbf{20}\)</span>.</li>
 <li><span class="math inline">\(\mathbb{E}[X^2] = 100(0.25) + 400(0.50) + 900(0.25) = 450 \implies \text{Var}(X) = 450 - 20^2 = \mathbf{50}\)</span>; <span class="math inline">\(\mathbb{E}[Y^2] = 25(0.20) + 400(0.60) + 1225(0.20) = 490 \implies \text{Var}(Y) = 490 - 20^2 = \mathbf{90}\)</span>. Because <span class="math inline">\(\text{Var}(Y) &gt; \text{Var}(X)\)</span>, <strong>System <span class="math inline">\(Y\)</span> is more spread out</strong>.</li>
 </ol>
@@ -1485,7 +1485,7 @@ Check Final Answers
 </tr>
 </tbody>
 </table>
-<ol type="1">
+<ol type="a">
 <li>Write down algebraic expressions for both <span class="math inline">\(\mathbb{E}[X]\)</span> and <span class="math inline">\(\mathbb{E}[X^2]\)</span> in terms of the variable <span class="math inline">\(k\)</span>.</li>
 <li>Given that the variance of the variable is exactly <span class="math inline">\(\text{Var}(X) = 2.56\)</span>, solve for the two possible real values of <span class="math inline">\(k\)</span>.</li>
 </ol>
@@ -1494,7 +1494,7 @@ Check Final Answers
 Check Final Answers
 </summary>
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-<ol type="1">
+<ol type="a">
 <li><span class="math inline">\(\mathbb{E}[X] = 0(0.4) + 2(0.4) + k(0.2) = \mathbf{0.8 + 0.2k}\)</span> and <span class="math inline">\(\mathbb{E}[X^2] = 0^2(0.4) + 2^2(0.4) + k^2(0.2) = \mathbf{1.6 + 0.2k^2}\)</span>.</li>
 <li>Substituting into <span class="math inline">\(\mathbb{E}[X^2] - \big(\mathbb{E}[X]\big)^2 = 2.56\)</span>: <span class="math display">\[(1.6 + 0.2k^2) - (0.8 + 0.2k)^2 = 2.56 \implies 1.6 + 0.2k^2 - (0.64 + 0.32k + 0.04k^2) = 2.56\]</span> <span class="math display">\[0.16k^2 - 0.32k - 1.60 = 0 \implies k^2 - 2k - 10 = 0 \implies \mathbf{k = 1 \pm \sqrt{11}}\]</span> <em>(or <span class="math inline">\(k \approx 4.317\)</span> and <span class="math inline">\(k \approx -2.317\)</span>)</em>.</li>
 </ol>
@@ -1524,7 +1524,7 @@ Check Final Answers
 <div class="block-exercise">
 <p><strong>Exercise 5: [Advanced Challenge] Sensor Array PMF Bar Chart &amp; Spread</strong></p>
 <p>A computer testing module records data from a custom sensor array. Let <span class="math inline">\(X\)</span> be the random variable representing the sensor scores, as shown on the bar chart below:</p>
-<ol type="1">
+<ol type="a">
 <li>Read the individual probabilities directly from the vertical heights shown on the chart to create the complete probability distribution table for <span class="math inline">\(X\)</span>.</li>
 <li>Calculate the exact variance <span class="math inline">\(\text{Var}(X)\)</span> and standard deviation <span class="math inline">\(\sigma\)</span> of the sensor system.</li>
 </ol>
@@ -1567,7 +1567,7 @@ Check Final Answers
 Check Final Answers
 </summary>
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-<ol type="1">
+<ol type="a">
 <li><p><strong>Distribution Table</strong> <em>(check sum: <span class="math inline">\(0.3 + 0.4 + 0.3 = 1.0\)</span>)</em>:</p>
 <table class="caption-top table">
 <thead>
@@ -1782,7 +1782,7 @@ Substitute <span class="math inline">\(k = 3\)</span> into <span class="math inl
 <div class="block-exercise">
 <p><strong>Exercise 1: Evaluating Binomial Probabilities, Mean &amp; Variance</strong></p>
 <p>A random variable <span class="math inline">\(X\)</span> follows a standard Binomial distribution given by <span class="math inline">\(X \sim \mathcal{B}(6, \; 0.3)\)</span>:</p>
-<ol type="1">
+<ol type="a">
 <li>Calculate the probability value <span class="math inline">\(\mathbb{P}(X = 2)\)</span>.</li>
 <li>Calculate the probability value <span class="math inline">\(\mathbb{P}(X = 0)\)</span>.</li>
 <li>Calculate the expected value (mean) <span class="math inline">\(\mathbb{E}[X]\)</span>.</li>
@@ -1793,7 +1793,7 @@ Substitute <span class="math inline">\(k = 3\)</span> into <span class="math inl
 Check Final Answers
 </summary>
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-<ol type="1">
+<ol type="a">
 <li><span class="math inline">\(\mathbb{P}(X = 2) = \dbinom{6}{2}(0.3)^2(0.7)^4 = 15 \times 0.09 \times 0.2401 = \mathbf{0.324135}\)</span> (<span class="math inline">\(\approx 0.324\)</span>).</li>
 <li><span class="math inline">\(\mathbb{P}(X = 0) = \dbinom{6}{0}(0.3)^0(0.7)^6 = 1 \times 1 \times 0.117649 = \mathbf{0.117649}\)</span> (<span class="math inline">\(\approx 0.118\)</span>).</li>
 <li><span class="math inline">\(\mathbb{E}[X] = n \cdot p = 6 \times 0.3 = \mathbf{1.8}\)</span>.</li>
@@ -1805,7 +1805,7 @@ Check Final Answers
 <div class="block-exercise">
 <p><strong>Exercise 2: Network Data Packet Failure Rate</strong></p>
 <p>A computer server records that the probability of an internet data packet failing to send is always <span class="math inline">\(p = 0.05\)</span>. A network engineer checks a random group of <span class="math inline">\(20\)</span> independent data packets:</p>
-<ol type="1">
+<ol type="a">
 <li>Find the long-term expected average number of failed data packets across the group.</li>
 <li>Calculate the exact probability that exactly <span class="math inline">\(2\)</span> data packets fail to send.</li>
 </ol>
@@ -1814,7 +1814,7 @@ Check Final Answers
 Check Final Answers
 </summary>
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-<ol type="1">
+<ol type="a">
 <li>Defining a “success” as a failed packet (<span class="math inline">\(X \sim \mathcal{B}(20, 0.05)\)</span>): <span class="math inline">\(\mathbb{E}[X] = 20 \times 0.05 = \mathbf{1.0\text{ packet}}\)</span>.</li>
 <li><span class="math inline">\(\mathbb{P}(X = 2) = \dbinom{20}{2}(0.05)^2(0.95)^{18} = 190 \times 0.0025 \times 0.95^{18} = 0.475 \times 0.95^{18} \approx \mathbf{0.1887}\)</span> (<span class="math inline">\(18.87\%\)</span>).</li>
 </ol>
@@ -1824,7 +1824,7 @@ Check Final Answers
 <div class="block-exercise">
 <p><strong>Exercise 3: Archer Target Hits &amp; Complement Rule</strong></p>
 <p>An archer hits the centre of a target with a constant probability <span class="math inline">\(p = 0.75\)</span> on any single shot. If the archer shoots a fixed sequence of <span class="math inline">\(4\)</span> independent arrows:</p>
-<ol type="1">
+<ol type="a">
 <li>Create the complete probability distribution table for the number of successful hits (<span class="math inline">\(X \sim \mathcal{B}(4, \; 0.75)\)</span>).</li>
 <li>Use the complement rule to calculate the probability that the archer hits the centre at least once across the sequence (<span class="math inline">\(\mathbb{P}(X \geq 1)\)</span>).</li>
 </ol>
@@ -1833,7 +1833,7 @@ Check Final Answers
 Check Final Answers
 </summary>
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-<ol type="1">
+<ol type="a">
 <li><p><strong>Distribution Table</strong> <em>(using <span class="math inline">\(\mathbb{P}(X = k) = \binom{4}{k}(0.75)^k(0.25)^{4-k}\)</span>)</em>:</p>
 <table class="caption-top table">
 <colgroup>
@@ -1893,7 +1893,7 @@ Check Final Answers
 <div class="block-exercise">
 <p><strong>Exercise 5: [Advanced Challenge] Recovering Parameters from a Binomial PMF Bar Chart</strong></p>
 <p>A factory quality check monitors the success rate of building components. Let <span class="math inline">\(X\)</span> be the random variable following a Binomial distribution <span class="math inline">\(X \sim \mathcal{B}(4, \; p)\)</span> shown on the bar chart below:</p>
-<ol type="1">
+<ol type="a">
 <li>Read the height of the bar at <span class="math inline">\(k = 0\)</span> to find the exact value of the failure probability <span class="math inline">\(q\)</span>, and calculate the matching success probability <span class="math inline">\(p\)</span>.</li>
 <li>Verify your parameters by calculating the standard deviation <span class="math inline">\(\sigma\)</span> of the component batch.</li>
 </ol>
@@ -1940,7 +1940,7 @@ Check Final Answers
 Check Final Answers
 </summary>
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-<ol type="1">
+<ol type="a">
 <li>At <span class="math inline">\(k = 0\)</span>, <span class="math inline">\(\mathbb{P}(X = 0) = \dbinom{4}{0}p^0 q^4 = q^4 = 0.0625 = \dfrac{1}{16} \implies \mathbf{q = 0.5}\)</span> and <span class="math inline">\(\mathbf{p = 1 - 0.5 = 0.5}\)</span> <em>(confirmed by the symmetric bell shape)</em>.</li>
 <li>Using the Binomial variance shortcut: <span class="math inline">\(\text{Var}(X) = n \cdot p \cdot q = 4 \times 0.5 \times 0.5 = 1.0 \implies \sigma = \sqrt{1.0} = \mathbf{1.0}\)</span>.</li>
 </ol>
@@ -2026,7 +2026,7 @@ The test consists of <span class="math inline">\(n = 3\)</span> independent tria
 <div class="block-exercise">
 <p><strong>Exercise 1: Bank Transaction Network Delays</strong></p>
 <p>A bank computer system records transaction failures. In a large batch of requests, <span class="math inline">\(5\%\)</span> experience a network delay. A system inspector checks a random sample of <span class="math inline">\(4\)</span> independent transactions, and <span class="math inline">\(X\)</span> counts the number of delayed requests:</p>
-<ol type="1">
+<ol type="a">
 <li>State the parameters of the Binomial distribution for <span class="math inline">\(X\)</span>.</li>
 <li>Calculate the exact probability <span class="math inline">\(\mathbb{P}(X = 0)\)</span>.</li>
 <li>Calculate the probability that at least one request experiences a delay (<span class="math inline">\(\mathbb{P}(X \geq 1)\)</span>).</li>
@@ -2037,7 +2037,7 @@ The test consists of <span class="math inline">\(n = 3\)</span> independent tria
 Check Final Answers
 </summary>
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-<ol type="1">
+<ol type="a">
 <li><span class="math inline">\(\mathbf{X \sim \mathcal{B}(4, \; 0.05)}\)</span> (<span class="math inline">\(n = 4, \; p = 0.05\)</span>).</li>
 <li><span class="math inline">\(\mathbb{P}(X = 0) = \dbinom{4}{0}(0.05)^0(0.95)^4 = (0.95)^4 = \mathbf{0.81450625}\)</span> (<span class="math inline">\(\approx 0.815\)</span>).</li>
 <li><span class="math inline">\(\mathbb{P}(X \geq 1) = 1 - \mathbb{P}(X = 0) = 1 - 0.81450625 = \mathbf{0.18549375}\)</span> (<span class="math inline">\(\approx 0.185\)</span>).</li>
@@ -2049,7 +2049,7 @@ Check Final Answers
 <div class="block-exercise">
 <p><strong>Exercise 2: Hypergeometric Scholarship Committee</strong></p>
 <p>A scholarship panel interviews a group of students consisting of <span class="math inline">\(8\)</span> mathematics students and <span class="math inline">\(4\)</span> history students. A committee of <span class="math inline">\(3\)</span> students is chosen completely at random without replacement, and <span class="math inline">\(Y\)</span> counts the number of history students selected:</p>
-<ol type="1">
+<ol type="a">
 <li>Create the complete probability distribution table for <span class="math inline">\(Y\)</span>.</li>
 <li>Calculate the exact expected value <span class="math inline">\(\mathbb{E}[Y]\)</span> from your table.</li>
 <li>Calculate the exact variance <span class="math inline">\(\text{Var}(Y)\)</span> using <span class="math inline">\(\text{Var}(Y) = \mathbb{E}[Y^2] - \big(\mathbb{E}[Y]\big)^2\)</span>.</li>
@@ -2059,7 +2059,7 @@ Check Final Answers
 Check Final Answers
 </summary>
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-<ol type="1">
+<ol type="a">
 <li><p>Total committees: <span class="math inline">\(\dbinom{12}{3} = 220\)</span>. Evaluating <span class="math inline">\(\mathbb{P}(Y = y) = \dfrac{\binom{4}{y}\binom{8}{3-y}}{220}\)</span> gives:</p>
 <table class="caption-top table">
 <colgroup>
@@ -2097,7 +2097,7 @@ Check Final Answers
 <div class="block-exercise">
 <p><strong>Exercise 3: Linear Transformations &amp; Second Moment Recovery</strong></p>
 <p>An experiment has a random variable <span class="math inline">\(X\)</span> with known mean <span class="math inline">\(\mathbb{E}[X] = 1.5\)</span> and variance <span class="math inline">\(\text{Var}(X) = 1.25\)</span>:</p>
-<ol type="1">
+<ol type="a">
 <li>Calculate <span class="math inline">\(\mathbb{E}[4X - 3]\)</span>.</li>
 <li>Calculate <span class="math inline">\(\text{Var}(-2X + 8)\)</span>.</li>
 <li>Find the standard deviation of the transformed variable <span class="math inline">\(Y = 5X - 12\)</span>.</li>
@@ -2108,7 +2108,7 @@ Check Final Answers
 Check Final Answers
 </summary>
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-<ol type="1">
+<ol type="a">
 <li><span class="math inline">\(\mathbb{E}[4X - 3] = 4(1.5) - 3 = 6 - 3 = \mathbf{3}\)</span>.</li>
 <li><span class="math inline">\(\text{Var}(-2X + 8) = (-2)^2 \cdot \text{Var}(X) = 4 \times 1.25 = \mathbf{5}\)</span>.</li>
 <li><span class="math inline">\(\text{Var}(5X - 12) = 5^2 \cdot 1.25 = 31.25 \implies \sigma_Y = \sqrt{31.25} = 5\sqrt{1.25} = \mathbf{\dfrac{5\sqrt{5}}{2}}\)</span> (<span class="math inline">\(\approx \mathbf{5.590}\)</span>).</li>
@@ -2120,7 +2120,7 @@ Check Final Answers
 <div class="block-exercise">
 <p><strong>Exercise 4: Rare Machine Error &amp; Bayes’ Theorem</strong></p>
 <p>A diagnostic scanner checks for a rare machine error that occurs with probability <span class="math inline">\(\mathbb{P}(E) = 0.005\)</span>. The scanner has a true-positive rate of <span class="math inline">\(98\%\)</span> (<span class="math inline">\(\mathbb{P}(+ \mid E) = 0.98\)</span>) and a false-positive rate among clean machines of <span class="math inline">\(2\%\)</span> (<span class="math inline">\(\mathbb{P}(+ \mid E') = 0.02\)</span>):</p>
-<ol type="1">
+<ol type="a">
 <li>Sketch a tree diagram showing all four branches and their probabilities.</li>
 <li>Calculate the total probability <span class="math inline">\(\mathbb{P}(+)\)</span> that a scanned machine receives a positive alert.</li>
 <li>Given that a machine receives a positive alert, calculate the conditional probability <span class="math inline">\(\mathbb{P}(E' \mid +)\)</span> that the machine is actually clean and error-free (a false alarm).</li>
@@ -2130,7 +2130,7 @@ Check Final Answers
 Check Final Answers
 </summary>
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-<ol type="1">
+<ol type="a">
 <li><strong>Stage 1:</strong> <span class="math inline">\(\mathbb{P}(E) = 0.005, \; \mathbb{P}(E') = 0.995\)</span>; <strong>Stage 2:</strong> <span class="math inline">\(\mathbb{P}(+ \mid E) = 0.98, \; \mathbb{P}(- \mid E) = 0.02\)</span> and <span class="math inline">\(\mathbb{P}(+ \mid E') = 0.02, \; \mathbb{P}(- \mid E') = 0.98\)</span>.</li>
 <li><span class="math inline">\(\mathbb{P}(+) = (0.005 \times 0.98) + (0.995 \times 0.02) = 0.0049 + 0.0199 = \mathbf{0.0248}\)</span> (<span class="math inline">\(2.48\%\)</span>).</li>
 <li><span class="math inline">\(\mathbb{P}(E' \mid +) = \dfrac{0.995 \times 0.02}{0.0248} = \dfrac{0.0199}{0.0248} = \mathbf{\dfrac{199}{248}}\)</span> (<span class="math inline">\(\approx \mathbf{0.8024}\)</span> or <span class="math inline">\(80.2\%\)</span>).</li>
@@ -2141,7 +2141,7 @@ Check Final Answers
 <div class="block-exercise">
 <p><strong>Exercise 5: [Advanced Challenge] Full Distribution Recovery from a CDF Graph</strong></p>
 <p>A random variable <span class="math inline">\(X\)</span> has a step-like Cumulative Distribution Function <span class="math inline">\(F(x)\)</span> shown on the graph below:</p>
-<ol type="1">
+<ol type="a">
 <li>Use the step heights shown on the graph to find the individual probabilities and write down the complete probability distribution table for <span class="math inline">\(X\)</span>.</li>
 <li>Calculate the exact expected value <span class="math inline">\(\mathbb{E}[X]\)</span>, variance <span class="math inline">\(\text{Var}(X)\)</span>, and standard deviation <span class="math inline">\(\sigma\)</span> of the random variable.</li>
 </ol>
@@ -2195,7 +2195,7 @@ Check Final Answers
 Check Final Answers
 </summary>
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-<ol type="1">
+<ol type="a">
 <li><p>Subtracting consecutive jump heights gives <span class="math inline">\(\mathbb{P}(X = 2) = 0.3 - 0 = 0.3\)</span>, <span class="math inline">\(\mathbb{P}(X = 4) = 0.7 - 0.3 = 0.4\)</span>, and <span class="math inline">\(\mathbb{P}(X = 6) = 1.0 - 0.7 = 0.3\)</span>:</p>
 <table class="caption-top table">
 <thead>

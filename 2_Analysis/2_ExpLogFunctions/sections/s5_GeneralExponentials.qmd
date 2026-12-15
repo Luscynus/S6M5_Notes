@@ -170,8 +170,8 @@ Convert to base $e$ or apply the general base rule $\big(b^{g(x)}\big)' = b^{g(x
 
 A bacterial culture grows according to the base-$2$ exponential model $P(t) = 500 \cdot 2^{t/3}$, where $t$ is measured in hours ($t \ge 0$).
 
-1. Rewrite $P(t)$ in natural exponential form $P(t) = 500 e^{k t}$, stating the exact value of the continuous growth constant $k$.
-2. Compute the instantaneous rate of growth $P'(t)$ and find the exact growth rate at $t = 3$ hours.
+a. Rewrite $P(t)$ in natural exponential form $P(t) = 500 e^{k t}$, stating the exact value of the continuous growth constant $k$.
+b. Compute the instantaneous rate of growth $P'(t)$ and find the exact growth rate at $t = 3$ hours.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -179,8 +179,8 @@ A bacterial culture grows according to the base-$2$ exponential model $P(t) = 50
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $2^{t/3} = e^{(t/3)\ln(2)} \implies P(t) = 500e^{\frac{\ln(2)}{3}t}$, so $k = \dfrac{\ln(2)}{3} \approx 0.231\text{ hr}^{-1}$. <br>
-2. $P'(t) = \dfrac{500\ln(2)}{3} \cdot 2^{t/3}$. At $t = 3$, $P'(3) = \dfrac{500\ln(2)}{3} \cdot 2^1 = \dfrac{1000\ln(2)}{3} \approx 231.05$ bacteria/hour.
+a. $2^{t/3} = e^{(t/3)\ln(2)} \implies P(t) = 500e^{\frac{\ln(2)}{3}t}$, so $k = \dfrac{\ln(2)}{3} \approx 0.231\text{ hr}^{-1}$. <br>
+b. $P'(t) = \dfrac{500\ln(2)}{3} \cdot 2^{t/3}$. At $t = 3$, $P'(3) = \dfrac{500\ln(2)}{3} \cdot 2^1 = \dfrac{1000\ln(2)}{3} \approx 231.05$ bacteria/hour.
 </div>
 </details>
 :::
@@ -190,9 +190,9 @@ A bacterial culture grows according to the base-$2$ exponential model $P(t) = 50
 
 Consider the composite exponential function $f(x) = e^{-x^2}$ defined on $\mathbb{R}$.
 
-1. Compute $f'(x)$ and find the exact coordinates of the stationary point of $f(x)$, stating whether it is a maximum or a minimum.
-2. Find the equation of the tangent line to the curve $y = f(x)$ at $x = 1$.
-3. Compute $f''(x)$ and determine the exact $x$-coordinates of the two **inflection points** of $f(x)$.
+a. Compute $f'(x)$ and find the exact coordinates of the stationary point of $f(x)$, stating whether it is a maximum or a minimum.
+b. Find the equation of the tangent line to the curve $y = f(x)$ at $x = 1$.
+c. Compute $f''(x)$ and determine the exact $x$-coordinates of the two **inflection points** of $f(x)$.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -200,9 +200,9 @@ Consider the composite exponential function $f(x) = e^{-x^2}$ defined on $\mathb
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $f'(x) = -2x e^{-x^2} = 0 \implies x = 0$. Since $f'(x) > 0$ for $x < 0$ and $f'(x) < 0$ for $x > 0$, $(0, 1)$ is a **Global Maximum**. <br>
-2. At $x = 1$: $f(1) = e^{-1}$ and $f'(1) = -2e^{-1}$, giving tangent line $y = -2e^{-1}(x - 1) + e^{-1} = -2e^{-1}x + 3e^{-1}$. <br>
-3. $f''(x) = -2e^{-x^2} + (-2x)(-2x e^{-x^2}) = (4x^2 - 2)e^{-x^2} = 0 \implies x^2 = \dfrac{1}{2} \implies x = \pm\dfrac{1}{\sqrt{2}} = \pm\dfrac{\sqrt{2}}{2}$.
+a. $f'(x) = -2x e^{-x^2} = 0 \implies x = 0$. Since $f'(x) > 0$ for $x < 0$ and $f'(x) < 0$ for $x > 0$, $(0, 1)$ is a **Global Maximum**. <br>
+b. At $x = 1$: $f(1) = e^{-1}$ and $f'(1) = -2e^{-1}$, giving tangent line $y = -2e^{-1}(x - 1) + e^{-1} = -2e^{-1}x + 3e^{-1}$. <br>
+c. $f''(x) = -2e^{-x^2} + (-2x)(-2x e^{-x^2}) = (4x^2 - 2)e^{-x^2} = 0 \implies x^2 = \dfrac{1}{2} \implies x = \pm\dfrac{1}{\sqrt{2}} = \pm\dfrac{\sqrt{2}}{2}$.
 </div>
 </details>
 :::
@@ -215,8 +215,8 @@ $$
 g(x) = b^x - k x
 $$
 
-1. Compute $g'(x)$ and solve $g'(x) = 0$ to find the exact $x$-coordinate $x_0$ of the stationary point in terms of $b$ and $k$.
-2. Verify using $g''(x)$ that $x_0$ is always a **Global Minimum** of $g(x)$ for every $b > 1$ and $k > 0$.
+a. Compute $g'(x)$ and solve $g'(x) = 0$ to find the exact $x$-coordinate $x_0$ of the stationary point in terms of $b$ and $k$.
+b. Verify using $g''(x)$ that $x_0$ is always a **Global Minimum** of $g(x)$ for every $b > 1$ and $k > 0$.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -224,8 +224,8 @@ $$
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $g'(x) = b^x \ln(b) - k = 0 \implies b^x = \dfrac{k}{\ln(b)} \implies x_0 = \dfrac{\ln\big(k / \ln(b)\big)}{\ln(b)} = \dfrac{\ln(k) - \ln\big(\ln(b)\big)}{\ln(b)}$. <br>
-2. $g''(x) = b^x \big(\ln(b)\big)^2 > 0$ for all $x \in \mathbb{R}$ (since $b^x > 0$ and $\ln(b) > 0$), so $x_0$ is always a Global Minimum.
+a. $g'(x) = b^x \ln(b) - k = 0 \implies b^x = \dfrac{k}{\ln(b)} \implies x_0 = \dfrac{\ln\big(k / \ln(b)\big)}{\ln(b)} = \dfrac{\ln(k) - \ln\big(\ln(b)\big)}{\ln(b)}$. <br>
+b. $g''(x) = b^x \big(\ln(b)\big)^2 > 0$ for all $x \in \mathbb{R}$ (since $b^x > 0$ and $\ln(b) > 0$), so $x_0$ is always a Global Minimum.
 </div>
 </details>
 :::

@@ -383,9 +383,9 @@ The graph below shows the exponential decay curve $f(x) = e^{-x} - 1$ alongside 
 </div>
 ```
 
-1. Solve $f(x) = 0$ algebraically to confirm the exact $x$-intercept shown on the graph.
-2. Solve $f(x) = 2$ algebraically to find the exact $x$-coordinate where the curve reaches height $y = 2$.
-3. Explain visually and algebraically why the equation $f(x) = -2$ has **no real solution**.
+a. Solve $f(x) = 0$ algebraically to confirm the exact $x$-intercept shown on the graph.
+b. Solve $f(x) = 2$ algebraically to find the exact $x$-coordinate where the curve reaches height $y = 2$.
+c. Explain visually and algebraically why the equation $f(x) = -2$ has **no real solution**.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -393,9 +393,9 @@ The graph below shows the exponential decay curve $f(x) = e^{-x} - 1$ alongside 
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $e^{-x} - 1 = 0 \implies e^{-x} = 1 \implies -x = \ln(1) = 0 \implies x = 0$. <br>
-2. $e^{-x} - 1 = 2 \implies e^{-x} = 3 \implies -x = \ln(3) \implies x = -\ln(3) \approx -1.10$. <br>
-3. $e^{-x} - 1 = -2 \implies e^{-x} = -1$, which is impossible because $e^{-x} > 0$ everywhere (visually, the curve stays strictly above its horizontal asymptote $y = -1$).
+a. $e^{-x} - 1 = 0 \implies e^{-x} = 1 \implies -x = \ln(1) = 0 \implies x = 0$. <br>
+b. $e^{-x} - 1 = 2 \implies e^{-x} = 3 \implies -x = \ln(3) \implies x = -\ln(3) \approx -1.10$. <br>
+c. $e^{-x} - 1 = -2 \implies e^{-x} = -1$, which is impossible because $e^{-x} > 0$ everywhere (visually, the curve stays strictly above its horizontal asymptote $y = -1$).
 </div>
 </details>
 :::
@@ -405,8 +405,8 @@ The graph below shows the exponential decay curve $f(x) = e^{-x} - 1$ alongside 
 
 Consider the product function $g(x) = (x^2 - 3)e^x$ defined on $\mathbb{R}$.
 
-1. Compute the first derivative $g'(x)$ and write it in fully factored form.
-2. Solve $g'(x) = 0$ to find the exact coordinates of all stationary points of $g(x)$. *(Hint: Remember that $e^x \neq 0$ for all $x \in \mathbb{R}$.)*
+a. Compute the first derivative $g'(x)$ and write it in fully factored form.
+b. Solve $g'(x) = 0$ to find the exact coordinates of all stationary points of $g(x)$. *(Hint: Remember that $e^x \neq 0$ for all $x \in \mathbb{R}$.)*
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -414,8 +414,8 @@ Consider the product function $g(x) = (x^2 - 3)e^x$ defined on $\mathbb{R}$.
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $g'(x) = 2x \cdot e^x + (x^2 - 3)e^x = (x^2 + 2x - 3)e^x = (x + 3)(x - 1)e^x$. <br>
-2. Since $e^x > 0$ for all $x \in \mathbb{R}$, <br>
+a. $g'(x) = 2x \cdot e^x + (x^2 - 3)e^x = (x^2 + 2x - 3)e^x = (x + 3)(x - 1)e^x$. <br>
+b. Since $e^x > 0$ for all $x \in \mathbb{R}$, <br>
 $g'(x) = 0 \iff (x + 3)(x - 1) = 0 \implies x = -3$ or $x = 1$. <br>
 The two stationary points are $\left(-3, \, 6e^{-3}\right)$ and $\left(1, \, -2e\right)$.
 </div>

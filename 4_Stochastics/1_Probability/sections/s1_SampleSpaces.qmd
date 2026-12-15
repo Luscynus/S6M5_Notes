@@ -280,8 +280,8 @@ $$
 
 Write down the complete sample space $\Omega$ as a list and state the total number of outcomes $|\Omega|$ for each experiment:
 
-1. A standard fair coin is tossed three times in a row.
-2. An urn holds $3$ balls marked red ($R$), green ($G$), and yellow ($Y$). Two balls are drawn, one after the other, with replacement.
+a. A standard fair coin is tossed three times in a row.
+b. An urn holds $3$ balls marked red ($R$), green ($G$), and yellow ($Y$). Two balls are drawn, one after the other, with replacement.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -289,8 +289,8 @@ Write down the complete sample space $\Omega$ as a list and state the total numb
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $\Omega = \{HHH, \; HHT, \; HTH, \; HTT, \; THH, \; THT, \; TTH, \; TTT\} \implies \mathbf{|\Omega| = 8}$.
-2. $\Omega = \{(R, R), \; (R, G), \; (R, Y), \; (G, R), \; (G, G), \; (G, Y), \; (Y, R), \; (Y, G), \; (Y, Y)\} \implies \mathbf{|\Omega| = 9}$.
+a. $\Omega = \{HHH, \; HHT, \; HTH, \; HTT, \; THH, \; THT, \; TTH, \; TTT\} \implies \mathbf{|\Omega| = 8}$.
+b. $\Omega = \{(R, R), \; (R, G), \; (R, Y), \; (G, R), \; (G, G), \; (G, Y), \; (Y, R), \; (Y, G), \; (Y, Y)\} \implies \mathbf{|\Omega| = 9}$.
 </div>
 </details>
 :::
@@ -300,8 +300,8 @@ Write down the complete sample space $\Omega$ as a list and state the total numb
 
 A standard fair six-sided die is rolled once. Let $A$ be the event *"rolling an even number"* and $B$ be the event *"rolling a number greater than $4$"*:
 
-1. List the outcomes for $A$, $B$, and the intersection $A \cap B$.
-2. Calculate $\mathbb{P}(A \cup B)$ using the addition rule $\mathbb{P}(A \cup B) = \mathbb{P}(A) + \mathbb{P}(B) - \mathbb{P}(A \cap B)$, and explain why subtracting the intersection is necessary.
+a. List the outcomes for $A$, $B$, and the intersection $A \cap B$.
+b. Calculate $\mathbb{P}(A \cup B)$ using the addition rule $\mathbb{P}(A \cup B) = \mathbb{P}(A) + \mathbb{P}(B) - \mathbb{P}(A \cap B)$, and explain why subtracting the intersection is necessary.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -309,8 +309,8 @@ A standard fair six-sided die is rolled once. Let $A$ be the event *"rolling an 
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $A = \{2, 4, 6\}$, $B = \{5, 6\}$, and $A \cap B = \mathbf{\{6\}}$.
-2. $\mathbb{P}(A \cup B) = \dfrac{3}{6} + \dfrac{2}{6} - \dfrac{1}{6} = \dfrac{4}{6} = \mathbf{\dfrac{2}{3}}$. Subtracting $\mathbb{P}(A \cap B)$ prevents the shared outcome $6$ from being counted twice.
+a. $A = \{2, 4, 6\}$, $B = \{5, 6\}$, and $A \cap B = \mathbf{\{6\}}$.
+b. $\mathbb{P}(A \cup B) = \dfrac{3}{6} + \dfrac{2}{6} - \dfrac{1}{6} = \dfrac{4}{6} = \mathbf{\dfrac{2}{3}}$. Subtracting $\mathbb{P}(A \cap B)$ prevents the shared outcome $6$ from being counted twice.
 </div>
 </details>
 :::
@@ -320,8 +320,8 @@ A standard fair six-sided die is rolled once. Let $A$ be the event *"rolling an 
 
 Calculate the exact probability of each event by counting the successful outcomes and the total sample space size:
 
-1. Four fair coins are flipped at the same time. Calculate the exact probability that all four land on the same face.
-2. Two fair six-sided dice are rolled. Find the exact probability that the sum of the numbers showing is exactly $5$.
+a. Four fair coins are flipped at the same time. Calculate the exact probability that all four land on the same face.
+b. Two fair six-sided dice are rolled. Find the exact probability that the sum of the numbers showing is exactly $5$.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -329,8 +329,8 @@ Calculate the exact probability of each event by counting the successful outcome
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $|\Omega| = 2^4 = 16$, and $E = \{HHHH, \; TTTT\} \implies |E| = 2 \implies \mathbb{P}(E) = \dfrac{2}{16} = \mathbf{\dfrac{1}{8}}$.
-2. $|\Omega| = 6^2 = 36$, and $E = \{(1, 4), \; (2, 3), \; (3, 2), \; (4, 1)\} \implies |E| = 4 \implies \mathbb{P}(E) = \dfrac{4}{36} = \mathbf{\dfrac{1}{9}}$.
+a. $|\Omega| = 2^4 = 16$, and $E = \{HHHH, \; TTTT\} \implies |E| = 2 \implies \mathbb{P}(E) = \dfrac{2}{16} = \mathbf{\dfrac{1}{8}}$.
+b. $|\Omega| = 6^2 = 36$, and $E = \{(1, 4), \; (2, 3), \; (3, 2), \; (4, 1)\} \implies |E| = 4 \implies \mathbb{P}(E) = \dfrac{4}{36} = \mathbf{\dfrac{1}{9}}$.
 </div>
 </details>
 :::
@@ -340,8 +340,8 @@ Calculate the exact probability of each event by counting the successful outcome
 
 Use the law of complements ($\mathbb{P}(E) = 1 - \mathbb{P}(E')$) to calculate each probability without drawing large tree diagrams:
 
-1. A fair coin is tossed five times in a row. Identify the complement event $E'$, find its probability, and calculate the exact probability of obtaining at least one Head.
-2. A bag contains $6$ red marbles, $4$ blue marbles, and $3$ green marbles. If three marbles are drawn at random at the same time, find the exact probability that at least one red marble is selected.
+a. A fair coin is tossed five times in a row. Identify the complement event $E'$, find its probability, and calculate the exact probability of obtaining at least one Head.
+b. A bag contains $6$ red marbles, $4$ blue marbles, and $3$ green marbles. If three marbles are drawn at random at the same time, find the exact probability that at least one red marble is selected.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -349,8 +349,8 @@ Use the law of complements ($\mathbb{P}(E) = 1 - \mathbb{P}(E')$) to calculate e
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $E'$: *"all five tosses land on Tails"* ($TTTTT$), with $\mathbb{P}(E') = \left(\dfrac{1}{2}\right)^5 = \dfrac{1}{32} \implies \mathbb{P}(E) = 1 - \dfrac{1}{32} = \mathbf{\dfrac{31}{32}}$.
-2. Out of $13$ marbles total, $7$ are non-red ($4$ blue + $3$ green). Thus $\mathbb{P}(E') = \dfrac{\binom{7}{3}}{\binom{13}{3}} = \dfrac{35}{286} \implies \mathbb{P}(E) = 1 - \dfrac{35}{286} = \mathbf{\dfrac{251}{286}}$.
+a. $E'$: *"all five tosses land on Tails"* ($TTTTT$), with $\mathbb{P}(E') = \left(\dfrac{1}{2}\right)^5 = \dfrac{1}{32} \implies \mathbb{P}(E) = 1 - \dfrac{1}{32} = \mathbf{\dfrac{31}{32}}$.
+b. Out of $13$ marbles total, $7$ are non-red ($4$ blue + $3$ green). Thus $\mathbb{P}(E') = \dfrac{\binom{7}{3}}{\binom{13}{3}} = \dfrac{35}{286} \implies \mathbb{P}(E) = 1 - \dfrac{35}{286} = \mathbf{\dfrac{251}{286}}$.
 </div>
 </details>
 :::
@@ -360,8 +360,8 @@ Use the law of complements ($\mathbb{P}(E) = 1 - \mathbb{P}(E')$) to calculate e
 
 An experiment takes place within a sample space $\Omega$ containing events $A$ and $B$, with region counts shown on the diagram below:
 
-1. Use the diagram to find the total number of outcomes inside the entire sample space $|\Omega|$, the individual events $|A|$ and $|B|$, and the intersection $|A \cap B|$.
-2. Calculate the exact probabilities $\mathbb{P}(A \cap B)$, $\mathbb{P}(A \cup B)$, and the region outside both circles $\mathbb{P}((A \cup B)')$.
+a. Use the diagram to find the total number of outcomes inside the entire sample space $|\Omega|$, the individual events $|A|$ and $|B|$, and the intersection $|A \cap B|$.
+b. Calculate the exact probabilities $\mathbb{P}(A \cap B)$, $\mathbb{P}(A \cup B)$, and the region outside both circles $\mathbb{P}((A \cup B)')$.
 
 ```{=html}
 <div class="visual-wrapper" style="margin: 12px 0;">
@@ -406,8 +406,8 @@ An experiment takes place within a sample space $\Omega$ containing events $A$ a
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $|\Omega| = 15 + 8 + 12 + 5 = \mathbf{40}$, $|A| = 15 + 8 = \mathbf{23}$, $|B| = 8 + 12 = \mathbf{20}$, and $|A \cap B| = \mathbf{8}$.
-2. $\mathbb{P}(A \cap B) = \dfrac{8}{40} = \mathbf{\dfrac{1}{5}}$, $\mathbb{P}(A \cup B) = \dfrac{15 + 8 + 12}{40} = \dfrac{35}{40} = \mathbf{\dfrac{7}{8}}$, and $\mathbb{P}((A \cup B)') = \dfrac{5}{40} = \mathbf{\dfrac{1}{8}}$.
+a. $|\Omega| = 15 + 8 + 12 + 5 = \mathbf{40}$, $|A| = 15 + 8 = \mathbf{23}$, $|B| = 8 + 12 = \mathbf{20}$, and $|A \cap B| = \mathbf{8}$.
+b. $\mathbb{P}(A \cap B) = \dfrac{8}{40} = \mathbf{\dfrac{1}{5}}$, $\mathbb{P}(A \cup B) = \dfrac{15 + 8 + 12}{40} = \dfrac{35}{40} = \mathbf{\dfrac{7}{8}}$, and $\mathbb{P}((A \cup B)') = \dfrac{5}{40} = \mathbf{\dfrac{1}{8}}$.
 </div>
 </details>
 :::

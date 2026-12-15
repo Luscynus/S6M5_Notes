@@ -257,8 +257,8 @@ $$
 
 Use the intersection formula $\mathbb{P}(A \cap B) = \mathbb{P}(A) + \mathbb{P}(B) - \mathbb{P}(A \cup B)$ and conditional probability rules to solve each problem:
 
-1. Given $\mathbb{P}(A) = 0.55$, $\mathbb{P}(B) = 0.40$, and $\mathbb{P}(A \cup B) = 0.75$, calculate the exact intersection $\mathbb{P}(A \cap B)$ and the conditional probability $\mathbb{P}(B \mid A)$.
-2. Given $\mathbb{P}(X) = 0.60$, $\mathbb{P}(Y \mid X) = 0.50$, and $\mathbb{P}(X \cup Y) = 0.80$, calculate the shared intersection $\mathbb{P}(X \cap Y)$ first, and then find $\mathbb{P}(Y)$.
+a. Given $\mathbb{P}(A) = 0.55$, $\mathbb{P}(B) = 0.40$, and $\mathbb{P}(A \cup B) = 0.75$, calculate the exact intersection $\mathbb{P}(A \cap B)$ and the conditional probability $\mathbb{P}(B \mid A)$.
+b. Given $\mathbb{P}(X) = 0.60$, $\mathbb{P}(Y \mid X) = 0.50$, and $\mathbb{P}(X \cup Y) = 0.80$, calculate the shared intersection $\mathbb{P}(X \cap Y)$ first, and then find $\mathbb{P}(Y)$.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -266,8 +266,8 @@ Use the intersection formula $\mathbb{P}(A \cap B) = \mathbb{P}(A) + \mathbb{P}(
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $\mathbb{P}(A \cap B) = 0.55 + 0.40 - 0.75 = \mathbf{0.20}$, and $\mathbb{P}(B \mid A) = \dfrac{0.20}{0.55} = \mathbf{\dfrac{4}{11}}$ ($\approx 0.364$).
-2. $\mathbb{P}(X \cap Y) = \mathbb{P}(Y \mid X) \cdot \mathbb{P}(X) = 0.50 \times 0.60 = \mathbf{0.30}$, so $\mathbb{P}(Y) = \mathbb{P}(X \cup Y) + \mathbb{P}(X \cap Y) - \mathbb{P}(X) = 0.80 + 0.30 - 0.60 = \mathbf{0.50}$.
+a. $\mathbb{P}(A \cap B) = 0.55 + 0.40 - 0.75 = \mathbf{0.20}$, and $\mathbb{P}(B \mid A) = \dfrac{0.20}{0.55} = \mathbf{\dfrac{4}{11}}$ ($\approx 0.364$).
+b. $\mathbb{P}(X \cap Y) = \mathbb{P}(Y \mid X) \cdot \mathbb{P}(X) = 0.50 \times 0.60 = \mathbf{0.30}$, so $\mathbb{P}(Y) = \mathbb{P}(X \cup Y) + \mathbb{P}(X \cap Y) - \mathbb{P}(X) = 0.80 + 0.30 - 0.60 = \mathbf{0.50}$.
 </div>
 </details>
 :::
@@ -281,10 +281,10 @@ A group of $40$ students is tracked across their enrolment in three science subj
 * Total enrolments: $|P| = 24$, $|C| = 19$, and $|B| = 22$.
 * Pairwise intersections: $|P \cap C| = 11$, $|P \cap B| = 9$, and $|C \cap B| = 8$.
 
-1. Let $x = |P \cap C \cap B|$ represent the unknown number of students taking all three subjects. Write down the triple-set inclusion–exclusion formula for $|P \cup C \cup B|$.
-2. Substitute your known values into the equation and solve for $x$.
-3. Determine the exact count for all $7$ individual regions of the $3$-circle Venn diagram.
-4. Calculate the conditional probability that a randomly chosen student is taking Biology, given that they are already enrolled in Chemistry.
+a. Let $x = |P \cap C \cap B|$ represent the unknown number of students taking all three subjects. Write down the triple-set inclusion–exclusion formula for $|P \cup C \cup B|$.
+b. Substitute your known values into the equation and solve for $x$.
+c. Determine the exact count for all $7$ individual regions of the $3$-circle Venn diagram.
+d. Calculate the conditional probability that a randomly chosen student is taking Biology, given that they are already enrolled in Chemistry.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -292,10 +292,10 @@ A group of $40$ students is tracked across their enrolment in three science subj
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $|P \cup C \cup B| = |P| + |C| + |B| - |P \cap C| - |P \cap B| - |C \cap B| + |P \cap C \cap B|$.
-2. $40 = 24 + 19 + 22 - 11 - 9 - 8 + x \implies 40 = 37 + x \implies \mathbf{x = 3}$.
-3. **Center ($P \cap C \cap B$):** $3$; **Pairwise only:** $P \cap C \text{ only} = 8$, $P \cap B \text{ only} = 6$, $C \cap B \text{ only} = 5$; **Single subject only:** $P \text{ only} = 7$, $C \text{ only} = 3$, $B \text{ only} = 8$ *(sum $= 3 + 8 + 6 + 5 + 7 + 3 + 8 = 40$)*.
-4. $\mathbb{P}(B \mid C) = \dfrac{|B \cap C|}{|C|} = \mathbf{\dfrac{8}{19}}$ ($\approx 0.421$).
+a. $|P \cup C \cup B| = |P| + |C| + |B| - |P \cap C| - |P \cap B| - |C \cap B| + |P \cap C \cap B|$.
+b. $40 = 24 + 19 + 22 - 11 - 9 - 8 + x \implies 40 = 37 + x \implies \mathbf{x = 3}$.
+c. **Center ($P \cap C \cap B$):** $3$; **Pairwise only:** $P \cap C \text{ only} = 8$, $P \cap B \text{ only} = 6$, $C \cap B \text{ only} = 5$; **Single subject only:** $P \text{ only} = 7$, $C \text{ only} = 3$, $B \text{ only} = 8$ *(sum $= 3 + 8 + 6 + 5 + 7 + 3 + 8 = 40$)*.
+d. $\mathbb{P}(B \mid C) = \dfrac{|B \cap C|}{|C|} = \mathbf{\dfrac{8}{19}}$ ($\approx 0.421$).
 </div>
 </details>
 :::
@@ -312,9 +312,9 @@ A wildlife station tracks a total of $50$ woodland mammals classified by two var
 | **Badger** | $10$ | *?* | *?* |
 | **Total** | *?* | $13$ | **$50$** |
 
-1. Fill in the missing numbers by balancing the row and column totals against the grand total of $50$.
-2. Find the probability that a mammal chosen at random is a Badger, given that it is currently under observation.
-3. Find the probability that a mammal chosen at random is healthy, given that it is either a Deer or a Fox.
+a. Fill in the missing numbers by balancing the row and column totals against the grand total of $50$.
+b. Find the probability that a mammal chosen at random is a Badger, given that it is currently under observation.
+c. Find the probability that a mammal chosen at random is healthy, given that it is either a Deer or a Fox.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -322,9 +322,9 @@ A wildlife station tracks a total of $50$ woodland mammals classified by two var
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. **Completed Table:** Deer Total $= \mathbf{22}$; Fox Healthy $= \mathbf{9}$; Badger Under Observation $= 13 - (4 + 6) = \mathbf{3}$; Badger Total $= 10 + 3 = \mathbf{13}$; Healthy Total $= 18 + 9 + 10 = \mathbf{37}$.
-2. $\mathbb{P}(\text{Badger} \mid \text{Under Observation}) = \mathbf{\dfrac{3}{13}}$ ($\approx 0.231$).
-3. Out of $22 + 15 = 37$ Deer and Foxes total, $18 + 9 = 27$ are healthy $\implies \mathbb{P}(\text{Healthy} \mid \text{Deer or Fox}) = \mathbf{\dfrac{27}{37}}$ ($\approx 0.730$).
+a. **Completed Table:** Deer Total $= \mathbf{22}$; Fox Healthy $= \mathbf{9}$; Badger Under Observation $= 13 - (4 + 6) = \mathbf{3}$; Badger Total $= 10 + 3 = \mathbf{13}$; Healthy Total $= 18 + 9 + 10 = \mathbf{37}$.
+b. $\mathbb{P}(\text{Badger} \mid \text{Under Observation}) = \mathbf{\dfrac{3}{13}}$ ($\approx 0.231$).
+c. Out of $22 + 15 = 37$ Deer and Foxes total, $18 + 9 = 27$ are healthy $\implies \mathbb{P}(\text{Healthy} \mid \text{Deer or Fox}) = \mathbf{\dfrac{27}{37}}$ ($\approx 0.730$).
 </div>
 </details>
 :::
@@ -334,8 +334,8 @@ A wildlife station tracks a total of $50$ woodland mammals classified by two var
 
 In a group of $30$ language school applicants, $18$ choose to study French ($F$), $15$ choose to study German ($G$), and $4$ study neither subject. Find the exact probability that a randomly selected applicant:
 
-1. Studies both French and German.
-2. Studies German, given that they already study French.
+a. Studies both French and German.
+b. Studies German, given that they already study French.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -343,8 +343,8 @@ In a group of $30$ language school applicants, $18$ choose to study French ($F$)
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. Since $4$ study neither, $|F \cup G| = 30 - 4 = 26$. Thus $|F \cap G| = 18 + 15 - 26 = 7 \implies \mathbb{P}(F \cap G) = \mathbf{\dfrac{7}{30}}$.
-2. $\mathbb{P}(G \mid F) = \dfrac{|F \cap G|}{|F|} = \dfrac{7}{18} \implies \mathbf{\dfrac{7}{18}}$ ($\approx 0.389$).
+a. Since $4$ study neither, $|F \cup G| = 30 - 4 = 26$. Thus $|F \cap G| = 18 + 15 - 26 = 7 \implies \mathbb{P}(F \cap G) = \mathbf{\dfrac{7}{30}}$.
+b. $\mathbb{P}(G \mid F) = \dfrac{|F \cap G|}{|F|} = \dfrac{7}{18} \implies \mathbf{\dfrac{7}{18}}$ ($\approx 0.389$).
 </div>
 </details>
 :::
@@ -360,8 +360,8 @@ An animal shelter classifies its recently adopted pets across two variables—sp
 | **Cat** | $7$ | $1$ |
 | **Rabbit** | $2$ | $3$ |
 
-1. Calculate the conditional probability that a randomly chosen adopted pet is **Young**, given that it is known to be a **Rabbit**: $\mathbb{P}(\text{Young} \mid \text{Rabbit})$.
-2. Calculate the conditional probability that an adopted pet is a **Rabbit**, given that it belongs to the **Young** age group: $\mathbb{P}(\text{Rabbit} \mid \text{Young})$. Compare this result with part (a) to explain why the order of conditions matters.
+a. Calculate the conditional probability that a randomly chosen adopted pet is **Young**, given that it is known to be a **Rabbit**: $\mathbb{P}(\text{Young} \mid \text{Rabbit})$.
+b. Calculate the conditional probability that an adopted pet is a **Rabbit**, given that it belongs to the **Young** age group: $\mathbb{P}(\text{Rabbit} \mid \text{Young})$. Compare this result with part (a) to explain why the order of conditions matters.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -369,8 +369,8 @@ An animal shelter classifies its recently adopted pets across two variables—sp
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. Total Rabbits $= 2 + 3 = 5$, of which $2$ are Young $\implies \mathbb{P}(\text{Young} \mid \text{Rabbit}) = \mathbf{\dfrac{2}{5}} = \mathbf{0.40}$.
-2. Total Young pets $= 5 + 7 + 2 = 14$, of which $2$ are Rabbits $\implies \mathbb{P}(\text{Rabbit} \mid \text{Young}) = \dfrac{2}{14} = \mathbf{\dfrac{1}{7}}$ ($\approx 0.143$). Although both share the exact same numerator ($2$ young rabbits), changing the given condition changes the denominator ($5$ rabbits vs. $14$ young pets), proving $\mathbb{P}(A \mid B) \neq \mathbb{P}(B \mid A)$.
+a. Total Rabbits $= 2 + 3 = 5$, of which $2$ are Young $\implies \mathbb{P}(\text{Young} \mid \text{Rabbit}) = \mathbf{\dfrac{2}{5}} = \mathbf{0.40}$.
+b. Total Young pets $= 5 + 7 + 2 = 14$, of which $2$ are Rabbits $\implies \mathbb{P}(\text{Rabbit} \mid \text{Young}) = \dfrac{2}{14} = \mathbf{\dfrac{1}{7}}$ ($\approx 0.143$). Although both share the exact same numerator ($2$ young rabbits), changing the given condition changes the denominator ($5$ rabbits vs. $14$ young pets), proving $\mathbb{P}(A \mid B) \neq \mathbb{P}(B \mid A)$.
 </div>
 </details>
 :::

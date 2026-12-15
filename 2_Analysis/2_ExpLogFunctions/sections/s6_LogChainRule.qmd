@@ -212,8 +212,8 @@ Expand each expression using logarithm laws **first**, then differentiate cleanl
 
 Refer back to the curve $f(x) = \ln(x^2 + 1)$ analyzed in Example 3:
 
-1. Compute the exact slope of the tangent line to $y = \ln(x^2 + 1)$ at the right-hand inflection point $x = 1$.
-2. Explain why $f'(x) = \dfrac{2x}{x^2 + 1}$ approaches $0$ as $x \to +\infty$ even though $\ln(x^2 + 1) \to +\infty$.
+a. Compute the exact slope of the tangent line to $y = \ln(x^2 + 1)$ at the right-hand inflection point $x = 1$.
+b. Explain why $f'(x) = \dfrac{2x}{x^2 + 1}$ approaches $0$ as $x \to +\infty$ even though $\ln(x^2 + 1) \to +\infty$.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -221,8 +221,8 @@ Refer back to the curve $f(x) = \ln(x^2 + 1)$ analyzed in Example 3:
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $f'(1) = \dfrac{2(1)}{1^2 + 1} = \dfrac{2}{2} = 1$ (this is the steepest upward slope on the entire curve since $x = 1$ is an inflection point). <br>
-2. As $x \to +\infty$, the denominator $x^2 + 1$ grows quadratically while the numerator $2x$ grows only linearly, so $\lim_{x \to +\infty} \dfrac{2x}{x^2 + 1} = 0$—the curve keeps climbing forever, but flattens out more and more slowly.
+a. $f'(1) = \dfrac{2(1)}{1^2 + 1} = \dfrac{2}{2} = 1$ (this is the steepest upward slope on the entire curve since $x = 1$ is an inflection point). <br>
+b. As $x \to +\infty$, the denominator $x^2 + 1$ grows quadratically while the numerator $2x$ grows only linearly, so $\lim_{x \to +\infty} \dfrac{2x}{x^2 + 1} = 0$—the curve keeps climbing forever, but flattens out more and more slowly.
 </div>
 </details>
 :::
@@ -235,8 +235,8 @@ $$
 g(x) = \begin{cases} \ln(x) & \text{if } x > 0 \\ \ln(-x) & \text{if } x < 0 \end{cases}
 $$
 
-1. Differentiate the branch $g(x) = \ln(-x)$ for $x < 0$ using the Logarithmic Chain Rule.
-2. Combine both branches ($x > 0$ and $x < 0$) to write a single unified formula for $\Big(\ln(|x|)\Big)'$ valid for every $x \neq 0$.
+a. Differentiate the branch $g(x) = \ln(-x)$ for $x < 0$ using the Logarithmic Chain Rule.
+b. Combine both branches ($x > 0$ and $x < 0$) to write a single unified formula for $\Big(\ln(|x|)\Big)'$ valid for every $x \neq 0$.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -244,8 +244,8 @@ $$
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. For $x < 0$, $\big(\ln(-x)\big)' = \dfrac{(-x)'}{-x} = \dfrac{-1}{-x} = \dfrac{1}{x}$. <br>
-2. Because both branches ($x > 0$ and $x < 0$) yield the exact same derivative, $\Big(\ln(|x|)\Big)' = \dfrac{1}{x}$ for all $x \neq 0$.
+a. For $x < 0$, $\big(\ln(-x)\big)' = \dfrac{(-x)'}{-x} = \dfrac{-1}{-x} = \dfrac{1}{x}$. <br>
+b. Because both branches ($x > 0$ and $x < 0$) yield the exact same derivative, $\Big(\ln(|x|)\Big)' = \dfrac{1}{x}$ for all $x \neq 0$.
 </div>
 </details>
 :::

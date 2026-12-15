@@ -210,8 +210,8 @@ $$
 f(x) = \ln(x^2 - 4x + 3)
 $$
 
-1. Solve the quadratic inequality $x^2 - 4x + 3 > 0$ to find the exact domain $\mathcal{D}_f$.
-2. Evaluate the one-sided limits at the two domain boundaries, $\lim_{x \to 1^-} f(x)$ and $\lim_{x \to 3^+} f(x)$, and write the equations of all **Vertical Asymptotes**.
+a. Solve the quadratic inequality $x^2 - 4x + 3 > 0$ to find the exact domain $\mathcal{D}_f$.
+b. Evaluate the one-sided limits at the two domain boundaries, $\lim_{x \to 1^-} f(x)$ and $\lim_{x \to 3^+} f(x)$, and write the equations of all **Vertical Asymptotes**.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -219,8 +219,8 @@ $$
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. Factoring $(x - 1)(x - 3) > 0$ gives $\mathcal{D}_f = (-\infty, 1) \cup (3, +\infty)$. <br>
-2. As $x \to 1^-$ or $x \to 3^+$, $x^2 - 4x + 3 \to 0^+$, so both limits equal $-\infty$, giving Vertical Asymptotes at $x = 1$ and $x = 3$.
+a. Factoring $(x - 1)(x - 3) > 0$ gives $\mathcal{D}_f = (-\infty, 1) \cup (3, +\infty)$. <br>
+b. As $x \to 1^-$ or $x \to 3^+$, $x^2 - 4x + 3 \to 0^+$, so both limits equal $-\infty$, giving Vertical Asymptotes at $x = 1$ and $x = 3$.
 </div>
 </details>
 :::
@@ -295,8 +295,8 @@ The graph below shows $f(x) = x \cdot \ln(x)$ on $\mathcal{D}_f = (0, +\infty)$,
 
 ```
 
-1. Compute $f'(x)$ and solve $f'(x) = 0$ to confirm the exact coordinates $\left(\dfrac{1}{e}, \, -\dfrac{1}{e}\right)$ of the **Global Minimum**.
-2. Compute $f''(x)$ to explain why $f(x)$ is strictly **Concave Up ($\cup$)** across its entire domain $(0, +\infty)$.
+a. Compute $f'(x)$ and solve $f'(x) = 0$ to confirm the exact coordinates $\left(\dfrac{1}{e}, \, -\dfrac{1}{e}\right)$ of the **Global Minimum**.
+b. Compute $f''(x)$ to explain why $f(x)$ is strictly **Concave Up ($\cup$)** across its entire domain $(0, +\infty)$.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -304,8 +304,8 @@ The graph below shows $f(x) = x \cdot \ln(x)$ on $\mathcal{D}_f = (0, +\infty)$,
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $f'(x) = 1 \cdot \ln(x) + x \cdot \dfrac{1}{x} = \ln(x) + 1 = 0 \implies \ln(x) = -1 \implies x = e^{-1} = \dfrac{1}{e}$, with $f\left(\dfrac{1}{e}\right) = \dfrac{1}{e}\ln(e^{-1}) = -\dfrac{1}{e}$. <br>
-2. $f''(x) = \dfrac{1}{x} > 0$ for every $x \in (0, +\infty)$, so $f(x)$ is strictly Concave Up ($\cup$) everywhere on its domain.
+a. $f'(x) = 1 \cdot \ln(x) + x \cdot \dfrac{1}{x} = \ln(x) + 1 = 0 \implies \ln(x) = -1 \implies x = e^{-1} = \dfrac{1}{e}$, with $f\left(\dfrac{1}{e}\right) = \dfrac{1}{e}\ln(e^{-1}) = -\dfrac{1}{e}$. <br>
+b. $f''(x) = \dfrac{1}{x} > 0$ for every $x \in (0, +\infty)$, so $f(x)$ is strictly Concave Up ($\cup$) everywhere on its domain.
 </div>
 </details>
 :::

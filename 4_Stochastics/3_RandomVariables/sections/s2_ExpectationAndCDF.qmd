@@ -261,10 +261,10 @@ A random variable $X$ has a probability distribution given by the table below:
 | :--- | :---: | :---: | :---: | :---: |
 | **$\mathbb{P}(X = x)$** | $0.15$ | $0.35$ | $0.40$ | $0.10$ |
 
-1. Calculate the exact expected value $\mathbb{E}[X]$.
-2. Write down the step-by-step inequalities for the cumulative distribution function $F(x)$.
-3. Find the cumulative value $F(2.5)$.
-4. Find the value of $\mathbb{E}[5X + 2]$ using the linearity rule.
+a. Calculate the exact expected value $\mathbb{E}[X]$.
+b. Write down the step-by-step inequalities for the cumulative distribution function $F(x)$.
+c. Find the cumulative value $F(2.5)$.
+d. Find the value of $\mathbb{E}[5X + 2]$ using the linearity rule.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -272,10 +272,10 @@ A random variable $X$ has a probability distribution given by the table below:
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $\mathbb{E}[X] = (-1)(0.15) + 0(0.35) + 2(0.40) + 5(0.10) = -0.15 + 0 + 0.80 + 0.50 = \mathbf{1.15}$.
-2. $F(x) = 0$ for $x < -1$; $F(x) = 0.15$ for $-1 \leq x < 0$; $F(x) = 0.50$ for $0 \leq x < 2$; $F(x) = 0.90$ for $2 \leq x < 5$; $F(x) = 1.00$ for $x \geq 5$.
-3. Since $2 \leq 2.5 < 5$, $F(2.5) = \mathbf{0.90}$.
-4. $\mathbb{E}[5X + 2] = 5\mathbb{E}[X] + 2 = 5(1.15) + 2 = 5.75 + 2 = \mathbf{7.75}$.
+a. $\mathbb{E}[X] = (-1)(0.15) + 0(0.35) + 2(0.40) + 5(0.10) = -0.15 + 0 + 0.80 + 0.50 = \mathbf{1.15}$.
+b. $F(x) = 0$ for $x < -1$; $F(x) = 0.15$ for $-1 \leq x < 0$; $F(x) = 0.50$ for $0 \leq x < 2$; $F(x) = 0.90$ for $2 \leq x < 5$; $F(x) = 1.00$ for $x \geq 5$.
+c. Since $2 \leq 2.5 < 5$, $F(2.5) = \mathbf{0.90}$.
+d. $\mathbb{E}[5X + 2] = 5\mathbb{E}[X] + 2 = 5(1.15) + 2 = 5.75 + 2 = \mathbf{7.75}$.
 </div>
 </details>
 :::
@@ -289,8 +289,8 @@ A charity raffle sells tickets where a player can win cash prizes. Let $X$ be th
 | :--- | :---: | :---: | :---: |
 | **$\mathbb{P}(X = x)$** | $0.85$ | $0.12$ | $0.03$ |
 
-1. Calculate the expected prize payout value $\mathbb{E}[X]$ for a single ticket.
-2. If each raffle ticket costs exactly $3\text{ €}$, calculate the net expected financial outcome for a player who buys one ticket, and state whether the game is profitable for the player.
+a. Calculate the expected prize payout value $\mathbb{E}[X]$ for a single ticket.
+b. If each raffle ticket costs exactly $3\text{ €}$, calculate the net expected financial outcome for a player who buys one ticket, and state whether the game is profitable for the player.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -298,8 +298,8 @@ A charity raffle sells tickets where a player can win cash prizes. Let $X$ be th
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $\mathbb{E}[X] = (0 \cdot 0.85) + (10 \cdot 0.12) + (50 \cdot 0.03) = 0 + 1.20 + 1.50 = \mathbf{2.70\text{ €}}$.
-2. Net gain $G = X - 3 \implies \mathbb{E}[G] = \mathbb{E}[X] - 3 = 2.70 - 3.00 = \mathbf{-0.30\text{ €}}$. Because the expected net gain is negative, the game is **not profitable** for the player (on average, the player loses $30\text{ cents}$ per ticket).
+a. $\mathbb{E}[X] = (0 \cdot 0.85) + (10 \cdot 0.12) + (50 \cdot 0.03) = 0 + 1.20 + 1.50 = \mathbf{2.70\text{ €}}$.
+b. Net gain $G = X - 3 \implies \mathbb{E}[G] = \mathbb{E}[X] - 3 = 2.70 - 3.00 = \mathbf{-0.30\text{ €}}$. Because the expected net gain is negative, the game is **not profitable** for the player (on average, the player loses $30\text{ cents}$ per ticket).
 </div>
 </details>
 :::
@@ -313,8 +313,8 @@ An experiment has a random variable $Y$ containing an unknown number $a \in \mat
 | :--- | :---: | :---: | :---: |
 | **$\mathbb{P}(Y = y)$** | $0.3$ | $0.5$ | $0.2$ |
 
-1. Write down an algebraic expression for $\mathbb{E}[Y]$ in terms of the unknown variable $a$.
-2. Given that the long-term expected average of the experiment is exactly $4.3$, find the exact numerical value of $a$.
+a. Write down an algebraic expression for $\mathbb{E}[Y]$ in terms of the unknown variable $a$.
+b. Given that the long-term expected average of the experiment is exactly $4.3$, find the exact numerical value of $a$.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -322,8 +322,8 @@ An experiment has a random variable $Y$ containing an unknown number $a \in \mat
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $\mathbb{E}[Y] = (2 \cdot 0.3) + (a \cdot 0.5) + (6 \cdot 0.2) = 0.6 + 0.5a + 1.2 = \mathbf{0.5a + 1.8}$.
-2. $0.5a + 1.8 = 4.3 \implies 0.5a = 2.5 \implies \mathbf{a = 5}$.
+a. $\mathbb{E}[Y] = (2 \cdot 0.3) + (a \cdot 0.5) + (6 \cdot 0.2) = 0.6 + 0.5a + 1.2 = \mathbf{0.5a + 1.8}$.
+b. $0.5a + 1.8 = 4.3 \implies 0.5a = 2.5 \implies \mathbf{a = 5}$.
 </div>
 </details>
 :::
@@ -358,8 +358,8 @@ $$
 
 A discrete random variable $X$ has a step-like Cumulative Distribution Function $F(x)$ shown on the graph below:
 
-1. Use the jump heights shown on the graph to determine the individual probabilities and write down the complete probability distribution table for $X$.
-2. Calculate the exact expected value $\mathbb{E}[X]$ of the random variable.
+a. Use the jump heights shown on the graph to determine the individual probabilities and write down the complete probability distribution table for $X$.
+b. Calculate the exact expected value $\mathbb{E}[X]$ of the random variable.
 
 ```{=html}
 <div class="visual-wrapper" style="margin: 12px 0;">
@@ -415,13 +415,13 @@ A discrete random variable $X$ has a step-like Cumulative Distribution Function 
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. Subtracting consecutive step heights ($\mathbb{P}(X = x_i) = F(x_i) - F(x_{i-1})$) gives $\mathbb{P}(X = 1) = 0.2 - 0 = 0.2$, $\mathbb{P}(X = 2) = 0.6 - 0.2 = 0.4$, and $\mathbb{P}(X = 3) = 1.0 - 0.6 = 0.4$:
+a. Subtracting consecutive step heights ($\mathbb{P}(X = x_i) = F(x_i) - F(x_{i-1})$) gives $\mathbb{P}(X = 1) = 0.2 - 0 = 0.2$, $\mathbb{P}(X = 2) = 0.6 - 0.2 = 0.4$, and $\mathbb{P}(X = 3) = 1.0 - 0.6 = 0.4$:
 
    | $x$ | $1$ | $2$ | $3$ |
    | :--- | :---: | :---: | :---: |
    | **$\mathbb{P}(X = x)$** | $0.2$ | $0.4$ | $0.4$ |
 
-2. $\mathbb{E}[X] = (1 \cdot 0.2) + (2 \cdot 0.4) + (3 \cdot 0.4) = 0.2 + 0.8 + 1.2 = \mathbf{2.2}$.
+b. $\mathbb{E}[X] = (1 \cdot 0.2) + (2 \cdot 0.4) + (3 \cdot 0.4) = 0.2 + 0.8 + 1.2 = \mathbf{2.2}$.
 </div>
 </details>
 :::

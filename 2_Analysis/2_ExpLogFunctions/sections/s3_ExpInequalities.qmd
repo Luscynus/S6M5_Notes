@@ -232,8 +232,8 @@ The graph below shows $f(x) = e^{2x} - 4e^x + 3$, which crosses the $x$-axis at 
 </div>
 ```
 
-1. Use the graph to state the interval where $e^{2x} - 4e^x + 3 < 0$.
-2. Use the graph to state the intervals where $e^{2x} - 4e^x + 3 \ge 0$.
+a. Use the graph to state the interval where $e^{2x} - 4e^x + 3 < 0$.
+b. Use the graph to state the intervals where $e^{2x} - 4e^x + 3 \ge 0$.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -255,8 +255,8 @@ $$
 g'(x) = e^{2x} - 2e^x
 $$
 
-1. Solve the inequality $g'(x) > 0$ to find the exact interval where the parent function $g(x)$ is **strictly increasing**.
-2. Solve the inequality $g'(x) < 0$ to find the exact interval where $g(x)$ is **strictly decreasing**, and identify the $x$-coordinate of the local minimum of $g(x)$.
+a. Solve the inequality $g'(x) > 0$ to find the exact interval where the parent function $g(x)$ is **strictly increasing**.
+b. Solve the inequality $g'(x) < 0$ to find the exact interval where $g(x)$ is **strictly decreasing**, and identify the $x$-coordinate of the local minimum of $g(x)$.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -264,8 +264,8 @@ $$
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. Factor out $e^x$: $g'(x) = e^x(e^x - 2) > 0$. Since $e^x > 0$ always, we need $e^x - 2 > 0 \implies e^x > 2 \implies x \in \big(\ln(2), \, +\infty\big)$. <br>
-2. Similarly, $g'(x) < 0 \iff e^x - 2 < 0 \implies x \in \big(-\infty, \, \ln(2)\big)$, so $g(x)$ has a Local Minimum at $x = \ln(2)$.
+a. Factor out $e^x$: $g'(x) = e^x(e^x - 2) > 0$. Since $e^x > 0$ always, we need $e^x - 2 > 0 \implies e^x > 2 \implies x \in \big(\ln(2), \, +\infty\big)$. <br>
+b. Similarly, $g'(x) < 0 \iff e^x - 2 < 0 \implies x \in \big(-\infty, \, \ln(2)\big)$, so $g(x)$ has a Local Minimum at $x = \ln(2)$.
 </div>
 </details>
 :::

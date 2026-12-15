@@ -302,8 +302,8 @@ The graph below shows $f(x) = \ln(x - 1)$ with its vertical asymptote at $x = 1$
 </div>
 ```
 
-1. Use the graph to state the exact interval where $\ln(x - 1) < 0$.
-2. Use the graph to state the exact interval where $\ln(x - 1) \ge 0$.
+a. Use the graph to state the exact interval where $\ln(x - 1) < 0$.
+b. Use the graph to state the exact interval where $\ln(x - 1) \ge 0$.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -311,8 +311,8 @@ The graph below shows $f(x) = \ln(x - 1)$ with its vertical asymptote at $x = 1$
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. The curve sits strictly below the $x$-axis between the vertical asymptote $x = 1$ and the root $(2, 0)$, so $\ln(x - 1) < 0 \iff x \in (1, \, 2)$. <br>
-2. The curve sits on or above the $x$-axis from $x = 2$ onward, so $\ln(x - 1) \ge 0 \iff x \in [2, \, +\infty)$.
+a. The curve sits strictly below the $x$-axis between the vertical asymptote $x = 1$ and the root $(2, 0)$, so $\ln(x - 1) < 0 \iff x \in (1, \, 2)$. <br>
+b. The curve sits on or above the $x$-axis from $x = 2$ onward, so $\ln(x - 1) \ge 0 \iff x \in [2, \, +\infty)$.
 </div>
 </details>
 :::
@@ -325,8 +325,8 @@ $$
 g'(x) = \frac{1 - \ln(x)}{x^2}
 $$
 
-1. Solve the inequality $g'(x) > 0$ to find the exact interval where $g(x)$ is **strictly increasing**.
-2. Solve the inequality $g'(x) < 0$ to find the exact interval where $g(x)$ is **strictly decreasing**, and identify the exact coordinates of the **Global Maximum** of $g(x)$.
+a. Solve the inequality $g'(x) > 0$ to find the exact interval where $g(x)$ is **strictly increasing**.
+b. Solve the inequality $g'(x) < 0$ to find the exact interval where $g(x)$ is **strictly decreasing**, and identify the exact coordinates of the **Global Maximum** of $g(x)$.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -334,8 +334,8 @@ $$
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. Since $x^2 > 0$ on $(0, +\infty)$, $g'(x) > 0 \iff 1 - \ln(x) > 0 \iff \ln(x) < 1 \iff x \in (0, \, e)$. <br>
-2. Similarly, $g'(x) < 0 \iff \ln(x) > 1 \iff x \in (e, \, +\infty)$, giving a Global Maximum at $\left(e, \, \dfrac{1}{e}\right)$.
+a. Since $x^2 > 0$ on $(0, +\infty)$, $g'(x) > 0 \iff 1 - \ln(x) > 0 \iff \ln(x) < 1 \iff x \in (0, \, e)$. <br>
+b. Similarly, $g'(x) < 0 \iff \ln(x) > 1 \iff x \in (e, \, +\infty)$, giving a Global Maximum at $\left(e, \, \dfrac{1}{e}\right)$.
 </div>
 </details>
 :::

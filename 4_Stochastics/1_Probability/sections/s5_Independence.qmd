@@ -236,8 +236,8 @@ Test each dataset algebraically by choosing the most appropriate equation from t
 
 A dataset tracks properties of printed cards. Let $M$ be the event that a card is marked ($\mathbb{P}(M) = 0.25$) and $C$ be the event that a card is coloured ($\mathbb{P}(C) = 0.40$), with intersection probability $\mathbb{P}(M \cap C) = 0.10$:
 
-1. Calculate the exact conditional probability $\mathbb{P}(M \mid C)$ and compare it with $\mathbb{P}(M)$ to test whether the events are independent.
-2. Calculate the reversed conditional probability $\mathbb{P}(C \mid M)$ and compare it with $\mathbb{P}(C)$ as a secondary confirmation.
+a. Calculate the exact conditional probability $\mathbb{P}(M \mid C)$ and compare it with $\mathbb{P}(M)$ to test whether the events are independent.
+b. Calculate the reversed conditional probability $\mathbb{P}(C \mid M)$ and compare it with $\mathbb{P}(C)$ as a secondary confirmation.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -245,8 +245,8 @@ A dataset tracks properties of printed cards. Let $M$ be the event that a card i
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $\mathbb{P}(M \mid C) = \dfrac{0.10}{0.40} = \mathbf{0.25} = \mathbb{P}(M) \implies$ **Independent**.
-2. $\mathbb{P}(C \mid M) = \dfrac{0.10}{0.25} = \mathbf{0.40} = \mathbb{P}(C) \implies$ **Confirmed Independent**.
+a. $\mathbb{P}(M \mid C) = \dfrac{0.10}{0.40} = \mathbf{0.25} = \mathbb{P}(M) \implies$ **Independent**.
+b. $\mathbb{P}(C \mid M) = \dfrac{0.10}{0.25} = \mathbf{0.40} = \mathbb{P}(C) \implies$ **Confirmed Independent**.
 </div>
 </details>
 :::
@@ -256,8 +256,8 @@ A dataset tracks properties of printed cards. Let $M$ be the event that a card i
 
 Let $A$ and $B$ be two non-zero, mutually exclusive events inside a sample space, meaning $\mathbb{P}(A) > 0$, $\mathbb{P}(B) > 0$, and $\mathbb{P}(A \cap B) = 0$:
 
-1. Write down a line-by-line algebraic proof using the multiplication rule to show that $A$ and $B$ can never be independent.
-2. Use the conditional probability formula to explain why knowing that event $A$ happened gives you complete certainty about whether event $B$ can happen.
+a. Write down a line-by-line algebraic proof using the multiplication rule to show that $A$ and $B$ can never be independent.
+b. Use the conditional probability formula to explain why knowing that event $A$ happened gives you complete certainty about whether event $B$ can happen.
 
 <details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
 <summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
@@ -265,8 +265,8 @@ Let $A$ and $B$ be two non-zero, mutually exclusive events inside a sample space
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. Because $\mathbb{P}(A) > 0$ and $\mathbb{P}(B) > 0$, their product is strictly positive ($\mathbb{P}(A) \cdot \mathbb{P}(B) > 0$). However, since $A$ and $B$ are mutually exclusive, $\mathbb{P}(A \cap B) = 0$. Therefore $\mathbb{P}(A \cap B) \neq \mathbb{P}(A) \cdot \mathbb{P}(B)$, proving they are **dependent**.
-2. $\mathbb{P}(B \mid A) = \dfrac{\mathbb{P}(B \cap A)}{\mathbb{P}(A)} = \dfrac{0}{\mathbb{P}(A)} = \mathbf{0} \neq \mathbb{P}(B)$. Knowing $A$ occurred guarantees with $100\%$ certainty that $B$ did **not** occur.
+a. Because $\mathbb{P}(A) > 0$ and $\mathbb{P}(B) > 0$, their product is strictly positive ($\mathbb{P}(A) \cdot \mathbb{P}(B) > 0$). However, since $A$ and $B$ are mutually exclusive, $\mathbb{P}(A \cap B) = 0$. Therefore $\mathbb{P}(A \cap B) \neq \mathbb{P}(A) \cdot \mathbb{P}(B)$, proving they are **dependent**.
+b. $\mathbb{P}(B \mid A) = \dfrac{\mathbb{P}(B \cap A)}{\mathbb{P}(A)} = \dfrac{0}{\mathbb{P}(A)} = \mathbf{0} \neq \mathbb{P}(B)$. Knowing $A$ occurred guarantees with $100\%$ certainty that $B$ did **not** occur.
 </div>
 </details>
 :::
@@ -303,8 +303,8 @@ $$
 
 A sample batch of components distributes its defects across a sample space $\Omega$ tracking surface corrosion ($C$) and mechanical stress ($S$), shown on the diagram below:
 
-1. Calculate the total sample space size $|\Omega|$ and the individual probabilities $\mathbb{P}(C)$ and $\mathbb{P}(S)$ from the region counts shown on the diagram.
-2. Choose any formula from your independence tests to prove that surface corrosion and mechanical stress are completely independent defects across this batch.
+a. Calculate the total sample space size $|\Omega|$ and the individual probabilities $\mathbb{P}(C)$ and $\mathbb{P}(S)$ from the region counts shown on the diagram.
+b. Choose any formula from your independence tests to prove that surface corrosion and mechanical stress are completely independent defects across this batch.
 
 ```{=html}
 <div class="visual-wrapper" style="margin: 12px 0;">
@@ -349,8 +349,8 @@ A sample batch of components distributes its defects across a sample space $\Ome
 </summary>
 
 <div style="margin-top: 0.6rem; font-size: 0.95rem;">
-1. $|\Omega| = 28 + 12 + 18 + 42 = \mathbf{100}$, so $\mathbb{P}(C) = \dfrac{28 + 12}{100} = \mathbf{0.40}$ and $\mathbb{P}(S) = \dfrac{12 + 18}{100} = \mathbf{0.30}$.
-2. Using the multiplication rule: $\mathbb{P}(C) \cdot \mathbb{P}(S) = 0.40 \times 0.30 = \mathbf{0.12}$, which equals the observed intersection probability $\mathbb{P}(C \cap S) = \dfrac{12}{100} = \mathbf{0.12}$. Thus $C$ and $S$ are **independent**.
+a. $|\Omega| = 28 + 12 + 18 + 42 = \mathbf{100}$, so $\mathbb{P}(C) = \dfrac{28 + 12}{100} = \mathbf{0.40}$ and $\mathbb{P}(S) = \dfrac{12 + 18}{100} = \mathbf{0.30}$.
+b. Using the multiplication rule: $\mathbb{P}(C) \cdot \mathbb{P}(S) = 0.40 \times 0.30 = \mathbf{0.12}$, which equals the observed intersection probability $\mathbb{P}(C \cap S) = \dfrac{12}{100} = \mathbf{0.12}$. Thus $C$ and $S$ are **independent**.
 </div>
 </details>
 :::
